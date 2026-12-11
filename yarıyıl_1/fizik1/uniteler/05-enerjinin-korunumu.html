@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enerjinin Korunumu · Fizik 111</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a careful engineering lab notebook, calm and exact
+   IDEA the lecturer's graph-paper notebook: pink pen for the big ideas, blue for components
+   COLOUR white paper, ink #16202a, pen pink #c8135a leads, blue #1f5fbf supports, orange #d96400 marks results
+   TYPE Archivo 800 display + IBM Plex Sans text + STIX Two Text for symbols
+   LAYOUT coloured title band; sections: text left, sticky figure right; phone stacks title, picture, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:440px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.read{background:var(--bg);padding:10px 14px;font-size:15px;border-top:1px solid var(--line)}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);font-size:15px}
+.panel>.ctl:last-child,.panel>.read:last-child{border-radius:0 0 12px 12px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left}
+.eq.w{white-space:normal;line-height:2}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.eng h4{color:var(--c)}
+.hoca{border-left:4px solid var(--b);border-radius:0 12px 12px 0}
+.hoca h4{color:var(--b)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.hard .pfig{margin:12px 0;max-width:760px}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+table.dt.wr td,table.dt.wr th{white-space:normal;text-align:left;vertical-align:top}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.fig{min-height:300px}.fig.tall{min-height:400px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="korunum">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 5/6</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<h1>Enerjinin Korunumu</h1>
+<p class="lede">Enerji yoktan var edilmez, var olan da yok olmaz: ya biçim değiştirir ya da sistemin sınırından geçer. Bu sayfada bu cümlenin hangi deneylerden çıktığını, nasıl bir “muhasebe kuralına” dönüştüğünü ve mühendislerin onu kamyon kaçış rampasından pompaj depolamalı santrale kadar nasıl kullandığını adım adım kuracağız.</p>
+<p class="meta">Fizik 111 · Serway &amp; Jewett Bölüm 7.6–7.9 ve Bölüm 8 · Hocanın notları Bölüm 7, Örnek 10–21 · OpenStax University Physics 1 §7.4 ve §8.1–8.5 · g = 9,80 m/s² (aksi belirtilmedikçe)</p>
+</div></header>
+<nav class="toc" aria-label="İçindekiler"><div class="scroll">
+<a class="pa" href="#s1">1 Enerji muhasebesi</a><a class="pa" href="#s2">2 Korunumlu kuvvetler</a><a class="pa" href="#s3">3 Mekanik enerjinin korunumu</a><a class="pa" href="#s4">4 Sürtünme</a><a class="pa" href="#s5">5 Enerji diyagramları</a><a class="pa" href="#s6">6 Güç</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+<main>
+
+<!-- ================= 1 ================= -->
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Enerji muhasebesi: sistem, sınır, aktarım</h2>
+<p>Newton yasalarıyla bir hareketi çözmek için kuvveti her an bilmen gerekir. Kıvrımlı bir pistten inen bir kızağı düşün: normal kuvvetin yönü her noktada değişir, ivme sabit kalmaz. Oysa çoğu zaman tek bir şeyi merak ederiz: <em>aşağıda ne kadar hızlı olacak?</em> Enerji yaklaşımı bu soruya cevap verir. Başlangıçla sonu karşılaştırır, aradaki ayrıntıyı atlar.</p>
+<p>Önce bir <b>sistem</b> seçeriz: incelediğimiz cisim(ler) ve aralarındaki etkileşmeler. Geri kalan her şey <b>çevre</b>dir, ikisini ayıran hayali yüzeye de <b>sistem sınırı</b> denir (Serway &amp; Jewett §7.1, §8.1). Enerjinin korunumu bu sınır için yazılmış bir muhasebe kuralıdır:</p>
+<div class="eq">Δ<i>E</i><sub>sistem</sub> = Σ<i>T</i><span class="no">(1.1)</span></div>
+<p>Sistemin enerjisi ancak sınırdan bir aktarım (<i>T</i>, “transfer”) geçerse değişir. Sistemin içindeki enerjiyi üç kalemde tutarız: kinetik (<i>K</i>), potansiyel (<i>U</i>) ve iç enerji (<i>E</i><sub>iç</sub>: atom ve moleküllerin rastgele hareketiyle ilgili ısıl kısım ile kimyasal/bağ enerjisi gibi mikroskobik potansiyel enerjiler). Sınırdan geçişin altı yolu vardır:</p>
+<div class="eq w">Δ<i>K</i> + Δ<i>U</i> + Δ<i>E</i><sub>iç</sub> = <i>W</i> + <i>Q</i> + <i>T</i><sub>MW</sub> + <i>T</i><sub>MT</sub> + <i>T</i><sub>ET</sub> + <i>T</i><sub>ER</sub><span class="no">(1.2)</span></div>
+<div class="scroll"><table class="dt wr">
+<tr><th>Simge</th><th>Aktarım yolu</th><th>Gerçek örnek</th></tr>
+<tr><td><i>W</i></td><td>İş: kuvvetin uygulama noktası yer değiştirir</td><td>Motor pistonunu iten gaz</td></tr>
+<tr><td><i>Q</i></td><td>Isı: sıcaklık farkı yüzünden mikroskobik çarpışmalarla geçiş</td><td>Ocaktaki tencerenin tabanı</td></tr>
+<tr><td><i>T</i><sub>MW</sub></td><td>Mekanik dalga: ortamdaki bir bozulmanın yayılması</td><td>Hoparlörden çıkan ses</td></tr>
+<tr><td><i>T</i><sub>MT</sub></td><td>Madde aktarımı: sınırı geçen madde kendi enerjisini taşır</td><td>Araç deposuna yakıt dolumu</td></tr>
+<tr><td><i>T</i><sub>ET</sub></td><td>Elektrik iletimi: akım</td><td>Telefon şarj kablosu</td></tr>
+<tr><td><i>T</i><sub>ER</sub></td><td>Elektromanyetik ışınım</td><td>Güneş paneline düşen ışık</td></tr>
+</table></div>
+<p class="src">Alt indisler Serway’deki adlandırmayı izler: mechanical waves, matter transfer, electrical transmission, electromagnetic radiation.</p>
+<p>Sınırdan hiçbir şey geçmiyorsa sistem <b>yalıtılmış</b>tır (izole sistem) ve Δ<i>E</i><sub>sistem</sub> = 0 olur. Bölüm 3’teki “mekanik enerjinin korunumu” bu genel ilkenin özel bir hâlidir.</p>
+<h3>½<i>mv</i>² nereden geliyor?</h3>
+<p>Kinetik enerjinin biçimi keyfî değildir; Newton’un ikinci yasasını yol boyunca toplamaktan doğar. Tek boyutta Σ<i>F</i> = <i>m</i> d<i>v</i>/d<i>t</i> yazıp iki tarafı d<i>x</i> ile çarp; d<i>x</i>/d<i>t</i> = <i>v</i> olduğundan sağ taraf <i>m v</i> d<i>v</i> olur:</p>
+<div class="eq w">∫Σ<i>F</i> d<i>x</i> = ∫<i>m v</i> d<i>v</i> &nbsp;⇒&nbsp; <i>W</i><sub>net</sub> = ½<i>mv</i><sub>s</sub>² − ½<i>mv</i><sub>i</sub>² = Δ<i>K</i><span class="no">(1.3)</span></div>
+<p>Yani “iş–kinetik enerji teoremi” F = ma’nın konuma göre integralidir. Birim kontrolü: N·m = (kg·m/s²)·m = kg·m²/s² = J. Kinetik enerji de kg·(m/s)² = kg·m²/s² verir; iki taraf tutarlı.</p>
+<div class="box hoca"><h4>Sık yapılan hata: aynı etkileşmeyi iki kez saymak</h4>
+<p>Yerçekimini ya <b>Dünya sistemin içindeyse</b> potansiyel enerji (Δ<i>U</i>) olarak ya da <b>Dünya dışarıdaysa</b> dış iş (<i>W</i><sub>g</sub>) olarak yazarsın; ikisini birden asla. Hocanın Örnek 10’unda blok + Dünya sistem seçilmiş, bu yüzden yerçekimi Δ<i>U</i> = <i>mgx</i> sin30° olarak girmiş, ayrıca “yerçekiminin işi” yazılmamıştır.</p></div>
+<div class="box hist"><h4>Fikrin kökü: “canlı kuvvet” kavgası ve ısının ne olduğu</h4>
+<p>17. yüzyılın sonunda iki kamp tartıştı: Descartes’ın izleyicileri hareketin “miktarını” <i>mv</i> ile ölçüyordu, Leibniz ise <i>mv</i>²’yi (vis viva, “canlı kuvvet”) asıl korunan büyüklük sayıyordu (Euler–Châtelet yazışması, arXiv:2212.12665). Kararı bir deney verdi. Émilie du Châtelet topları yumuşak kile bırakarak çarpma hızını iki katına çıkarınca izin derinliğinin iki değil dört katına çıktığını gösterdi; yani etki <i>v</i> ile değil <i>v</i>² ile ölçekleniyordu ve bu sonuçla <i>mv</i>² tarafını savundu (APS News, Aralık 2008).</p>
+<p><b>Neyi yanlış anladılar?</b> İki kamp da yarı haklıydı: <i>mv</i> (momentum, vektör) ve ½<i>mv</i>² (enerji, skaler) ayrı ayrı korunan iki ayrı niceliktir. Asıl kafa karıştıran şey, kile gömülen topun vis viva’sının “kaybolması”ydı. 18. yüzyılda ısı, “kalorik” denen ve korunduğu sanılan bir akışkan olarak görülüyordu; bu kuramı neredeyse bütün bilim insanları kabul ediyordu (Young 2015). Rumford 1798’de top namlusu delerken sürtünmenin bitmek bilmeyen ısı ürettiğini, suya batırılmış namludaki suyun üç saatten kısa sürede kaynadığını yazdı (Young 2015).</p>
+<p>Mayer 1842’de, Joule 1843’te ısı ile işin eşdeğer olduğunu birbirinden bağımsız olarak öne sürdü; Helmholtz 1847’de bunu genel bir ilke olarak yayımladı (Mechanical equivalent of heat). Joule’ün ünlü düzeneğinde makaralar üzerinden düşen ağırlıklar suyun içindeki bir kanatlı çarkı döndürür, su birkaç onda bir °F ile 2 °F arası ısınır; 1850 makalesindeki ortalama 772,692 ft·lbf/BTU idi (Young 2015). 1847’de William Thomson (Lord Kelvin) bu sonuçlara ilgi gösterdi; iki adam daha sonra Mont Blanc çevresinde karşılaştı ve Joule’ün yanında termometre vardı (APS News, Aralık 2009). Mezar taşında 1878’deki en hassas ölçümü olan 772,55 sayısı yazar (APS News, Aralık 2009). “İş” kavramını ve ½ çarpanını ise 1828–29’da Coriolis ve Poncelet getirdi (Leipzig Üniv., Energy fundamentals).</p></div>
+<div class="box eng"><h4>Mühendislikte: ısıl enerji neden bu kadar “büyük”?</h4>
+<p>1,0 kg suyu 20 °C’den 100 °C’ye ısıtmak için <i>Q</i> = <i>mc</i>Δ<i>T</i> = (1,0 kg)(4186 J/(kg·K))(80 K) ≈ 3,35×10⁵ J gerekir (<i>c</i> değeri Serway Tablo 20.1). Aynı enerji 1,0 kg kütleyi <i>h</i> = <i>Q</i>/(<i>mg</i>) ≈ 34 km yukarı kaldırırdı. 2000 W’lık bir su ısıtıcısı bunu kayıpsız varsayımla yaklaşık 167 s’de yapar. Sonuç: mekanik enerjiyi ısıya çevirmek çok kolaydır (fren, sürtünme), ama ısıdan geri mekanik enerji elde etmek hem az verimli hem zordur. Elektrik faturasındaki 1 kWh = 3,6×10⁶ J’dür.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>2,0 kg’lık bir blok yatay zeminde 10 N’luk yatay bir kuvvetle durgun hâlden 3,0 m çekiliyor; μ<sub>k</sub> = 0,20. Blok + zemin sisteminde iç enerji ne kadar artar, blok hangi hızla ilerler?
+<details class="ans"><summary>Cevap</summary><div><i>W</i> = <i>Fd</i> = (10 N)(3,0 m) = 30 J. Δ<i>E</i><sub>iç</sub> = μ<sub>k</sub><i>mgd</i> = (0,20)(2,0 kg)(9,80 m/s²)(3,0 m) = 11,76 J ≈ 11,8 J. Δ<i>K</i> = 30 − 11,76 = 18,24 J ⇒ <i>v</i> = √(2·18,24 J / 2,0 kg) ≈ 4,27 m/s. Yan paneldeki kaydırıcılarla aynı sayıları kontrol edebilirsin.</div></details></li>
+<li>Telefonunu şarj ederken telefon (pil dâhil) sisteminin sınırından hangi aktarım yolları geçer? Hangisi içeri, hangisi dışarı?
+<details class="ans"><summary>Cevap</summary><div>İçeri: <i>T</i><sub>ET</sub> (kablo akımı). Dışarı: <i>Q</i> (telefon ısınır, havaya ısı verir), ekran açıksa <i>T</i><sub>ER</sub> (ışık), hoparlör çalıyorsa <i>T</i><sub>MW</sub>. Pilin kimyasal potansiyel enerjisi sistem içinde artar.</div></details></li>
+<li>“Sürtünmenin yaptığı iş −<i>f</i><sub>k</sub><i>d</i>’dir” cümlesi hangi sistem seçiminde güvenle kullanılır, hangisinde kullanılmaz?
+<details class="ans"><summary>Cevap</summary><div>Blok + yüzey sistemi seçilirse sürtünme iç bir etkileşmedir ve etkisi Δ<i>E</i><sub>iç</sub> = +<i>f</i><sub>k</sub><i>d</i> olarak yazılır (Bölüm 4). Yalnızca blok seçilirse sürtünmenin iş tanımı belirsizleşir, çünkü temas yüzeyleri deforme olur ve kuvvetin uygulama noktası tek bir nokta değildir; Serway bu yüzden sürtünmeyi iç enerji kalemiyle ele alır (§8.3).</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel">
+<div class="fig tall"><svg id="f1" role="img" aria-label="Zeminde çekilen blok ve enerji çubukları"></svg></div>
+<div class="ctl"><label for="s1F">Çekme kuvveti F</label><input type="range" id="s1F" min="0" max="30" step="0.5" value="10"><output id="o1F"></output>
+<label for="s1m">Sürtünme katsayısı μ<sub>k</sub></label><input type="range" id="s1m" min="0" max="0.8" step="0.01" value="0.2"><output id="o1m"></output>
+<label for="s1d">Yol d</label><input type="range" id="s1d" min="0.5" max="5" step="0.1" value="3"><output id="o1d"></output></div>
+<div class="read" id="r1" aria-live="polite"></div>
+</div><p class="cap">Kütle 2,0 kg. Çekme kuvvetinin işi iki kaleme bölünür: kinetik enerji artışı ve iç enerji (ısınma). F ≤ μ<sub>k</sub>mg ise blok hareket etmez (statik sürtünme basitçe μ<sub>k</sub> ile alındı).</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="2.29" data-tol="0.03"><span class="tag">Zor problem 1</span><h3>Joule’ün şelale fikri: Angel Şelalesi</h3>
+<p>Joule’e göre düşen suyun mekanik enerjisi dipte iç enerjiye dönüşüyorsa, şelalenin dibindeki su tepedekinden biraz daha sıcak olmalıdır. Bu fikri dünyanın en yüksek şelalesine uygulayalım: Venezuela’daki Angel Şelalesi’nin toplam yüksekliği 979 m’dir (Britannica). Şunları varsay: su tepeye neredeyse durgun gelir, dipte havuzda yine neredeyse durur, düşüşte kazanılan enerjinin tamamı suyun iç enerjisine geçer, buharlaşma ve hava ile ısı alışverişi yoktur. <i>c</i><sub>su</sub> = 4186 J/(kg·K), <i>g</i> = 9,80 m/s².</p>
+<p><b>Soru:</b> Suyun sıcaklığı en fazla kaç kelvin artar?</p>
+<div class="panel pfig"><div class="fig short"><svg id="p1" role="img" aria-label="Şelale ve enerji dönüşüm zinciri"></svg></div></div>
+<div class="try"><label for="i1">Δ<i>T</i> (K):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Bu hesap bir merak sorusu değil, ölçüm yöntemidir. Hidrolik türbinlerin verimini ölçmenin standart yollarından biri “termodinamik yöntem”dir: türbindeki akış kayıpları suyu ısıtır ve giriş–çıkış arasındaki milikelvin düzeyindeki sıcaklık farkı ölçülerek verim bulunur (IEC 60041; TU Graz HFM). Yöntem özellikle yüksek düşülü (yaklaşık 100 m üstü) santrallerde kullanılır (Zhou ve ark. 2019).</li>
+<li><b>Formül nereden geliyor?</b>Sistem: bir su parçası + Dünya. Varsayımlarla sınırdan hiçbir şey geçmez, yani (1.2) şuna iner: Δ<i>K</i> + Δ<i>U</i> + Δ<i>E</i><sub>iç</sub> = 0. Tepede ve havuzda su neredeyse durgun olduğundan Δ<i>K</i> ≈ 0. Düşüşte Δ<i>U</i> = −<i>mgh</i>. Öyleyse Δ<i>E</i><sub>iç</sub> = <i>mgh</i>. İç enerji artışını sıcaklıkla bağlayan ifade Δ<i>E</i><sub>iç</sub> = <i>mc</i>Δ<i>T</i>’dir:
+<div class="eq"><i>mc</i>Δ<i>T</i> = <i>mgh</i> &nbsp;⇒&nbsp; Δ<i>T</i> = <span class="fr"><span><i>gh</i></span><span><i>c</i></span></span></div>
+Kütle sadeleşir: sonuç bir damla için de bir nehir için de aynıdır.</li>
+<li><b>Adım adım çözüm.</b>
+<p><i>gh</i> = (9,80 m/s²)(979 m) = 9594 m²/s² = 9594 J/kg.</p>
+<p>Δ<i>T</i> = (9594 J/kg) / (4186 J/(kg·K)) = 2,29 K.</p>
+<p>Birim analizi: (m²/s²)/(J/(kg·K)) = (m²/s²)/((kg·m²/s²)/(kg·K)) = K. ✓</p>
+<p>Joule’ün birimleriyle sağlama: 979 m = 3212 ft. 1 lb su 3212 ft düşerse 3212 ft·lbf açığa çıkar; Joule’e göre 1 lb suyu 1 °F ısıtmak 772,55 ft·lbf ister. Δ<i>T</i> = 3212/772,55 = 4,16 °F = 2,31 K. Bugünkü değerle (778,17 ft·lbf/BTU) 4,13 °F = 2,29 K bulunur; Joule’ün 1878 ölçümü bugünkü değerden yalnızca %0,7 kadar sapar.</p>
+<p>Makullük: 2,3 K küçük ama ölçülebilir bir artıştır. Gerçekte bu kadar yüksek bir düşüşte suyun önemli kısmı sis olur, buharlaşma suyu soğutur ve hava enerjinin bir kısmını alır; ölçülen artış bu tavan değerden küçük olmalıdır.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>(1.2) eşitliğinde iç enerji kalemi: mekanik enerji kaybolmamış, sıcaklık artışı olarak sistemde kalmıştır. Kalorik kuramının açıklayamadığı tam da buydu.</li>
+</ol><div class="ozet"><h4>Özet</h4>Yalıtılmış sistemde Δ<i>U</i> → Δ<i>E</i><sub>iç</sub>; Δ<i>T</i> = <i>gh</i>/<i>c</i> ≈ 2,3 K (979 m için). Kabaca her 427 m düşü suyu 1 K ısıtır.</div></details>
+</div></div>
+</section>
+
+<hr class="sep">
+<!-- ================= 2 ================= -->
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> Korunumlu kuvvetler ve potansiyel enerji</h2>
+<p>Bir kitabı rafa kaldırınca yaptığın iş “kaybolmaz”: kitap düşerken aynı enerjiyi kinetik enerji olarak geri verir. Masada itip kaydırdığın kitap için bu doğru değildir; sürtünmeye giden enerjiyi geri alamazsın. İki durumu ayıran soru şudur: <b>kuvvetin işi izlenen yola bağlı mı?</b></p>
+<p>Bir kuvvetin iki nokta arasında yaptığı iş yoldan bağımsızsa (eşdeğer olarak: kapalı her yolda toplam iş sıfırsa) kuvvet <b>korunumlu</b>dur (Serway &amp; Jewett §7.7). Yalnızca o zaman her noktaya bir “depolanmış iş” değeri, yani <b>potansiyel enerji</b> atanabilir:</p>
+<div class="eq"><i>W</i><sub>k</sub> = −Δ<i>U</i> = <i>U</i><sub>i</sub> − <i>U</i><sub>s</sub><span class="no">(2.1)</span></div>
+<p>Eksi işaretinin anlamı: kuvvet iş yaptıkça (düşen taş) potansiyel enerji azalır. Yol bağımlı olsaydı aynı nokta için iki farklı <i>U</i> değeri çıkar, tanım çökerdi. Potansiyel enerji tek bir cismin değil, etkileşen <b>sistemin</b> özelliğidir (taş + Dünya; blok + yay).</p>
+<h3>İki temel örnek nasıl türetilir?</h3>
+<p><b>Yerçekimi (yüzey yakını):</b> <i>F</i><sub>y</sub> = −<i>mg</i> sabit. <i>W</i><sub>g</sub> = −<i>mg</i>(<i>y</i><sub>s</sub> − <i>y</i><sub>i</sub>) ⇒ <i>U</i><sub>g</sub> = <i>mgy</i>. Yatay hareketlerde iş sıfır olduğundan yalnızca yükseklik farkı önemlidir; yol bağımsızlığı buradan gelir.</p>
+<p><b>Yay (Hooke):</b> <i>F</i><sub>x</sub> = −<i>kx</i>.
+</p>
+<div class="eq"><i>W</i><sub>y</sub> = ∫<sub><i>x</i><sub>i</sub></sub><sup><i>x</i><sub>s</sub></sup>(−<i>kx</i>) d<i>x</i> = ½<i>kx</i><sub>i</sub>² − ½<i>kx</i><sub>s</sub>² ⇒ <i>U</i><sub>y</sub> = ½<i>kx</i>²<span class="no">(2.2)</span></div>
+<h3>Ters yön: potansiyelden kuvvete</h3>
+<p>(2.1)’i küçük bir yer değiştirme için yaz: d<i>U</i> = −<i>F</i><sub>x</sub> d<i>x</i>. Buradan</p>
+<div class="eq"><i>F</i><sub>x</sub> = −<span class="fr"><span>d<i>U</i></span><span>d<i>x</i></span></span><span class="no">(2.3)</span></div>
+<p>Kuvvet, potansiyel enerjinin <b>azaldığı</b> yöne, eğimle orantılı büyüklükte etkir. Sağlama: <i>U</i> = ½<i>kx</i>² için −d<i>U</i>/d<i>x</i> = −<i>kx</i>, Hooke yasası geri gelir. Üç boyutta <b>F</b> = −∇<i>U</i> olur.</p>
+<div class="box hoca"><h4>Hocanın Örnek 13’ü: bir kuvvetin korunumlu olmadığını yol üzerinden göstermek</h4>
+<p><b>F</b> = (2<i>y</i> <b>î</b> + <i>x</i>² <b>ĵ</b>) N kuvveti O(0,0)’dan C(5,5) m’ye üç yolda iş yapar: OAC boyunca 125 J, OBC boyunca 50 J, köşegen OC boyunca 66,7 J. İşler farklı olduğundan kuvvet korunumsuzdur; ona bir <i>U</i>(<i>x</i>,<i>y</i>) atanamaz. Hızlı bir test: korunumlu bir kuvvette ∂<i>F</i><sub>x</sub>/∂<i>y</i> = ∂<i>F</i><sub>y</sub>/∂<i>x</i> olmalıdır. Burada 2 ≠ 2<i>x</i>. Karşılaştırma için <b>F</b> = (2<i>xy</i> <b>î</b> + <i>x</i>² <b>ĵ</b>) korunumludur (2<i>x</i> = 2<i>x</i>) ve <i>U</i> = −<i>x</i>²<i>y</i>’den türer. Yan paneldeki şekilde ikisini karşılaştır.</p></div>
+<h3>Yerden uzaklaşınca: <i>mgy</i> bir yaklaşımdır</h3>
+<p>Newton’un evrensel çekim yasasında <i>F</i> = <i>GMm</i>/<i>r</i>² ve (2.3)’ü tersine çevirip sonsuzu sıfır seçince <i>U</i>(<i>r</i>) = −<i>GMm</i>/<i>r</i> bulunur (Serway &amp; Jewett §13.5). Yüzeyden küçük bir <i>y</i> yüksekliği için <i>U</i>(<i>R</i>+<i>y</i>) − <i>U</i>(<i>R</i>) ≈ <i>GMm y</i>/<i>R</i>² = <i>mgy</i>; çünkü <i>g</i> = <i>GM</i>/<i>R</i>² (NASA verisiyle 3,986×10¹⁴/(6,371×10⁶)² = 9,82 m/s²). Yükseklik <i>R</i> mertebesine yaklaştıkça bu yaklaşım çöker (Zor problem 2).</p>
+<div class="box hist"><h4>Fikrin kökü: “potansiyel” adı</h4>
+<p>“Enerji” sözcüğünü bugünkü anlamına yakın ilk kullanan Thomas Young’dır (1800’ler başı); sözcük uzun süre yaygınlaşmadı (Leipzig Üniv.). “Potansiyel enerji” terimini 1853’te İskoç mühendis W. J. M. Rankine önerdi; o, enerjiyi “gerçek (hissedilen)” ve “potansiyel (gizli)” olarak ikiye ayırıyordu (MacTutor, Rankine). Yani kavram, buhar makinesiyle uğraşan bir mühendisin elinde, depolanmış ama henüz harcanmamış iş fikri olarak doğdu.</p></div>
+<div class="box eng"><h4>Mühendislikte: GPS uyduları ve yaylar</h4>
+<p>GPS uyduları yaklaşık 20 200 km yükseklikte, orta Dünya yörüngesinde uçar (GPS.gov). Bu yükseklik Dünya yarıçapının üç katından fazladır; <i>mgy</i> burada enerjiyi yaklaşık 4 kat büyük, gereken hızı yaklaşık 2 kat büyük çıkarır. Yörünge ve fırlatma hesaplarında her zaman −<i>GMm</i>/<i>r</i> kullanılır. Öte yandan yay potansiyel enerjisi ½<i>kx</i>², oyuncak zemberekten araç süspansiyonuna kadar depolanan elastik enerjinin modelidir; ancak yalnızca yayın doğrusal (Hooke) bölgesinde geçerlidir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li><i>k</i> = 200 N/m’lik yay 9,0 cm sıkıştırılmış. Depolanan enerji? (Hocanın Örnek 15’teki yay.)
+<details class="ans"><summary>Cevap</summary><div><i>U</i> = ½(200 N/m)(0,090 m)² = 0,81 J.</div></details></li>
+<li><i>U</i>(<i>x</i>) = 3<i>x</i>³ − 5<i>x</i> (J, <i>x</i> metre). <i>x</i> = 2,0 m’de kuvvet?
+<details class="ans"><summary>Cevap</summary><div><i>F</i><sub>x</sub> = −d<i>U</i>/d<i>x</i> = −(9<i>x</i>² − 5) = −(36 − 5) = −31 N (−<i>x</i> yönünde).</div></details></li>
+<li>Bir kutuyu 4,0 N’luk sürtünmeye karşı 1,0 m ileri itip aynı yoldan geri getiriyorsun. Kapalı yolda sürtünmenin “işi” ve yerçekiminin işi nedir? Hangisi korunumlu?
+<details class="ans"><summary>Cevap</summary><div>Sürtünme her iki yönde harekete zıttır: toplam −4,0 − 4,0 = −8,0 J ≠ 0 ⇒ korunumsuz. Yerçekimi kapalı yolda 0 J ⇒ korunumlu.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel">
+<div class="fig"><svg id="f2" role="img" aria-label="Üç farklı yol ve kuvvet alanı"></svg></div>
+<div class="ctl"><div class="full btns" role="group" aria-label="Kuvvet seçimi"><button type="button" id="b2a" aria-pressed="true">F = 2y î + x² ĵ</button><button type="button" id="b2b" aria-pressed="false">F = 2xy î + x² ĵ</button></div>
+<label for="s2a">C’nin x koordinatı a</label><input type="range" id="s2a" min="1" max="6" step="0.5" value="5"><output id="o2a"></output>
+<label for="s2b">C’nin y koordinatı b</label><input type="range" id="s2b" min="1" max="6" step="0.5" value="5"><output id="o2b"></output></div>
+<div class="read" id="r2" aria-live="polite"></div>
+</div><p class="cap">Pembe OAC, mavi OBC, turuncu kesikli OC (köşegen). Gri oklar kuvvet alanının yönünü gösterir. a = b = 5 m iken birinci kuvvet hocanın Örnek 13’ündeki sayıları verir.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="9.75" data-tol="0.02"><span class="tag">Zor problem 2</span><h3>GPS yüksekliğine çıkmak için gereken en küçük hız</h3>
+<p>Bir cisim Dünya yüzeyinden dikey olarak fırlatılıyor ve GPS uydularının yüksekliğine (<i>h</i> = 20 200 km, GPS.gov) çıktığı anda hızı sıfır oluyor. Hava direncini ve Dünya’nın dönmesini ihmal et. Veriler (NASA Earth Fact Sheet): <i>GM</i> = 3,986×10¹⁴ m³/s², ortalama yarıçap <i>R</i> = 6371 km.</p>
+<p><b>Soru:</b> Gereken en küçük fırlatma hızı kaç km/s’dir? Sonra aynı soruyu yanlış biçimde <i>U</i> = <i>mgh</i> ile çözüp farkı yorumla.</p>
+<div class="panel pfig"><div class="fig"><svg id="p2" role="img" aria-label="Kütle başına potansiyel enerjinin uzaklıkla değişimi"></svg></div></div>
+<div class="try"><label for="i2"><i>v</i><sub>0</sub> (km/s):</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Fırlatma aracı tasarımında ilk soru, yükü hedef yüksekliğe çıkarmak için gereken enerjidir (gerçek yörüngede bir de yörünge hızı gerekir). Yüksekliğin Dünya yarıçapıyla kıyaslanabilir olduğu her hesapta <i>mgh</i> yanlış sonuç verir.</li>
+<li><b>Formül nereden geliyor?</b><i>F</i>(<i>r</i>) = −<i>GMm</i>/<i>r</i>² (merkeze doğru). (2.1)’den Δ<i>U</i> = −∫<i>F</i> d<i>r</i> = −∫<sub><i>R</i></sub><sup><i>r</i></sup>(−<i>GMm</i>/<i>r</i>′²) d<i>r</i>′ = <i>GMm</i>(1/<i>R</i> − 1/<i>r</i>). Referansı sonsuzda sıfır seçersek <i>U</i>(<i>r</i>) = −<i>GMm</i>/<i>r</i>. Sistem cisim + Dünya, yalıtılmış ve yalnız korunumlu kuvvet var:
+<div class="eq">½<i>mv</i><sub>0</sub>² − <span class="fr"><span><i>GMm</i></span><span><i>R</i></span></span> = 0 − <span class="fr"><span><i>GMm</i></span><span><i>R</i>+<i>h</i></span></span></div>
+<div class="eq"><i>v</i><sub>0</sub> = √(2<i>GM</i>(1/<i>R</i> − 1/(<i>R</i>+<i>h</i>)))</div>
+Kütle yine sadeleşir.</li>
+<li><b>Adım adım çözüm.</b>
+<p>1/<i>R</i> = 1/(6,371×10⁶ m) = 1,5696×10⁻⁷ m⁻¹.</p>
+<p><i>R</i> + <i>h</i> = 6,371×10⁶ + 20,200×10⁶ = 26,571×10⁶ m ⇒ 1/(<i>R</i>+<i>h</i>) = 3,7635×10⁻⁸ m⁻¹.</p>
+<p>Fark: 1,5696×10⁻⁷ − 0,37635×10⁻⁷ = 1,1933×10⁻⁷ m⁻¹.</p>
+<p>2<i>GM</i> × fark = 2(3,986×10¹⁴ m³/s²)(1,1933×10⁻⁷ m⁻¹) = 9,513×10⁷ m²/s².</p>
+<p><i>v</i><sub>0</sub> = √(9,513×10⁷) = 9753 m/s ≈ <b>9,75 km/s</b>.</p>
+<p>Yanlış yol: ½<i>v</i><sub>0</sub>² = <i>gh</i> ⇒ <i>v</i><sub>0</sub> = √(2·9,82·2,02×10⁷) ≈ 19,9 km/s. Bu, kaçış hızından (√(2<i>GM</i>/<i>R</i>) = 11,19 km/s; NASA: 11,186 km/s) bile büyüktür; yani “cisim sonsuza kaçar ama 20 200 km’ye çıkamaz” gibi saçma bir sonuca götürür. Sebep: <i>g</i> yükseldikçe azalır, <i>mgh</i> ise onu sabit sayar.</p>
+<p>Birim: √(m³/s² · m⁻¹) = m/s ✓. Makullük: sonuç kaçış hızının altında ve onun %87’si; 20 200 km’ye çıkmak, sonsuza gitmek için gereken kinetik enerjinin (9,75/11,19)² ≈ %76’sını ister.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Korunumlu kuvvet ⇒ potansiyel enerji tanımlanabilir; (2.3) ilişkisini tersine çevirip <i>U</i>(<i>r</i>)’yi kuvvetten türettik. Şekildeki eğri, <i>mgh</i> doğrusunun yalnızca <i>r</i> ≈ <i>R</i> yakınında gerçek eğriye teğet olduğunu gösterir.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>U</i> = −<i>GMm</i>/<i>r</i>; <i>v</i><sub>0</sub> = √(2<i>GM</i>(1/<i>R</i> − 1/(<i>R</i>+<i>h</i>))) = 9,75 km/s. <i>mgh</i> yalnızca <i>h</i> ≪ <i>R</i> iken geçerlidir; burada enerjide ≈4 kat, hızda ≈2 kat hata verirdi.</div></details>
+</div></div>
+</section>
+
+<hr class="sep">
+<!-- ================= 3 ================= -->
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> Mekanik enerjinin korunumu</h2>
+<p>Sistem yalıtılmışsa ve içindeki kuvvetlerin hepsi korunumluysa iç enerjiye hiçbir şey gitmez; (1.2) eşitliği Δ<i>K</i> + Δ<i>U</i> = 0’a iner. Mekanik enerjiyi <i>E</i><sub>mek</sub> = <i>K</i> + <i>U</i> diye tanımlarsak (Serway &amp; Jewett §8.2):</p>
+<div class="eq"><i>K</i><sub>i</sub> + <i>U</i><sub>i</sub> = <i>K</i><sub>s</sub> + <i>U</i><sub>s</sub><span class="no">(3.1)</span></div>
+<p>Bunun gücü şuradadır: yolun biçimi önemsizdir. Sürtünmesiz bir kaydıraktan <i>h</i> kadar inen cismin hızı, kaydırak düz de olsa kıvrımlı da olsa <i>v</i> = √(2<i>gh</i>)’dir; normal kuvvet hareket yönüne her an dik olduğu için iş yapmaz ve hesaba girmez.</p>
+<h3>Çözüm reçetesi</h3>
+<ol>
+<li><b>Sistemi seç</b> (cisim + Dünya, varsa yay). Sınırdan iş geçiyor mu, içeride sürtünme var mı? İkisi de yoksa (3.1) geçerlidir.</li>
+<li><b>Sıfır seviyesini seç</b> (genellikle en alçak nokta). Yalnızca farklar önemlidir; seçim sonucu değiştirmez.</li>
+<li><b>Başlangıç ve son durumu yaz</b>: her biri için <i>K</i>, <i>U</i><sub>g</sub>, <i>U</i><sub>y</sub>.</li>
+<li><b>Eşitle ve çöz</b>; gerekirse Newton’un ikinci yasasıyla birleştir (ör. ip gerilmesi).</li>
+</ol>
+<div class="box hoca"><h4>Hocanın Örnek 14’ü: göl üzerinde ipe tutunan öğrenci</h4>
+<p>56 kg’lık öğrenci 5,0 m/s ile koşup 10 m’lik ipe tutunuyor. En alttan en üste: ½<i>mv</i>² = <i>mgh</i> ⇒ <i>h</i> = <i>v</i>²/2<i>g</i> = 1,28 m. <i>h</i> = <i>L</i>(1 − cos θ) ⇒ cos θ = 0,872 ⇒ θ ≈ 29,3° (notta cos θ = 0,873 alınarak 29,19° yazılmış; fark yuvarlamadan). Bırakma anında hız sıfır, merkezcil ivme sıfır: <i>T</i> = <i>mg</i> cos θ = 479 N. En altta en büyük gerilme: <i>T</i> = <i>m</i>(<i>g</i> + <i>v</i>²/<i>L</i>) = 56(9,80 + 2,5) = 688,8 N. Enerji hızı verdi, Newton’un yasası kuvveti; ikisi birlikte kullanıldı.</p></div>
+<div class="box hoca"><h4>Hocanın Örnek 15’i: yay + makara, en büyük uzama</h4>
+<p>Yay doğal uzunluktayken bırakılan 2<i>M</i> kütleli asılı blok en alt noktada anlık durur (iki blok da durur). Bu durumda kinetik enerji başta ve sonda sıfırdır: 2<i>Mgx</i><sub>maks</sub> = ½<i>kx</i><sub>maks</sub>² ⇒ <i>x</i><sub>maks</sub> = 4<i>Mg</i>/<i>k</i> = 4(2)(9,80)/200 = 0,392 m. Dikkat: denge konumu (2<i>Mg</i> = <i>kx</i>) bunun yarısıdır; sistem dengeden öteye “aşar”.</p></div>
+<div class="box hist"><h4>Fikrin kökü: Galileo’nun “kesilen sarkacı”</h4>
+<p>Galileo, <i>İki Yeni Bilim</i>’de (1638) bir sarkacın ipinin alt noktada bir çiviye takılmasına rağmen topun yine bırakıldığı yüksekliğe çıktığını anlatır. Yol değişmiş, ulaşılan yükseklik değişmemiştir. Bu, enerji kavramı doğmadan iki yüzyıl önce (3.1)’in yol bağımsızlığını sezdiren bir gözlemdir. Galileo bunu bir “hız–yükseklik” ilişkisi olarak yorumladı; bugün bunu <i>K</i> ile <i>U</i><sub>g</sub> arasındaki alışveriş olarak okuyoruz.</p></div>
+<div class="box eng"><h4>Mühendislikte: fırlatmalı lunaparklar</h4>
+<p>Klasik lunapark trenleri zincirle tepeye çıkarılıp potansiyel enerji kazandırılarak başlatılır. Fırlatmalı modellerde sıra tersine döner: önce kinetik enerji verilir, tren sonra kuleye tırmanır. Kingda Ka (New Jersey, 2005–2024) hidrolik bir fırlatıcıyla treni 3,5 s’de 0’dan 206 km/h’e çıkarıyor ve 139 m’lik kuleye gönderiyordu (Guinness World Records; Wikipedia, Kingda Ka). Kasım 2024’te kapatıldı ve Şubat 2025’te yıkıldı (Washington Times). Zor problem 3 bu sayılarla çalışıyor.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>1,2 m uzunluğundaki bir sarkaç düşeyle 40° açı yaparken serbest bırakılıyor. En alt noktadaki hızı?
+<details class="ans"><summary>Cevap</summary><div><i>h</i> = <i>L</i>(1 − cos 40°) = 1,2(1 − 0,766) = 0,281 m. <i>v</i> = √(2<i>gh</i>) = √(2·9,80·0,281) ≈ 2,35 m/s. Yan paneldeki sarkaçta L = 1,2 m, θ₀ = 40° seçip kontrol et.</div></details></li>
+<li>0,50 kg’lık bir top, <i>k</i> = 1000 N/m’lik düşey bir yayın 2,0 m üstünden bırakılıyor. Yay en fazla ne kadar sıkışır?
+<details class="ans"><summary>Cevap</summary><div>En alt nokta sıfır seviyesi: <i>mg</i>(<i>h</i> + <i>x</i>) = ½<i>kx</i>². 500<i>x</i>² − 4,90<i>x</i> − 9,80 = 0 ⇒ <i>x</i> = [4,90 + √(4,90² + 4·500·9,80)]/1000 ≈ 0,145 m. Topun yay üzerindeki 0,145 m’lik ek düşüşü de hesaba girdi.</div></details></li>
+<li>Örnek 15’te, asılı blok 0,090 m indiğinde iki bloğun toplam kinetik enerjisi nedir? (<i>M</i> = 2 kg, <i>k</i> = 200 N/m)
+<details class="ans"><summary>Cevap</summary><div><i>K</i><sub>top</sub> = 2<i>Mgx</i> − ½<i>kx</i>² = 2(2)(9,80)(0,090) − ½(200)(0,090)² = 3,528 − 0,810 = 2,718 J. Hızlar eşit olduğundan asılı bloğun payı 2/3’tür: 1,812 J.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel">
+<div class="fig tall"><svg id="f3" role="img" aria-label="Sarkaç ve kinetik, potansiyel enerji çubukları"></svg></div>
+<div class="ctl"><div class="full btns"><button type="button" class="pri" id="b3">Oynat</button><button type="button" id="b3r">Başa al</button></div>
+<label for="s3a">Bırakma açısı θ₀</label><input type="range" id="s3a" min="5" max="85" step="1" value="40"><output id="o3a"></output>
+<label for="s3L">İp uzunluğu L</label><input type="range" id="s3L" min="0.5" max="3" step="0.1" value="1.2"><output id="o3L"></output></div>
+<div class="read" id="r3" aria-live="polite"></div>
+</div><p class="cap">Kütle 1,0 kg, sıfır seviyesi en alt nokta. Hareket gerçek (büyük açılı) sarkaç denklemiyle sayısal olarak çözülüyor; çubuklarda K + U toplamı sabit kalır.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="23.5" data-tol="0.03"><span class="tag">Zor problem 3</span><h3>Kingda Ka: kulenin tepesinde hız</h3>
+<p>Kingda Ka’nın treni yatay fırlatma rayının sonunda 206 km/h hıza ulaşıp kuleye tırmanıyor; kulenin en yüksek noktası 139 m (Guinness World Records). Fırlatma rayını sıfır seviyesi al, tırmanış sırasında sürtünmeyi ve hava direncini ihmal et.</p>
+<p><b>Soru:</b> Tren kulenin tepesinden kaç m/s ile geçer? Ayrıca ideal durumda trenin çıkabileceği en büyük yüksekliği bul ve gerçek trenlerin neden bu kadar büyük bir “pay” ile tasarlandığını tartış.</p>
+<div class="panel pfig"><div class="fig"><svg id="p3" role="img" aria-label="Kingda Ka fırlatma rayı ve kulesi ile enerji çubukları"></svg></div></div>
+<div class="try"><label for="i3"><i>v</i><sub>tepe</sub> (m/s):</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Fırlatmalı bir trenin tasarımcısı fırlatma hızını seçerken iki şeyi dengeler: tren tepeyi kesin aşmalı (yoksa geri kayar), ama tepede gereksiz hızlı da olmamalı (yolcuya etkiyen kuvvetler artar). İlk tahmin her zaman kayıpsız enerji hesabıdır.</li>
+<li><b>Formül nereden geliyor?</b>Sistem: tren + Dünya; ray normal kuvveti harekete dik, iş yapmaz; sürtünme ihmal ⇒ (3.1):
+<div class="eq w">½<i>mv</i><sub>0</sub>² + 0 = ½<i>mv</i><sub>t</sub>² + <i>mgh</i> &nbsp;⇒&nbsp; <i>v</i><sub>t</sub> = √(<i>v</i><sub>0</sub>² − 2<i>gh</i>)</div>
+Trenin kütlesi sadeleşir; bu yüzden kütle verilmedi.</li>
+<li><b>Adım adım çözüm.</b>
+<p><i>v</i><sub>0</sub> = 206 km/h × (1000 m/km)/(3600 s/h) = 57,22 m/s.</p>
+<p><i>v</i><sub>0</sub>² = 3274 m²/s². 2<i>gh</i> = 2(9,80)(139) = 2724 m²/s².</p>
+<p><i>v</i><sub>t</sub>² = 3274 − 2724 = 550 m²/s² ⇒ <i>v</i><sub>t</sub> = <b>23,5 m/s</b> (≈ 84 km/h).</p>
+<p>En büyük ideal yükseklik: <i>h</i><sub>maks</sub> = <i>v</i><sub>0</sub>²/2<i>g</i> = 3274/19,6 = 167 m. Kule bunun 139/167 = %83’ü kadar; tepede başlangıçtaki kinetik enerjinin yalnızca 550/3274 = %17’si kalıyor.</p>
+<p>Birim: √(m²/s²) = m/s ✓. Makullük: tepede hız sıfırla <i>v</i><sub>0</sub> arasında ve hız 2,4 kat düşmüş; mantıklı.</p>
+<p>Tartışma: gerçekte tırmanışta tekerlek sürtünmesi ve hava direnci enerji çeker (Bölüm 4). Bu kayıplar hava koşullarına, tren yüküne ve tekerlek durumuna göre değişir. Bu yüzden tasarımcı tepede kayıpsız hesaba göre epey bir kinetik enerji payı bırakır. Fırlatma biraz zayıf kalırsa tren tepeyi aşamaz ve geri kayar.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Yalnızca korunumlu kuvvet iş yaptığında <i>K</i> + <i>U</i> sabittir; kulenin eğrisini, rayın biçimini, ivmenin nasıl değiştiğini bilmeden tepe hızını bulduk.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>v</i><sub>t</sub> = √(<i>v</i><sub>0</sub>² − 2<i>gh</i>) = 23,5 m/s; <i>h</i><sub>maks,ideal</sub> = 167 m. Aradaki fark kayıplara karşı tasarım payıdır.</div></details>
+</div></div>
+</section>
+
+<hr class="sep">
+<!-- ================= 4 ================= -->
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> Sürtünme ve diğer korunumsuz kuvvetler</h2>
+<p>Gerçek dünyada mekanik enerji neredeyse hiç korunmaz: kayan blok yavaşlar, fren diski ısınır. Enerji kaybolmaz; sistemin <b>iç enerjisine</b> geçer. Serway bunu şöyle kurar (§8.3): bir blok + yüzey sistemi düşün. Sürtünme iç bir kuvvettir; sınırdan bir şey geçmezse (1.2) eşitliği Δ<i>K</i> + Δ<i>E</i><sub>iç</sub> = 0 olur. Blok için ayrıca Newton’dan −<i>f</i><sub>k</sub><i>d</i> = Δ<i>K</i> yazılabilir. İkisini karşılaştırınca:</p>
+<div class="eq">Δ<i>E</i><sub>iç</sub> = <i>f</i><sub>k</sub><i>d</i><span class="no">(4.1)</span></div>
+<p>Buradaki <i>d</i> bloğun yüzeye göre kaydığı <b>toplam yol</b>dur (yer değiştirme değil): ileri geri giden bir cisimde her geçiş ayrı ayrı eklenir. Sistemde başka dış kuvvetler de iş yapıyorsa genel biçim (§8.4):</p>
+<div class="eq">Δ<i>E</i><sub>mek</sub> = Δ<i>K</i> + Δ<i>U</i> = −<i>f</i><sub>k</sub><i>d</i> + Σ<i>W</i><sub>diğer</sub><span class="no">(4.2)</span></div>
+<p>Hocanın notlarında bu eşitlik “başlangıç enerjisi = son enerji + kayıp” düzeninde yazılır: <i>mgh</i><sub>1</sub> + ½<i>mv</i><sub>1</sub>² = <i>mgh</i><sub>2</sub> + ½<i>mv</i><sub>2</sub>² + <i>F</i><sub>s</sub><i>x</i>. İkisi aynı şeydir; kayıp terimi hep pozitif yazılır ve hep “son” tarafa eklenir.</p>
+<div class="box hoca"><h4>Hocanın Örnek 10’u: eğik düzlemde duran blok</h4>
+<p>5 kg’lık blok 8 m/s ile 30°’lik düzlemde yukarı fırlatılıyor, 3 m gidip duruyor. Δ<i>K</i> = ½(5)(0² − 8²) = −160 J. Δ<i>U</i> = <i>mgx</i> sin 30° = (5)(9,80)(3)(0,5) = 73,5 J. (4.2): −160 + 73,5 = −<i>f</i><sub>k</sub>(3) ⇒ <i>f</i><sub>k</sub> = 28,8 N. μ<sub>k</sub> = <i>f</i><sub>k</sub>/(<i>mg</i> cos 30°) = 28,8/42,4 = 0,679. Kaybolan 86,5 J blok ile düzlemin iç enerjisine gitti.</p></div>
+<div class="box hoca"><h4>Hocanın Örnek 18’i: iki rampa arasında gidip gelen cisim</h4>
+<p>Sürtünmesiz iki rampa arasında <i>L</i> = 40 cm’lik pürüzlü düz bölüm (μ<sub>k</sub> = 0,20), cisim <i>h</i> = <i>L</i>/2 yükseklikten bırakılıyor. Rampalarda enerji kaybı yok; her şey düz bölümde. Toplam kayma yolu <i>s</i>: <i>mgh</i> = μ<sub>k</sub><i>mgs</i> ⇒ <i>s</i> = <i>h</i>/μ<sub>k</sub> = 20/0,20 = 100 cm = 2,5<i>L</i>. Cisim sağa (40), sola (40), sonra sağa 20 cm gider: <b>düz bölümün solundan 20 cm</b> uzakta durur. Yandaki şekilde h ve μ’yü değiştirerek dene.</p></div>
+<div class="box hist"><h4>Fikrin kökü: kayıp mı, dönüşüm mü?</h4>
+<p>Bölüm 1’de gördüğümüz gibi kalorik kuramında ısı korunan bir maddeydi; sürtünmenin sınırsız ısı üretmesi bu kuramı zora soktu (Rumford 1798, Young 2015). Joule’ün çarklı deneyi aslında sürtünmenin (suyun iç sürtünmesinin) kontrollü bir ölçümüdür: düşen ağırlığın kaybettiği <i>mgh</i>, suyun iç enerjisindeki artışa eşit çıktı. Böylece “kayıp” sözcüğü fizikte “başka bir kaleme geçiş” anlamını kazandı. Mühendis yine de “kayıp” der; çünkü iç enerjiye giden enerji pratikte geri kazanılamaz.</p></div>
+<div class="box eng"><h4>Mühendislikte: frenler ve kaçış rampaları</h4>
+<p>1200 kg’lık bir araç 90 km/h’ten (25 m/s) durursa 375 kJ kinetik enerji fren diskleri ve balatalara iç enerji olarak gider. Uzun inişlerde frenler sürekli bu ısıyı alır; aşırı ısınan frenler etkinliğini yitirebilir. Bu yüzden dağ yollarında kamyonlar için <b>acil kaçış rampaları</b> yapılır: AASHTO’nun ilkesine göre rampa, kontrolden çıkmış aracın kinetik enerjisini sönümleyecek uzunlukta olmalı ve yatak malzemesi gevşek, yuvarlanma direnci yüksek olmalıdır (AASHTO 1994, Idaho Üniv. alıntısı). Zor problem 4 bu tasarım formülünü enerjiden türetiyor.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Hocanın Örnek 20’si: 0,200 kg paket yarıçapı 1,60 m çeyrek çember rampadan bırakılıyor, rampanın dibinde (B) hızı 4,80 m/s, sonra yatayda 3,00 m gidip duruyor. Yatay bölümün μ<sub>k</sub>’sı ve rampadaki sürtünmenin yaptığı iş?
+<details class="ans"><summary>Cevap</summary><div>Yatay: ½<i>mv</i><sub>B</sub>² = μ<sub>k</sub><i>mgs</i> ⇒ μ<sub>k</sub> = 4,80²/(2·9,80·3,00) = 0,392. Rampa: <i>mgR</i> + <i>W</i><sub>f</sub> = ½<i>mv</i><sub>B</sub>² ⇒ <i>W</i><sub>f</sub> = 0,200(½·4,80² − 9,80·1,60) = −0,832 J.</div></details></li>
+<li>1200 kg’lık bir araç 90 km/h’ten kilitli tekerleklerle duruyor; μ<sub>k</sub> = 0,70. Duruş mesafesi ve iç enerjiye geçen enerji?
+<details class="ans"><summary>Cevap</summary><div><i>v</i> = 25 m/s. ½<i>mv</i>² = μ<sub>k</sub><i>mgd</i> ⇒ <i>d</i> = <i>v</i>²/(2μ<sub>k</sub><i>g</i>) = 625/13,72 = 45,6 m. Δ<i>E</i><sub>iç</sub> = ½(1200)(25)² = 375 kJ. Kütle mesafede sadeleşti: ağır ve hafif araç (aynı μ ile) aynı mesafede durur.</div></details></li>
+<li>Hocanın Örnek 21’i: 60 kg kayakçı 65 m’lik pistten iniyor, sürtünme −10,5 kJ iş yapıyor. Pistin sonundaki hızı?
+<details class="ans"><summary>Cevap</summary><div><i>mgh</i> − 10,5×10³ = ½<i>mv</i>² ⇒ <i>v</i> = √(2·9,80·65 − 2·10 500/60) = √(1274 − 350) = 30,4 m/s.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel">
+<div class="fig tall"><svg id="f4" role="img" aria-label="İki rampa arasında pürüzlü düz bölüm ve azalan enerji grafiği"></svg></div>
+<div class="ctl"><label for="s4h">Bırakma yüksekliği h</label><input type="range" id="s4h" min="4" max="40" step="1" value="20"><output id="o4h"></output>
+<label for="s4m">Düz bölümde μ<sub>k</sub></label><input type="range" id="s4m" min="0.05" max="0.6" step="0.01" value="0.2"><output id="o4m"></output></div>
+<div class="read" id="r4" aria-live="polite"></div>
+</div><p class="cap">Üstte iz: cisim her geçişte daha alçağa çıkar (kesikli çizgiler). Altta mekanik enerji (yükseklik cinsinden, mgh/mg): rampalarda sabit, düz bölümde doğrusal azalır. L = 40 cm.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="275" data-tol="0.02"><span class="tag">Zor problem 4</span><h3>Kamyon kaçış rampasının boyu</h3>
+<p>Washington Eyaleti Ulaştırma Bakanlığı tasarım el kitabı, acil kaçış rampası boyunu <i>L</i> = <i>V</i>²/[0,3(<i>R</i> ± <i>G</i>)] ile verir; burada <i>L</i> fit, <i>V</i> mil/saat, <i>R</i> yuvarlanma direnci (yüzde olarak; çakıl “pea gravel” için 25, kum için 15), <i>G</i> rampa eğimi (yüzde) ve önerilen tasarım giriş hızı 90 mil/saattir (WSDOT Design Manual, Bölüm 1270).</p>
+<p><b>Soru:</b> Formülü enerjinin korunumundan SI birimlerinde türet. Sonra 90 mil/saat ile, yukarı doğru %5 eğimli ve bezelye çakılı (pea gravel, <i>R</i> = 25) yataklı bir rampaya giren kamyonun durma mesafesini metre cinsinden hesapla. (1 mil = 1609,344 m)</p>
+<div class="panel pfig"><div class="fig tall"><svg id="p4" role="img" aria-label="Kaçış rampası serbest cisim diyagramı ve rampa boyu grafiği"></svg></div></div>
+<div class="try"><label for="i4"><i>L</i> (m):</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Uzun yokuş aşağı inişlerde ağır taşıtların frenleri ısınıp etkisini yitirebilir. Kontrolden çıkan bir kamyonu durdurmanın tek güvenli yolu, kinetik enerjisini hem yükseklik kazandırarak (potansiyel enerji) hem de gevşek çakılın içinde “yüzdürerek” (iç enerji) sönümlemektir. Yol mühendisi rampa boyunu bu enerji dengesiyle seçer.</li>
+<li><b>Formül nereden geliyor?</b>Sistem: kamyon + Dünya + çakıl yatağı. Rampa eğimi θ, <i>G</i> = 100 tan θ. Çakılın geciktirici etkisi normal kuvvetle orantılı alınır: <i>F</i><sub>R</sub> = (<i>R</i>/100)<i>N</i>; tıpkı kinetik sürtünme gibi davranır. <i>N</i> = <i>mg</i> cos θ. (4.2):
+<div class="eq w">0 − ½<i>mv</i>² + <i>mg L</i> sin θ = −(<i>R</i>/100)<i>mg</i> cos θ · <i>L</i></div>
+Küçük açıda sin θ ≈ tan θ = <i>G</i>/100 ve cos θ ≈ 1 (%5 için cos θ = 0,9988):
+<div class="eq"><i>L</i> = <span class="fr"><span><i>v</i>²</span><span>2<i>g</i>(<i>R</i> + <i>G</i>)/100</span></span></div>
+Rampa aşağı eğimliyse <i>G</i> negatif olur; formüldeki ± buradan gelir. ABD birimlerine çevirme: <i>v</i> [ft/s] = 1,4667 <i>V</i> [mil/saat], 2<i>g</i> = 64,35 ft/s². <i>L</i> = (1,4667<i>V</i>)²·100/(64,35(<i>R</i>+<i>G</i>)) = <i>V</i>²/(0,299(<i>R</i>+<i>G</i>)). El kitabındaki 0,3 katsayısı, 2<i>g</i>’nin bu birimlerdeki karşılığının (0,299) yuvarlanmışıdır. Formül uydurma değil, enerjinin korunumudur.</li>
+<li><b>Adım adım çözüm.</b>
+<p><i>v</i> = 90 mil/saat × 1609,344 m/mil ÷ 3600 s/saat = 40,23 m/s.</p>
+<p><i>v</i>² = 1618,7 m²/s².</p>
+<p>(<i>R</i> + <i>G</i>)/100 = (25 + 5)/100 = 0,30.</p>
+<p>2<i>g</i>(0,30) = 2(9,80)(0,30) = 5,88 m/s².</p>
+<p><i>L</i> = 1618,7/5,88 = <b>275 m</b>.</p>
+<p>Sağlama (el kitabı formülü): <i>L</i> = 90²/(0,3·30) = 900 ft = 274 m ✓ (fark büyük ölçüde 0,299 → 0,3 yuvarlamasından).</p>
+<p>Birim: (m²/s²)/(m/s²) = m ✓. Makullük: aynı kamyon yatay kuru asfaltta μ ≈ 0,7 ile kilitli tekerlekle 118 m’de dururdu; çakıl rampası daha uzun, ama frene ihtiyaç duymaz. Grafikte (<i>G</i> = 0) <i>R</i> = 10 (gevşek doğal çakıl) için gereken boy <i>R</i> = 25’e göre 2,5 katıdır; %5 eğimle bu oran 2’ye iner.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>(4.2): kinetik enerji iki kaleme ayrıldı. %5 eğim <i>G</i>/(<i>R</i>+<i>G</i>) = 1/6’sını potansiyel enerjiye (geri kazanılabilir; kamyon geri kayabilir), çakıl 5/6’sını iç enerjiye (geri kazanılamaz) çevirir. Yüksek <i>R</i> ayrıca durduktan sonra geri kaymayı da önler.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>L</i> = <i>v</i>²/[2<i>g</i>(<i>R</i>+<i>G</i>)/100]; 90 mil/saat, %25 + %5 ⇒ <i>L</i> ≈ 275 m. Mühendislik formülündeki 0,3, ABD birimlerinde 2<i>g</i>’dir.</div></details>
+</div></div>
+</section>
+
+<hr class="sep">
+<!-- ================= 5 ================= -->
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> Potansiyel enerji diyagramları ve denge</h2>
+<p>(2.3) eşitliği <i>F</i><sub>x</sub> = −d<i>U</i>/d<i>x</i> bir <i>U</i>(<i>x</i>) grafiğini okumayı mümkün kılar: kuvvet, eğimin tersi yönündedir. Grafiği bir vadi–tepe arazisi gibi düşün; üzerine bırakılan bilye hep “aşağı” itilir (Serway &amp; Jewett §7.9; OpenStax §8.4).</p>
+<ul>
+<li><b>Denge noktası</b>: d<i>U</i>/d<i>x</i> = 0, yani net kuvvet sıfır.</li>
+<li><b>Kararlı denge</b>: <i>U</i> yerel minimum (d²<i>U</i>/d<i>x</i>² &gt; 0). Küçük bir itmede kuvvet cismi geri getirir.</li>
+<li><b>Kararsız denge</b>: <i>U</i> yerel maksimum (d²<i>U</i>/d<i>x</i>² &lt; 0). Küçük bir itme cismi uzaklaştırır.</li>
+<li><b>Nötr denge</b>: <i>U</i> sabit bir bölge; itildiği yerde kalır.</li>
+</ul>
+<p>Toplam enerji <i>E</i> sabitken <i>K</i> = <i>E</i> − <i>U</i> ≥ 0 olmalıdır; bu yüzden cisim yalnızca <i>U</i>(<i>x</i>) ≤ <i>E</i> olan bölgelerde bulunabilir. <i>U</i> = <i>E</i> olan noktalar <b>dönüş noktaları</b>dır: orada hız sıfırdır ve cisim geri döner.</p>
+<div class="eq"><i>K</i>(<i>x</i>) = <i>E</i> − <i>U</i>(<i>x</i>) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; <i>v</i>(<i>x</i>) = √(2(<i>E</i> − <i>U</i>)/<i>m</i>)<span class="no">(5.1)</span></div>
+<p>Kararlı bir minimumun yakınında <i>U</i>’yu Taylor serisine açarsak <i>U</i> ≈ <i>U</i><sub>0</sub> + ½<i>U</i>″(<i>x</i><sub>0</sub>)(<i>x</i> − <i>x</i><sub>0</sub>)² olur: bu tam bir yay potansiyelidir ve <b>etkin yay sabiti</b> <i>k</i> = <i>U</i>″(<i>x</i><sub>0</sub>)’dır. Bu yüzden kararlı dengenin yakınındaki hemen her küçük titreşim yay gibi davranır.</p>
+<div class="box hist"><h4>Fikrin kökü: Lagrange ve Dirichlet</h4>
+<p>Lagrange, <i>Mécanique analytique</i>’te (1788) potansiyel enerjinin minimum olduğu konumların kararlı denge olduğunu ifade etti; tam bir kanıtı 1846’da Dirichlet verdi. Bugün “Lagrange–Dirichlet teoremi” olarak bilinir. Güzel olan şu: kararlılığı anlamak için hareket denklemini çözmek gerekmez, <i>U</i>’nun biçimine bakmak yeter.</p></div>
+<div class="box eng"><h4>Mühendislikte: atomlar arası “yay”</h4>
+<p>Malzemelerin sertliği, atomlar arası potansiyelin minimum çevresindeki eğriliğinden gelir. Soy gaz atomları için sık kullanılan model Lennard-Jones potansiyelidir: <i>U</i>(<i>r</i>) = 4ε[(σ/<i>r</i>)¹² − (σ/<i>r</i>)⁶]. 12’li terim elektron bulutlarının itmesini, 6’lı terim van der Waals çekimini temsil eder (Illinois Üniv. Phys 466). Argon için ε/<i>k</i><sub>B</sub> = 119,8 K ve σ = 3,405 Å (Zürih Üniv. CP2K alıştırması). Zor problem 5 bu potansiyelden bir “bağ yayı sabiti” çıkarıyor.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li><i>U</i>(<i>x</i>) = <i>x</i>⁴ − 2<i>x</i>² (J). Denge noktalarını bul ve türünü belirt.
+<details class="ans"><summary>Cevap</summary><div>d<i>U</i>/d<i>x</i> = 4<i>x</i>³ − 4<i>x</i> = 4<i>x</i>(<i>x</i>² − 1) = 0 ⇒ <i>x</i> = 0, ±1 m. d²<i>U</i>/d<i>x</i>² = 12<i>x</i>² − 4: <i>x</i> = 0’da −4 &lt; 0 (kararsız), <i>x</i> = ±1’de +8 &gt; 0 (kararlı). Yan paneldeki eğri bunun hafif eğik (+0,4<i>x</i>) hâlidir; minimumlardan biri diğerinden derin olur.</div></details></li>
+<li><i>k</i> = 100 N/m’lik yay–kütle sisteminin toplam enerjisi 2,0 J. Dönüş noktaları?
+<details class="ans"><summary>Cevap</summary><div>½<i>kx</i>² = <i>E</i> ⇒ <i>x</i> = ±√(2·2,0/100) = ±0,20 m.</div></details></li>
+<li>Yan paneldeki eğride <i>E</i> = −1,0 J seç. Cisim hangi bölgelerde bulunabilir? Sağdaki çukura geçebilir mi?
+<details class="ans"><summary>Cevap</summary><div>Yalnızca soldaki derin çukurda, <i>U</i> ≤ −1,0 J olan aralıkta (yaklaşık −1,31 m ile −0,69 m arası). Sağ çukurun dibi −0,61 J’dür, yani <i>E</i> = −1,0 J ile oraya hiç ulaşılamaz; aradaki tepe (≈ +0,02 J) de aşılamaz. Klasik mekanikte cisim solda hapsolur.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel">
+<div class="fig tall"><svg id="f5" role="img" aria-label="Potansiyel enerji eğrisi, toplam enerji çizgisi, dönüş noktaları ve kuvvet oku"></svg></div>
+<div class="ctl"><label for="s5E">Toplam enerji E</label><input type="range" id="s5E" min="-1.4" max="2.5" step="0.01" value="0.4"><output id="o5E"></output>
+<label for="s5x">Cismin konumu x</label><input type="range" id="s5x" min="-1.7" max="1.7" step="0.01" value="0.6"><output id="o5x"></output></div>
+<div class="read" id="r5" aria-live="polite"></div>
+</div><p class="cap">U(x) = x⁴ − 2x² + 0,4x (J, x metre). Gri bölgeler yasak (U &gt; E). Yeşil üçgen kararlı, kırmızı kararsız denge; turuncu noktalar dönüş noktaları. Ok, F = −dU/dx kuvvetini gösterir.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="0.815" data-tol="0.03"><span class="tag">Zor problem 5</span><h3>Argon “bağının” yay sabiti</h3>
+<p>İki argon atomu arasındaki etkileşmeyi Lennard-Jones potansiyeliyle modelle: <i>U</i>(<i>r</i>) = 4ε[(σ/<i>r</i>)¹² − (σ/<i>r</i>)⁶], ε/<i>k</i><sub>B</sub> = 119,8 K, σ = 3,405 Å, <i>k</i><sub>B</sub> = 1,380649×10⁻²³ J/K.</p>
+<p><b>Soru:</b> (a) Denge uzaklığı <i>r</i><sub>0</sub>’ı bul. (b) Dengeye yakın küçük titreşimler için etkin yay sabiti <i>k</i> = <i>U</i>″(<i>r</i><sub>0</sub>) kaç N/m’dir? (Cevap kutusuna <i>k</i>’yı yaz.)</p>
+<div class="panel pfig"><div class="fig"><svg id="p5" role="img" aria-label="Lennard-Jones potansiyeli ve dengedeki parabolik yaklaşım"></svg></div></div>
+<div class="try"><label for="i5"><i>k</i> (N/m):</label><input id="i5" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Moleküler dinamik simülasyonlarında (malzeme, ilaç, nano-mühendislik) atomlar bu tür potansiyellerle hareket ettirilir. Simülasyonun zaman adımını, en hızlı titreşimin periyodu belirler; o da bağın etkin yay sabitinden gelir. Ayrıca bir malzemenin elastik modülü kabaca bu atomik yay sabitlerinin toplu etkisidir.</li>
+<li><b>Formül nereden geliyor?</b>Denge: <i>F</i> = −d<i>U</i>/d<i>r</i> = 0.
+<div class="eq w">d<i>U</i>/d<i>r</i> = 4ε[−12σ¹²/<i>r</i>¹³ + 6σ⁶/<i>r</i>⁷] = 0 ⇒ <i>r</i><sub>0</sub>⁶ = 2σ⁶ ⇒ <i>r</i><sub>0</sub> = 2<sup>1/6</sup>σ</div>
+İkinci türev:
+<div class="eq w">d²<i>U</i>/d<i>r</i>² = 4ε[156σ¹²/<i>r</i>¹⁴ − 42σ⁶/<i>r</i>⁸]</div>
+<i>r</i><sub>0</sub>’da (σ/<i>r</i><sub>0</sub>)⁶ = 1/2 ve (σ/<i>r</i><sub>0</sub>)¹² = 1/4 olduğundan:
+<div class="eq w"><i>k</i> = <span class="fr"><span>4ε</span><span><i>r</i><sub>0</sub>²</span></span>[156·¼ − 42·½] = <span class="fr"><span>72ε</span><span><i>r</i><sub>0</sub>²</span></span> = <span class="fr"><span>72ε</span><span>2<sup>1/3</sup>σ²</span></span></div>
+Ayrıca <i>U</i>(<i>r</i><sub>0</sub>) = 4ε(¼ − ½) = −ε: kuyunun derinliği tam ε’dur.</li>
+<li><b>Adım adım çözüm.</b>
+<p>ε = 119,8 K × 1,380649×10⁻²³ J/K = 1,654×10⁻²¹ J (= 0,0103 eV).</p>
+<p>(a) <i>r</i><sub>0</sub> = 2<sup>1/6</sup>(3,405 Å) = 1,1225 × 3,405 = 3,822 Å.</p>
+<p>σ² = (3,405×10⁻¹⁰ m)² = 1,1594×10⁻¹⁹ m²; 2<sup>1/3</sup> = 1,2599 ⇒ payda = 1,4608×10⁻¹⁹ m².</p>
+<p>Pay: 72ε = 72 × 1,654×10⁻²¹ J = 1,1909×10⁻¹⁹ J.</p>
+<p>(b) <i>k</i> = 1,1909×10⁻¹⁹ J / 1,4608×10⁻¹⁹ m² = <b>0,815 N/m</b>.</p>
+<p>Birim: J/m² = (N·m)/m² = N/m ✓. Makullük: argon atomları zayıf (van der Waals) bağlı olduğundan bu, gerçek kimyasal bağlardan çok daha yumuşak bir yaydır. Sağlama: bu yay ve indirgenmiş kütle μ = <i>m</i><sub>Ar</sub>/2 = 3,32×10⁻²⁶ kg ile <i>f</i> = (1/2π)√(<i>k</i>/μ) ≈ 0,79 THz çıkar; atomik titreşimlerin beklenen terahertz mertebesi. (Gerçek Ar₂ molekülünde kuantum etkileri önemlidir; burada yalnızca klasik model hesaplanıyor.)</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Denge = d<i>U</i>/d<i>r</i> = 0; kararlılık ve “yay sabiti” = d²<i>U</i>/d<i>r</i>². Grafikteki kesikli parabol ½<i>k</i>(<i>r</i> − <i>r</i><sub>0</sub>)² − ε, gerçek eğriye yalnızca minimum çevresinde yapışır; bağ koparken (<i>r</i> büyürken) yay modeli geçersizleşir.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>r</i><sub>0</sub> = 2<sup>1/6</sup>σ = 3,82 Å, kuyu derinliği ε; <i>k</i> = 72ε/(2<sup>1/3</sup>σ²) ≈ 0,815 N/m.</div></details>
+</div></div>
+</section>
+
+<hr class="sep">
+<!-- ================= 6 ================= -->
+<section class="band" id="s6"><div class="wrap sec"><div>
+<h2><span class="n">6</span> Güç: enerjinin ne kadar hızlı aktığı</h2>
+<p>Bir asansörün 1000 kg’lık kabini 30 m’ye 30 saniyede de 3 dakikada da çıksa yapılan iş aynıdır: <i>mgh</i> ≈ 294 kJ. Motoru, kabloyu, sigortayı belirleyen şey ise <b>ne kadar hızlı</b> yapıldığıdır. Güç, enerji aktarım hızıdır (Serway &amp; Jewett §8.5; OpenStax §7.4):</p>
+<div class="eq"><i>P</i><sub>ort</sub> = <span class="fr"><span><i>W</i></span><span>Δ<i>t</i></span></span>, &nbsp;&nbsp; <i>P</i> = <span class="fr"><span>d<i>E</i></span><span>d<i>t</i></span></span><span class="no">(6.1)</span></div>
+<p>Bir kuvvet hareket eden bir cisme etki ediyorsa d<i>W</i> = <b>F</b>·d<b>r</b>; iki tarafı d<i>t</i>’ye bölersek:</p>
+<div class="eq"><i>P</i> = <b>F</b>·<b>v</b> = <i>Fv</i> cos θ<span class="no">(6.2)</span></div>
+<p>Birim: 1 W = 1 J/s = 1 kg·m²/s³. Elektrik faturasındaki kilovatsaat bir <b>enerji</b> birimidir: 1 kWh = (1000 J/s)(3600 s) = 3,6 MJ. Beygirgücü: 1 hp ≈ 746 W. Verim, yararlı çıkış gücünün giriş gücüne oranıdır: η = <i>P</i><sub>çıkış</sub>/<i>P</i><sub>giriş</sub> &lt; 1.</p>
+<div class="box hoca"><h4>Hocanın Örnek 16 ve 17’si</h4>
+<p><b>16:</b> 15 kg’lık blok 2 m/s² ile 10 m/s’den 30 m/s’ye hızlanıyor. Δ<i>E</i> = ½(15)(30² − 10²) = 6000 J, Δ<i>t</i> = (30 − 10)/2 = 10 s ⇒ <i>P</i><sub>ort</sub> = 600 W. Anlık güç <i>P</i> = <i>mav</i>: 10 m/s’de 300 W, 30 m/s’de 900 W. Sabit kuvvette anlık güç hızla doğrusal artar; ortalama, uçların ortalamasıdır.</p>
+<p><b>17:</b> 100 m’lik şelaleden saniyede 1200 m³ su düşüyor, kinetik enerjinin 3/4’ü elektriğe dönüşüyor: <i>P</i> = ¾ ρ<i>Q</i><i>gh</i> = ¾(1000)(1200)(9,80)(100) = 882 MW.</p></div>
+<div class="box hist"><h4>Fikrin kökü: James Watt ve “beygir”</h4>
+<p>Buhar makinesi satan Watt, müşterisine makinenin kaç atın işini gördüğünü anlatabilmek için bir “beygirgücü” tanımladı: dakikada 33 000 ft·lbf. Bu, 33 000 × 1,356 J / 60 s ≈ 746 W eder ve bugün hâlâ motor etiketlerinde kullanılır. SI’daki güç birimi ise onun onuruna “watt” adını aldı. Fikrin özü değişmedi: aynı işi daha kısa sürede yapan makine daha “güçlü”dür.</p></div>
+<div class="box eng"><h4>Mühendislikte: Atatürk Barajı</h4>
+<p>Atatürk HES’te her biri 300 MW olan 8 Francis türbini bulunur, toplam kurulu güç 2400 MW’tır (Power Technology). Şanlıurfa Valiliği’nin açıklamasına göre santral 25 yılda 176 milyar kWh elektrik üretmiştir (Dünya Gazetesi). Ortalama güç: 176×10⁹ kWh / (25 × 8760 h) ≈ 804 MW; yani santral ortalamada kurulu gücünün yaklaşık üçte birinde çalışmış (kapasite faktörü ≈ %33). Kurulu güç “tepe”yi, üretilen enerji “ortalamayı” anlatır; ikisi farklı sorulardır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>1000 kg’lık bir asansör kabini sabit 1,0 m/s hızla yükseliyor. Motorun kabine verdiği güç (karşı ağırlık yokken)? Bu hızla 1 saat çalışsa kaç kWh?
+<details class="ans"><summary>Cevap</summary><div>Sabit hız ⇒ <i>F</i> = <i>mg</i>. <i>P</i> = <i>mgv</i> = (1000)(9,80)(1,0) = 9,8 kW. Enerji 9,8 kWh. Gerçek asansörlerde karşı ağırlık kabinin ağırlığını dengeleyerek bu gücü büyük ölçüde düşürür.</div></details></li>
+<li>Hocanın Örnek 16’sı: aynı bloğa uygulanan kuvvet kaç N? Bu kuvvetle 20 m/s’deki anlık güç?
+<details class="ans"><summary>Cevap</summary><div><i>F</i> = <i>ma</i> = 15 × 2 = 30 N. <i>P</i> = <i>Fv</i> = 30 × 20 = 600 W; bu, ortalama güçle aynıdır, çünkü sabit ivmede ortalama hız 20 m/s’dir.</div></details></li>
+<li>Bir hidroelektrik santralde düşü 150 m, debi 200 m³/s, toplam verim %90. Elektrik gücü?
+<details class="ans"><summary>Cevap</summary><div><i>P</i> = ηρ<i>gQh</i> = 0,90 × 1000 × 9,80 × 200 × 150 ≈ 2,65×10⁸ W = 265 MW. Yan paneldeki kaydırıcılarla kontrol et.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel">
+<div class="fig tall"><svg id="f6" role="img" aria-label="Baraj, cebri boru, türbin şeması ve güç karşılaştırma çubukları"></svg></div>
+<div class="ctl"><label for="s6Q">Debi Q</label><input type="range" id="s6Q" min="10" max="1500" step="10" value="200"><output id="o6Q"></output>
+<label for="s6h">Net düşü h</label><input type="range" id="s6h" min="10" max="600" step="5" value="150"><output id="o6h"></output>
+<label for="s6e">Toplam verim η</label><input type="range" id="s6e" min="0.5" max="0.95" step="0.01" value="0.9"><output id="o6e"></output></div>
+<div class="read" id="r6" aria-live="polite"></div>
+</div><p class="cap">P = ηρgQh. Saniyede düşen suyun kaybettiği potansiyel enerji ρQgh’dir; η’sı elektriğe dönüşür. Karşılaştırma çizgileri: Atatürk HES kurulu gücü ve Dinorwig’in en büyük çıkışı.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="1.73" data-tol="0.03"><span class="tag">Zor problem 6</span><h3>Dinorwig: Galler’in “elektrik dağı”</h3>
+<p>Dinorwig pompaj depolamalı santralinde su, deniz seviyesinden 636 m yükseklikteki Marchlyn Mawr gölünden yaklaşık 100 m’deki Llyn Peris gölüne türbinlerden akarak elektrik üretir; gece ucuz elektrikle aynı makineler pompa olarak çalışıp suyu geri basar. Santral en fazla 1728 MW verir, depolama kapasitesi yaklaşık 9,1 GWh’tir, en büyük çıkışta debi 390 m³/s’dir ve ortalama gidiş–dönüş verimi %74–76’dır (Wikipedia, Dinorwig; MacKay’e atıfla). İşletmeciye göre tam hacmi geri pompalamak 7 saat sürer (ENGIE).</p>
+<p><b>Soru:</b> (a) Kayıpsız varsayımla 9,1 GWh için kaç m³ suyun yukarıda tutulması gerekir? (b) Gerçek çalışmadaki toplam verimi en büyük çıkış verisinden tahmin et. (c) Gidiş–dönüş verimi %75 ise, türbinlerden yeniden 9,1 GWh elektrik alınabilecek kadar suyu 7 saatte geri pompalamak için şebekeden çekilen ortalama güç kaç GW’tır? (Cevap kutusuna (c)’yi yaz.) <i>g</i> = 9,81 m/s², ρ = 1000 kg/m³.</p>
+<div class="panel pfig"><div class="fig"><svg id="p6" role="img" aria-label="İki göl arasındaki yükseklik farkı ve enerji akışı"></svg></div></div>
+<div class="try"><label for="i6"><i>P</i><sub>pompa</sub> (GW):</label><input id="i6" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Rüzgâr ve güneş gibi değişken kaynaklar arttıkça şebekenin enerjiyi saatlerce saklayıp hızla geri vermesi gerekir. Pompaj depolama, enerjiyi suyun yerçekimi potansiyel enerjisi olarak saklar. Üniteler önceden havada döner hâlde hazır bekletilirse Dinorwig yaklaşık 16 saniyede tam üretime geçebilir (Wikipedia, Dinorwig; First Hydro Company). Bir mühendis için ilk sorular şunlardır: ne kadar su, ne kadar kayıp, ne kadar güç.</li>
+<li><b>Formül nereden geliyor?</b>Yükseklik farkı <i>h</i> = 636 − 100 = 536 m. Hacmi <i>V</i> olan suyun potansiyel enerjisi <i>E</i> = ρ<i>Vgh</i>. Akış hâlinde saniyede ρ<i>Q</i> kg su <i>h</i> kadar düşer: <i>P</i><sub>su</sub> = ρ<i>gQh</i>, elektrik gücü <i>P</i> = ηρ<i>gQh</i> (Bölüm 6). Pompalarken gereken elektrik enerjisi <i>E</i><sub>giriş</sub> = <i>E</i><sub>çıkış</sub>/η<sub>gidiş-dönüş</sub> ve ortalama güç <i>E</i><sub>giriş</sub>/Δ<i>t</i>.</li>
+<li><b>Adım adım çözüm.</b>
+<p>(a) <i>E</i> = 9,1 GWh = 9,1×10⁹ W × 3600 s = 3,276×10¹³ J. ρ<i>gh</i> = 1000 × 9,81 × 536 = 5,258×10⁶ J/m³. <i>V</i> = 3,276×10¹³ / 5,258×10⁶ = 6,23×10⁶ m³. Marchlyn Mawr yaklaşık 9,2×10⁶ m³ su tutar (Wikipedia, Marchlyn Mawr); kayıplar ve gölün tamamen boşaltılamaması düşünülünce tutarlı bir mertebe.</p>
+<p>(b) Kayıpsız güç: ρ<i>gQh</i> = 5,258×10⁶ J/m³ × 390 m³/s = 2,051×10⁹ W. η = 1,728×10⁹ / 2,051×10⁹ ≈ 0,84. (Brüt düşü kullanıldı; borulardaki kayıplar da bu verimin içinde.)</p>
+<p>(c) <i>E</i><sub>giriş</sub> = 9,1 GWh / 0,75 = 12,13 GWh. <i>P</i><sub>pompa</sub> = 12,13 GWh / 7 h = <b>1,73 GW</b>.</p>
+<p>Sağlama: ENGIE ünite başına ortalama pompa giriş gücünü 275 MW verir; 6 × 275 = 1650 MW = 1,65 GW. Bizim tahminimizle %5 fark var; %74–76 aralığı ve “yaklaşık 9,1 GWh” belirsizliği düşünülünce makul.</p>
+<p>Birim: GWh/h = GW ✓.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Enerji muhasebesi: gece ~12,1 GWh elektrik girer, gündüz 9,1 GWh çıkar; aradaki ~3 GWh türbin, pompa, jeneratör ve borularda iç enerjiye (ısıya) gider. Güç kavramı ise aynı enerjinin hangi hızla aktığını söyler: üretim ~5 saat, pompalama 7 saat.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>V</i> = <i>E</i>/(ρ<i>gh</i>) ≈ 6,2 milyon m³; η<sub>türbin hattı</sub> ≈ 0,84; <i>P</i><sub>pompa</sub> = (<i>E</i>/η)/Δ<i>t</i> ≈ 1,73 GW.</div></details>
+</div></div>
+</section>
+
+<hr class="sep">
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Serway, R. A. &amp; Jewett, J. W. <i>Physics for Scientists and Engineers</i>: Bölüm 7 (Bir Sistemin Enerjisi, §7.6–7.9), Bölüm 8 (Enerjinin Korunumu, §8.1–8.5), §13.5, Tablo 20.1.</li>
+<li>Ders notları, Bölüm 7, Örnek 10–21 (projede: “BÖLÜM7_2”).</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, §7.4 Power; §8.1–8.5. <a href="https://openstax.org/books/university-physics-volume-1/pages/8-introduction">openstax.org</a></li>
+<li>Young, J. (2015). Heat, work and subtle fluids: a commentary on Joule (1850). <i>Phil. Trans. R. Soc. A</i> 373: 20140348. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4360093">PMC4360093</a></li>
+<li>Joule, J. P. (1850). On the mechanical equivalent of heat. <i>Phil. Trans. R. Soc.</i> 140. <a href="https://zenodo.org/record/1432390/files/article.pdf">zenodo.org</a></li>
+<li>APS News, “December 1840: Joule’s Abstract on Converting Mechanical Power Into Heat” (2009). <a href="https://www.aps.org/apsnews/2009/12/joule-abstract-converting-mechanical-heat">aps.org</a></li>
+<li>APS News, “December 1706: Birth of Émilie du Châtelet” (2008). <a href="https://aps.org/apsnews/2008/12/emilie-du-chatelet">aps.org</a></li>
+<li>Euler–Châtelet yazışması ve vis viva tartışması, arXiv:2212.12665. <a href="https://arxiv.org/pdf/2212.12665">arxiv.org</a></li>
+<li>“Mechanical equivalent of heat” (Mayer 1842, Joule 1843, Helmholtz 1847 tarihleri için ansiklopedik özet). <a href="https://en.wikipedia.org/wiki/Mechanical_equivalent_of_heat">wikipedia.org</a></li>
+<li>Universität Leipzig, Energy fundamentals (Young, Coriolis, Poncelet). <a href="https://home.uni-leipzig.de/energy/energy-fundamentals/01.htm">uni-leipzig.de</a></li>
+<li>MacTutor (St Andrews), Rankine biyografisi (DSB). <a href="https://mathshistory.st-andrews.ac.uk/DSB/Rankine.pdf">st-andrews.ac.uk</a></li>
+<li>Encyclopaedia Britannica, “Angel Falls”. <a href="https://www.britannica.com/place/Angel-Falls">britannica.com</a></li>
+<li>TU Graz, Institute of Hydraulic Fluid Machinery, Thermodynamic efficiency measurement (IEC 60041 / IEC 62006). <a href="https://hfm.tugraz.at/en/research-engineering/on-site-measurement-acc-iec-60041-iec-62006/thermodynamic-efficiency-measurement.html">tugraz.at</a></li>
+<li>Zhou, Y. ve ark. (2019). Turbine efficiency measurement by thermodynamic test method. <i>Int. J. Fluid Machinery and Systems</i> 12(4). <a href="https://www.jstage.jst.go.jp/article/ijfms/12/4/12_261/_article/-char/en">jstage.jst.go.jp</a></li>
+<li>NASA NSSDC, Earth Fact Sheet. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">nasa.gov</a></li>
+<li>GPS.gov, Space Segment. <a href="https://www.gps.gov/systems/gps/space">gps.gov</a></li>
+<li>Guinness World Records, “Tallest roller coaster (steel)”. <a href="https://www.guinnessworldrecords.com/world-records/69217-tallest-roller-coaster-made-from-steel">guinnessworldrecords.com</a>; “Kingda Ka” (fırlatma süresi). <a href="https://en.wikipedia.org/wiki/Kingda_Ka">wikipedia.org</a></li>
+<li>The Washington Times (28 Şubat 2025), Kingda Ka’nın yıkımı. <a href="https://m.washingtontimes.com/news/2025/feb/28/kingda-ka-worlds-tallest-roller-coaster-imploded-six-flags-park-nj/">washingtontimes.com</a></li>
+<li>WSDOT Design Manual M 22-01, Chapter 1270 (Emergency Escape Ramp Length, Rolling Resistance). <a href="https://wsdot.wa.gov/publications/manuals/fulltext/m22-01/1270.pdf">wsdot.wa.gov</a></li>
+<li>AASHTO, <i>A Policy on Geometric Design of Highways and Streets</i> (1994), Univ. of Idaho NIATT alıntısı. <a href="https://www.webpages.uidaho.edu/niatt_labmanual/Chapters/geometricdesign/professionalpractice/DescendingGrades.htm">uidaho.edu</a></li>
+<li>University of Illinois, Phys 466 ders projesi: Lennard-Jones potansiyeli. <a href="https://courses.physics.illinois.edu/phys466/sp2013/projects/2001/team5/node13.html">illinois.edu</a></li>
+<li>Universität Zürich, CP2K alıştırması (Ar için ε = 119,8 K, σ = 3,405 Å). <a href="https://www.cp2k.org/exercises:2018_uzh_acpc2:l-j_flu">cp2k.org</a></li>
+<li>Power Technology, Atatürk Dam. <a href="https://power-technology.com/?p=366738">power-technology.com</a></li>
+<li>Dünya Gazetesi, “Türkiye’nin enerji lokomotifi, Atatürk Barajı”. <a href="https://www.dunya.com/enerji/turkiyenin-enerji-lokomotifi-ataturk-baraji-haberi-377564">dunya.com</a></li>
+<li>“Dinorwig Power Station” (MacKay, <i>Sustainable Energy – without the hot air</i>’e atıfla). <a href="https://en.wikipedia.org/wiki/Dinorwig_Power_Station">wikipedia.org</a>; “Marchlyn Mawr”. <a href="https://en.wikipedia.org/wiki/Marchlyn_Mawr">wikipedia.org</a></li>
+<li>ENGIE UK, Dinorwig Power Station teknik verileri. <a href="https://www.engie.co.uk/?p=1227">engie.co.uk</a>; First Hydro Company. <a href="https://www.fhc.co.uk/en/power-stations/dinorwig-power-station/">fhc.co.uk</a></li>
+</ol>
+<p class="src">Not: Galileo’nun kesilen sarkacı (<i>İki Yeni Bilim</i>, 1638) ve Lagrange–Dirichlet teoremi standart fizik tarihi bilgisi olarak verilmiştir. Wikipedia kaynakları yalnızca resmî bir kaynağın bulunamadığı santral ve lunapark verileri için kullanıldı.</p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Fizik 111 · Enerjinin Korunumu · Aşama 1 öğretici kaynak</div></footer>
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const rect=(x,y,w,h,c,op=1,st='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" style="fill:${c};fill-opacity:${op}${st?';stroke:'+st:''}" rx="2"/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=o.dpx!=null?o.dpx:(dx<1?1:0),dpy=o.dpy!=null?o.dpy:(dy<1?1:0);
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);if(!o.noyt)s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+const G=9.80;
+
+/* ---------- 1: blok + sürtünme, enerji çubukları ---------- */
+const d1=mount('f1',(W,H)=>{const Fa=val('s1F'),mu=val('s1m'),d=val('s1d'),m=2;
+const fk=mu*m*G,moves=Fa>fk+1e-9;const Wf=moves?Fa*d:0,Ei=moves?fk*d:0,dK=moves?Wf-Ei:0;
+let s='';const yF=Math.round(H*0.30);
+s+=ln(14,yF,W-14,yF,C.k,2);for(let x=22;x<W-14;x+=14)s+=ln(x,yF,x-8,yF+8,C.m,1);
+const bw=60,bh=42,x0=22,x1=W-120-bw,bx=moves?x0+(x1-x0)*Math.min(1,d/5):x0;
+s+=`<rect x="${x0}" y="${yF-bh}" width="${bw}" height="${bh}" rx="4" style="fill:none;stroke:var(--mute)" stroke-dasharray="4 4"/>`;
+s+=rect(bx,yF-bh,bw,bh,'var(--tint)',1,'var(--ink)')+tx(bx+bw/2,yF-bh/2+5,'2 kg',{a:'middle'});
+if(moves)s+=ar(x0+bw/2,yF+22,bx+bw/2,yF+22,C.m,1.5)+tx((x0+bx+bw)/2,yF+38,'d = '+F(d,1)+' m',{a:'middle',cl:'s'});
+const Fl=Math.min(95,Fa*3.2);if(Fa>0)s+=ar(bx+bw,yF-bh/2,bx+bw+Fl,yF-bh/2,C.a,3)+tx(bx+bw+Fl/2,yF-bh/2-10,'F = '+F(Fa,1)+' N',{a:'middle',c:C.a});
+const fsh=moves?fk:Math.min(Fa,fk),fl=Math.min(95,fsh*3.2);if(fl>3)s+=ar(bx+bw*0.3,yF-5,bx+bw*0.3-fl,yF-5,C.b,3)+tx(bx+bw*0.3-fl,yF-14,'f',{a:'end',c:C.b,cl:'m'});
+const top=yF+56;const ym=Math.max(20,Fa*d)*1.3;
+const g=axes(W,H,{x:[0,3],y:[0,ym],m:{l:48,r:14,t:top,b:40},noxt:true,yl:'enerji (J)'});s+=g.s;
+const bars=[[Wf,C.a,'W = Fd'],[Ei,C.c,'ΔE<tspan dy="3" font-size="10">iç</tspan>'],[dK,C.b,'ΔK']];
+bars.forEach((b,i)=>{const xa=g.X(i+0.2),xb=g.X(i+0.8);s+=rect(xa,g.Y(b[0]),xb-xa,g.Y(0)-g.Y(b[0]),b[1],0.85);s+=tx((xa+xb)/2,g.Y(b[0])-6,F(b[0],1)+' J',{a:'middle'});s+=tx((xa+xb)/2,H-20,b[2],{a:'middle'})});
+if(moves){s+=ln(g.X(0.2),g.Y(Wf),g.X(2.8),g.Y(Wf),C.a,1,'5 4')}
+if(!moves)s+=tx(W/2,top+30,'F ≤ μmg: blok kıpırdamıyor',{a:'middle',c:C.a});
+$('r1').innerHTML=`<table>${(moves?row('Sürtünme kuvveti f<sub>k</sub> = μ<sub>k</sub>mg',F(fk,2)+' N'):row('Statik sürtünme (= F)',F(Fa,2)+' N'))}${row('İş W = Fd',F(Wf,2)+' J')}${row('İç enerji artışı f<sub>k</sub>d',F(Ei,2)+' J')}${row('ΔK = W − f<sub>k</sub>d',F(dK,2)+' J')}${row('Son hız v',F(Math.sqrt(2*dK/m),2)+' m/s')}</table>`;
+return s});
+bindRange(['s1F','s1m','s1d'],d1,[v=>F(v,1)+' N',v=>F(v,2),v=>F(v,1)+' m']);
+
+/* ---------- 2: yol bağımsızlığı ---------- */
+let mode2=0;
+const d2=mount('f2',(W,H)=>{const a=val('s2a'),b=val('s2b');
+const g=axes(W,H,{x:[0,6.6],y:[0,6.6],xl:'x (m)',yl:'y (m)',dx:1,dy:1});let s=g.s;
+const Fx=(x,y)=>mode2?2*x*y:2*y,Fy=(x,y)=>x*x;
+for(let x=0.5;x<=6.5;x+=1)for(let y=0.5;y<=6.5;y+=1){const fx=Fx(x,y),fy=Fy(x,y),L=Math.hypot(fx,fy);if(L<1e-9)continue;const ux=fx/L,uy=fy/L,cx=g.X(x),cy=g.Y(y),l=11;s+=ar(cx-ux*l,cy+uy*l,cx+ux*l,cy-uy*l,C.m,1.2)}
+const O=[g.X(0),g.Y(0)],A=[g.X(a),g.Y(0)],B=[g.X(0),g.Y(b)],Cc=[g.X(a),g.Y(b)];
+s+=pa(`M${O}L${A}L${Cc}`,C.a,4)+pa(`M${O}L${B}L${Cc}`,C.b,4)+pa(`M${O}L${Cc}`,C.c,3.5,'stroke-dasharray="8 6"');
+s+=dot(...O,C.k,4)+dot(...A,C.a,5)+dot(...B,C.b,5)+dot(...Cc,C.k,6);
+s+=tx(O[0]+6,O[1]-6,'O',{cl:'bold'})+tx(A[0]+6,A[1]-8,'A',{cl:'bold',c:C.a})+tx(B[0]+8,B[1]+4,'B',{cl:'bold',c:C.b})+tx(Cc[0]+8,Cc[1]-6,'C('+F(a,1)+'; '+F(b,1)+')',{cl:'bold'});
+const w=mode2?[a*a*b,a*a*b,a*a*b]:[a*a*b,2*a*b,a*b+a*a*b/3];
+const same=Math.abs(w[0]-w[1])<1e-6&&Math.abs(w[0]-w[2])<1e-6;
+$('r2').innerHTML=`<table>${row('<span style="color:var(--a)">■</span> OAC',F(w[0],2)+' J')}${row('<span style="color:var(--b)">■</span> OBC',F(w[1],2)+' J')}${row('<span style="color:var(--c)">■</span> OC',F(w[2],2)+' J')}</table><p style="margin:.4em 0 0"><b>${same?'İşler eşit: korunumlu (U = −x²y).':'İşler farklı: korunumsuz, U tanımlanamaz.'}</b></p>`;
+return s});
+bindRange(['s2a','s2b'],d2,[v=>F(v,1)+' m',v=>F(v,1)+' m']);
+[['b2a',0],['b2b',1]].forEach(([id,mv])=>$(id).addEventListener('click',()=>{mode2=mv;$('b2a').setAttribute('aria-pressed',mv===0);$('b2b').setAttribute('aria-pressed',mv===1);d2()}));
+
+/* ---------- 3: sarkaç ---------- */
+let th=-40*R,om=0,play=false,last=0;
+const reset3=()=>{th=-val('s3a')*R;om=0;d3()};
+const d3=mount('f3',(W,H)=>{const th0=val('s3a')*R,L=val('s3L'),m=1;
+const narrow=W<520;const Wp=narrow?W:W*0.66,Hp=narrow?H-120:H;
+const Lpx=Math.max(60,Math.min(Hp-80,(Wp/2-24)/Math.max(Math.sin(th0),0.42)));
+const px=Wp/2,py=28;let s='';
+s+=ln(px-40,py,px+40,py,C.k,3);for(let x=px-36;x<=px+36;x+=10)s+=ln(x,py,x-7,py-7,C.m,1);
+const yb=py+Lpx;s+=ln(px-Lpx*Math.sin(th0)-20,yb,px+Lpx*Math.sin(th0)+20,yb,C.m,1,'4 4')+tx(Math.max(8,px-Lpx*Math.sin(th0)-20),yb+16,'U = 0',{cl:'s'});
+let arc='';for(let i=0;i<=60;i++){const t=-th0+2*th0*i/60;arc+=(i?'L':'M')+(px+Lpx*Math.sin(t)).toFixed(1)+','+(py+Lpx*Math.cos(t)).toFixed(1)}s+=pa(arc,C.m,1.2,'stroke-dasharray="3 4"');
+const gx=px-Lpx*Math.sin(th0),gy=py+Lpx*Math.cos(th0);s+=ln(px,py,gx,gy,C.m,1,'3 3')+`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="11" style="fill:none;stroke:var(--mute)" stroke-dasharray="3 3"/>`;
+s+=ln(gx-14,gy,gx-14,yb,C.c,1.5)+tx(gx-18,(gy+yb)/2+4,'h',{a:'end',cl:'m',c:C.c});
+const bx2=px+Lpx*Math.sin(th),by2=py+Lpx*Math.cos(th);s+=ln(px,py,bx2,by2,C.k,2)+dot(bx2,by2,C.a,12);
+const E=m*G*L*(1-Math.cos(th0)),U=m*G*L*(1-Math.cos(th)),K=0.5*m*(L*om)**2;
+if(narrow){const y0=H-96,bw=W-110;[['K',K,C.b],['U',U,C.a],['E',E,C.c]].forEach((b,i)=>{const y=y0+i*30;s+=tx(14,y+15,b[0],{cl:'m',c:b[2]})+rect(40,y,bw*(E>0?b[1]/E:0),20,b[2],0.85)+tx(46+bw*(E>0?b[1]/E:0),y+15,F(b[1],2)+' J',{cl:'s'})})}
+else{const x0=Wp+10,bwid=(W-x0-14)/3,yb0=H-40,hmax=H-110;[['K',K,C.b],['U',U,C.a],['E',E,C.c]].forEach((b,i)=>{const x=x0+i*bwid+6,hh=hmax*(E>0?b[1]/E:0);s+=rect(x,yb0-hh,bwid-12,hh,b[2],0.85)+tx(x+(bwid-12)/2,yb0+18,b[0],{a:'middle',cl:'m',c:b[2]})+tx(x+(bwid-12)/2,yb0-hh-6,F(b[1],2),{a:'middle',cl:'s'})});s+=tx(x0+4,26,'enerji (J)',{cl:'s'})}
+$('r3').innerHTML=`<table>${row('Açı θ',F(th/R,1)+'°')}${row('Hız v = L|ω|',F(L*Math.abs(om),2)+' m/s')}${row('K + U',F(K+U,3)+' J')}${row('En alttaki hız √(2gL(1−cos θ₀))',F(Math.sqrt(2*G*L*(1-Math.cos(th0))),2)+' m/s')}</table>`;
+return s});
+const acc=(t,L)=>-G/L*Math.sin(t);
+function step(dt){const L=val('s3L');const k1t=om,k1o=acc(th,L),k2t=om+dt/2*k1o,k2o=acc(th+dt/2*k1t,L),k3t=om+dt/2*k2o,k3o=acc(th+dt/2*k2t,L),k4t=om+dt*k3o,k4o=acc(th+dt*k3t,L);th+=dt/6*(k1t+2*k2t+2*k3t+k4t);om+=dt/6*(k1o+2*k2o+2*k3o+k4o)}
+function loop(ts){if(!play)return;const dt=Math.min(0.05,(ts-(last||ts))/1000);last=ts;const n=Math.max(1,Math.ceil(dt/0.002));for(let i=0;i<n;i++)step(dt/n);d3();requestAnimationFrame(loop)}
+$('b3').addEventListener('click',()=>{play=!play;$('b3').textContent=play?'Durdur':'Oynat';if(play){last=0;requestAnimationFrame(loop)}});
+$('b3r').addEventListener('click',()=>{reset3()});
+bindRange(['s3a','s3L'],reset3,[v=>F(v,0)+'°',v=>F(v,1)+' m']);
+
+/* ---------- 4: U-pist + sürtünmeli düz bölüm ---------- */
+const d4=mount('f4',(W,H)=>{const h=val('s4h'),mu=val('s4m'),Lf=40,Rr=40;
+const sTot=h/mu,n=Math.floor(sTot/Lf+1e-9),rem=sTot-n*Lf;const xf=(n%2===0)?rem:Lf-rem;
+const topH=H*0.46;const wx0=-46,wx1=86,wy0=-6,wy1=46;const sc=Math.min((W-20)/(wx1-wx0),(topH-16)/(wy1-wy0));
+const ox=(W-sc*(wx1-wx0))/2;const X=x=>ox+(x-wx0)*sc,Y=y=>topH-8-(y-wy0)*sc;let s='';
+const lr=x=>Rr-Math.sqrt(Math.max(0,Rr*Rr-x*x));
+let dl='';for(let i=0;i<=40;i++){const x=-Rr+Rr*i/40;dl+=(i?'L':'M')+X(x).toFixed(1)+','+Y(lr(x)).toFixed(1)}
+let dr='';for(let i=0;i<=40;i++){const x=Lf+Rr*i/40;dr+=(i?'L':'M')+X(x).toFixed(1)+','+Y(lr(x-Lf)).toFixed(1)}
+s+=pa(dl,C.k,2.5)+pa(dr,C.k,2.5)+ln(X(0),Y(0),X(Lf),Y(0),C.c,5);
+for(let x=2;x<Lf;x+=4)s+=ln(X(x),Y(0)+3,X(x-2),Y(0)+8,C.c,1);
+s+=tx(X(Lf/2),Y(0)+22,'pürüzlü, L = 40 cm',{a:'middle',cl:'s'});
+let k=1;while(true){const hk=h-k*mu*Lf;if(hk<=0.05||k>40)break;const right=k%2===1;const xr=right?Lf+Math.sqrt(Math.max(0,Rr*Rr-(Rr-hk)**2)):-Math.sqrt(Math.max(0,Rr*Rr-(Rr-hk)**2));
+const xa=right?Lf+2:xr-2,xb=right?xr+2:-2;s+=ln(X(xa),Y(hk),X(xb),Y(hk),C.b,1.2,'4 3');k++}
+const xA=-Math.sqrt(Math.max(0,Rr*Rr-(Rr-h)**2));s+=dot(X(xA),Y(h),C.a,7)+tx(X(xA)-10,Y(h)-4,'A',{a:'end',cl:'bold',c:C.a});
+s+=ln(X(-Rr-3),Y(h),X(-Rr-3),Y(0),C.a,1.2)+tx(X(-Rr-3)-4,Y(h/2)+4,'h',{a:'end',cl:'m',c:C.a});
+s+=`<polygon points="${[0,1,2,3,4,5,6,7,8,9].map(i=>{const r=i%2?4:9,a=-Math.PI/2+i*Math.PI/5;return (X(xf)+r*Math.cos(a)).toFixed(1)+','+(Y(0)-12+r*Math.sin(a)).toFixed(1)}).join(' ')}" style="fill:var(--ok)"/>`;
+const xmax=Math.max(sTot,Lf)*1.05;const g=axes(W,H,{x:[0,xmax],y:[0,Math.max(h,5)*1.1],m:{l:48,r:14,t:topH+18,b:32},xl:'s (cm)',yl:'E/mg (cm)'});s+=g.s;
+for(let j=1;j*Lf<sTot;j++)s+=ln(g.X(j*Lf),g.Y(0),g.X(j*Lf),g.m.t,C.b,1,'3 4');
+s+=pa(`M${g.X(0)},${g.Y(h)}L${g.X(sTot)},${g.Y(0)}`,C.c,3)+dot(g.X(sTot),g.Y(0),C.ok,5);
+$('r4').innerHTML=`<table>${row('Toplam kayma yolu s = h/μ<sub>k</sub>',F(sTot,1)+' cm = '+F(sTot/Lf,2)+' L')}${row('Tam geçiş sayısı',n)}${row('Durduğu yer (düz bölümün solundan)',F(xf,1)+' cm')}</table>`;
+return s});
+bindRange(['s4h','s4m'],d4,[v=>F(v,0)+' cm',v=>F(v,2)]);
+
+/* ---------- 5: U(x) diyagramı ---------- */
+const U5=x=>x**4-2*x*x+0.4*x,dU5=x=>4*x**3-4*x+0.4,ddU5=x=>12*x*x-4;
+function roots(f,a,b,n=600){const r=[];let xp=a,fp_=f(a);for(let i=1;i<=n;i++){const x=a+(b-a)*i/n,fx=f(x);if(fp_===0)r.push(xp);else if(fp_*fx<0){let lo=xp,hi=x;for(let k=0;k<50;k++){const mid=(lo+hi)/2;if(f(lo)*f(mid)<=0)hi=mid;else lo=mid}r.push((lo+hi)/2)}xp=x;fp_=fx}return r}
+const eq5=roots(dU5,-1.8,1.8);
+const d5=mount('f5',(W,H)=>{const E=val('s5E'),x0=val('s5x');
+const g=axes(W,H,{x:[-1.8,1.8],y:[-2,3],xl:'x (m)',yl:'U (J)',dx:0.5,dy:1,dpx:1});let s='';
+const n=180;for(let i=0;i<n;i++){const xa=-1.8+3.6*i/n,xb=-1.8+3.6*(i+1)/n,xm=(xa+xb)/2;if(U5(xm)>E)s+=rect(g.X(xa),g.m.t,g.X(xb)-g.X(xa)+0.6,H-g.m.b-g.m.t,'var(--mute)',0.16)}
+s+=g.s+pa(fp(U5,g.X,g.Y,-1.8,1.8,240).replace(/NaN/g,'0'),C.k,2.6);
+if(E<=3&&E>=-2)s+=ln(g.X(-1.8),g.Y(E),g.X(1.8),g.Y(E),C.c,2.2)+tx(g.X(1.8)-4,g.Y(E)-6,'E',{a:'end',cl:'m',c:C.c});
+roots(x=>U5(x)-E,-1.8,1.8).forEach(x=>{s+=dot(g.X(x),g.Y(E),C.c,6)});
+eq5.forEach(x=>{const st=ddU5(x)>0,X0=g.X(x),Y0=g.Y(U5(x));s+=st?`<polygon points="${X0},${Y0+4} ${X0-8},${Y0+17} ${X0+8},${Y0+17}" style="fill:var(--ok)"/>`:`<polygon points="${X0},${Y0-4} ${X0-8},${Y0-17} ${X0+8},${Y0-17}" style="fill:var(--no)"/>`});
+const Ux=U5(x0),Fx=-dU5(x0),ok=Ux<=E;const bx=g.X(x0),by=g.Y(Ux);
+s+=ok?dot(bx,by-9,C.a,9):`<circle cx="${bx.toFixed(1)}" cy="${(by-9).toFixed(1)}" r="9" style="fill:none;stroke:var(--a)" stroke-width="2" stroke-dasharray="3 2"/>`;
+const al=Math.max(-90,Math.min(90,Fx*28));if(Math.abs(al)>3)s+=ar(bx,by-30,bx+al,by-30,C.b,3)+tx(bx+al/2,by-38,'F',{a:'middle',cl:'m',c:C.b});
+$('r5').innerHTML=`<table>${row('U(x)',F(Ux,3)+' J')}${row('K = E − U',ok?F(E-Ux,3)+' J':'negatif: yasak bölge')}${row('F = −dU/dx',F(Fx,2)+' N')}</table>`;
+return s});
+bindRange(['s5E','s5x'],d5,[v=>F(v,2)+' J',v=>F(v,2)+' m']);
+
+/* ---------- 6: hidroelektrik güç ---------- */
+const d6=mount('f6',(W,H)=>{const Q=val('s6Q'),h=val('s6h'),eta=val('s6e');const P=eta*1000*G*Q*h/1e6;
+let s='';const top=20,bot=H*0.52;const xD=W*0.38;
+s+=pg([[14,top+30],[xD-14,top+30],[xD-14,bot-30],[14,bot-30]],C.b,0.25)+ln(14,top+30,xD-14,top+30,C.b,2);
+s+=pg([[xD-16,top+14],[xD+10,top+14],[xD+40,bot],[xD-16,bot]],'var(--mute)',0.45);
+const tX=W-80,tY=bot-22;s+=pa(`M${xD-14},${bot-46}L${xD+30},${bot-46}L${tX-18},${tY}`,C.k,6)+pa(`M${xD-14},${bot-46}L${xD+30},${bot-46}L${tX-18},${tY}`,C.b,3);
+s+=`<circle cx="${tX}" cy="${tY}" r="16" style="fill:var(--tint);stroke:var(--ink)" stroke-width="2"/>`+tx(tX,tY+5,'T',{a:'middle',cl:'bold'});
+s+=ln(tX+16,tY+6,W-12,tY+6,C.b,2)+tx(tX,tY-24,'türbin',{a:'middle',cl:'s'});
+s+=ar(W-30,top+30,W-30,tY+4,C.c,1.5)+ar(W-30,tY+4,W-30,top+30,C.c,1.5)+ln(xD+10,top+30,W-26,top+30,C.c,1,'4 4')+tx(W-36,(top+tY)/2+4,'h = '+F(h,0)+' m',{a:'end',c:C.c});
+s+=tx(24,top+52,'Q = '+F(Q,0)+' m³/s',{c:C.b});
+const items=[['Bu santral',P,C.a],['Dinorwig en büyük çıkış',1728,C.b],['Atatürk HES kurulu güç',2400,C.c]];
+const gmax=Math.max(P,2400)*1.1;const x0=14,x1=W-16,yb=bot+24,rowh=(H-yb-20)/3;
+items.forEach((it,i)=>{const y=yb+i*rowh;const xe=x0+(x1-x0)*it[1]/gmax,inside=xe+70>x1;s+=tx(x0,y+14,it[0],{cl:'s'})+rect(x0,y+20,xe-x0,Math.min(18,rowh-26),it[2],0.85)+tx(inside?xe-4:xe+4,y+34,F(it[1],0)+' MW',{cl:'s',a:inside?'end':''})});
+$('r6').innerHTML=`<table>${row('Saniyede düşen su kütlesi ρQ',F(Q,0)+' t/s')}${row('Kayıpsız güç ρgQh',F(P/eta,1)+' MW')}${row('Elektrik gücü P = ηρgQh',F(P,1)+' MW')}${row('Yıl boyu tam güçte enerji',F(P*8760/1000,0)+' GWh')}</table>`;
+return s});
+bindRange(['s6Q','s6h','s6e'],d6,[v=>F(v,0)+' m³/s',v=>F(v,0)+' m',v=>F(v,2)]);
+
+/* ---------- problem şekilleri ---------- */
+mount('p1',(W,H)=>{let s='';const gy=H-26,cx=Math.min(W*0.32,190),ty=22;
+s+=pg([[10,ty],[cx,ty],[cx,gy],[10,gy]],'var(--mute)',0.35)+ln(10,ty,cx,ty,C.k,2)+ln(cx,ty,cx,gy,C.k,2)+ln(10,gy,W-10,gy,C.k,2);
+s+=pa(`M${cx},${ty+4} C${cx+40},${ty+10} ${cx+34},${gy-60} ${cx+44},${gy-6}`,C.b,6);
+s+=pg([[cx+20,gy],[cx+90,gy],[cx+80,gy-8],[cx+28,gy-8]],C.b,0.35);
+s+=ar(cx-16,gy,cx-16,ty,C.c,1.5)+ar(cx-16,ty,cx-16,gy,C.c,1.5)+tx(cx-22,(ty+gy)/2,'979 m',{a:'end',c:C.c,cl:'bold'});
+const nr=W<520;const x2=nr?cx+100:Math.max(cx+110,W*0.55);const ys=[ty+26,(ty+gy)/2+4,gy-30];const lb=nr?['tepe: U = mgh','düşüş: U → K','havuz: K → E<tspan dy="3" font-size="10">iç</tspan>']:['tepede: U = mgh, K ≈ 0','düşerken: U → K','havuzda: K → E<tspan dy="3" font-size="10">iç</tspan><tspan dy="-3"> (ΔT = ?)</tspan>'];if(nr)s+=tx(x2,gy-12,'ΔT = ?',{c:C.a});
+lb.forEach((t,i)=>{s+=tx(x2,ys[i],t,{});if(i<2)s+=ar(x2+30,ys[i]+8,x2+30,ys[i+1]-16,C.a,2)});
+return s});
+mount('p2',(W,H)=>{const GM=3.986e14,Re=6.371e6,hG=20.2e6;const g=axes(W,H,{x:[0,30],y:[-70,0],xl:'r (bin km)',yl:'U/m (MJ/kg)',dy:10});let s=g.s;
+s+=pa(fp(r=>-GM/(r*1e6)/1e6,g.X,g.Y,6.371,30,200),C.a,3);
+const rl=Re*2/1e6;s+=pa(fp(r=>(-GM/Re+9.82*(r*1e6-Re))/1e6,g.X,g.Y,6.371,rl,40),C.b,2.2,'stroke-dasharray="7 5"');
+s+=ln(g.X(Re/1e6),g.Y(-70),g.X(Re/1e6),g.Y(-GM/Re/1e6),C.m,1,'3 3')+dot(g.X(Re/1e6),g.Y(-GM/Re/1e6),C.k,5)+tx(g.X(Re/1e6)+6,g.Y(-66),'R',{cl:'m'});
+const r2=(Re+hG)/1e6;s+=ln(g.X(r2),g.Y(-70),g.X(r2),g.Y(-GM/(Re+hG)/1e6),C.m,1,'3 3')+dot(g.X(r2),g.Y(-GM/(Re+hG)/1e6),C.k,5)+tx(g.X(r2)-6,g.Y(-66),'R + h (GPS)',{a:'end',cl:'s'});
+const ax=g.X(r2)-14;s+=ar(ax,g.Y(-GM/Re/1e6),ax,g.Y(-GM/(Re+hG)/1e6),C.c,2)+tx(ax-6,g.Y(-40),'ΔU/m',{a:'end',c:C.c,cl:'m'});
+s+=ln(g.X(Re/1e6),g.Y(-GM/Re/1e6),ax,g.Y(-GM/Re/1e6),C.c,1,'2 3');
+s+=tx(g.X(rl)+4,g.Y(-6),'mgh doğrusu (g sabit)',{c:C.b,cl:'s'})+tx(g.X(14),g.Y(-GM/14e6/1e6)+18,'−GM/r',{c:C.a,cl:'m'});
+return s});
+mount('p3',(W,H)=>{let s='';const gy=H-30,tx0=W<520?W*0.5:W*0.62,tw=Math.min(70,W*0.14),ty=36;
+s+=ln(12,gy,tx0,gy,C.k,3)+pa(`M${tx0},${gy} Q${tx0+tw*0.5},${gy} ${tx0+tw*0.5},${gy-40} L${tx0+tw*0.5},${ty+30} Q${tx0+tw*0.5},${ty} ${tx0+tw},${ty} Q${tx0+tw*1.5},${ty} ${tx0+tw*1.5},${ty+30} L${tx0+tw*1.5},${gy}`,C.k,3);
+s+=rect(40,gy-20,56,16,C.a,0.85)+ar(100,gy-12,150,gy-12,C.a,3)+tx(40,gy-28,'v₀ = 206 km/h',{c:C.a,cl:'bold'});
+s+=ln(12,gy-2,tx0,gy-2,C.m,1,'2 4')+tx(14,gy+18,'fırlatma rayı (U = 0)',{cl:'s'});
+const hx=tx0+tw*1.5+16;s+=ar(hx,gy,hx,ty,C.c,1.5)+ar(hx,ty,hx,gy,C.c,1.5)+tx(hx+6,(gy+ty)/2,'139 m',{c:C.c,cl:'bold'});
+s+=rect(tx0+tw-14,ty-14,28,10,C.a,0.85)+tx(tx0+tw,ty-20,'v = ?',{a:'middle',c:C.a});
+const bx=W*0.2,bh=gy-140;s+=tx(bx,48,'başta',{a:'middle',cl:'s'})+rect(bx-26,60,22,bh,C.b,0.85)+tx(bx-15,60+bh+16,'K',{a:'middle',cl:'m',c:C.b})+rect(bx+4,60+bh-1,22,1,C.a,0.85)+tx(bx+15,60+bh+16,'U',{a:'middle',cl:'m',c:C.a});
+const bx2=W*0.4;s+=tx(bx2,48,'tepede',{a:'middle',cl:'s'})+tx(bx2,60+bh/2,'K + U = ?',{a:'middle'});
+return s});
+mount('p4',(W,H)=>{let s='';const th=Math.atan(0.05)*4;const topH=H*0.5;const x0=14,y0=topH-30;const xm=W*0.38;
+s+=ln(x0,y0-60,xm,y0,C.k,3)+tx(x0+4,y0-70,'yokuş aşağı yol',{cl:'s'});
+const x1=W-14,y1=y0-(x1-xm)*Math.tan(th);s+=ln(xm,y0,x1,y1,C.k,3);
+for(let i=0;i<60;i++){const t=i/60,x=xm+20+(x1-xm-30)*t,y=y0-(x-xm)*Math.tan(th);s+=dot(x+((i*7)%5)-2,y+4+((i*3)%4),C.c,2)}
+const cx=xm+(x1-xm)*0.45,cy=y0-(cx-xm)*Math.tan(th);const ux=Math.cos(th),uy=-Math.sin(th),nx=Math.sin(th),ny=Math.cos(th);
+const bw=60,bh=30;const c=[[cx-bw/2*ux,cy-bw/2*uy],[cx+bw/2*ux,cy+bw/2*uy],[cx+bw/2*ux-bh*nx,cy+bw/2*uy-bh*ny],[cx-bw/2*ux-bh*nx,cy-bw/2*uy-bh*ny]];
+s+=pg(c,C.k,0.12)+`<polygon points="${c.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:none;stroke:var(--ink)" stroke-width="1.5"/>`;
+const mx=cx-bh/2*nx,my=cy-bh/2*ny;s+=ar(mx,my,mx,my+40,C.k,2.5)+tx(mx+8,my+40,'mg',{cl:'m'});
+s+=ar(mx,my,mx-55*nx,my-55*ny,C.b,2.5)+tx(mx-55*nx-6,my-55*ny-4,'N',{a:'end',cl:'m',c:C.b});
+s+=ar(cx-bw/2*ux,cy-bw/2*uy-4,cx-bw/2*ux-50*ux,cy-bw/2*uy-50*uy-4,C.a,2.5)+tx(cx-bw/2*ux-52*ux,cy-bw/2*uy-52*uy-12,'F<tspan dy="3" font-size="10">R</tspan>',{a:'end',cl:'m',c:C.a});
+s+=ar(cx+bw/2*ux+8,cy+bw/2*uy-bh*0.5,cx+bw/2*ux+50,cy+bw/2*uy-bh*0.5-42*Math.tan(th),C.ok,2)+tx(cx+bw/2*ux+52,cy+bw/2*uy-bh*0.5-46*Math.tan(th)-6,'v',{cl:'m',c:C.ok});
+s+=tx(W-14,topH-2,'çakıl yatak, eğim G (abartılı)',{a:'end',cl:'s'});
+const g=axes(W,H,{x:[40,160],y:[0,700],m:{l:48,r:14,t:topH+16,b:32},xl:'giriş hızı (km/h)',yl:'L (m), G = 0',dy:100});s+=g.s;
+[[10,C.m],[15,C.b],[25,C.a]].forEach(([Rv,c])=>{s+=pa(fp(v=>(v/3.6)**2/(2*G*Rv/100),g.X,g.Y,40,Math.min(160,3.6*Math.sqrt(700*2*G*Rv/100)),80),c,2.5);const ve=Math.min(158,3.6*Math.sqrt(690*2*G*Rv/100));s+=tx(g.X(ve)-4,g.Y((ve/3.6)**2/(2*G*Rv/100))-6,'R = '+Rv,{a:'end',cl:'s',c:c})});
+return s});
+mount('p5',(W,H)=>{const kB=1.380649e-23,eps=119.8*kB,sig=3.405,r0=Math.pow(2,1/6)*sig,k=72*eps/(r0*1e-10)**2;
+const U=r=>4*eps*((sig/r)**12-(sig/r)**6)/1e-21;const g=axes(W,H,{x:[3.2,8],y:[-2,2],xl:'r (Å)',yl:'U (10⁻²¹ J)',dx:1,dy:1});let s=g.s;
+let d='',first=true;for(let i=0;i<=300;i++){const r=3.2+4.8*i/300,u=U(r);if(u>2.2)continue;d+=(first?'M':'L')+g.X(r).toFixed(1)+','+g.Y(u).toFixed(1);first=false}s+=pa(d,C.a,3);
+let dp='';first=true;for(let i=0;i<=200;i++){const r=3.3+1.4*i/200,u=(0.5*k*((r-r0)*1e-10)**2-eps)/1e-21;if(u>2)continue;dp+=(first?'M':'L')+g.X(r).toFixed(1)+','+g.Y(u).toFixed(1);first=false}s+=pa(dp,C.b,2,'stroke-dasharray="6 5"');
+s+=ln(g.X(r0),g.Y(-eps/1e-21),g.X(r0),g.Y(0),C.c,1.5,'3 3')+dot(g.X(r0),g.Y(-eps/1e-21),C.k,5)+tx(g.X(r0)+6,g.Y(-eps/1e-21)+18,'r₀',{cl:'m'})+tx(g.X(r0)+8,g.Y(-eps/2e-21)+4,'ε',{cl:'m',c:C.c});
+s+=dot(g.X(sig),g.Y(0),C.k,4)+tx(g.X(sig)+6,g.Y(0)-8,'σ',{cl:'m'});
+s+=tx(g.X(5.2),g.Y(1.2),'Lennard-Jones',{c:C.a})+tx(g.X(5.2),g.Y(0.8),'½k(r−r₀)² − ε yaklaşımı',{c:C.b,cl:'s'});
+return s});
+mount('p6',(W,H)=>{let s='';const g=axes(W,H,{x:[0,10],y:[0,780],m:{l:52,r:14,t:16,b:26},noxt:true,yl:'rakım (m)',dy:100});s+=g.s;
+const up=636,lo=100;s+=pg([[g.X(0.6),g.Y(up)],[g.X(3),g.Y(up)],[g.X(2.6),g.Y(up-40)],[g.X(1),g.Y(up-40)]],C.b,0.45)+tx(g.X(1.8),g.Y(up)-8,'Marchlyn Mawr (636 m)',{a:'middle',cl:'s'});
+s+=pg([[g.X(6.6),g.Y(lo)],[g.X(9.6),g.Y(lo)],[g.X(9.2),g.Y(lo-40)],[g.X(7),g.Y(lo-40)]],C.b,0.45)+tx(g.X(8.1),g.Y(lo-40)+16,'Llyn Peris (~100 m)',{a:'middle',cl:'s'});
+s+=pa(`M${g.X(2.4)},${g.Y(up-30)}L${g.X(6)},${g.Y(lo+20)}L${g.X(7.2)},${g.Y(lo-10)}`,C.k,4);
+s+=rect(g.X(5.6),g.Y(lo+45),g.X(6.4)-g.X(5.6),g.Y(lo)-g.Y(lo+45),'var(--tint)',1,'var(--ink)')+tx(g.X(6),g.Y(lo+55),'santral',{a:'middle',cl:'s'});
+s+=ar(g.X(4.6),g.Y(up),g.X(4.6),g.Y(lo),C.c,1.5)+ar(g.X(4.6),g.Y(lo),g.X(4.6),g.Y(up),C.c,1.5)+tx(g.X(4.6)+6,g.Y((up+lo)/2),'h',{cl:'m',c:C.c});
+s+=ar(g.X(3.4),g.Y(500),g.X(4.2),g.Y(330),C.a,2)+tx(g.X(3.3),g.Y(500)-6,'gündüz üretim',{a:'end',cl:'s',c:C.a});
+s+=ar(g.X(5.4),g.Y(250),g.X(5),g.Y(420),C.b,2)+tx(g.X(5.6),g.Y(250)+14,'gece pompalama',{cl:'s',c:C.b});
+return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="04-is-kinetik-enerji.html"><small>Önceki ünite</small><b>İş ve kinetik enerji</b></a><a class="f111-pn-r" href="06-momentum-carpismalar.html"><small>Sonraki ünite</small><b>Doğrusal momentum ve çarpışmalar</b></a></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizik 111 · İki Boyutta Hareket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:430px;touch-action:none;cursor:crosshair}
+.read{background:var(--bg);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.hero.b button.pri{background:var(--b);border-color:var(--b)}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+/* bu konuya özel eklemeler */
+.ro{padding:8px 14px 10px;background:var(--bg);border-top:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums;border-radius:0 0 12px 12px}
+.ctl+.ro{border-radius:0 0 12px 12px}.panel>.ctl:not(:last-child){border-radius:0}
+.ro b{font-weight:600}
+.hard .panel{margin:12px 0}
+.eq small{font:13px "IBM Plex Sans";color:var(--mute)}
+.eq .gap{display:inline-block;width:1.2em}
+.calc{font-family:"STIX Two Text",serif;font-size:17px;background:var(--tint);border-radius:8px;padding:8px 12px;margin:.5em 0;overflow-x:auto}
+.calc>div{white-space:normal;padding:2px 0}
+.eq{white-space:normal}.eq .q{display:inline-block;white-space:nowrap;margin:3px .55em;vertical-align:middle}
+.key{border-left:4px solid var(--a);padding:6px 12px;margin:1em 0;background:var(--tint);border-radius:0 8px 8px 0}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:340px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.calc{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="iki-boyut">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 2/6</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<p class="meta">Fizik 111 · Sakarya Üniversitesi · Hoca notları Bölüm 3 + Serway Bölüm 4</p>
+<h1>İki Boyutta Hareket</h1>
+<p class="lede">Tek boyutta öğrendiğin her şey burada da geçerli; tek fark, artık her büyüklüğün bir <b>yönü</b> var. Bütün konunun sırrı tek cümle: <b>hareketi bileşenlerine ayır, her bileşeni ayrı bir tek boyutlu problem gibi çöz, sonra vektör olarak birleştir.</b></p>
+<p>Aşağıdaki atıcıda okun ucunu sürükle (ya da kaydırıcıları kullan). Yörünge, tepe noktası ve menzil anında değişir. Açıyı 45°'nin iki yanında eşit miktarda oynatıp menzile bak: bu, 16. yüzyılda topçuları uğraştıran sorunun cevabı.</p>
+<div class="panel herofig">
+<div><div class="fig"><svg id="fh" role="img" aria-label="Eğik atış yörüngesi: ilk hız vektörünün ucunu sürükleyerek değiştirebilirsin"></svg></div>
+<div class="ctl"><label for="hv">İlk hız <i class="v">v</i><sub>0</sub></label><input type="range" id="hv" min="4" max="25" step="0.1" value="18"><output id="ohv"></output>
+<label for="hth">Atış açısı <i class="v">θ</i></label><input type="range" id="hth" min="5" max="85" step="1" value="35"><output id="ohth"></output></div></div>
+<div class="read"><h4>Ölçümler (hava direnci yok, <i class="v">g</i> = 9,81 m/s²)</h4>
+<table><tbody>
+<tr><td><i class="v">v</i><sub>0<i>x</i></sub> = <i class="v">v</i><sub>0</sub> cos <i class="v">θ</i></td><td id="rh1"></td></tr>
+<tr><td><i class="v">v</i><sub>0<i>y</i></sub> = <i class="v">v</i><sub>0</sub> sin <i class="v">θ</i></td><td id="rh2"></td></tr>
+<tr><td>Uçuş süresi <i class="v">T</i></td><td id="rh3"></td></tr>
+<tr><td>Tepe yüksekliği <i class="v">H</i></td><td id="rh4"></td></tr>
+<tr><td>Menzil <i class="v">R</i></td><td id="rh5"></td></tr>
+<tr><td>Aynı menzili veren diğer açı</td><td id="rh6"></td></tr>
+</tbody></table>
+<div class="btns"><button class="pri" type="button" id="h45">45° yap</button><button type="button" id="hcomp">Tamamlayıcı açıyı göster</button></div>
+<p class="cap" style="color:var(--mute)">Noktalar 0,2 s arayla çekilmiş “stroboskop” görüntüsü. Yatay aralıklar hep eşit, düşey aralıklar değişiyor.</p>
+</div></div>
+</div></header>
+<nav class="toc" aria-label="İçindekiler"><div class="scroll">
+<a class="pa" href="#s1">1 Konum ve hız</a><a href="#s2">2 İvme vektörü</a><a href="#s3">3 Sabit ivme</a><a href="#s4">4 Yatay atış</a><a href="#s5">5 Eğik atış</a><a class="pb" href="#s6">6 Düzgün dairesel</a><a class="pb" href="#s7">7 Teğetsel–radyal ivme</a><a class="pb" href="#s8">8 Bağıl hareket</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+<main>
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Konum, yer değiştirme ve hız vektörü</h2>
+<p>Tek boyutta bir sayı yetiyordu: <i class="v">x</i>. Düzlemde hareket eden bir cismi tarif etmek için iki sayı gerekir, ve bu iki sayıyı tek bir nesnede toplamanın yolu <b>konum vektörüdür</b>: başlangıç noktasından cisme çizilen ok (Hoca notları, Bölüm 3 §3.1).</p>
+<div class="eq"><span class="q"><b class="v">r</b> = <i>x</i> <b class="v">î</b> + <i>y</i> <b class="v">ĵ</b></span><span class="q"><small>(3 boyutta + z k̂)</small></span></div>
+<p><b>Soru şu:</b> cisim <i class="v">t</i><sub>1</sub> anında <b class="v">r</b><sub>1</sub>'de, <i class="v">t</i><sub>2</sub> anında <b class="v">r</b><sub>2</sub>'de. “Ne kadar ve hangi yöne gitti?” sorusunun cevabı iki okun farkıdır, yani <b>yer değiştirme</b>:</p>
+<div class="eq"><span class="q">Δ<b class="v">r</b> = <b class="v">r</b><sub>2</sub> − <b class="v">r</b><sub>1</sub> = (Δ<i>x</i>) <b class="v">î</b> + (Δ<i>y</i>) <b class="v">ĵ</b></span></div>
+<p>Yer değiştirme yolun kendisini umursamaz: kıvrıla kıvrıla da gitsen, dümdüz de gitsen Δ<b class="v">r</b> aynıdır. Bu yüzden <b>ortalama hız</b> da yola değil, başa ve sona bakar:</p>
+<div class="eq"><span class="q"><b class="v">v</b><sub>ort</sub> = <span class="fr"><span>Δ<b class="v">r</b></span><span>Δ<i>t</i></span></span> = <span class="fr"><span>Δ<i>x</i></span><span>Δ<i>t</i></span></span><b class="v">î</b> + <span class="fr"><span>Δ<i>y</i></span><span>Δ<i>t</i></span></span><b class="v">ĵ</b></span></div>
+<p>Birim kontrolü: m ÷ s = m/s. Yönü Δ<b class="v">r</b> ile aynıdır, çünkü bir vektörü pozitif bir sayıya (Δ<i>t</i>) bölmek yönünü değiştirmez.</p>
+<h3>Anlık hız: kirişten teğete</h3>
+<p>Sağdaki figürde Δ<i>t</i>'yi küçült. Pembe Δ<b class="v">r</b> oku eğriyi kesen bir <b>kiriş</b>tir; Δ<i>t</i> → 0 iken kiriş, eğriye o noktada değen <b>teğet</b> doğruya yaklaşır. Limitte elde edilen vektör anlık hızdır:</p>
+<div class="eq"><span class="q"><b class="v">v</b> = <span class="fr"><span>lim</span><span>Δ<i>t</i>→0</span></span> <span class="fr"><span>Δ<b class="v">r</b></span><span>Δ<i>t</i></span></span> = <span class="fr"><span>d<b class="v">r</b></span><span>d<i>t</i></span></span> = <span class="fr"><span>d<i>x</i></span><span>d<i>t</i></span></span><b class="v">î</b> + <span class="fr"><span>d<i>y</i></span><span>d<i>t</i></span></span><b class="v">ĵ</b></span></div>
+<div class="key">Sonuç (Hoca notları §3.1): <b>anlık hız vektörü yörüngeye her noktada teğettir.</b> Büyüklüğü sürattir: <i class="v">v</i> = √(<i class="v">v<sub>x</sub></i>² + <i class="v">v<sub>y</sub></i>²), yönü tan <i class="v">α</i> = <i class="v">v<sub>y</sub></i>/<i class="v">v<sub>x</sub></i>.</div>
+<p>Dikkat: tan<sup>−1</sup> hesap makinesinde −90° ile +90° arası bir açı verir. <i class="v">v<sub>x</sub></i> negatifse vektör II. ya da III. bölgededir ve açıya 180° eklemen gerekir. Hocanın Örnek 1'inde tam bu oluyor.</p>
+<div class="box"><h4>Hocanın Örnek 1'i: Mars robotu</h4>
+<p>Robotun koordinatları <i>x</i> = 2,0 m − (0,25 m/s²)<i>t</i>², <i>y</i> = (1,0 m/s)<i>t</i> + (0,025 m/s³)<i>t</i>³.</p>
+<div class="calc"><div><i>t</i> = 2,0 s: <i>x</i> = 2,0 − 0,25·4 = 1,0 m ; <i>y</i> = 2,0 + 0,025·8 = 2,2 m ; <i>r</i> = √(1,0² + 2,2²) = 2,4 m</div>
+<div><b class="v">v</b><sub>ort</sub>(0→2 s) = [(1,0 − 2,0) m <b class="v">î</b> + (2,2 − 0) m <b class="v">ĵ</b>] / 2,0 s = (−0,50 <b class="v">î</b> + 1,1 <b class="v">ĵ</b>) m/s</div>
+<div><i class="v">v<sub>x</sub></i> = −(0,50 m/s²)<i>t</i> = −1,0 m/s ; <i class="v">v<sub>y</sub></i> = 1,0 + 0,075<i>t</i>² = 1,3 m/s</div>
+<div><i class="v">v</i> = √(1,0² + 1,3²) = 1,6 m/s ; tan<sup>−1</sup>(1,3/−1,0) = −52° → <i class="v">α</i> = −52° + 180° = 128°</div></div>
+<p>Makul mu? Robot saniyede bir-iki metre ilerliyor; sonuç m/s mertebesinde, birimler tutarlı.</p></div>
+<div class="box hist"><h4>Fikrin kökü: “iki hareketli çizgi”</h4>
+<p>Newton, Ekim 1666'da akılar (fluxions) üzerine bir metin yazdı. Bir eğriyi, koordinatları olan iki hareketli çizginin çizdiği iz olarak düşündü; yatay ve düşey hızlar, zamanın akışına bağlı “akı”lardı (MacTutor, <i>A history of the calculus</i>). Yani bugün yaptığımız şey (hızı <i>x</i> ve <i>y</i> bileşenlerine ayırmak) türevin doğuşundaki fikrin ta kendisi. Leibniz aynı hesabı bağımsız olarak kurdu; d<i>x</i>/d<i>t</i> gösterimi onundur (MacTutor, aynı kaynak).</p>
+<p>Felsefi zorluk şuydu: “bir anda” hız nasıl olur, bir anda hiç yol alınmaz ki? Cevap limit kavramıyla geldi: anlık hız bir oranın kendisi değil, oranların yaklaştığı değerdir.</p></div>
+<div class="box eng"><h4>Mühendislikte: Mars'ta yavaş ama emin</h4>
+<p>NASA'ya göre Perseverance gezgininin düz ve sert zemindeki en yüksek hızı saatte 152 m'dir (NASA Mars 2020, <i>Rover Wheels</i>). JPL ise azami tekerlek hızını 4,2 cm/s olarak verir ve otonom sürüşte yaklaşık 110 m/sa ortalamaya ulaşıldığını yazar (JPL Robotics, <i>M2020 Mobility</i>). Bu iki sayı arasındaki fark tam bu bölümün konusu: duraklamalar ve dönüşler, yer değiştirmeye katkısı olmayan zaman ve yol ekler; ortalama hız düşer. Zor problemde bunu kendin hesaplayacaksın.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Bir parçacık <i>t</i> = 1,0 s'de (3,0 m; −2,0 m), <i>t</i> = 3,0 s'de (−1,0 m; 4,0 m) noktasında. Ortalama hız vektörü, büyüklüğü ve yönü nedir?
+<details class="ans"><summary>Cevap</summary><div>Δ<b class="v">r</b> = (−4,0 <b class="v">î</b> + 6,0 <b class="v">ĵ</b>) m, Δ<i>t</i> = 2,0 s → <b class="v">v</b><sub>ort</sub> = (−2,0 <b class="v">î</b> + 3,0 <b class="v">ĵ</b>) m/s. Büyüklük √(4 + 9) = 3,6 m/s. tan<sup>−1</sup>(3/−2) = −56,3°, <i>x</i> bileşeni negatif olduğundan +180°: <b>123,7°</b> (+<i>x</i>'ten saat yönünün tersine).</div></details></li>
+<li><b class="v">r</b>(<i>t</i>) = (4<i>t</i> − <i>t</i>²) <b class="v">î</b> + 2<i>t</i>² <b class="v">ĵ</b> (m, <i>t</i> saniye). <i>t</i> = 1 s'deki hız vektörü ve sürat nedir? Hangi anda hız tamamen +<i>y</i> yönündedir?
+<details class="ans"><summary>Cevap</summary><div><b class="v">v</b> = (4 − 2<i>t</i>) <b class="v">î</b> + 4<i>t</i> <b class="v">ĵ</b> m/s. <i>t</i> = 1 s: (2,0 <b class="v">î</b> + 4,0 <b class="v">ĵ</b>) m/s, sürat √20 = 4,5 m/s. <i class="v">v<sub>x</sub></i> = 0 için 4 − 2<i>t</i> = 0 → <b><i>t</i> = 2,0 s</b> (o anda <b class="v">v</b> = 8,0 <b class="v">ĵ</b> m/s).</div></details></li>
+<li>Bir koşucu 400 m'lik pisti 50 s'de tam bir tur koşuyor. Ortalama sürati ve ortalama hızının büyüklüğü nedir?
+<details class="ans"><summary>Cevap</summary><div>Ortalama sürat = yol/zaman = 400 m / 50 s = <b>8,0 m/s</b>. Başladığı yere döndüğü için Δ<b class="v">r</b> = 0, ortalama hız = <b>0</b>. İkisinin farkı, sürat skaler, hız vektör olduğu için var.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Mars robotunun yolu, konum vektörleri, yer değiştirme ve teğet hız"></svg></div>
+<div class="ctl"><label for="s1t">Zaman <i class="v">t</i></label><input type="range" id="s1t" min="0" max="2.5" step="0.05" value="1"><output id="o1t"></output>
+<label for="s1d">Aralık Δ<i class="v">t</i></label><input type="range" id="s1d" min="0.05" max="1.5" step="0.05" value="1.2"><output id="o1d"></output></div>
+<div class="ro" id="r1"></div></div>
+<p class="cap">Hocanın Örnek 1'indeki Mars robotu. Mavi: <b class="v">r</b>(<i>t</i>), açık mavi: <b class="v">r</b>(<i>t</i>+Δ<i>t</i>), pembe: Δ<b class="v">r</b>, turuncu: teğet yöndeki anlık hız <b class="v">v</b>(<i>t</i>). Δ<i>t</i>'yi küçült: pembe kiriş turuncu teğetin üstüne yatar.</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="86.9" data-tol="0.02"><span class="tag">Zor problem · gerçek veri</span><h3>Perseverance'ın bir sürüş günü</h3>
+<p>Perseverance bir sürüşte sırasıyla şu bacakları gidiyor: 40 m doğuya; sonra doğunun 60° kuzeyine doğru 50 m; sonra 30 m kuzeye. Hareket hâlindeyken JPL'nin verdiği azami tekerlek hızı olan 4,2 cm/s ile gidiyor. İki köşenin her birinde, rota kontrolü ve görüntüleme için 10 dakika duruyor.</p>
+<p><b>Sor:</b> Sürüşün tamamı için ortalama hızın büyüklüğü kaç <b>m/sa</b>'tir? (Ondalık için virgül ya da nokta kullanabilirsin.)</p>
+<div class="panel"><div class="fig short"><svg id="p1" role="img" aria-label="Gezginin üç bacaklı rotası"></svg></div></div>
+<div class="try"><label for="i1">Cevap (m/sa):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Gezgin sürücüleri bir günlük sürüşü planlarken iki şeyi ayrı ayrı bilmek zorunda: tekerleklerin ne kadar dönmesi gerektiği (yol, enerji, aşınma) ve hedefe ne kadar yaklaşıldığı (yer değiştirme). “Saatte kaç metre ilerledik?” sorusu ikincisine bakar ve duraklamalarla birlikte ölçülür. NASA'nın verdiği 152 m/sa azami hız ile JPL'nin ~110 m/sa otonom ortalaması arasında ayrım yapması bu yüzden.</li>
+<li><b>Formül nereden geliyor?</b> Ortalama hız tanımı: <b class="v">v</b><sub>ort</sub> = Δ<b class="v">r</b>/Δ<i>t</i>. Δ<b class="v">r</b> bacak vektörlerinin toplamıdır, çünkü her bacak bir önceki bitişten başlar (uç uca ekleme). Bileşenlerle toplamak en güvenli yol: her bacağı <i>L</i> cos φ <b class="v">î</b> + <i>L</i> sin φ <b class="v">ĵ</b> olarak yaz, <i>x</i>'leri ve <i>y</i>'leri ayrı topla. Δ<i>t</i> ise duvardaki saatin gösterdiği toplam süredir: hareket süresi + duraklamalar.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div>Bacak 1: (40 m) <b class="v">î</b></div>
+<div>Bacak 2: 50 cos 60° = 25,0 m ; 50 sin 60° = 43,30 m</div>
+<div>Bacak 3: (30 m) <b class="v">ĵ</b></div>
+<div>Δ<i>x</i> = 40 + 25,0 = 65,0 m ; Δ<i>y</i> = 43,30 + 30 = 73,30 m</div>
+<div>|Δ<b class="v">r</b>| = √(65,0² + 73,30²) = √(4225 + 5373) = 97,97 m</div>
+<div>Yol = 40 + 50 + 30 = 120 m ; hareket süresi = 120 m / 0,042 m/s = 2857 s</div>
+<div>Duraklama = 2 × 600 s = 1200 s ; Δ<i>t</i> = 2857 + 1200 = 4057 s</div>
+<div><i class="v">v</i><sub>ort</sub> = 97,97 m / 4057 s = 0,02415 m/s</div>
+<div>0,02415 m/s × 3600 s/sa = <b>86,9 m/sa</b> ; yön: tan<sup>−1</sup>(73,30/65,0) = 48,4° (doğunun kuzeyi)</div></div>
+Birim kontrolü: m/s × s/sa = m/sa. Büyüklük kontrolü: azami 152 m/sa'in altında, JPL'nin ~110 m/sa otonom ortalamasından da düşük; çünkü burada rota kıvrımlı ve uzun duraklamalar var. Karşılaştırma için ortalama <b>sürat</b> = 120 m / 4057 s × 3600 = 106,5 m/sa.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Yer değiştirme bir vektör toplamıdır ve yolun uzunluğundan kısadır (97,97 m &lt; 120 m; eşitlik yalnızca düz çizgide olur). Ortalama hız bu kısa vektörü kullanır; duraklama süreleri payda büyür, pay değişmez. Ortalama sürat ile ortalama hızın büyüklüğü arasındaki fark kıvrımın ve geri dönüşlerin ölçüsüdür.</li>
+</ol><div class="ozet"><h4>Özet</h4><b class="v">v</b><sub>ort</sub> = Δ<b class="v">r</b>/Δ<i>t</i>: önce bacakları bileşenlerle topla, sonra toplam saat süresine böl. Sonuç 86,9 m/sa, doğunun 48,4° kuzeyi. Ortalama sürat (106,5 m/sa) her zaman ≥ ortalama hızın büyüklüğü.</div></details></div></div>
+</section>
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> İvme vektörü: hızlanmak ve dönmek</h2>
+<p>Tek boyutta ivme “hız ne kadar hızlı değişiyor” demekti. İki boyutta hız bir ok olduğu için, ok iki şekilde değişebilir: <b>boyu</b> değişebilir (hızlanma/yavaşlama) ya da <b>yönü</b> değişebilir (dönme). İvme vektörü ikisini birden kaydeder (Hoca notları §3.2):</p>
+<div class="eq"><span class="q"><b class="v">a</b><sub>ort</sub> = <span class="fr"><span><b class="v">v</b><sub>2</sub> − <b class="v">v</b><sub>1</sub></span><span><i>t</i><sub>2</sub> − <i>t</i><sub>1</sub></span></span> = <span class="fr"><span>Δ<b class="v">v</b></span><span>Δ<i>t</i></span></span></span><span class="q"><b class="v">a</b> = <span class="fr"><span>d<b class="v">v</b></span><span>d<i>t</i></span></span> = <span class="fr"><span>d<sup>2</sup><i>x</i></span><span>d<i>t</i><sup>2</sup></span></span><b class="v">î</b> + <span class="fr"><span>d<sup>2</sup><i>y</i></span><span>d<i>t</i><sup>2</sup></span></span><b class="v">ĵ</b></span></div>
+<p>Bunun en şaşırtıcı sonucu: <b>sabit süratle viraj alan bir araba ivmelidir.</b> Hız göstergesi değişmese de hız vektörünün yönü değişir, Δ<b class="v">v</b> ≠ 0. Günlük dilde “ivme” hızlanma demek; fizikte ivme, hız vektöründeki her türlü değişimdir.</p>
+<p>İvmenin yönü hızın yönüyle aynı olmak zorunda değildir. Yörünge eğriliyorsa, ivme her zaman eğrinin <b>iç (içbükey) tarafını</b> gösterir: hız oku hangi tarafa dönüyorsa Δ<b class="v">v</b> o tarafa bakar.</p>
+<h3>Paralel ve dik bileşen: aynı ivmenin iki işi</h3>
+<p>İvmeyi koordinat eksenleri yerine <b>hareketin kendi eksenlerine</b> ayırmak çok daha fazla şey anlatır (Hoca notları §3.3): yola teğet (hıza paralel) bileşen <i class="v">a</i><sub>∥</sub> ve yola dik bileşen <i class="v">a</i><sub>⊥</sub>.</p>
+<div class="eq"><span class="q"><i class="v">a</i><sub>∥</sub> = <span class="fr"><span><b class="v">a</b> · <b class="v">v</b></span><span><i class="v">v</i></span></span></span><span class="q"><i class="v">a</i><sub>⊥</sub> = <span class="fr"><span>|<i class="v">a<sub>x</sub>v<sub>y</sub></i> − <i class="v">a<sub>y</sub>v<sub>x</sub></i>|</span><span><i class="v">v</i></span></span></span><span class="q"><i class="v">a</i><sup>2</sup> = <i class="v">a</i><sub>∥</sub><sup>2</sup> + <i class="v">a</i><sub>⊥</sub><sup>2</sup></span></div>
+<ul>
+<li><i class="v">a</i><sub>∥</sub> yalnızca <b>süratin büyüklüğünü</b> değiştirir. Pozitifse hızlanıyor, negatifse yavaşlıyorsun. <i class="v">a</i><sub>⊥</sub> = 0 ise hareket doğrusaldır.</li>
+<li><i class="v">a</i><sub>⊥</sub> yalnızca <b>yönü</b> değiştirir. <i class="v">a</i><sub>∥</sub> = 0 ise sürat sabit kalır, cisim eğri üzerinde döner.</li>
+</ul>
+<p>Formüllerin mantığı: nokta çarpım bir vektörün diğerinin doğrultusundaki izdüşümünü verir; hıza bölmek “birim hız yönüne” izdüşüm demek. Dik bileşen için de 2B çapraz çarpımın büyüklüğü |<i>a<sub>x</sub>v<sub>y</sub></i> − <i>a<sub>y</sub>v<sub>x</sub></i>| = <i>a v</i> sin(aradaki açı) kullanılır. Kontrol: iki bileşenin karelerinin toplamı <i class="v">a</i>²'yi vermeli.</p>
+<p><b>Eğrilik yarıçapı.</b> Bir eğrinin herhangi bir noktasına en iyi oturan çemberin yarıçapına eğrilik yarıçapı <i class="v">ρ</i> denir. Bölüm 6'da göreceğin <i class="v">a</i> = <i class="v">v</i>²/<i class="v">r</i> ilişkisi her noktada bu çember için geçerlidir: <i class="v">ρ</i> = <i class="v">v</i>²/<i class="v">a</i><sub>⊥</sub>. Sağdaki figürdeki kesikli çember bu.</p>
+<div class="box"><h4>Hocanın Örnek 2'si: robotun ivmesi</h4>
+<div class="calc"><div><i class="v">v<sub>x</sub></i> = −(0,50 m/s²)<i>t</i> ; <i class="v">v<sub>y</sub></i> = 1,0 m/s + (0,075 m/s³)<i>t</i>²</div>
+<div><b class="v">a</b><sub>ort</sub>(0→2 s) = [(−1,0 − 0) <b class="v">î</b> + (1,3 − 1,0) <b class="v">ĵ</b>] m/s / 2,0 s = (−0,50 <b class="v">î</b> + 0,15 <b class="v">ĵ</b>) m/s²</div>
+<div><b class="v">a</b>(<i>t</i>) = −0,50 <b class="v">î</b> + 0,15<i>t</i> <b class="v">ĵ</b> → <b class="v">a</b>(2 s) = (−0,50 <b class="v">î</b> + 0,30 <b class="v">ĵ</b>) m/s²</div>
+<div><i class="v">a</i> = √(0,25 + 0,09) = 0,58 m/s² ; <i class="v">β</i> = 180° − 31° = 149°</div></div></div>
+<div class="box hist"><h4>Fikrin kökü: eğrinin “en iyi çemberi”</h4><p>Eğrilik yarıçapı fikri, Huygens'in sarkaçlı saat üzerine çalışırken geliştirdiği evolüt kuramına dayanır; bu çalışma 1673'te <i>Horologium Oscillatorium</i>'da yayımlandı (MacTutor/DSB, <i>Huygens</i>). Huygens'in derdi pratikti: sarkacın periyodu salınım genliğine bağlı olmasın diye sarkaç ipini hangi eğriler boyunca bükmek gerektiğini arıyordu. Yani “her eğri, her noktada küçük bir çember gibidir” fikri bir saat yapımcısının sorusundan doğdu.</p></div>
+<div class="box eng"><h4>Mühendislikte: ivme ölçerler bileşen ölçer</h4><p>Telefonundaki ya da bir gezginin ataletsel ölçüm birimindeki (IMU) ivme ölçerler <b class="v">a</b>'yı doğrudan vektör olarak değil, cihaza bağlı eksenler boyunca bileşen bileşen ölçer. JPL, Perseverance'ın rekor sürüşünü yeniden oluştururken kamera görüntülerini tekerlek hızı, direksiyon açısı ve IMU verileriyle birleştirdiğini yazar (JPL, PIA26645). Bu verilerden “ne kadar hızlandı” (<i class="v">a</i><sub>∥</sub>) ile “ne kadar döndü” (<i class="v">a</i><sub>⊥</sub>) bilgisini ayırmak tam bu bölümün hesabıdır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Bir cismin hızı 2,0 s içinde (5,0 <b class="v">î</b>) m/s'den (5,0 <b class="v">ĵ</b>) m/s'ye dönüyor. Sürat değişti mi? Ortalama ivme nedir?
+<details class="ans"><summary>Cevap</summary><div>Sürat değişmedi (5,0 m/s). Ama Δ<b class="v">v</b> = (−5,0 <b class="v">î</b> + 5,0 <b class="v">ĵ</b>) m/s, <b class="v">a</b><sub>ort</sub> = (−2,5 <b class="v">î</b> + 2,5 <b class="v">ĵ</b>) m/s², büyüklüğü <b>3,5 m/s²</b>, yönü 135°. Sadece yön değişimi bile ivme gerektirir.</div></details></li>
+<li>Bir anda <b class="v">v</b> = (3,0 <b class="v">î</b> + 4,0 <b class="v">ĵ</b>) m/s ve <b class="v">a</b> = (2,0 <b class="v">î</b> − 1,0 <b class="v">ĵ</b>) m/s². <i class="v">a</i><sub>∥</sub>, <i class="v">a</i><sub>⊥</sub> ve eğrilik yarıçapı nedir? Cisim hızlanıyor mu?
+<details class="ans"><summary>Cevap</summary><div><i class="v">v</i> = 5,0 m/s. <i class="v">a</i><sub>∥</sub> = (2·3 + (−1)·4)/5 = <b>0,40 m/s²</b> (pozitif: hızlanıyor). <i class="v">a</i><sub>⊥</sub> = |2·4 − (−1)·3|/5 = <b>2,2 m/s²</b>. Kontrol: 0,40² + 2,2² = 5,0 = |<b class="v">a</b>|² ✓. <i class="v">ρ</i> = 25/2,2 = <b>11,4 m</b>.</div></details></li>
+<li>Bir araba sabit 60 km/sa ile virajda. Hız göstergesi sabitken <i class="v">a</i><sub>∥</sub> ve <i class="v">a</i><sub>⊥</sub> için ne söylersin?
+<details class="ans"><summary>Cevap</summary><div><i class="v">a</i><sub>∥</sub> = 0 (sürat sabit), <i class="v">a</i><sub>⊥</sub> ≠ 0 ve virajın içine bakar. Viraj ne kadar keskinse (<i class="v">ρ</i> küçük) <i class="v">a</i><sub>⊥</sub> o kadar büyük.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="İvmenin hıza paralel ve dik bileşenleri ile eğrilik çemberi"></svg></div>
+<div class="ctl"><label for="s2t">Zaman <i class="v">t</i></label><input type="range" id="s2t" min="0" max="4" step="0.05" value="2"><output id="o2t"></output></div>
+<div class="ro" id="r2"></div></div>
+<p class="cap">Yine hocanın robotu. Mavi: hız <b class="v">v</b>; pembe: ivme <b class="v">a</b>; turuncu: <i class="v">a</i><sub>∥</sub> (hız doğrultusunda) ve <i class="v">a</i><sub>⊥</sub> (dik). Kesikli çember: o noktadaki eğrilik çemberi. Oklar görünürlük için ölçeklendi.</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="26.0" data-tol="0.02"><span class="tag">Zor problem</span><h3>Kamera dronunun dönüş keskinliği</h3>
+<p>Bir film çekiminde kamera dronu yatay düzlemde (yukarıdan bakış) şu yolu izleyecek şekilde programlanıyor: <i>x</i>(<i>t</i>) = (8,0 m/s)<i>t</i> − (0,40 m/s²)<i>t</i>², <i>y</i>(<i>t</i>) = (0,30 m/s³)<i>t</i>³. Görüntünün akıcı kalması için yolun herhangi bir noktadaki eğrilik yarıçapının belli bir değerin altına inmemesi isteniyor.</p>
+<p><b>Sor:</b> <i>t</i> = 3,0 s anında yolun eğrilik yarıçapı <i class="v">ρ</i> kaç metredir? (Yan bilgi olarak o andaki <i class="v">a</i><sub>∥</sub> ve <i class="v">a</i><sub>⊥</sub>'yi de bul.)</p>
+<div class="panel"><div class="fig short"><svg id="p2" role="img" aria-label="Dronun yukarıdan görünen yolu"></svg></div></div>
+<div class="try"><label for="i2">Cevap (m):</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Uçuş planlayıcı yazılımlar yolu bir zaman fonksiyonu olarak üretir. Ama aracın gerçekte yapabileceği şey, yan ivmesinin (<i class="v">a</i><sub>⊥</sub>) ve hızlanmasının (<i class="v">a</i><sub>∥</sub>) sınırlıdır. Mühendis bu yüzden üretilen yolun her noktasında “burada ne kadar keskin dönüyoruz, ne kadar hızlanıyoruz?” diye sorar.</li>
+<li><b>Formül nereden geliyor?</b> Hız ve ivme, konumun birinci ve ikinci türevleri. İvmeyi hız doğrultusuna izdüşürsen <i class="v">a</i><sub>∥</sub> = <b class="v">a</b>·<b class="v">v</b>/<i class="v">v</i>, dik kalan kısım <i class="v">a</i><sub>⊥</sub> = |<i>a<sub>x</sub>v<sub>y</sub></i> − <i>a<sub>y</sub>v<sub>x</sub></i>|/<i class="v">v</i>. Dik bileşen yönü değiştiren kısımdır ve o noktadaki eğrilik çemberinde düzgün dairesel hareketteki merkezcil ivme gibi davranır: <i class="v">a</i><sub>⊥</sub> = <i class="v">v</i>²/<i class="v">ρ</i> → <i class="v">ρ</i> = <i class="v">v</i>²/<i class="v">a</i><sub>⊥</sub>.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div><i class="v">v<sub>x</sub></i> = 8,0 − 0,80<i>t</i> ; <i class="v">v<sub>y</sub></i> = 0,90<i>t</i>² ; <i class="v">a<sub>x</sub></i> = −0,80 m/s² ; <i class="v">a<sub>y</sub></i> = 1,8<i>t</i></div>
+<div><i>t</i> = 3,0 s: <i class="v">v<sub>x</sub></i> = 8,0 − 2,4 = 5,6 m/s ; <i class="v">v<sub>y</sub></i> = 0,90·9 = 8,1 m/s</div>
+<div><i class="v">a<sub>x</sub></i> = −0,80 m/s² ; <i class="v">a<sub>y</sub></i> = 5,4 m/s²</div>
+<div><i class="v">v</i> = √(5,6² + 8,1²) = √(31,36 + 65,61) = √96,97 = 9,847 m/s</div>
+<div><i class="v">a</i><sub>∥</sub> = [(−0,80)(5,6) + (5,4)(8,1)] / 9,847 = (−4,48 + 43,74)/9,847 = 3,987 m/s²</div>
+<div><i class="v">a</i><sub>⊥</sub> = |(−0,80)(8,1) − (5,4)(5,6)| / 9,847 = |−6,48 − 30,24| / 9,847 = 3,729 m/s²</div>
+<div>Kontrol: 3,987² + 3,729² = 15,90 + 13,91 = 29,80 ; |<b class="v">a</b>|² = 0,64 + 29,16 = 29,80 ✓</div>
+<div><i class="v">ρ</i> = <i class="v">v</i>²/<i class="v">a</i><sub>⊥</sub> = 96,97 m²/s² ÷ 3,729 m/s² = <b>26,0 m</b></div></div>
+Birim: (m/s)² ÷ (m/s²) = m ✓. Makul mu: ~10 m/s hızla giden bir dron için onlarca metrelik dönüş yarıçapı, bir aracın kavşak dönüşüyle aynı mertebede.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Aynı ivme vektörünün iki ayrı işi var: 3,99 m/s²'lik kısmı dronu hızlandırıyor, 3,73 m/s²'lik kısmı döndürüyor. Koordinat bileşenleri (<i class="v">a<sub>x</sub></i>, <i class="v">a<sub>y</sub></i>) bu ayrımı göstermez; hareketin kendi eksenlerine geçince fizik ortaya çıkar.</li>
+</ol><div class="ozet"><h4>Özet</h4>Türev al → <b class="v">v</b>, <b class="v">a</b>; izdüşüm al → <i class="v">a</i><sub>∥</sub> = 3,99 m/s², <i class="v">a</i><sub>⊥</sub> = 3,73 m/s²; <i class="v">ρ</i> = <i class="v">v</i>²/<i class="v">a</i><sub>⊥</sub> = 26,0 m. Karelerin toplamıyla mutlaka kontrol et.</div></details></div></div>
+</section>
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> Sabit ivmeli iki boyutlu hareket</h2>
+<p>İvme vektörü sabitse (yönü de büyüklüğü de), işler çok kolaylaşır. Çünkü <b class="v">a</b> sabitse <i class="v">a<sub>x</sub></i> ve <i class="v">a<sub>y</sub></i> ayrı ayrı sabittir; <i>x</i> doğrultusundaki hareket <i>y</i>'deki hareketten tamamen habersiz yürür. Tek boyutta türettiğin denklemleri her eksene ayrı ayrı yazarsın:</p>
+<div class="eq"><span class="q"><i class="v">v<sub>x</sub></i> = <i class="v">v</i><sub>0<i>x</i></sub> + <i class="v">a<sub>x</sub></i><i>t</i></span><span class="q"><i>x</i> = <i>x</i><sub>0</sub> + <i class="v">v</i><sub>0<i>x</i></sub><i>t</i> + ½<i class="v">a<sub>x</sub></i><i>t</i><sup>2</sup></span></div>
+<div class="eq"><span class="q"><i class="v">v<sub>y</sub></i> = <i class="v">v</i><sub>0<i>y</i></sub> + <i class="v">a<sub>y</sub></i><i>t</i></span><span class="q"><i>y</i> = <i>y</i><sub>0</sub> + <i class="v">v</i><sub>0<i>y</i></sub><i>t</i> + ½<i class="v">a<sub>y</sub></i><i>t</i><sup>2</sup></span></div>
+<p>ve bunları vektör olarak tek satırda toplarsın:</p>
+<div class="eq"><span class="q"><b class="v">v</b> = <b class="v">v</b><sub>0</sub> + <b class="v">a</b><i>t</i></span><span class="q"><b class="v">r</b> = <b class="v">r</b><sub>0</sub> + <b class="v">v</b><sub>0</sub><i>t</i> + ½<b class="v">a</b><i>t</i><sup>2</sup></span></div>
+<p><b>Nereden geliyor?</b> Hız-zaman grafiğinin altındaki alan yer değiştirmedir. <i class="v">a</i> sabitken <i class="v">v</i>(<i>t</i>) bir doğrudur; altındaki yamuk alan = <i class="v">v</i><sub>0</sub><i>t</i> (dikdörtgen) + ½·<i>t</i>·(<i class="v">a</i><i>t</i>) (üçgen). İki boyutta aynı yamuğu her eksen için ayrı çizersin. Ortak olan tek şey <b>zaman</b>: iki eksen arasındaki köprü <i>t</i>'dir.</p>
+<p><b>Yörüngenin şekli.</b> <b class="v">r</b> − <b class="v">r</b><sub>0</sub>, iki sabit vektörün (<b class="v">v</b><sub>0</sub> ve ½<b class="v">a</b>) <i>t</i> ve <i>t</i>² ile ağırlıklı toplamıdır. <b class="v">v</b><sub>0</sub> ile <b class="v">a</b> aynı doğrultudaysa hareket doğrusaldır; değilse yörünge bir <b>paraboldür</b>. Sağdaki figürde <i class="v">a<sub>x</sub></i>, <i class="v">a<sub>y</sub></i>'yi oynatıp gör.</p>
+<div class="box"><h4>Hocanın Örnek 3'ü</h4><p>Parçacık orijinden <b class="v">v</b><sub>0</sub> = 3,00 <b class="v">î</b> m/s ile çıkıyor, <b class="v">a</b> = (−1,00 <b class="v">î</b> − 0,500 <b class="v">ĵ</b>) m/s² sabit. En büyük <i>x</i>'e ulaştığında hızı ve konumu?</p>
+<div class="calc"><div>En büyük <i>x</i> ⇔ <i class="v">v<sub>x</sub></i> = 0: 0 = 3,00 − 1,00<i>t</i> → <i>t</i> = 3,00 s</div>
+<div><i class="v">v<sub>y</sub></i> = −0,500·3,00 = −1,50 m/s → <b class="v">v</b> = −1,50 <b class="v">ĵ</b> m/s</div>
+<div><i>x</i> = 3,00·3,00 − 0,5·1,00·9,00 = 4,50 m ; <i>y</i> = −0,5·0,500·9,00 = −2,25 m</div></div>
+<p>Örnek 4'te ise <b class="v">a</b> = 3<i>t</i> <b class="v">î</b> + 4<i>t</i> <b class="v">ĵ</b> zamanla değişiyor; orada bu denklemler <b>kullanılamaz</b>, hocanın yaptığı gibi integral almak gerekir. Önce “ivme sabit mi?” diye sormak bu bölümün ilk refleksi olmalı.</p></div>
+<div class="box hist"><h4>Fikrin kökü: hareketlerin “bileşimi”</h4><p>Galileo, 1638'de yayımlanan <i>İki Yeni Bilim</i>'in Dördüncü Gün'ünde atılan cismin hareketini düzgün yatay bir hareketle doğal olarak ivmelenen düşey bir hareketin bileşimi olarak ele aldı (Virginia Üniv., <i>Galileo and Einstein</i>, TNS s. 244). Aristotelesçi gelenekte bir cisim aynı anda iki “doğal olmayan” hareket yapamazdı; Galileo'nun cesaret isteyen adımı, iki hareketin birbirini bozmadan üst üste binebileceğini kabul etmekti. Bugün yazdığımız <b class="v">r</b> = <b class="v">r</b><sub>0</sub> + <b class="v">v</b><sub>0</sub><i>t</i> + ½<b class="v">a</b><i>t</i>² bu fikrin cebirsel hâlidir.</p></div>
+<div class="box eng"><h4>Mühendislikte: osiloskop ekranındaki elektron</h4><p>Analog osiloskopun katot ışınlı tüpünde (CRT) elektron demeti iki saptırma levhası arasından geçer. Levhalar arasında elektrona etki eden kuvvet sabittir, dolayısıyla ivmesi sabittir: elektron levhalar arasında sabit yatay hızla ve sabit düşey ivmeyle, yani bir parabol üzerinde ilerler; levhalardan çıkınca düz çizgide ekrana gider (Mississippi State Üniv. PH2223, <i>Electric Deflection of Electrons</i>). Bu bölümün denklemleri ekrandaki ışık noktasının ne kadar kayacağını verir; zor problem tam olarak bu.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Orijinden <b class="v">v</b><sub>0</sub> = (2,0 <b class="v">î</b> + 3,0 <b class="v">ĵ</b>) m/s ile çıkan cismin ivmesi <b class="v">a</b> = (1,0 <b class="v">î</b> − 2,0 <b class="v">ĵ</b>) m/s². <i>t</i> = 2,0 s'de hızı ve konumu?
+<details class="ans"><summary>Cevap</summary><div><b class="v">v</b> = (2,0 + 2,0) <b class="v">î</b> + (3,0 − 4,0) <b class="v">ĵ</b> = <b>(4,0 <b class="v">î</b> − 1,0 <b class="v">ĵ</b>) m/s</b>. <b class="v">r</b> = (2,0·2,0 + ½·1,0·4,0) <b class="v">î</b> + (3,0·2,0 − ½·2,0·4,0) <b class="v">ĵ</b> = <b>(6,0 <b class="v">î</b> + 2,0 <b class="v">ĵ</b>) m</b>.</div></details></li>
+<li>Aynı cisim için <i>y</i>'nin en büyük değeri ve o an?
+<details class="ans"><summary>Cevap</summary><div><i class="v">v<sub>y</sub></i> = 3,0 − 2,0<i>t</i> = 0 → <i>t</i> = 1,5 s. <i>y</i> = 3,0·1,5 − 1,0·1,5² = <b>2,25 m</b>.</div></details></li>
+<li>Hangisinde aşağıdaki sabit ivme denklemleri kullanılamaz? (a) <b class="v">a</b> = 2 <b class="v">î</b> m/s² (b) <b class="v">a</b> = −9,8 <b class="v">ĵ</b> m/s² (c) <b class="v">a</b> = 3<i>t</i> <b class="v">î</b> m/s²
+<details class="ans"><summary>Cevap</summary><div><b>(c)</b>: ivme zamanla değişiyor. (a) ve (b)'de ivme sabit (yön ve büyüklük).</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Sabit ivmeyle hareket eden parçacığın parabolik yörüngesi"></svg></div>
+<div class="ctl"><label for="s3x"><i class="v">a<sub>x</sub></i> (m/s²)</label><input type="range" id="s3x" min="-2" max="2" step="0.05" value="-1"><output id="o3x"></output>
+<label for="s3y"><i class="v">a<sub>y</sub></i> (m/s²)</label><input type="range" id="s3y" min="-2" max="2" step="0.05" value="-0.5"><output id="o3y"></output></div>
+<div class="ro" id="r3"></div></div>
+<p class="cap">Hocanın Örnek 3'ü: <b class="v">v</b><sub>0</sub> = 3,00 <b class="v">î</b> m/s sabit. Noktalar 0,5 s arayla, 0–6 s. Turuncu yıldız: en büyük <i>x</i> anı (varsa). <i class="v">a<sub>y</sub></i> = 0 yap: yörünge doğruya döner, çünkü o zaman <b class="v">a</b> ∥ <b class="v">v</b><sub>0</sub>.</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="9.18" data-tol="0.02"><span class="tag">Zor problem · elektronik</span><h3>Osiloskop ekranında ışık noktası ne kadar kayar?</h3>
+<p>Bir CRT'de elektronlar saptırma levhalarına <i class="v">v</i><sub>0</sub> = 2,65 × 10<sup>7</sup> m/s yatay hızla giriyor (bu, yaklaşık 2,0 kV'luk hızlandırma gerilimine karşılık gelir). Levhaların boyu <i>L</i> = 3,0 cm. Levhalar arasında elektronun düşey ivmesi sabit ve <i class="v">a<sub>y</sub></i> = 1,0 × 10<sup>15</sup> m/s² (bu ivmenin elektrik alandan nasıl geldiğini Fizik 2'de göreceksin; şimdilik verilmiş kabul et). Levhaların bitişinden ekrana yatay uzaklık <i>D</i> = 20,0 cm. Levhaların dışında ivme yok.</p>
+<p><b>Sor:</b> Işık noktası ekranda, saptırma yokkenki yerine göre kaç <b>mm</b> kayar?</p>
+<div class="panel"><div class="fig short"><svg id="p3" role="img" aria-label="Katot ışınlı tüp şeması, düşey ölçek abartılı"></svg></div></div>
+<div class="try"><label for="i3">Cevap (mm):</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Osiloskop tasarımcısı, giriş sinyalinin ekranda kaç milimetrelik bir sapma oluşturacağını bilmek zorundadır; ön paneldeki “volt/bölme” ayarı bu hesaba dayanır. Sapma çok küçükse sinyal okunmaz, çok büyükse demet ekranın dışına çıkar.</li>
+<li><b>Formül nereden geliyor?</b> Hareketi iki bölgeye ayır. <b>Levhalar arası:</b> <i class="v">a<sub>x</sub></i> = 0, <i class="v">a<sub>y</sub></i> sabit; tam olarak sabit ivmeli 2B hareket. Geçiş süresi <i>t</i><sub>1</sub> = <i>L</i>/<i class="v">v</i><sub>0</sub>, düşey sapma <i>y</i><sub>1</sub> = ½<i class="v">a<sub>y</sub></i><i>t</i><sub>1</sub>², çıkıştaki düşey hız <i class="v">v<sub>y</sub></i> = <i class="v">a<sub>y</sub></i><i>t</i><sub>1</sub>. <b>Levha sonrası:</b> ivme yok, iki bileşen de sabit; <i>t</i><sub>2</sub> = <i>D</i>/<i class="v">v</i><sub>0</sub> sürede <i>y</i><sub>2</sub> = <i class="v">v<sub>y</sub></i><i>t</i><sub>2</sub> daha kayar. Toplam <i>y</i> = <i>y</i><sub>1</sub> + <i>y</i><sub>2</sub> = (<i class="v">a<sub>y</sub></i><i>L</i>/<i class="v">v</i><sub>0</sub>²)(<i>L</i>/2 + <i>D</i>).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div><i>t</i><sub>1</sub> = 0,030 m ÷ 2,65×10<sup>7</sup> m/s = 1,132×10<sup>−9</sup> s</div>
+<div><i>y</i><sub>1</sub> = ½ (1,0×10<sup>15</sup> m/s²)(1,132×10<sup>−9</sup> s)² = 0,5 × 1,0×10<sup>15</sup> × 1,2816×10<sup>−18</sup> = 6,41×10<sup>−4</sup> m</div>
+<div><i class="v">v<sub>y</sub></i> = (1,0×10<sup>15</sup>)(1,132×10<sup>−9</sup>) = 1,132×10<sup>6</sup> m/s</div>
+<div><i>t</i><sub>2</sub> = 0,200 m ÷ 2,65×10<sup>7</sup> m/s = 7,547×10<sup>−9</sup> s</div>
+<div><i>y</i><sub>2</sub> = (1,132×10<sup>6</sup> m/s)(7,547×10<sup>−9</sup> s) = 8,544×10<sup>−3</sup> m</div>
+<div><i>y</i> = 0,641 mm + 8,544 mm = <b>9,18 mm</b></div>
+<div>Kısa yol: (1,0×10<sup>15</sup> · 0,030 / (2,65×10<sup>7</sup>)²)(0,015 + 0,200) = 0,04272 × 0,215 = 9,18×10<sup>−3</sup> m ✓</div></div>
+Birim: (m/s² · m / (m²/s²)) · m = m ✓. Makul mu: sapma, tüpün santimetrelerle ölçülen boyutlarından (<i>L</i>, <i>D</i>) küçük, yani demet ekranda kalıyor ama milimetrelerle gözle görülür bir kayma oluşturuyor. Yerçekimi ihmal edilebilir mi? <i>g</i> ≈ 10 m/s², <i class="v">a<sub>y</sub></i>'nin 10<sup>14</sup>'te biri: evet. Çıkış açısı tan<sup>−1</sup>(1,132×10<sup>6</sup>/2,65×10<sup>7</sup>) = 2,4°; küçük.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Yatay ve düşey hareket bağımsız: yatay hız hiç değişmediği için iki bölgenin süreleri sadece <i>L</i>/<i class="v">v</i><sub>0</sub> ve <i>D</i>/<i class="v">v</i><sub>0</sub>. Levhalar arasındaki yol bir parabol, sonrası parabolün çıkış noktasındaki teğeti. Kısa formüldeki <i>L</i>/2 + <i>D</i> çarpanının güzel bir yorumu var: ekrandan geriye uzatılan düz çizgi, levhaların tam ortasından çıkıyormuş gibi görünür (parabolün teğetinin bir özelliği).</li>
+</ol><div class="ozet"><h4>Özet</h4>Bölge 1: sabit ivme (parabol), bölge 2: sabit hız (doğru). <i>y</i> = (<i class="v">a<sub>y</sub></i><i>L</i>/<i class="v">v</i><sub>0</sub>²)(<i>L</i>/2 + <i>D</i>) = 9,18 mm. Bağımsız eksenler + ortak zaman.</div></details></div></div>
+</section>
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> Yatay atış</h2>
+<p>Sabit ivmeli hareketin en temiz örneği: bir cisim yükseklikten <b>yatay</b> bir ilk hızla bırakılıyor ve hava direnci ihmal ediliyor. Cisim masadan ayrıldığı anda tek etkisi yerçekimidir: <b class="v">a</b> = −<i>g</i> <b class="v">ĵ</b>, sabit (Hoca notları §3.4). Bölüm 3'ün denklemlerine <i class="v">a<sub>x</sub></i> = 0, <i class="v">a<sub>y</sub></i> = −<i>g</i>, <i class="v">v</i><sub>0<i>y</i></sub> = 0 koy:</p>
+<div class="eq"><span class="q"><i>x</i> = <i class="v">v</i><sub>0</sub><i>t</i></span><span class="q"><i class="v">v<sub>x</sub></i> = <i class="v">v</i><sub>0</sub></span><span class="q"><i>y</i> = −½<i>g</i><i>t</i><sup>2</sup></span><span class="q"><i class="v">v<sub>y</sub></i> = −<i>g</i><i>t</i></span></div>
+<p><b>Gözlem:</b> Yatayda hiçbir şey olmuyor. Düşeyde ise cisim, aynı anda elinden düşürdüğün bir taşla <b>birebir aynı</b> şekilde düşüyor. Sağdaki figürde iki top aynı yükseklikten aynı anda bırakılıyor: biri yatay hızla, diğeri hızsız. Her an aynı yükseklikteler ve yere aynı anda değiyorlar. Bu, bağımsızlığın deneysel kanıtıdır.</p>
+<p><b>Yörünge denklemi.</b> Zamanı aradan çıkar: <i>t</i> = <i>x</i>/<i class="v">v</i><sub>0</sub>'ı <i>y</i>'ye koy:</p>
+<div class="eq"><span class="q"><i>y</i> = −<span class="fr"><span><i>g</i></span><span>2<i class="v">v</i><sub>0</sub><sup>2</sup></span></span> <i>x</i><sup>2</sup></span><span class="q"><small>(tepesi atış noktasında olan yarım parabol)</small></span></div>
+<p><b>Düşme süresi sadece yüksekliğe bağlıdır:</b> <i>h</i> = ½<i>g</i><i>t</i>² → <i>t</i> = √(2<i>h</i>/<i>g</i>). Yatay hız bu süreyi değiştirmez; sadece o sürede ne kadar uzağa gidileceğini belirler: <i>x</i> = <i class="v">v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>).</p>
+<p><b>Yere çarpma hızı:</b> <i class="v">v</i> = √(<i class="v">v</i><sub>0</sub>² + (<i>g</i><i>t</i>)²), yatayın altında tan<sup>−1</sup>(<i>g</i><i>t</i>/<i class="v">v</i><sub>0</sub>) açısıyla.</p>
+<div class="box"><h4>Hocanın Örnek 5'i: dublör motosikleti</h4><p>50,0 m derinliğindeki uçurumdan yatay çıkan motosiklet, tabandan 90,0 m ötedeki noktaya inmeli.</p>
+<div class="calc"><div>Düşey: −50,0 = −½(9,80)<i>t</i>² → <i>t</i> = √(2·50,0/9,80) = 3,19 s</div>
+<div>Yatay: <i class="v">v</i><sub>0</sub> = 90,0 m / 3,19 s = 28,2 m/s (≈ 102 km/sa)</div></div>
+<p>Sırayla: önce süreyi veren eksen (düşey), sonra o süreyi kullanan eksen (yatay). Yatay atış problemlerinin neredeyse hepsi bu sırayla çözülür.</p></div>
+<div class="box hist"><h4>Fikrin kökü: Galileo'nun yarım parabolü</h4><p>Galileo, düzgün yatay bir hareketle doğal olarak ivmelenen düşey bir hareketin bileşimiyle hareket eden bir cismin bir <b>yarım parabol</b> çizdiğini gösterdi (<i>İki Yeni Bilim</i>, 1638, Dördüncü Gün; Virginia Üniv., <i>Galileo on Projectiles</i>). Bunun için iki şeye ihtiyacı vardı: yatay hareketin kendi kendine sürdüğü (eylemsizliğin ilk hâli) ve serbest düşüşte yolun zamanın karesiyle arttığı (eğik düzlem deneyleri). Bu fikre kolay varılmadı: Galileo'nun yayımlanmamış el yazmalarında, cismin atış doğrultusunda yavaşlayarak ilerlediği hatalı çizimler de bulunur (Blåsjö, arXiv:2102.06595).</p></div>
+<div class="box eng"><h4>Mühendislikte: borudan çıkan suyun debisini cetvelle ölçmek</h4><p>ABD İçişleri Bakanlığı Islah Bürosu'nun <i>Su Ölçüm El Kitabı</i>, “yörünge yöntemleri”ni bir borunun ucundan çıkan su jetindeki bir noktanın yatay ve düşey koordinatlarını ölçmek olarak tanımlar (USBR WMM, Bölüm 14 §13). Oklahoma State Üniversitesi'nin yayım notu bu yöntemi, tam dolu akan yatay bir borudan çıkan debiyi hızlı ve kaba biçimde tahmin etmek için önerir (OSU Extension, <i>Irrigation Water Flow Measurement</i>). Fizik basit: jet yatay atış yapar, <i class="v">v</i> = <i>x</i>√(<i>g</i>/2<i>y</i>), debi <i>Q</i> = <i>A</i><i class="v">v</i>. El kitabı bu yönteme ±%10 mertebesinde doğruluk biçer (USBR, Bos 1989'a atıfla).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Bir bilye 1,25 m yüksekliğindeki masanın kenarından 2,0 m/s ile yatay yuvarlanarak düşüyor. Ne kadar sürede ve masanın ayağından ne kadar uzağa düşer?
+<details class="ans"><summary>Cevap</summary><div><i>t</i> = √(2·1,25/9,81) = <b>0,505 s</b>; <i>x</i> = 2,0 · 0,505 = <b>1,01 m</b>.</div></details></li>
+<li>Aynı bilyenin yere çarpma süratini ve açısını bul.
+<details class="ans"><summary>Cevap</summary><div><i class="v">v<sub>y</sub></i> = −9,81·0,505 = −4,95 m/s. <i class="v">v</i> = √(2,0² + 4,95²) = <b>5,34 m/s</b>; yatayın altında tan<sup>−1</sup>(4,95/2,0) = <b>68,0°</b>.</div></details></li>
+<li>Aynı yükseklikten biri yatay 30 m/s ile atılan, diğeri serbest bırakılan iki taştan hangisi yere önce düşer? (Hava direnci yok.)
+<details class="ans"><summary>Cevap</summary><div><b>Aynı anda.</b> Düşme süresi √(2<i>h</i>/<i>g</i>) yatay hızdan bağımsız. Hızlı atılan taş yalnızca daha uzağa düşer.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Yatay atılan ve serbest bırakılan iki topun stroboskop görüntüsü"></svg></div>
+<div class="ctl"><label for="s4v">Yatay hız <i class="v">v</i><sub>0</sub></label><input type="range" id="s4v" min="0" max="30" step="0.5" value="12"><output id="o4v"></output>
+<label for="s4h">Yükseklik <i>h</i></label><input type="range" id="s4h" min="5" max="60" step="1" value="30"><output id="o4h"></output></div>
+<div class="ro" id="r4"></div></div>
+<p class="cap">Pembe: yatay atılan top; mavi: serbest bırakılan top. Noktalar 0,25 s arayla. Kesikli yatay çizgiler aynı anları birleştirir: hep yatay kalırlar.</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="56.9" data-tol="0.02"><span class="tag">Zor problem · su mühendisliği</span><h3>Kuyu pompasının debisi: yörünge yöntemi</h3>
+<p>Bir tarım kuyusunun pompası, iç çapı 154 mm olan yatay bir borudan tam dolu akarak suyu açık havaya boşaltıyor. Sahadaki mühendis, jetin merkez çizgisi üzerinde, boru ağzının merkezinden <i>y</i> = 30,5 cm aşağıdaki noktanın ağızdan yatay uzaklığını <i>x</i> = 76,2 cm ölçüyor.</p>
+<p><b>Sor:</b> Hava direncini ve jetin daralmasını ihmal ederek debi kaç <b>litre/saniye</b>'dir? (<i>g</i> = 9,81 m/s²)</p>
+<div class="panel"><div class="fig short"><svg id="p4" role="img" aria-label="Yatay borudan çıkan su jeti ve ölçülen x, y koordinatları"></svg></div></div>
+<div class="try"><label for="i4">Cevap (L/s):</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Sulama verimini, pompa performansını ve kuyu sorunlarını izlemek için debiyi bilmek gerekir; ama her kuyuda kalıcı bir sayaç yoktur. Yörünge yöntemi bir şerit metre ve gönye ile, dakikalar içinde bir tahmin verir.</li>
+<li><b>Formül nereden geliyor?</b> Borudan çıkan her su “parçacığı” yatay hızla çıkan bir mermi gibidir. Düşeyde: <i>y</i> = ½<i>g</i><i>t</i>² → <i>t</i> = √(2<i>y</i>/<i>g</i>). Yatayda: <i>x</i> = <i class="v">v</i><i>t</i> → <i class="v">v</i> = <i>x</i>/<i>t</i> = <i>x</i>√(<i>g</i>/(2<i>y</i>)). Debi “saniyede kesitten geçen hacim”dir: bir saniyede kesitten <i class="v">v</i> uzunluğunda bir su silindiri geçer, hacmi <i>A</i>·<i class="v">v</i>. Birim: m² · m/s = m³/s.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div><i>t</i> = √(2 × 0,305 m / 9,81 m/s²) = √(0,06218 s²) = 0,2494 s</div>
+<div><i class="v">v</i> = 0,762 m / 0,2494 s = 3,056 m/s</div>
+<div><i>A</i> = π(0,154 m)²/4 = π × 0,023716/4 = 0,018627 m²</div>
+<div><i>Q</i> = 0,018627 m² × 3,056 m/s = 0,05692 m³/s</div>
+<div>0,05692 m³/s × 1000 L/m³ = <b>56,9 L/s</b></div></div>
+Makul mu: 30 cm'lik düşüş yaklaşık çeyrek saniye sürer; bu sürede 76 cm ilerlemek için ~3 m/s gerekir; bu, saatte 11 km kadar, hızlı bir koşu temposu. 56,9 L/s ≈ 205 m³/sa. Hassasiyet: <i>y</i>'yi 1 cm fazla ölçersen <i class="v">v</i> ∝ 1/√<i>y</i> olduğundan <i class="v">v</i> yaklaşık %1,6 düşer. El kitabının ±%10'luk doğruluk tahmini, bu tür ölçüm hatalarını ve jetin gerçek davranışını yansıtır.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Yatay atışta düşme süresi yalnızca düşülen yüksekliğe bağlıdır. Ölçülen <i>y</i> saati, ölçülen <i>x</i> ise hızı verir. Yani jet, kendi kendine çalışan bir hız ölçere dönüşür: zamanı yerçekimi tutar.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>t</i> = √(2<i>y</i>/<i>g</i>) → <i class="v">v</i> = <i>x</i>/<i>t</i> = 3,06 m/s → <i>Q</i> = <i>A</i><i class="v">v</i> = 56,9 L/s. Düşey eksen saat, yatay eksen cetvel.</div></details></div></div>
+</section>
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> Eğik atış</h2>
+<p>Şimdi ilk hız yatayla <i class="v">θ</i><sub>0</sub> açısı yapıyor. Fizik değişmedi: <b class="v">a</b> = −<i>g</i> <b class="v">ĵ</b>. Değişen tek şey, düşey yönde de bir ilk hız olması (Hoca notları §3.5):</p>
+<div class="eq"><span class="q"><i class="v">v</i><sub>0<i>x</i></sub> = <i class="v">v</i><sub>0</sub> cos <i class="v">θ</i><sub>0</sub></span><span class="q"><i class="v">v</i><sub>0<i>y</i></sub> = <i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub></span></div>
+<div class="eq"><span class="q"><i>x</i> = (<i class="v">v</i><sub>0</sub> cos <i class="v">θ</i><sub>0</sub>)<i>t</i></span><span class="q"><i>y</i> = (<i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub>)<i>t</i> − ½<i>g</i><i>t</i><sup>2</sup></span></div>
+<p>Bu iki satırdan, ezberlenecek hiçbir şey olmadan, eğik atışın bütün “formülleri” üç soruyla çıkar:</p>
+<h4>1. Ne zaman en tepede? → <i class="v">v<sub>y</sub></i> = 0</h4>
+<div class="eq"><span class="q"><i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub> − <i>g</i><i>t</i><sub>t</sub> = 0</span><span class="q">⇒ <i>t</i><sub>t</sub> = <span class="fr"><span><i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub></span><span><i>g</i></span></span></span><span class="q"><i>H</i> = <span class="fr"><span><i class="v">v</i><sub>0</sub><sup>2</sup> sin<sup>2</sup><i class="v">θ</i><sub>0</sub></span><span>2<i>g</i></span></span></span></div>
+<p>Tepede hız sıfır <b>değildir</b>: yatay bileşen <i class="v">v</i><sub>0</sub> cos <i class="v">θ</i><sub>0</sub> hep vardır. Sıfır olan sadece düşey bileşen.</p>
+<h4>2. Aynı seviyeye ne zaman döner? → <i>y</i> = 0</h4>
+<div class="eq"><span class="q"><i>t</i>(<i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub> − ½<i>g</i><i>t</i>) = 0</span><span class="q">⇒ <i>T</i> = <span class="fr"><span>2<i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub></span><span><i>g</i></span></span> = 2<i>t</i><sub>t</sub></span></div>
+<h4>3. Ne kadar uzağa? → <i>R</i> = <i>x</i>(<i>T</i>)</h4>
+<div class="eq"><span class="q"><i>R</i> = <i class="v">v</i><sub>0</sub> cos <i class="v">θ</i><sub>0</sub> · <span class="fr"><span>2<i class="v">v</i><sub>0</sub> sin <i class="v">θ</i><sub>0</sub></span><span><i>g</i></span></span> = <span class="fr"><span><i class="v">v</i><sub>0</sub><sup>2</sup> sin 2<i class="v">θ</i><sub>0</sub></span><span><i>g</i></span></span></span></div>
+<p>(2 sin <i class="v">θ</i> cos <i class="v">θ</i> = sin 2<i class="v">θ</i> özdeşliği.) Buradan iki sonuç: sin 2<i class="v">θ</i><sub>0</sub> en fazla 1 olduğu için <b>en büyük menzil 45°'de</b>, <i>R</i><sub>maks</sub> = <i class="v">v</i><sub>0</sub>²/<i>g</i>. Ve sin 2<i class="v">θ</i> = sin(180° − 2<i class="v">θ</i>) olduğu için <b><i class="v">θ</i> ile 90° − <i class="v">θ</i> aynı menzili verir</b> (biri alçak ve hızlı, diğeri yüksek ve uzun süreli).</p>
+<div class="key"><b>Uyarı:</b> <i>R</i> = <i class="v">v</i><sub>0</sub>² sin 2<i class="v">θ</i><sub>0</sub>/<i>g</i> yalnızca <b>aynı yüksekliğe inişte</b> geçerlidir. Uçurumdan atış, potaya atış, rampadan atlayış gibi problemlerde bu formülü değil, <i>x</i>(<i>t</i>) ve <i>y</i>(<i>t</i>) denklemlerini kullan.</div>
+<h4>Yörünge denklemi</h4>
+<p><i>t</i> = <i>x</i>/(<i class="v">v</i><sub>0</sub> cos <i class="v">θ</i><sub>0</sub>)'ı <i>y</i>'ye koy (Hoca notları, denklem 3.31):</p>
+<div class="eq"><span class="q"><i>y</i> = (tan <i class="v">θ</i><sub>0</sub>) <i>x</i> − <span class="fr"><span><i>g</i></span><span>2<i class="v">v</i><sub>0</sub><sup>2</sup> cos<sup>2</sup><i class="v">θ</i><sub>0</sub></span></span> <i>x</i><sup>2</sup></span></div>
+<p>Bu, <i>y</i> = <i>bx</i> − <i>cx</i>² biçiminde, aşağı açılan bir parabol. Bir hedefin (<i>x</i>, <i>y</i>) koordinatları belliyse, bu tek denklem gerekli <i class="v">v</i><sub>0</sub>'ı doğrudan verir: zor problemde bunu kullanacaksın.</p>
+<div class="box"><h4>Hocanın Örnek 6'sı: nehir üstünden atlayış</h4><p>Rampa açısı 53°, karşı kıyı 40 m ötede ve rampadan 15 m aşağıda.</p>
+<div class="calc"><div>Yatay: 40 = (<i class="v">v</i><sub>0</sub> cos 53°)<i>t</i> → <i class="v">v</i><sub>0</sub><i>t</i> = 40/0,6018 = 66,47 m</div>
+<div>Düşey: −15 = (<i class="v">v</i><sub>0</sub><i>t</i>) sin 53° − 4,90<i>t</i>² = 53,08 − 4,90<i>t</i>² → <i>t</i> = √(68,08/4,90) = 3,727 s</div>
+<div><i class="v">v</i><sub>0</sub> = 66,47/3,727 = 17,8 m/s</div>
+<div>(b) Hız yarıya inerse (8,9 m/s), 100 m aşağıdaki suya: −100 = 7,11<i>t</i> − 4,90<i>t</i>² → <i>t</i> = 5,30 s, <i>x</i> = (5,36 m/s)(5,30 s) = 28,4 m</div></div>
+<p>Hilesi: <i class="v">v</i><sub>0</sub> ve <i>t</i> ayrı ayrı bilinmiyor, ama yatay denklem <i class="v">v</i><sub>0</sub><i>t</i> çarpımını verir; onu düşey denklemde tek bilinmeyenli hâle getirmek için kullanırsın.</p></div>
+<div class="box hist"><h4>Fikrin kökü: topçunun sorusu</h4><p>Eğik atışı matematiğe ilk sokanlardan biri Niccolò Tartaglia'dır: 1537'deki <i>Nova Scientia</i>'da gülle yollarını inceledi (MPIWG, Valleriani; Oxford Bilim Tarihi Müzesi). Ulaştığı iki dikkat çekici sonuç: yörünge her yerde eğridir ve verilen ilk hızda en büyük menzil 45°'lik namlu açısında elde edilir. İkinci sonuca <b>hatalı bir akıl yürütmeyle</b> vardı, ama önerme boşlukta doğrudur (MacTutor/DSB, <i>Tartaglia</i>). Havanın direnci olan gerçek ortamda ise en büyük menzili veren açı çoğu durumda 45°'nin altına düşer; boşluk varsayımı bu bölümün bütün formüllerinin sınırıdır. Doğru gerekçe, Galileo'nun 1638'de parabolü kurmasıyla geldi.</p></div>
+<div class="box eng"><h4>Mühendislikte ve sporda: standartlar sabit, değişken sensin</h4><p>NBA kurallarına göre çemberin üst kenarı yerden 10 ft (3,048 m) yüksekte, çemberin iç çapı 18 inç, çemberin panyaya en yakın iç noktası panya yüzeyinden 6 inç uzakta ve serbest atış çizgisi panya yüzeyinin düzleminden 15 ft (4,572 m) uzaktadır (NBA Official Rule No. 1). Bu sayılar sabit olduğu için, serbest atışta oyuncunun kontrol ettiği değişkenler yalnızca bırakma yüksekliği, açısı ve hızıdır. Zor problemde bu standartlarla gereken hızı hesaplayacaksın.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Düz zeminde bir top 20,0 m/s ile yatayla 30,0° açıyla atılıyor. Uçuş süresi, tepe yüksekliği ve menzil?
+<details class="ans"><summary>Cevap</summary><div><i class="v">v</i><sub>0<i>y</i></sub> = 10,0 m/s, <i class="v">v</i><sub>0<i>x</i></sub> = 17,3 m/s. <i>T</i> = 2·10,0/9,81 = <b>2,04 s</b>; <i>H</i> = 10,0²/(2·9,81) = <b>5,10 m</b>; <i>R</i> = 400·sin 60°/9,81 = <b>35,3 m</b>.</div></details></li>
+<li>Aynı top tepe noktasındayken sürati nedir? İvmesi nedir?
+<details class="ans"><summary>Cevap</summary><div>Sürat = <i class="v">v</i><sub>0<i>x</i></sub> = <b>17,3 m/s</b> (sıfır değil!). İvme her yerde olduğu gibi <b>9,81 m/s² aşağı</b>.</div></details></li>
+<li>20,0 m/s ile 20° ve 70° açılarla atılan iki topun menzilleri nedir? 45° ile atılsaydı?
+<details class="ans"><summary>Cevap</summary><div><i>R</i>(20°) = 400·sin 40°/9,81 = <b>26,2 m</b>; <i>R</i>(70°) = 400·sin 140°/9,81 = <b>26,2 m</b> (aynı, çünkü 20° + 70° = 90°). <i>R</i>(45°) = 400/9,81 = <b>40,8 m</b>.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f5" role="img" aria-label="Seçilen açı ve tamamlayıcısı için yörüngeler ile menzil-açı grafiği"></svg></div>
+<div class="ctl"><label for="s5v"><i class="v">v</i><sub>0</sub></label><input type="range" id="s5v" min="5" max="30" step="0.5" value="20"><output id="o5v"></output>
+<label for="s5a">Açı <i class="v">θ</i><sub>0</sub></label><input type="range" id="s5a" min="1" max="89" step="1" value="30"><output id="o5a"></output></div>
+<div class="ro" id="r5"></div></div>
+<p class="cap">Üstte: seçilen açı (pembe) ve tamamlayıcısı (mavi) ile yörüngeler; ince gri: 15°'lik adımlarla diğer açılar. Altta: menzil–açı eğrisi <i>R</i>(<i class="v">θ</i>) = <i class="v">v</i><sub>0</sub>² sin 2<i class="v">θ</i>/<i>g</i>; 45°'ye göre simetrik.</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="6.97" data-tol="0.015"><span class="tag">Zor problem · NBA standartları</span><h3>Serbest atışta gereken hız</h3>
+<p>Bir oyuncu serbest atış çizgisinde. Topu yerden 2,10 m yükseklikte, yatayla 52,0° açıyla bırakıyor; bırakma anında elleri serbest atış çizgisinin 0,30 m önünde (potaya doğru). Topun merkezinin çemberin merkezinden geçmesi isteniyor. Çember merkezinin panyadan uzaklığını NBA kuralındaki ölçülerden kendin çıkar. Hava direncini ve topun dönmesini ihmal et, <i>g</i> = 9,81 m/s².</p>
+<p><b>Sor:</b> Topun bırakılma sürati <i class="v">v</i><sub>0</sub> kaç m/s olmalı?</p>
+<div class="panel"><div class="fig short"><svg id="p5" role="img" aria-label="Serbest atış geometrisi: bırakma noktası, çember, panya"></svg></div></div>
+<div class="try"><label for="i5">Cevap (m/s):</label><input id="i5" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Spor bilimciler ve atış makinesi tasarlayan mühendisler, hangi açı–hız çiftinin topu çemberden geçirdiğini ve bu çiftin küçük hatalara ne kadar duyarlı olduğunu bilmek ister. Hedefin koordinatları kural kitabıyla sabitlendiği için problem saf bir eğik atış problemidir.</li>
+<li><b>Formül nereden geliyor?</b> Yörünge denklemi <i>y</i> = <i>x</i> tan <i class="v">θ</i> − <i>g</i><i>x</i>²/(2<i class="v">v</i><sub>0</sub>² cos²<i class="v">θ</i>) hedef noktası (<i>d</i>, Δ<i>y</i>) için yazılır ve <i class="v">v</i><sub>0</sub>² çekilir:
+<div class="eq"><span class="q">Δ<i>y</i> = <i>d</i> tan <i class="v">θ</i> − <span class="fr"><span><i>g</i><i>d</i><sup>2</sup></span><span>2<i class="v">v</i><sub>0</sub><sup>2</sup>cos<sup>2</sup><i class="v">θ</i></span></span></span><span class="q">⇒ <i class="v">v</i><sub>0</sub><sup>2</sup> = <span class="fr"><span><i>g</i><i>d</i><sup>2</sup></span><span>2cos<sup>2</sup><i class="v">θ</i> (<i>d</i> tan <i class="v">θ</i> − Δ<i>y</i>)</span></span></span></div>
+Sezgi: payda, “topu hiç düşmeseydi ne kadar yükselirdi” (<i>d</i> tan <i class="v">θ</i>) ile “ne kadar yükselmesi gerekiyor” (Δ<i>y</i>) arasındaki farktır, yani yerçekiminin o mesafede çekmesine izin verilen miktar. Bu fark küçüldükçe gereken hız büyür. <i>d</i> tan <i class="v">θ</i> ≤ Δ<i>y</i> ise hiçbir hız yetmez.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div>Çember merkezi panyadan: 6 in + 18/2 in = 15 in = 0,381 m</div>
+<div>Çizgiden çember merkezine: 4,572 − 0,381 = 4,191 m ; bırakma noktasından: <i>d</i> = 4,191 − 0,30 = 3,891 m</div>
+<div>Δ<i>y</i> = 3,048 − 2,10 = 0,948 m</div>
+<div>tan 52,0° = 1,2799 → <i>d</i> tan <i class="v">θ</i> = 4,980 m ; <i>d</i> tan <i class="v">θ</i> − Δ<i>y</i> = 4,032 m</div>
+<div>cos² 52,0° = 0,3790 ; payda = 2 × 0,3790 × 4,032 = 3,057 m</div>
+<div>pay = 9,81 × 3,891² = 9,81 × 15,140 = 148,5 m³/s²</div>
+<div><i class="v">v</i><sub>0</sub>² = 148,5 / 3,057 = 48,59 m²/s² → <i class="v">v</i><sub>0</sub> = <b>6,97 m/s</b></div>
+<div>Kontrol: <i>t</i> = <i>d</i>/(<i class="v">v</i><sub>0</sub> cos <i class="v">θ</i>) = 3,891/(6,97 × 0,6157) = 0,907 s ; <i>y</i> = 2,10 + 6,97·0,7880·0,907 − 4,905·0,907² = 3,048 m ✓</div></div>
+Birim: (m/s² · m²)/m = m²/s² → m/s ✓. Makul mu: ~7 m/s ≈ 25 km/sa, elle rahatça verilebilen bir hız. Top çembere 0,91 s'de ulaşır, tepe yüksekliği 3,64 m (çemberin ~0,6 m üstü), çembere yatayın 38° altından girer (<i class="v">v<sub>y</sub></i> = −3,40 m/s). Duyarlılık: <i>d</i> 5 cm değişirse gereken hız yalnızca yaklaşık ±0,03–0,04 m/s değişir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Kalkış ve hedef farklı yükseklikte olduğu için <i>R</i> = <i class="v">v</i><sub>0</sub>² sin 2<i class="v">θ</i>/<i>g</i> burada <b>yanlış</b> sonuç verir. Doğru araç, <i>t</i>'nin elendiği yörünge denklemidir. Ayrıca iniş açısı önemli: çembere ne kadar dik inerse, topun “gördüğü” açıklık o kadar büyük olur; bu yüzden bu tür hesaplarda açı yalnızca hız kadar değil, giriş açısı üzerinden de tartışılır.</li>
+</ol><div class="ozet"><h4>Özet</h4>Hedef (<i>d</i> = 3,891 m, Δ<i>y</i> = 0,948 m) → yörünge denkleminden <i class="v">v</i><sub>0</sub>² = <i>g</i><i>d</i>²/[2cos²<i class="v">θ</i>(<i>d</i> tan <i class="v">θ</i> − Δ<i>y</i>)] = 48,6 m²/s² → <i class="v">v</i><sub>0</sub> = 6,97 m/s. Farklı yükseklikte iniş varsa menzil formülünü kullanma.</div></details></div></div>
+</section>
+<div class="partb">
+<section class="band" id="s6"><div class="wrap sec"><div>
+<h2><span class="n">6</span> Düzgün dairesel hareket</h2>
+<p>Bir cisim <i class="v">r</i> yarıçaplı bir çemberde <b>sabit süratle</b> dönüyor. Bölüm 2'deki dilde: <i class="v">a</i><sub>∥</sub> = 0, ivmenin tamamı yön değiştirmeye harcanıyor. İki soru: bu ivme nereye bakıyor ve ne kadar büyük? (Serway, Bölüm 4; OpenStax University Physics 1 §4.4)</p>
+<h3>Benzer üçgenlerle türetim</h3>
+<p>Sağdaki figürde iki an seç: <i>P</i><sub>1</sub> ve <i>P</i><sub>2</sub>. Konum vektörleri arasında Δ<i class="v">θ</i> açısı var. Hız vektörleri konum vektörlerine diktir (teğet), dolayısıyla <b class="v">v</b><sub>1</sub> ile <b class="v">v</b><sub>2</sub> arasında da <b>aynı</b> Δ<i class="v">θ</i> açısı vardır. İki ikizkenar üçgen elde edersin:</p>
+<ul><li>Konum üçgeni: kenarlar <i class="v">r</i>, <i class="v">r</i>, taban |Δ<b class="v">r</b>|</li><li>Hız üçgeni: kenarlar <i class="v">v</i>, <i class="v">v</i>, taban |Δ<b class="v">v</b>|</li></ul>
+<p>Tepe açıları aynı olduğu için bu üçgenler benzerdir:</p>
+<div class="eq"><span class="q"><span class="fr"><span>|Δ<b class="v">v</b>|</span><span><i class="v">v</i></span></span> = <span class="fr"><span>|Δ<b class="v">r</b>|</span><span><i class="v">r</i></span></span></span><span class="q">⇒ <span class="fr"><span>|Δ<b class="v">v</b>|</span><span>Δ<i>t</i></span></span> = <span class="fr"><span><i class="v">v</i></span><span><i class="v">r</i></span></span> · <span class="fr"><span>|Δ<b class="v">r</b>|</span><span>Δ<i>t</i></span></span></span></div>
+<p>Δ<i>t</i> → 0 iken |Δ<b class="v">r</b>|/Δ<i>t</i> → <i class="v">v</i>, ve:</p>
+<div class="eq"><span class="q"><i class="v">a</i><sub>c</sub> = <span class="fr"><span><i class="v">v</i><sup>2</sup></span><span><i class="v">r</i></span></span></span><span class="q"><small>yön: daima merkeze doğru (“merkezcil”)</small></span></div>
+<p>Yönün merkeze baktığını figürde gör: Δ<b class="v">v</b> oku, iki hız vektörünün ortasından merkeze doğru uzanır; Δ<i class="v">θ</i> küçüldükçe tam olarak merkezi gösterir. Birim kontrolü: (m/s)²/m = m/s² ✓. Mantık kontrolü: hızlı dönersen (<i class="v">v</i>↑) yön daha hızlı değişir ve her değişim daha büyüktür, bu yüzden <i class="v">v</i>²; geniş çemberde (<i class="v">r</i>↑) dönüş yumuşaktır, bu yüzden 1/<i class="v">r</i>.</p>
+<h3>Periyot ve açısal hız</h3>
+<p>Bir tur 2π<i class="v">r</i> yoldur, <i>T</i> sürede alınır: <i class="v">v</i> = 2π<i class="v">r</i>/<i>T</i>. Açısal hız <i class="v">ω</i> = 2π/<i>T</i> (rad/s) tanımıyla <i class="v">v</i> = <i class="v">ω</i><i class="v">r</i>, ve</p>
+<div class="eq"><span class="q"><i class="v">a</i><sub>c</sub> = <i class="v">ω</i><sup>2</sup><i class="v">r</i> = <span class="fr"><span>4π<sup>2</sup><i class="v">r</i></span><span><i>T</i><sup>2</sup></span></span></span></div>
+<p>Dönme hızı “devir/dakika” verilmişse: <i class="v">ω</i> = 2π<i>n</i>/60. Radyan boyutsuzdur; rad/s aslında 1/s'dir, bu yüzden <i class="v">ω</i>²<i class="v">r</i> doğrudan m/s² verir.</p>
+<div class="box hist"><h4>Fikrin kökü: Huygens ve “merkezden kaçan” kuvvet</h4><p>Christiaan Huygens 1659'da <i>De vi centrifuga</i>'da çember üzerindeki hareket için bugünkü <i class="v">v</i>²/<i class="v">r</i> sonucuna geometrik olarak ulaştı ve “merkezkaç kuvvet” terimini ortaya attı. Bu teoremlerin neredeyse tamamı 1673'te <i>Horologium Oscillatorium</i>'un sonuna ek olarak kondu; <i>De vi centrifuga</i>'nın kendisi ise ancak 1703'te, ölümünden sonra yayımlandı (Tufts, Phil 167 ders kaydı; Cambridge, <i>Unrolling Time</i>). Huygens olaya ipi geren bir “kaçış eğilimi” olarak baktı. Newton ise bakışı tersine çevirdi: önemli olan cismi merkeze doğru çeken etkidir, ve bunun için “merkezcil” (<i>vis centripeta</i>) terimini kullandı. Kinematik açısından iki bakış aynı sayıyı verir; fark, kuvvetleri hangi gözlem çerçevesinden yazdığında ortaya çıkar (Bölüm 8 ve Newton yasaları).</p></div>
+<div class="box eng"><h4>Mühendislikte: santrifüjdeki “×<i>g</i>” etiketi</h4><p>Laboratuvar santrifüjlerinde hız, devir/dakika yerine “bağıl santrifüj kuvveti” (RCF), yani merkezcil ivmenin <i>g</i>'nin kaç katı olduğu olarak da ifade edilebilir. Bunun formülünü kendin türetebilirsin: RCF = <i class="v">ω</i>²<i class="v">r</i>/<i>g</i>, <i class="v">ω</i> = 2π<i>n</i>/60, <i class="v">r</i> santimetre cinsinden yazılırsa:</p>
+<div class="eq"><span class="q">RCF = <span class="fr"><span>(2π/60)<sup>2</sup> · 0,01</span><span>9,80665</span></span> · <i class="v">r</i><sub>cm</sub> <i>n</i><sup>2</sup></span><span class="q">= 1,118 × 10<sup>−5</sup> <i class="v">r</i><sub>cm</sub> <i>n</i><sup>2</sup></span></div>
+<p>Örneğin 10 cm yarıçapta 4000 dev/dk: RCF = 1,118×10<sup>−5</sup> × 10 × 4000² ≈ 1790 × <i>g</i>. Aynı devirde tüpün dibi (büyük <i class="v">r</i>) ağzından daha büyük ivme görür; bu yüzden protokollerde yarıçap belirtilmeden verilen devir sayısı eksik bilgidir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>7200 dev/dk dönen bir diskte merkezden 4,0 cm uzaktaki bir noktanın sürati ve merkezcil ivmesi nedir? Kaç <i>g</i>?
+<details class="ans"><summary>Cevap</summary><div><i class="v">ω</i> = 2π·7200/60 = 754 rad/s; <i class="v">v</i> = 754 × 0,040 = <b>30,2 m/s</b>; <i class="v">a</i><sub>c</sub> = 754² × 0,040 = <b>2,27 × 10<sup>4</sup> m/s²</b> ≈ <b>2320 <i>g</i></b>.</div></details></li>
+<li>20 m/s süratle 50 m yarıçaplı virajı dönen arabanın ivmesi?
+<details class="ans"><summary>Cevap</summary><div><i class="v">a</i><sub>c</sub> = 400/50 = <b>8,0 m/s²</b>, virajın merkezine doğru (≈ 0,82 <i>g</i>).</div></details></li>
+<li>Dünya'nın kendi ekseni etrafında dönmesi nedeniyle ekvatordaki bir kişinin merkezcil ivmesi nedir? (<i class="v">r</i> = 6,378 × 10<sup>6</sup> m, <i>T</i> = 24 sa alın.)
+<details class="ans"><summary>Cevap</summary><div><i>T</i> = 86 400 s; <i class="v">a</i><sub>c</sub> = 4π²(6,378×10<sup>6</sup>)/86 400² = <b>0,0337 m/s²</b>, yani <i>g</i>'nin yaklaşık %0,34'ü. Varlığını hissetmememizin sebebi bu küçüklük.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f6" role="img" aria-label="Çember üzerinde iki hız vektörü ve farkları; fark vektörü merkeze bakar"></svg></div>
+<div class="ctl"><label for="s6a">Aralık Δ<i class="v">θ</i></label><input type="range" id="s6a" min="4" max="150" step="1" value="70"><output id="o6a"></output></div>
+<div class="ro" id="r6"></div></div>
+<p class="cap"><i class="v">r</i> = 2,0 m, <i class="v">v</i> = 3,0 m/s sabit. Mavi: <b class="v">v</b><sub>1</sub> ve <b class="v">v</b><sub>2</sub>; sağ altta aynı oklar uç uca taşınmış ve aralarındaki Δ<b class="v">v</b> (pembe) çizilmiş. Pembe ok aynı zamanda çemberin ortasında, iki noktanın orta yerinde gösterildi: Δ<i class="v">θ</i> küçüldükçe merkeze bakar ve |Δ<b class="v">v</b>|/Δ<i>t</i> → <i class="v">v</i>²/<i class="v">r</i> = 4,50 m/s².</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="8.64" data-tol="0.015"><span class="tag">Zor problem · güncel veri</span><h3>Uluslararası Uzay İstasyonu neden “ağırlıksız”?</h3>
+<p>NASA'ya göre Uluslararası Uzay İstasyonu Dünya'yı yaklaşık 90 dakikada bir dolanır; Kanada Uzay Ajansı yörünge yüksekliğini yaklaşık 400 km olarak verir. Daha hassas bir hesap için yörüngeyi dairesel kabul et; yüksekliği 400 km, dolanma periyodunu 92,7 dk, Dünya'nın ortalama yarıçapını 6371 km al.</p>
+<p><b>Sor:</b> İstasyonun merkezcil ivmesi kaç m/s²'dir? Sonucu <i>g</i> = 9,81 m/s² ile karşılaştır ve içindeki astronotların neden “süzüldüğünü” açıkla.</p>
+<div class="panel"><div class="fig short"><svg id="p6" role="img" aria-label="Dünya ve istasyonun yörüngesi, yükseklik abartılı ölçekte"></svg></div></div>
+<div class="try"><label for="i6">Cevap (m/s²):</label><input id="i6" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Yörünge mühendisleri, bir aracın hangi yükseklikte hangi hızla dolanması gerektiğini, ve tersine, ölçülen periyottan yörünge yarıçapını çıkarmak zorundadır. Ayrıca “uzayda yerçekimi yok” yanılgısını sayılarla çürütmek, mikro yerçekimi deneyleri tasarlayan herkesin ilk dersidir.</li>
+<li><b>Formül nereden geliyor?</b> Düzgün dairesel harekette <i class="v">a</i><sub>c</sub> = <i class="v">v</i>²/<i class="v">r</i> ve <i class="v">v</i> = 2π<i class="v">r</i>/<i>T</i>. Birleştirince <i class="v">a</i><sub>c</sub> = 4π²<i class="v">r</i>/<i>T</i>². Burada <i class="v">r</i> yörüngenin <b>Dünya'nın merkezinden</b> yarıçapıdır, yerden yükseklik değil: dönme merkezi Dünya'nın merkezi.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div><i class="v">r</i> = 6371 km + 400 km = 6771 km = 6,771 × 10<sup>6</sup> m</div>
+<div><i>T</i> = 92,7 dk × 60 s/dk = 5562 s</div>
+<div><i class="v">v</i> = 2π(6,771×10<sup>6</sup> m)/5562 s = 4,2544×10<sup>7</sup>/5562 = 7649 m/s (= 27 540 km/sa)</div>
+<div><i class="v">a</i><sub>c</sub> = <i class="v">v</i>²/<i class="v">r</i> = (7649)²/6,771×10<sup>6</sup> = 5,851×10<sup>7</sup>/6,771×10<sup>6</sup> = <b>8,64 m/s²</b></div>
+<div>Çapraz kontrol: 4π²<i class="v">r</i>/<i>T</i>² = 39,478 × 6,771×10<sup>6</sup> / 3,0936×10<sup>7</sup> = 8,64 m/s² ✓</div>
+<div><i class="v">a</i><sub>c</sub>/<i>g</i> = 8,64/9,81 = 0,88</div></div>
+Birim: m/s² ✓. Makul mu: 7,6 km/s, 92,7 dakikada çevresi ~42 500 km olan bir çemberi bir kez dolanmak demek; periyodun NASA'nın verdiği “yaklaşık 90 dakika”ya yakın olması da hesabın tutarlı olduğunu gösterir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İstasyonun ivmesi yerdeki <i>g</i>'nin %88'i: yerçekimi orada hâlâ çok güçlü. İstasyon ve içindeki her şey bu ivmeyle <b>birlikte</b> merkeze doğru “düşüyor”; düşerken o kadar hızlı yana gidiyor ki yer eğrildikçe hep ıskalıyor. Hepsi aynı ivmeye sahip olduğu için astronot istasyona göre ivmelenmez ve süzülür. Bu, merkezcil ivmenin bir kuvvet türü değil, “yönü değişen hızın” kinematik sonucu olduğunu gösterir; hangi kuvvetin bunu sağladığı (burada kütleçekimi) Newton yasalarının konusu.</li>
+</ol><div class="ozet"><h4>Özet</h4><i class="v">r</i> = <i>R</i><sub>D</sub> + <i>h</i> = 6,771×10<sup>6</sup> m, <i class="v">a</i><sub>c</sub> = 4π²<i class="v">r</i>/<i>T</i>² = 8,64 m/s² ≈ 0,88<i>g</i>. Ağırlıksızlık = yerçekimsizlik değil, ortak serbest düşüş.</div></details></div></div>
+</section>
+<section class="band" id="s7"><div class="wrap sec"><div>
+<h2><span class="n">7</span> Teğetsel ve radyal ivme</h2>
+<p>Gerçek hayatta virajlar sabit süratle alınmaz: virajın girişinde fren yaparsın, çıkışında gaza basarsın. O zaman ivmenin iki parçası birden vardır; Bölüm 2'deki <i class="v">a</i><sub>∥</sub> ve <i class="v">a</i><sub>⊥</sub>'nin dairesel (ya da eğrisel) hareketteki adları (Serway, Bölüm 4; OpenStax University Physics 1 §4.4):</p>
+<div class="eq"><span class="q"><b class="v">a</b> = <b class="v">a</b><sub>t</sub> + <b class="v">a</b><sub>r</sub></span><span class="q"><i class="v">a</i><sub>t</sub> = <span class="fr"><span>d<i class="v">v</i></span><span>d<i>t</i></span></span></span><span class="q"><i class="v">a</i><sub>r</sub> = <span class="fr"><span><i class="v">v</i><sup>2</sup></span><span><i class="v">r</i></span></span></span><span class="q"><i class="v">a</i> = √(<i class="v">a</i><sub>t</sub><sup>2</sup> + <i class="v">a</i><sub>r</sub><sup>2</sup>)</span></div>
+<ul>
+<li><b>Teğetsel ivme</b> <i class="v">a</i><sub>t</sub>: hıza paralel, süratin <b>büyüklüğünün</b> değişim hızı. Hızlanıyorsan hızla aynı yönde, yavaşlıyorsan ters yönde.</li>
+<li><b>Radyal (merkezcil) ivme</b> <i class="v">a</i><sub>r</sub>: hıza dik, merkeze doğru, hızın <b>yönünün</b> değişimi. O anki sürat ve o noktadaki eğrilik yarıçapıyla belirlenir; Bölüm 6'daki türetim, Δ<i>t</i> → 0 limitinde süratin değişmesinden etkilenmez.</li>
+</ul>
+<p><b>Neden ayrı ayrı?</b> Çünkü sebepleri ayrı: <i class="v">a</i><sub>t</sub> motor veya frenden, <i class="v">a</i><sub>r</sub> direksiyondan gelir. Toplam ivmenin büyüklüğü ise lastiğin yola “ne kadar tutunması gerektiğini” söyler; lastik hangi yönde zorlandığını umursamaz, toplamı umursar. Sağdaki figürde sağ taraftaki daire bu sınırı temsil eder.</p>
+<p>Toplam ivmenin hızla yaptığı açı: tan <i class="v">φ</i> = <i class="v">a</i><sub>r</sub>/<i class="v">a</i><sub>t</sub>. Sabit süratte <i class="v">φ</i> = 90° (tam merkezcil), düz yolda hızlanırken <i class="v">φ</i> = 0°. Frenlemede (<i class="v">a</i><sub>t</sub> &lt; 0) açı 90°'den büyüktür: toplam ivme hızın gerisine, virajın içine doğru bakar.</p>
+<div class="box hist"><h4>Fikrin kökü: tek bir ivmenin iki yüzü</h4><p>Bu ayrıştırma yeni bir fizik değil, Bölüm 2'deki izdüşümün dairesel harekete uygulanmasıdır; ama tarihsel olarak önemli bir kavrayışı taşır. Huygens, çembersel harekette merkezden kaçma eğilimini ölçerken düzgün hızı varsaymıştı (Bölüm 6). Genel eğrisel hareketi (değişken sürat, değişken eğrilik) tek bir çerçevede yazabilmek için hem eğrilik yarıçapı kavramına (Huygens'in evolütleri) hem de türev hesabına (Newton–Leibniz) ihtiyaç vardı (MacTutor, <i>A history of the calculus</i>; MacTutor/DSB, <i>Huygens</i>). <i class="v">a</i><sub>t</sub> + <i class="v">a</i><sub>r</sub> yazımı bu iki fikrin buluştuğu yerdir.</p></div>
+<div class="box eng"><h4>Mühendislikte: “sürtünme çemberi” ve virajda frenleme</h4><p>Taşıt dinamiğinin en basit modelinde (“sürtünme çemberi”), lastiğin aktarabileceği toplam yatay ivmenin yönden bağımsız tek bir üst sınırı olduğu varsayılır. Bu modelde frenleme (teğetsel) ve dönme (radyal) ivmeleri aynı “bütçeyi” paylaşır. Kinematik sonucu açık: virajın ortasında sert fren yapmak, toplam ivmeyi bu sınırın dışına itebilir. Sınırın sayısal değeri lastiğe ve yola bağlıdır; aşağıdaki zor problemde bir değer verilmiş kabul edilecek. (Sürtünmenin fiziği Newton yasalarıyla birlikte gelecek.)</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>100 m yarıçaplı virajda 15 m/s ile giden bir araba 2,0 m/s² ile hızlanıyor. Toplam ivmenin büyüklüğü ve hızla yaptığı açı?
+<details class="ans"><summary>Cevap</summary><div><i class="v">a</i><sub>r</sub> = 225/100 = 2,25 m/s²; <i class="v">a</i> = √(2,0² + 2,25²) = <b>3,01 m/s²</b>; tan<sup>−1</sup>(2,25/2,0) = <b>48,4°</b> (hızın önünde, virajın içine doğru).</div></details></li>
+<li>Bir sarkaç en alt noktadan geçerken teğetsel ivmesi nedir? Radyal ivmesi?
+<details class="ans"><summary>Cevap</summary><div>En altta sürat en büyüktür; o an artmıyor da azalmıyor da: <b><i class="v">a</i><sub>t</sub> = 0</b>. <b><i class="v">a</i><sub>r</sub> = <i class="v">v</i>²/<i>L</i></b>, yukarı (asılma noktasına) doğru.</div></details></li>
+<li>Bir araba sabit 2,0 m/s² ile yavaşlarken, yarıçapı sabit bir virajda hızı 20 m/s'den 10 m/s'ye düşüyor (<i class="v">r</i> = 50 m). Başta ve sonda toplam ivme?
+<details class="ans"><summary>Cevap</summary><div>Başta: <i class="v">a</i><sub>r</sub> = 8,0, <i class="v">a</i> = √(4 + 64) = <b>8,25 m/s²</b>. Sonda: <i class="v">a</i><sub>r</sub> = 2,0, <i class="v">a</i> = √(4 + 4) = <b>2,83 m/s²</b>. Radyal ivme <i class="v">v</i>² ile düştüğü için yavaşlamak virajı çok rahatlatır.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f7" role="img" aria-label="Virajdaki araç: teğetsel, radyal ve toplam ivme; sağda tutunma sınırı dairesi"></svg></div>
+<div class="ctl"><label for="s7v">Sürat <i class="v">v</i></label><input type="range" id="s7v" min="2" max="30" step="0.5" value="18"><output id="o7v"></output>
+<label for="s7t">Teğetsel <i class="v">a</i><sub>t</sub></label><input type="range" id="s7t" min="-8" max="4" step="0.1" value="-2"><output id="o7t"></output>
+<label for="s7r">Yarıçap <i class="v">r</i></label><input type="range" id="s7r" min="20" max="200" step="5" value="60"><output id="o7r"></output></div>
+<div class="ro" id="r7"></div></div>
+<p class="cap">Solda virajdaki araç: turuncu <b class="v">a</b><sub>t</sub>, mavi <b class="v">a</b><sub>r</sub>, pembe toplam <b class="v">a</b>. Sağda “ivme düzlemi”: yatay eksen <i class="v">a</i><sub>t</sub>, düşey eksen <i class="v">a</i><sub>r</sub>; kesikli daire örnek bir tutunma sınırı (0,80 <i>g</i>).</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="4.14" data-tol="0.02"><span class="tag">Zor problem · taşıt dinamiği</span><h3>Çıkış rampasında ne kadar sert fren yapılabilir?</h3>
+<p>Otoyoldan ayrılan bir araç, yarıçapı 60,0 m olan dairesel bir çıkış rampasına 72,0 km/sa ile giriyor ve rampanın başında frenlemeye başlıyor. Bu lastik–yol çifti için, yönü ne olursa olsun, aracın taşıyabileceği toplam yatay ivmenin en büyük değerini 0,80 <i>g</i> kabul et (<i>g</i> = 9,81 m/s²).</p>
+<p><b>Sor:</b> Rampaya girdiği anda, kaymadan uygulayabileceği en büyük fren (teğetsel) ivmesinin büyüklüğü kaç m/s²'dir? Sürücü düz yoldaki alışkanlığıyla 6,0 m/s² fren yaparsa ne olur?</p>
+<div class="panel"><div class="fig short"><svg id="p7" role="img" aria-label="Çıkış rampası ve ivme bütçesi dairesi"></svg></div></div>
+<div class="try"><label for="i7">Cevap (m/s²):</label><input id="i7" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Yol tasarımcıları rampaların yarıçapını, sürücülerin rampa girişinde hâlâ fren yapıyor olabileceğini hesaba katarak seçmek zorundadır; araç dinamiği mühendisleri de virajda frenlemenin ne zaman tutunma sınırını aşacağını bu tür bir ivme bütçesiyle tahmin eder.</li>
+<li><b>Formül nereden geliyor?</b> Toplam ivme, birbirine dik iki bileşenin vektör toplamıdır: <i class="v">a</i>² = <i class="v">a</i><sub>t</sub>² + <i class="v">a</i><sub>r</sub>². <i class="v">a</i><sub>r</sub> = <i class="v">v</i>²/<i class="v">r</i> sürat ve yarıçapla zaten belirlenmiştir; direksiyon onu seçmez, yol seçer. Geriye kalan “bütçe” teğetsel ivmeye kalır: <i class="v">a</i><sub>t,maks</sub> = √(<i class="v">a</i><sub>maks</sub>² − <i class="v">a</i><sub>r</sub>²). Pisagor bağıntısıdır, çünkü iki bileşen diktir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div><i class="v">v</i> = 72,0 km/sa ÷ 3,6 = 20,0 m/s</div>
+<div><i class="v">a</i><sub>r</sub> = (20,0 m/s)² / 60,0 m = 400/60,0 = 6,667 m/s²</div>
+<div><i class="v">a</i><sub>maks</sub> = 0,80 × 9,81 = 7,848 m/s²</div>
+<div><i class="v">a</i><sub>t,maks</sub> = √(7,848² − 6,667²) = √(61,59 − 44,44) = √17,15 = <b>4,14 m/s²</b></div>
+<div>6,0 m/s² fren: <i class="v">a</i> = √(6,0² + 6,667²) = √(36,0 + 44,44) = 8,97 m/s² &gt; 7,848 m/s² → sınır aşılır</div></div>
+Birim: m/s² ✓. Makul mu: radyal ivme zaten bütçenin %85'ini kullanıyor (6,667/7,848), bu yüzden fren için yalnızca düz yoldaki kapasitenin yarısı kadarı (4,14/7,85 ≈ %53) kalıyor. 6,0 m/s² istenirse gereken toplam ivme sınırı aşar: model, lastiklerin kaymaya başlayacağını ve aracın istenen yolu izleyemeyeceğini söyler.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Teğetsel ve radyal ivme dik olduğu için skaler olarak toplanmazlar (6,0 + 6,67 = 12,7 değil, 8,97). Ayrıca <i class="v">a</i><sub>r</sub> ∝ <i class="v">v</i>²: rampaya 72 yerine 54 km/sa (15 m/s) ile girilseydi <i class="v">a</i><sub>r</sub> = 3,75 m/s² olur, fren bütçesi √(61,59 − 14,06) = 6,89 m/s²'ye çıkardı. Doğru zamanda yavaşlamanın (rampaya girmeden, düz yolda) nedeni bu.</li>
+</ol><div class="ozet"><h4>Özet</h4><i class="v">a</i><sub>r</sub> = <i class="v">v</i>²/<i class="v">r</i> = 6,67 m/s² sabit pay; kalan <i class="v">a</i><sub>t,maks</sub> = √(<i class="v">a</i><sub>maks</sub>² − <i class="v">a</i><sub>r</sub>²) = 4,14 m/s². Dik bileşenler Pisagor ile toplanır; hız yarıya inerse radyal ivme dörtte bire iner.</div></details></div></div>
+</section>
+<section class="band" id="s8"><div class="wrap sec"><div>
+<h2><span class="n">8</span> Bağıl hız ve bağıl ivme</h2>
+<p>Şimdiye kadar her şeyi “yere göre” ölçtük, ama bunu hiç söylemedik. Trende yürüyen birinin hızı, trendeki yolcuya göre 1,5 m/s; perondaki birine göre 31,5 m/s olabilir. İkisi de doğrudur. Hız, <b>kime göre</b> ölçüldüğü söylenmedikçe eksik bir bilgidir (OpenStax University Physics 1 §4.5).</p>
+<h3>Konumdan hıza</h3>
+<p>İki gözlemci düşün: yerdeki <i>A</i> ve ona göre sabit <b class="v">u</b> hızıyla giden <i>B</i> (örneğin bir tren). Bir <i>P</i> cisminin <i>A</i>'ya göre konumu, “<i>A</i>'dan <i>B</i>'ye” artı “<i>B</i>'den <i>P</i>'ye” okudur:</p>
+<div class="eq"><span class="q"><b class="v">r</b><sub><i>PA</i></sub> = <b class="v">r</b><sub><i>PB</i></sub> + <b class="v">r</b><sub><i>BA</i></sub></span></div>
+<p>Zamana göre türev al:</p>
+<div class="eq"><span class="q"><b class="v">v</b><sub><i>PA</i></sub> = <b class="v">v</b><sub><i>PB</i></sub> + <b class="v">v</b><sub><i>BA</i></sub></span><span class="q"><small>(alt indisler “zincir” gibi: <i>PA</i> = <i>PB</i> + <i>BA</i>)</small></span></div>
+<p>Kural çok kullanışlı bir hafıza yardımcısıdır: iç indisler (<i>B</i>) birbirini “götürür”. Ve <b class="v">v</b><sub><i>AB</i></sub> = −<b class="v">v</b><sub><i>BA</i></sub>: trene göre yer, geriye doğru gider.</p>
+<p>Bir kez daha türev al. <b class="v">u</b> = <b class="v">v</b><sub><i>BA</i></sub> sabitse türevi sıfırdır:</p>
+<div class="eq"><span class="q"><b class="v">a</b><sub><i>PA</i></sub> = <b class="v">a</b><sub><i>PB</i></sub></span></div>
+<div class="key">Birbirine göre <b>sabit hızla</b> giden bütün gözlemciler aynı ivmeyi ölçer. Hızlar gözlemciye göre değişir, ivme değişmez. Newton yasalarının (ivmeyle yazıldıkları için) bu gözlemcilerin hepsinde aynı biçimde geçerli olmasının kinematik temeli budur.</div>
+<p><b>Uyarı:</b> Bu toplama kuralı (Galileo dönüşümü) ışık hızına göre küçük hızlar için geçerlidir. Işık hızına yaklaşınca özel görelilik gerekir; mühendislik problemlerinin neredeyse tamamında bu fark ölçülemeyecek kadar küçüktür.</p>
+<h3>Nehir ve uçak: aynı üçgen</h3>
+<p>Akıntılı nehirde kayık: <b class="v">v</b><sub>kayık/yer</sub> = <b class="v">v</b><sub>kayık/su</sub> + <b class="v">v</b><sub>su/yer</sub>. Kayığın burnu nereye bakarsa <b class="v">v</b><sub>kayık/su</sub> oraya bakar; gerçekte gidilen yön ise toplamın yönüdür. İki klasik soru:</p>
+<ul><li><b>En kısa sürede karşıya geçmek:</b> burnu tam karşıya tut. Karşıya geçiş süresi <i>d</i>/<i class="v">v</i><sub>kayık/su</sub>; akıntı yalnızca aşağıya sürükler.</li>
+<li><b>Tam karşıya varmak:</b> burnu akıntıya karşı, sin <i class="v">φ</i> = <i class="v">v</i><sub>su</sub>/<i class="v">v</i><sub>kayık</sub> açısıyla çevir. Bu ancak <i class="v">v</i><sub>kayık</sub> &gt; <i class="v">v</i><sub>su</sub> ise mümkündür; süre uzar.</li></ul>
+<p>Uçakta aynı üçgenin adı <b>rüzgâr üçgeni</b>dir: hava hızı (uçağın havaya göre hızı) + rüzgâr = yer hızı. Pilot, yerdeki rotayı (course) tutturmak için burnu rüzgâra doğru bir “rüzgâr düzeltme açısı” kadar çevirir (FAA, <i>Pilot's Handbook of Aeronautical Knowledge</i>, Bölüm 16).</p>
+<div class="box hist"><h4>Fikrin kökü: Galileo'nun gemisi</h4><p>Dünya dönüyorsa, havaya atılan taş neden geride kalmıyor? Kopernik karşıtlarının bu itirazına Galileo, 1632'deki <i>Diyalog</i>'un İkinci Gün'ünde bir düşünce deneyiyle cevap verdi: büyük bir geminin güverte altındaki kabinine kapan; sinekler, kelebekler, akvaryumda balıklar, damlayan bir şişe olsun. Gemi durgun da olsa, dalgalanmadan düzgün hızla gidiyor da olsa bu olaylarda hiçbir fark göremezsin; geminin hareket edip etmediğini bunlardan anlayamazsın (York Üniv., <i>Dialogue</i>, Day Two alıntısı). Bugün “Galileo görelilik ilkesi” dediğimiz şey budur ve yukarıdaki <b class="v">a</b><sub><i>PA</i></sub> = <b class="v">a</b><sub><i>PB</i></sub> sonucunun fiziksel içeriğidir.</p></div>
+<div class="box eng"><h4>Mühendislikte: rüzgâr üçgeni</h4><p>FAA'nın pilot el kitabının seyrüsefer bölümü, rüzgârlı havada planlanan rotayı tutturmak için gereken baş açısını ve yer hızını rüzgâr üçgeniyle bulmayı öğretir (FAA-H-8083-25C, Bölüm 16). Havacılıkta rüzgâr yönü, rüzgârın <b>geldiği</b> yön olarak verilir: “030°'dan 80 km/sa” rüzgâr kuzeydoğudan gelir ve güneybatıya, 210°'ye doğru eser. Bu ters işaret tuzağı, sınavlarda olduğu kadar gerçek uçuş planlarında da hata kaynağıdır; zor problemde dikkat et.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Genişliği 80 m olan nehirde akıntı 3,0 m/s. Suya göre 4,0 m/s giden kayık burnunu tam karşıya tutuyor. Karşıya ne kadar sürede geçer, ne kadar aşağıya sürüklenir, yere göre sürati nedir?
+<details class="ans"><summary>Cevap</summary><div><i>t</i> = 80/4,0 = <b>20 s</b>; sürüklenme = 3,0 × 20 = <b>60 m</b>; sürat = √(4² + 3²) = <b>5,0 m/s</b>.</div></details></li>
+<li>Aynı kayık tam karşıdaki noktaya varmak istiyor. Burnu akıntıya karşı hangi açıyla çevirmeli, geçiş ne kadar sürer?
+<details class="ans"><summary>Cevap</summary><div>sin <i class="v">φ</i> = 3/4 → <i class="v">φ</i> = <b>48,6°</b> (karşı doğrultudan akıntının geldiği yöne). Karşıya bileşen = √(16 − 9) = 2,65 m/s; <i>t</i> = 80/2,65 = <b>30,2 s</b>.</div></details></li>
+<li>Rüzgârsız havada yağmur yere göre düşey 8,0 m/s ile düşüyor. 15 m/s giden arabanın yan camından yağmur hangi açıyla görünür?
+<details class="ans"><summary>Cevap</summary><div><b class="v">v</b><sub>yağmur/araba</sub> = <b class="v">v</b><sub>yağmur/yer</sub> − <b class="v">v</b><sub>araba/yer</sub>: 8,0 m/s aşağı + 15 m/s geriye. Düşeyle tan<sup>−1</sup>(15/8,0) = <b>61,9°</b>, arkaya doğru eğik.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f8" role="img" aria-label="Nehirde karşıya geçen kayığın hız vektörleri ve yolu"></svg></div>
+<div class="ctl"><label for="s8u">Kayık (suya göre)</label><input type="range" id="s8u" min="1" max="6" step="0.1" value="4"><output id="o8u"></output>
+<label for="s8w">Akıntı</label><input type="range" id="s8w" min="0" max="5" step="0.1" value="3"><output id="o8w"></output>
+<label for="s8p">Burun açısı <i class="v">φ</i></label><input type="range" id="s8p" min="-80" max="80" step="1" value="0"><output id="o8p"></output></div>
+<div class="ro" id="r8"></div></div>
+<p class="cap">Nehir 80 m genişliğinde, akıntı sağa doğru. Açı, tam karşı doğrultudan ölçülür; pozitif değer burnu akıntıya karşı (sola) çevirir. Pembe: kayığın suya göre hızı; mavi: akıntı; turuncu: yere göre hız ve gerçek yol.</p></aside></div>
+<div class="wrap"><div class="hard" data-ans="405" data-tol="0.01"><span class="tag">Zor problem · havacılık</span><h3>Rüzgârda rota tutmak</h3>
+<p>Bir yolcu uçağı, haritada tam doğuya (gerçek rota 090°) uzanan 350 km'lik bir bacağı uçacak. Uçağın havaya göre sürati (gerçek hava hızı) 450 km/sa. Uçuş seviyesindeki rüzgâr 030°'dan 80 km/sa (havacılık geleneği: rüzgârın <b>geldiği</b> yön). Pusula açıları kuzeyden saat yönünde ölçülür.</p>
+<p><b>Sor:</b> Uçağın yer hızı kaç km/sa olur? (Ayrıca pilotun tutması gereken baş açısını ve bacağın süresini bul.)</p>
+<div class="panel"><div class="fig short"><svg id="p8" role="img" aria-label="Rüzgâr üçgeni: hava hızı, rüzgâr ve yer hızı vektörleri"></svg></div></div>
+<div class="try"><label for="i8">Cevap (km/sa):</label><input id="i8" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Yakıt planı yer hızına, varış zamanı yer hızına, ve rotadan sapmamak doğru baş açısına bağlıdır. Rüzgâr hesaba katılmazsa uçak hem geç varır hem de rotanın yanına düşer. FAA el kitabı bu yüzden rüzgâr üçgenini uçuş planlamasının temel adımı olarak öğretir.</li>
+<li><b>Formül nereden geliyor?</b> Bağıl hız zinciri: <b class="v">v</b><sub>uçak/yer</sub> = <b class="v">v</b><sub>uçak/hava</sub> + <b class="v">v</b><sub>hava/yer</sub>. Bilinmeyenler: hava hızının yönü (baş açısı <i>h</i>) ve yer hızının büyüklüğü. Bilinen: hava hızının büyüklüğü, rüzgâr vektörü ve yer hızının yönü (doğu). Doğu = <i>x</i>, kuzey = <i>y</i> eksenlerinde yaz; yer hızının kuzey bileşeni sıfır olmalı: bu koşul baş açısını verir. Pusula açısı <i class="v">α</i> olan bir vektörün bileşenleri: doğu = <i class="v">v</i> sin <i class="v">α</i>, kuzey = <i class="v">v</i> cos <i class="v">α</i>.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><div>Rüzgâr 030°'dan esiyor → 210°'ye doğru: doğu = 80 sin 210° = −40,0 km/sa ; kuzey = 80 cos 210° = −69,28 km/sa</div>
+<div>Kuzey bileşeni sıfır: 450 cos <i>h</i> + (−69,28) = 0 → cos <i>h</i> = 0,15396 → <i>h</i> = 81,1°</div>
+<div>Rüzgâr düzeltme açısı = 90° − 81,1° = 8,9° (burun rüzgâra, sola çevrilir)</div>
+<div>Havaya göre doğu bileşeni = 450 sin 81,14° = 444,6 km/sa</div>
+<div>Yer hızı = 444,6 + (−40,0) = <b>404,6 ≈ 405 km/sa</b> (tam doğuya)</div>
+<div>Süre = 350 km / 404,6 km/sa = 0,8650 sa = 51,9 dk (rüzgârsız: 46,7 dk)</div></div>
+Birim: km/sa ✓. Makul mu: rüzgâr kuzeydoğudan, kısmen karşıdan esiyor; yer hızının hava hızından küçük çıkması beklenir. Kayıp (≈45 km/sa) rüzgârın tamamı (80) değil, çünkü rüzgârın bir kısmı yandan esiyor ve sadece baş açısını değiştiriyor.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Aynı uçağın iki hızı var: havaya göre (motor ve kanatların “bildiği”) ve yere göre (haritanın ve saatin “bildiği”). Bunları bağlayan şey vektör toplamıdır, skaler toplam değil: 450 − 80 = 370 de, 450 + 80 = 530 de yanlış. Ayrıca yön tanımı (rüzgârın nereden estiği) işareti belirler; bağıl harekette ilk iş hep “hangi vektör, hangi yöne, kime göre?” sorusunu cevaplamaktır.</li>
+</ol><div class="ozet"><h4>Özet</h4><b class="v">v</b><sub>yer</sub> = <b class="v">v</b><sub>hava</sub> + <b class="v">v</b><sub>rüzgâr</sub>; yer hızının rotaya dik bileşenini sıfırla → baş açısı 081°, düzeltme 8,9°; paralel bileşen → yer hızı 405 km/sa, süre 51,9 dk.</div></details></div></div>
+</section>
+</div>
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Ders hocası, el yazısı ders notları, <b>Bölüm 3: İki ve Üç Boyutta Hareket</b> (§3.1–3.5, Örnek 1–6). Proje dosyası “BÖLÜM3_1 1.pdf”.</li>
+<li>R. A. Serway, J. W. Jewett, <i>Physics for Scientists and Engineers</i> (Türkçe: <i>Fen ve Mühendislik için Fizik</i>), Bölüm 4: İki Boyutta Hareket.</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, Bölüm 4 (§4.1–4.5). https://openstax.org/books/university-physics-volume-1/pages/4-introduction</li>
+<li>MacTutor History of Mathematics (St Andrews), <i>A history of the calculus</i>. https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/</li>
+<li>MacTutor / Dictionary of Scientific Biography, <i>Huygens</i>. https://mathshistory.st-andrews.ac.uk/DSB/Huygens.pdf</li>
+<li>MacTutor / Dictionary of Scientific Biography, <i>Tartaglia</i>. https://mathshistory.st-andrews.ac.uk/DSB/Tartaglia.pdf</li>
+<li>M. Valleriani, <i>Metallurgy, Ballistics and Epistemic Instruments: The Nova scientia of Nicolò Tartaglia</i>, Max Planck Institute for the History of Science. https://www.mpiwg-berlin.mpg.de/sites/default/files/migrated/fs29_valleriani_en_web.pdf</li>
+<li>History of Science Museum, Oxford, <i>Geometry catalogue no. 1: Tartaglia, La nova scientia</i>. https://www.mhs.ox.ac.uk/geometry/cat1.htm</li>
+<li>V. Blåsjö, <i>Galileo, Ignoramus: Mathematics versus Philosophy in the Scientific Revolution</i>, arXiv:2102.06595. https://arxiv.org/pdf/2102.06595</li>
+<li>University of Virginia, <i>Galileo and Einstein</i>: <i>Galileo on Projectiles</i> (Two New Sciences, s. 244 vd.). https://galileoandeinstein.phys.virginia.edu/tns244.htm</li>
+<li>York University, Galileo, <i>Dialogue Concerning the Two Chief World Systems</i>, Day Two alıntısı. https://www.yorku.ca/menary/courses/phys1000/galquote.pdf</li>
+<li>Tufts University, Philosophy 167 ders kaydı: <i>Huygens' Theory of Centrifugal Force</i>. https://dl.tufts.edu/concern/videos/rv0435512</li>
+<li>Cambridge University Press, <i>Unrolling Time</i>, Bölüm 3: <i>Accelerated motion: centrifugal force</i>. https://www.cambridge.org/core/books/unrolling-time/accelerated-motion-centrifugal-force/2E059F0FFA54427724CE9411ECBCBB41</li>
+<li>NASA Mars 2020, <i>Rover Wheels</i>. https://mars.nasa.gov/mars2020/spacecraft/rover/wheels</li>
+<li>NASA JPL Robotics, <i>Mars 2020 Rover Mobility</i>. https://robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/m2020mobility/</li>
+<li>NASA JPL, <i>PIA26645: NASA's Perseverance Breaks Own Rover-Driving Record</i>. https://www.jpl.nasa.gov/images/pia26645-nasas-perseverance-breaks-own-rover-driving-record</li>
+<li>Mississippi State University, PH2223 lab, <i>Electric Deflection of Electrons</i>. https://labs.physics.msstate.edu/labmanual/PH2223/ElectricDeflectionOfElectrons.pdf</li>
+<li>U.S. Bureau of Reclamation, <i>Water Measurement Manual</i>, Bölüm 14 §13: Trajectory Methods. https://usbr.gov/tsc/techreferences/mands/wmm/chap14_13.html</li>
+<li>Oklahoma State University Extension, <i>Irrigation Water Flow Measurement</i>. https://extension.okstate.edu/fact-sheets/irrigation-water-flow-measurement</li>
+<li>NBA, <i>Official Rule No. 1: Court Dimensions – Equipment</i>. https://official.nba.com/rule-no-1-court-dimensions-equipment</li>
+<li>NASA, <i>Space Station Facts and Figures</i>. https://www.nasa.gov/international-space-station/space-station-facts-and-figures/</li>
+<li>Canadian Space Agency, <i>Did You Know? The International Space Station</i>. https://www.asc-csa.gc.ca/eng/multimedia/search/image/7993</li>
+<li>FAA, <i>Pilot's Handbook of Aeronautical Knowledge</i> (FAA-H-8083-25C), Bölüm 16: Navigation. https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak</li>
+</ol>
+<p class="src">Tarihsel ve mühendislik bilgileri metinde parantez içinde bu kaynaklara bağlandı. Problem verileri (yarıçaplar, hızlar, açılar) kaynakta geçmiyorsa “problem verisi” olarak verildi.</p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p>Fizik 111 · İki Boyutta Hareket · Hava direnci tüm hesaplarda ihmal edildi; <i>g</i> = 9,81 m/s² (hoca örneklerinde 9,80 m/s²).</p></div></footer>
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?1:0,dpy=dy<1?1:0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+/* ---------- bu konuya özel yardımcılar ---------- */
+const G=9.81;
+/* eşit ölçekli dünya kutusu: anc 'lb' sol-alt sabit, 'c' ortalı */
+function fitEq(W,H,xr,yr,m,anc='c'){m=Object.assign({l:40,r:14,t:14,b:28},m||{});const pw=W-m.l-m.r,ph=H-m.t-m.b;let [x0,x1]=xr,[y0,y1]=yr;const sx=pw/(x1-x0),sy=ph/(y1-y0);
+if(sx>sy){const w=pw/sy;if(anc==='lb'){x1=x0+w}else{const c=(x0+x1)/2;x0=c-w/2;x1=c+w/2}}else{const h=ph/sx;if(anc==='lb'){y1=y0+h}else{const c=(y0+y1)/2;y0=c-h/2;y1=c+h/2}}return {x:[x0,x1],y:[y0,y1],m}}
+/* sade dünya dönüşümü (ızgarasız) */
+function world(W,H,xr,yr,m,anc='c'){const f=fitEq(W,H,xr,yr,m,anc);const [x0,x1]=f.x,[y0,y1]=f.y,M=f.m;const k=(W-M.l-M.r)/(x1-x0);return {X:v=>M.l+(v-x0)*k,Y:v=>H-M.b-(v-y0)*k,k,x:f.x,y:f.y}}
+const va=(g,x,y,dx,dy,c,w=3)=>ar(g.X(x),g.Y(y),g.X(x+dx),g.Y(y+dy),c,w);
+const lab=(g,x,y,s,o)=>tx(g.X(x),g.Y(y),s,o);
+const deg=a=>a/R;
+
+/* ================= HERO: sürüklenebilir eğik atış ================= */
+let comp=false;let gH=null;const SV=1.0;/* m başına (m/s) ok ölçeği */
+const dh=mount('fh',(W,H)=>{const v0=val('hv'),th=val('hth')*R,vx=v0*Math.cos(th),vy=v0*Math.sin(th),T=2*vy/G,Hm=vy*vy/(2*G),Rr=v0*v0*Math.sin(2*th)/G;
+const nar=W<520;const f=nar?fitEq(W,H,[-2,Math.max(Rr,vx*SV,12)+4],[-1.5,Math.max(Hm,vy*SV,8)+3],{l:36,r:12,t:14,b:30},'lb'):fitEq(W,H,[-3,66],[-2,34],{l:40,r:14,t:14,b:30},'lb');const g=axes(W,H,{x:f.x,y:f.y,m:f.m,xl:'x (m)',yl:'y (m)'});gH={g,f,W,H};let s=g.s;
+s+=ln(g.X(f.x[0]),g.Y(0),g.X(f.x[1]),g.Y(0),C.k,2);
+if(comp){const t2=(90-val('hth'))*R,vx2=v0*Math.cos(t2),vy2=v0*Math.sin(t2),T2=2*vy2/G;s+=pa(fp(t=>vy2*t-G*t*t/2,t=>g.X(vx2*t),g.Y,0,T2).replace(/NaN/g,'0'),C.b,2,'stroke-dasharray="6 5"')}
+/* yörünge */
+let d='';for(let i=0;i<=160;i++){const t=T*i/160;d+=(i?'L':'M')+g.X(vx*t).toFixed(1)+','+g.Y(vy*t-G*t*t/2).toFixed(1)}s+=pa(d,C.a,2.5);
+for(let t=0.2;t<T;t+=0.2)s+=dot(g.X(vx*t),g.Y(vy*t-G*t*t/2),C.a,3.2);
+/* tepe ve menzil */
+const xa=vx*T/2;s+=ln(g.X(xa),g.Y(0),g.X(xa),g.Y(Hm),C.m,1.2,'4 4')+dot(g.X(xa),g.Y(Hm),C.c,5)+ar(g.X(xa),g.Y(Hm),g.X(xa+vx*SV*.6),g.Y(Hm),C.b,2.5);
+s+=tx(g.X(xa)+8,g.Y(Hm)-10,'tepe: v = v₀ₓ',{cl:'s'});
+s+=dot(g.X(Rr),g.Y(0),C.c,5)+tx(g.X(Rr),g.Y(0)-10,'R',{a:'middle',cl:'m'});
+/* ilk hız oku ve bileşenleri */
+s+=ln(g.X(0),g.Y(0),g.X(vx*SV),g.Y(0),C.b,1.6,'5 4')+ln(g.X(vx*SV),g.Y(0),g.X(vx*SV),g.Y(vy*SV),C.b,1.6,'5 4');
+s+=ar(g.X(0),g.Y(0),g.X(vx*SV),g.Y(vy*SV),C.k,3.2);
+s+=`<circle cx="${g.X(vx*SV).toFixed(1)}" cy="${g.Y(vy*SV).toFixed(1)}" r="11" style="fill:var(--a);fill-opacity:.25;stroke:var(--a)" stroke-width="2"/>`;
+s+=tx(g.X(vx*SV)+12,g.Y(vy*SV)-6,'v₀ (sürükle)',{cl:'bold'});
+$('rh1').textContent=F(vx,2)+' m/s';$('rh2').textContent=F(vy,2)+' m/s';$('rh3').textContent=F(T,2)+' s';$('rh4').textContent=F(Hm,2)+' m';$('rh5').textContent=F(Rr,2)+' m';$('rh6').textContent=F(90-val('hth'),0)+'°';
+return s});
+bindRange(['hv','hth'],dh,[v=>F(v,1)+' m/s',v=>F(v,0)+'°']);
+{const sv=$('fh');let drag=false;const mv=e=>{if(!gH)return;const r=sv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;const {f,W,H}=gH;const k=(W-f.m.l-f.m.r)/(f.x[1]-f.x[0]);const wx=f.x[0]+(px-f.m.l)/k,wy=f.y[0]+(H-f.m.b-py)/k;
+let v=Math.hypot(wx,wy)/SV,a=Math.atan2(wy,wx)/R;v=Math.min(25,Math.max(4,v));a=Math.min(85,Math.max(5,a));$('hv').value=v.toFixed(1);$('hth').value=Math.round(a);$('hv').dispatchEvent(new Event('input'));$('hth').dispatchEvent(new Event('input'))};
+sv.addEventListener('pointerdown',e=>{drag=true;sv.setPointerCapture(e.pointerId);mv(e)});sv.addEventListener('pointermove',e=>{if(drag)mv(e)});sv.addEventListener('pointerup',()=>drag=false);sv.addEventListener('pointercancel',()=>drag=false);}
+$('h45').addEventListener('click',()=>{$('hth').value=45;$('hth').dispatchEvent(new Event('input'))});
+$('hcomp').addEventListener('click',e=>{comp=!comp;e.target.textContent=comp?'Tamamlayıcıyı gizle':'Tamamlayıcı açıyı göster';dh()});
+
+/* ================= 1: Mars robotu, kiriş → teğet ================= */
+const rx=t=>2-0.25*t*t,ry=t=>t+0.025*t*t*t,rvx=t=>-0.5*t,rvy=t=>1+0.075*t*t,rax=t=>-0.5,ray=t=>0.15*t;
+const d1=mount('f1',(W,H)=>{const t=val('s1t'),dt=val('s1d'),t2=t+dt;const f=fitEq(W,H,[-2.6,2.8],[-0.4,6],{l:40,r:14,t:14,b:30});const g=axes(W,H,{x:f.x,y:f.y,m:f.m,xl:'x (m)',yl:'y (m)'});let s=g.s;
+s+=pa(fp(ry,u=>g.X(rx(u)),g.Y,0,4),C.m,2,'stroke-dasharray="2 5"');
+const x1=rx(t),y1=ry(t),x2=rx(t2),y2=ry(t2);
+s+=ar(g.X(0),g.Y(0),g.X(x2),g.Y(y2),'color-mix(in srgb,var(--b) 45%,transparent)',2)+ar(g.X(0),g.Y(0),g.X(x1),g.Y(y1),C.b,2.6);
+s+=ar(g.X(x1),g.Y(y1),g.X(x2),g.Y(y2),C.a,3);
+const vax=(x2-x1)/dt,vay=(y2-y1)/dt,vx=rvx(t),vy=rvy(t);
+s+=ar(g.X(x1),g.Y(y1),g.X(x1+vx),g.Y(y1+vy),C.c,3);
+s+=dot(g.X(x1),g.Y(y1),C.k,4.5)+dot(g.X(x2),g.Y(y2),C.k,3.5)+tx(g.X(0)-8,g.Y(0)+16,'O',{cl:'m'});
+s+=tx(g.X(x1)+8,g.Y(y1)+16,'P₁',{cl:'m'})+tx(g.X(x2)+8,g.Y(y2)-6,'P₂',{cl:'m'});
+const dA=Math.abs(deg(Math.atan2(vay,vax)-Math.atan2(vy,vx)));
+$('r1').innerHTML=`<b>v</b><sub>ort</sub> = (${F(vax)}; ${F(vay)}) m/s, |<b>v</b><sub>ort</sub>| = ${F(Math.hypot(vax,vay))} m/s · <b>v</b>(t) = (${F(vx)}; ${F(vy)}) m/s, |<b>v</b>| = ${F(Math.hypot(vx,vy))} m/s · aradaki açı ${F(dA,1)}°`;
+return s});
+bindRange(['s1t','s1d'],d1,[v=>F(v,2)+' s',v=>F(v,2)+' s']);
+
+/* ================= 2: a∥, a⊥, eğrilik çemberi ================= */
+const d2=mount('f2',(W,H)=>{const t=val('s2t');const f=fitEq(W,H,[-2.6,2.8],[-0.4,6],{l:40,r:14,t:14,b:30});const g=axes(W,H,{x:f.x,y:f.y,m:f.m,xl:'x (m)',yl:'y (m)'});let s=g.s;
+s+=pa(fp(ry,u=>g.X(rx(u)),g.Y,0,4),C.m,2,'stroke-dasharray="2 5"');
+const x=rx(t),y=ry(t),vx=rvx(t),vy=rvy(t),ax=rax(t),ay=ray(t),v=Math.hypot(vx,vy),ux=vx/v,uy=vy/v;const ap=ax*ux+ay*uy;let nx=ax-ap*ux,ny=ay-ap*uy;const an=Math.hypot(nx,ny);const rho=v*v/an;nx/=an;ny/=an;
+if(rho<60)s+=`<circle cx="${g.X(x+rho*nx).toFixed(1)}" cy="${g.Y(y+rho*ny).toFixed(1)}" r="${(rho*(g.X(1)-g.X(0))).toFixed(1)}" style="fill:none;stroke:var(--mute)" stroke-width="1.3" stroke-dasharray="6 5"/>`;
+const K=2.2;/* m başına m/s² */
+s+=ar(g.X(x),g.Y(y),g.X(x+vx),g.Y(y+vy),C.b,3);
+s+=ar(g.X(x),g.Y(y),g.X(x+ap*K*ux),g.Y(y+ap*K*uy),C.c,2.4)+ar(g.X(x),g.Y(y),g.X(x+an*K*nx),g.Y(y+an*K*ny),C.c,2.4);
+s+=ln(g.X(x+ap*K*ux),g.Y(y+ap*K*uy),g.X(x+ax*K),g.Y(y+ay*K),C.c,1,'3 3')+ln(g.X(x+an*K*nx),g.Y(y+an*K*ny),g.X(x+ax*K),g.Y(y+ay*K),C.c,1,'3 3');
+s+=ar(g.X(x),g.Y(y),g.X(x+ax*K),g.Y(y+ay*K),C.a,3)+dot(g.X(x),g.Y(y),C.k,4.5);
+s+=tx(g.X(x+vx)+6,g.Y(y+vy)-4,'v',{cl:'m',c:C.b})+tx(g.X(x+ax*K)-6,g.Y(y+ay*K)-6,'a',{cl:'m',c:C.a,a:'end'});
+$('r2').innerHTML=`<i>a</i><sub>∥</sub> = ${F(ap,3)} m/s² ${ap>0.001?'(hızlanıyor)':ap<-0.001?'(yavaşlıyor)':''} · <i>a</i><sub>⊥</sub> = ${F(an,3)} m/s² · |<b>a</b>| = ${F(Math.hypot(ax,ay),3)} m/s² · <i>ρ</i> = ${rho<1e4?F(rho,2):'çok büyük'} m`;
+return s});
+bindRange(['s2t'],d2,[v=>F(v,2)+' s']);
+
+/* ================= 3: sabit ivme ================= */
+const d3=mount('f3',(W,H)=>{const ax=val('s3x'),ay=val('s3y'),v0=3;const P=[];for(let i=0;i<=120;i++){const t=6*i/120;P.push([v0*t+0.5*ax*t*t,0.5*ay*t*t])}
+let xs=P.map(p=>p[0]).concat([0,v0*1.2]),ys=P.map(p=>p[1]).concat([0,ay*2,0.6]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=(x1-x0)*.08+.5,py=(y1-y0)*.08+.5;
+const f=fitEq(W,H,[x0-px,x1+px],[y0-py,y1+py],{l:44,r:14,t:14,b:30});const g=axes(W,H,{x:f.x,y:f.y,m:f.m,xl:'x (m)',yl:'y (m)'});let s=g.s;
+s+=pa(ptsPath(P,g.X,g.Y),C.a,2.4);for(let i=10;i<=120;i+=10)s+=dot(g.X(P[i][0]),g.Y(P[i][1]),C.a,3.2);
+s+=ar(g.X(0),g.Y(0),g.X(v0),g.Y(0),C.b,3)+tx(g.X(v0),g.Y(0)+18,'v₀',{cl:'m',c:C.b,a:'middle'});
+s+=ar(g.X(0),g.Y(0),g.X(ax*1.5),g.Y(ay*1.5),C.c,3)+tx(g.X(ax*1.5)-4,g.Y(ay*1.5)+16,'a',{cl:'m',c:C.c,a:'end'});
+s+=dot(g.X(0),g.Y(0),C.k,4.5);let msg='';
+if(ax<-1e-9){const ts=-v0/ax;if(ts<=6){const xm=v0*ts+0.5*ax*ts*ts,ym=0.5*ay*ts*ts;s+=`<text x="${g.X(xm).toFixed(1)}" y="${(g.Y(ym)+6).toFixed(1)}" text-anchor="middle" style="fill:var(--c);font-size:22px">★</text>`;msg=`En büyük x: t = ${F(ts)} s, r = (${F(xm)}; ${F(ym)}) m, v = (0; ${F(ay*ts)}) m/s`}else msg=`En büyük x'e 6 s içinde ulaşılmıyor (t* = ${F(ts)} s)`}else msg='aₓ ≥ 0: x sürekli artıyor, en büyük x yok';
+$('r3').textContent=msg+` · r(6 s) = (${F(P[120][0])}; ${F(P[120][1])}) m`;return s});
+bindRange(['s3x','s3y'],d3,[v=>F(v,2),v=>F(v,2)]);
+
+/* ================= 4: yatay atış vs serbest düşme ================= */
+const d4=mount('f4',(W,H)=>{const v0=val('s4v'),h=val('s4h'),tf=Math.sqrt(2*h/G),xm=v0*tf,dd=Math.max(4,h*0.18);
+const f=fitEq(W,H,[-dd-3,Math.max(xm,h*0.5)+3],[-1.5,h+3],{l:40,r:14,t:14,b:30},'c');const g=axes(W,H,{x:f.x,y:f.y,m:f.m,xl:'x (m)',yl:'y (m)'});let s=g.s;
+s+=pg([[g.X(f.x[0]),g.Y(h)],[g.X(0),g.Y(h)],[g.X(0),g.Y(0)],[g.X(f.x[0]),g.Y(0)]],C.m,.18)+ln(g.X(f.x[0]),g.Y(0),g.X(f.x[1]),g.Y(0),C.k,2);
+s+=pa(fp(t=>h-G*t*t/2,t=>g.X(v0*t),g.Y,0,tf),C.a,2);
+for(let t=0;t<=tf+1e-9;t+=0.25){const y=h-G*t*t/2;s+=ln(g.X(-dd),g.Y(y),g.X(v0*t),g.Y(y),C.m,1,'3 4')+dot(g.X(-dd),g.Y(y),C.b,3.6)+dot(g.X(v0*t),g.Y(y),C.a,3.6)}
+const vyf=G*tf;s+=dot(g.X(xm),g.Y(0),C.a,5)+dot(g.X(-dd),g.Y(0),C.b,5);
+if(v0>0.4)s+=ar(g.X(xm),g.Y(0),g.X(xm+v0*0.35),g.Y(-vyf*0.35),C.c,2.4);
+$('r4').innerHTML=`Düşme süresi <i>t</i> = √(2h/g) = ${F(tf)} s (iki top için aynı) · menzil <i>x</i> = ${F(xm)} m · çarpma: ${F(Math.hypot(v0,vyf))} m/s, yatayın ${F(deg(Math.atan2(vyf,v0)),1)}° altında`;return s});
+bindRange(['s4v','s4h'],d4,[v=>F(v,1)+' m/s',v=>F(v,0)+' m']);
+
+/* ================= 5: yörünge ailesi + R(θ) ================= */
+const d5=mount('f5',(W,H)=>{const v0=val('s5v'),th=val('s5a'),Rm=v0*v0/G,split=H*0.56;let s='';
+const mT={l:44,r:14,t:14,b:H-split+26};const f=fitEq(W,H,[0,Rm*1.04],[0,Rm/2*1.06],mT,'lb');const g=axes(W,H,{x:f.x,y:f.y,m:f.m,xl:'x (m)',yl:'y (m)'});s+=g.s;
+const tr=(a,c,w,ex)=>{const r=a*R,vx=v0*Math.cos(r),vy=v0*Math.sin(r),T=2*vy/G;return pa(fp(t=>vy*t-G*t*t/2,t=>g.X(vx*t),g.Y,0,T,100),c,w,ex)};
+for(let a=15;a<90;a+=15)s+=tr(a,C.m,1,'opacity=".45"');
+s+=tr(90-th,C.b,2.2,'stroke-dasharray="6 4"')+tr(th,C.a,2.8);
+const Rt=Rm*Math.sin(2*th*R);s+=dot(g.X(Rt),g.Y(0),C.c,5);
+const g2=axes(W,H,{x:[0,90],y:[0,Rm*1.1],m:{l:44,r:14,t:split+8,b:30},dx:15,xl:'θ₀ (°)',yl:'R (m)'});s+=g2.s;
+s+=pa(fp(a=>Rm*Math.sin(2*a*R),g2.X,g2.Y,0,90),C.c,2.4);
+s+=ln(g2.X(th),g2.Y(0),g2.X(th),g2.Y(Rt),C.a,1.4,'4 3')+ln(g2.X(90-th),g2.Y(0),g2.X(90-th),g2.Y(Rt),C.b,1.4,'4 3')+ln(g2.X(Math.min(th,90-th)),g2.Y(Rt),g2.X(Math.max(th,90-th)),g2.Y(Rt),C.m,1,'2 3');
+s+=dot(g2.X(th),g2.Y(Rt),C.a,5)+dot(g2.X(90-th),g2.Y(Rt),C.b,5)+dot(g2.X(45),g2.Y(Rm),C.c,3.5);
+const r=th*R;$('r5').innerHTML=`<i>R</i> = ${F(Rt)} m (θ = ${th}° ve ${90-th}°) · <i>H</i> = ${F((v0*Math.sin(r))**2/(2*G))} m · <i>T</i> = ${F(2*v0*Math.sin(r)/G)} s · <i>R</i><sub>maks</sub> = v₀²/g = ${F(Rm)} m (45°)`;return s});
+bindRange(['s5v','s5a'],d5,[v=>F(v,1)+' m/s',v=>F(v,0)+'°']);
+
+/* ================= 6: Δv merkeze bakar ================= */
+const d6=mount('f6',(W,H)=>{const dth=val('s6a')*R,r=2,v=3,sc=0.55;const wide=W>=520;
+const g=world(W,H,wide?[-2.9,6.6]:[-2.9,2.9],wide?[-2.9,2.9]:[-6.6,2.9],{l:12,r:12,t:12,b:12});let s='';
+s+=`<circle cx="${g.X(0).toFixed(1)}" cy="${g.Y(0).toFixed(1)}" r="${(r*g.k).toFixed(1)}" style="fill:none;stroke:var(--mute)" stroke-width="1.6"/>`+dot(g.X(0),g.Y(0),C.k,4)+tx(g.X(0)+6,g.Y(0)+16,'merkez',{cl:'s'});
+const p1=90*R+dth/2,p2=90*R-dth/2;const P=a=>[r*Math.cos(a),r*Math.sin(a)],V=a=>[v*Math.sin(a),-v*Math.cos(a)];const [a1,b1]=P(p1),[a2,b2]=P(p2),[u1,w1]=V(p1),[u2,w2]=V(p2);
+s+=ln(g.X(0),g.Y(0),g.X(a1),g.Y(b1),C.m,1.2,'4 4')+ln(g.X(0),g.Y(0),g.X(a2),g.Y(b2),C.m,1.2,'4 4');
+s+=va(g,a1,b1,u1*sc,w1*sc,C.b,2.8)+va(g,a2,b2,u2*sc,w2*sc,C.b,2.8)+dot(g.X(a1),g.Y(b1),C.k,4)+dot(g.X(a2),g.Y(b2),C.k,4);
+s+=tx(g.X(a1)-6,g.Y(b1)-8,'P₁',{cl:'m',a:'end'})+tx(g.X(a2)+6,g.Y(b2)-8,'P₂',{cl:'m'});
+const dvx=u2-u1,dvy=w2-w1;s+=va(g,0,r,dvx*sc,dvy*sc,C.a,3)+tx(g.X(0)+8,g.Y(r+dvy*sc/2),'Δv',{cl:'m',c:C.a});
+/* uç uca üçgen */
+const ox=wide?4.2:0,oy=wide?-0.9:-4.4;s+=va(g,ox,oy,u1*sc,w1*sc,C.b,2.6)+va(g,ox,oy,u2*sc,w2*sc,C.b,2.6)+va(g,ox+u1*sc,oy+w1*sc,dvx*sc,dvy*sc,C.a,3);
+s+=tx(g.X(ox+0.7),g.Y(oy-1.3)+4,'v₁ ve v₂ aynı noktadan',{cl:'s',a:'middle'});
+const dv=2*v*Math.sin(dth/2),dt=r*dth/v;$('r6').innerHTML=`Δθ = ${F(deg(dth),0)}° · |Δ<b>v</b>| = 2v sin(Δθ/2) = ${F(dv,3)} m/s · Δt = rΔθ/v = ${F(dt,3)} s · |Δ<b>v</b>|/Δt = ${F(dv/dt,3)} m/s² → v²/r = 4,500 m/s²`;return s});
+bindRange(['s6a'],d6,[v=>F(v,0)+'°']);
+
+/* ================= 7: teğetsel + radyal, tutunma dairesi ================= */
+const d7=mount('f7',(W,H)=>{const v=val('s7v'),at=val('s7t'),r=val('s7r'),arr=v*v/r,a=Math.hypot(at,arr),lim=0.8*G;const wide=W>=520;let s='';
+const bx=wide?{x:0,y:0,w:W*0.5,h:H}:{x:0,y:0,w:W,h:H*0.5},by=wide?{x:W*0.5,y:0,w:W*0.5,h:H}:{x:0,y:H*0.5,w:W,h:H*0.5};
+/* yol yayı (şematik) */
+const cx=bx.x+bx.w/2,Rd=Math.min(bx.w*0.42,bx.h*0.75),cy=bx.y+bx.h*0.16+Rd;
+s+=pa(`M${(cx-Rd*Math.sin(.9)).toFixed(1)},${(cy-Rd*Math.cos(.9)).toFixed(1)} A${Rd.toFixed(1)},${Rd.toFixed(1)} 0 0 1 ${(cx+Rd*Math.sin(.9)).toFixed(1)},${(cy-Rd*Math.cos(.9)).toFixed(1)}`,C.m,14,'opacity=".35"');
+s+=ln(cx,cy-Rd,cx,Math.min(cy,bx.y+bx.h-8),C.m,1,'4 4')+tx(cx+6,Math.min(cy-Rd*0.4,bx.y+bx.h-14),'merkeze',{cl:'s'});
+const px=cx,py=cy-Rd,k=Math.min(bx.w,bx.h)*0.028;
+s+=`<rect x="${(px-11).toFixed(1)}" y="${(py-6).toFixed(1)}" width="22" height="12" rx="3" style="fill:var(--ink)"/>`;
+s+=ar(px,py,px+at*k,py,C.c,3)+ar(px,py,px,py+arr*k,C.b,3)+ar(px,py,px+at*k,py+arr*k,C.a,3.2);
+s+=tx(bx.x+10,bx.y+20,'hareket →',{cl:'s'});
+/* ivme düzlemi */
+const c2x=by.x+by.w/2,c2y=by.y+by.h/2,rad=Math.min(by.w,by.h)*0.36,kk=rad/lim;
+s+=`<circle cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" r="${rad.toFixed(1)}" style="fill:var(--ok);fill-opacity:.07;stroke:var(--ok)" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+s+=ln(c2x-rad*1.25,c2y,c2x+rad*1.25,c2y,C.m,1)+ln(c2x,c2y+rad*1.25,c2x,c2y-rad*1.25,C.m,1);
+s+=tx(c2x+rad*1.25,c2y+16,'aₜ',{cl:'m',a:'end'})+tx(c2x+6,c2y-rad*1.25+10,'aᵣ',{cl:'m'})+tx(c2x-rad*0.72,c2y+rad*0.95,'0,80 g',{cl:'s',a:'middle'});
+const ok=a<=lim;const qx=c2x+at*kk,qy=c2y-arr*kk;s+=ar(c2x,c2y,qx,qy,ok?C.a:C.no,2.6)+dot(qx,qy,ok?C.ok:C.no,5.5);
+$('r7').innerHTML=`<i>a</i><sub>r</sub> = v²/r = ${F(arr)} m/s² · <i>a</i><sub>t</sub> = ${F(at,1)} m/s² · |<b>a</b>| = ${F(a)} m/s² = ${F(a/G)} g · <b style="color:${ok?'var(--ok)':'var(--no)'}">${ok?'sınırın içinde: tutunur':'sınır aşıldı: kayar'}</b>`;return s});
+bindRange(['s7v','s7t','s7r'],d7,[v=>F(v,1)+' m/s',v=>F(v,1)+' m/s²',v=>F(v,0)+' m']);
+
+/* ================= 8: nehir ================= */
+const d8=mount('f8',(W,H)=>{const u=val('s8u'),w=val('s8w'),ph=val('s8p')*R,Wd=80;const vxg=w-u*Math.sin(ph),vyg=u*Math.cos(ph),t=Wd/vyg,dr=vxg*t;
+const xa=Math.min(0,dr)-28,xb=Math.max(0,dr)+28;const g=world(W,H,[xa,xb],[-14,Wd+14],{l:12,r:12,t:12,b:12});let s='';
+s+=`<rect x="${g.X(g.x[0]).toFixed(1)}" y="${g.Y(Wd).toFixed(1)}" width="${(g.X(g.x[1])-g.X(g.x[0])).toFixed(1)}" height="${(Wd*g.k).toFixed(1)}" style="fill:var(--b);fill-opacity:.09"/>`;
+s+=ln(g.X(g.x[0]),g.Y(0),g.X(g.x[1]),g.Y(0),C.k,2)+ln(g.X(g.x[0]),g.Y(Wd),g.X(g.x[1]),g.Y(Wd),C.k,2);
+for(let i=0;i<4;i++){const yy=Wd*(0.2+0.2*i);s+=ar(g.X(g.x[0])+20,g.Y(yy),g.X(g.x[0])+20+Math.max(4,w*9),g.Y(yy),'color-mix(in srgb,var(--b) 45%,transparent)',1.6)}
+s+=ln(g.X(0),g.Y(0),g.X(0),g.Y(Wd),C.m,1,'3 4')+dot(g.X(0),g.Y(Wd),C.m,4)+tx(g.X(0)+6,g.Y(Wd)-6,'tam karşı',{cl:'s'});
+s+=ln(g.X(0),g.Y(0),g.X(dr),g.Y(Wd),C.c,2,'7 5')+dot(g.X(dr),g.Y(Wd),C.c,5);
+const sc=6;s+=va(g,0,0,-u*Math.sin(ph)*sc,u*Math.cos(ph)*sc,C.a,3)+va(g,-u*Math.sin(ph)*sc,u*Math.cos(ph)*sc,w*sc,0,C.b,2.6)+va(g,0,0,vxg*sc,vyg*sc,C.c,3.2)+dot(g.X(0),g.Y(0),C.k,4.5);
+$('r8').innerHTML=`Geçiş süresi ${F(t,1)} s · sürüklenme ${F(dr,1)} m ${dr>0.05?'(akıntı yönünde)':dr<-0.05?'(akıntıya karşı)':''} · yere göre sürat ${F(Math.hypot(vxg,vyg))} m/s`+(u>w?` · tam karşı için φ = ${F(deg(Math.asin(w/u)),1)}°`:' · kayık akıntıdan yavaş: tam karşıya varamaz');return s});
+bindRange(['s8u','s8w','s8p'],d8,[v=>F(v,1)+' m/s',v=>F(v,1)+' m/s',v=>F(v,0)+'°']);
+
+/* ================= zor problem görselleri ================= */
+mount('p1',(W,H)=>{const g=world(W,H,[-8,82],[-8,82],{l:10,r:10,t:10,b:10});let s='';const P=[[0,0],[40,0],[65,43.3],[65,73.3]];
+s+=ln(g.X(0),g.Y(0),g.X(65),g.Y(73.3),C.a,2,'7 5')+tx(g.X(28),g.Y(40),'Δr = ?',{cl:'m',c:C.a,a:'end'});
+for(let i=0;i<3;i++)s+=va(g,P[i][0],P[i][1],P[i+1][0]-P[i][0],P[i+1][1]-P[i][1],C.b,3);
+s+=tx(g.X(20),g.Y(0)+18,'40 m',{a:'middle'})+tx(g.X(53)+10,g.Y(21),'50 m, 60°',{})+tx(g.X(65)+8,g.Y(58),'30 m',{});
+s+=dot(g.X(40),g.Y(0),C.c,5)+dot(g.X(65),g.Y(43.3),C.c,5)+tx(g.X(40),g.Y(0)-10,'10 dk',{cl:'s',a:'middle'})+tx(g.X(65)+8,g.Y(43.3)+4,'10 dk',{cl:'s'});
+s+=tx(g.X(0),g.Y(0)-10,'başlangıç',{cl:'s'})+ar(g.X(-4),g.Y(70),g.X(-4),g.Y(80),C.m,2)+tx(g.X(-4)+6,g.Y(76),'K',{cl:'s'});return s});
+mount('p2',(W,H)=>{const X=t=>8*t-0.4*t*t,Y=t=>0.3*t**3;const g=world(W,H,[-2,28],[-2,21],{l:12,r:12,t:12,b:12});let s='';
+s+=pa(fp(Y,t=>g.X(X(t)),g.Y,0,4),C.m,2.2);const t=3,x=X(t),y=Y(t);s+=va(g,x,y,5.6*0.6,8.1*0.6,C.b,3)+va(g,x,y,-0.8*0.8,5.4*0.8,C.a,3)+dot(g.X(x),g.Y(y),C.k,5);
+s+=tx(g.X(x)+8,g.Y(y)+16,'t = 3,0 s',{cl:'s'})+tx(g.X(x+3.4)+6,g.Y(y+4.9),'v',{cl:'m',c:C.b})+tx(g.X(x-0.64)-6,g.Y(y+4.3),'a',{cl:'m',c:C.a,a:'end'})+dot(g.X(0),g.Y(0),C.k,4)+tx(g.X(0)+6,g.Y(0)-6,'t = 0',{cl:'s'})+tx(g.X(0)+8,g.Y(19.2),'yukarıdan görünüm',{cl:'s'});return s});
+mount('p3',(W,H)=>{let s='';const x0=W*0.06,xp=W*0.22,xq=xp+W*0.16,xs=W*0.92,yc=H*0.62,gap=H*0.16;
+s+=`<rect x="${(x0).toFixed(1)}" y="${(yc-12).toFixed(1)}" width="${(xp-x0-24).toFixed(1)}" height="24" rx="4" style="fill:var(--mute);fill-opacity:.35"/>`+tx(x0,yc+34,'elektron tabancası',{cl:'s'});
+s+=`<rect x="${xp.toFixed(1)}" y="${(yc-gap-6).toFixed(1)}" width="${(xq-xp).toFixed(1)}" height="6" style="fill:var(--ink)"/><rect x="${xp.toFixed(1)}" y="${(yc+gap).toFixed(1)}" width="${(xq-xp).toFixed(1)}" height="6" style="fill:var(--ink)"/>`;
+s+=ln(xs,H*0.08,xs,H*0.95,C.ok,4)+tx(xs-6,H*0.08+12,'ekran',{cl:'s',a:'end'});
+const yd=H*0.07,ye=H*0.52;let d=`M${(xp-24).toFixed(1)},${yc}L${xp},${yc}`;for(let i=1;i<=20;i++){const f=i/20;d+=`L${(xp+(xq-xp)*f).toFixed(1)},${(yc-yd*f*f).toFixed(1)}`}d+=`L${xs},${(yc-ye).toFixed(1)}`;s+=pa(d,C.a,2.4);
+s+=ln(xq,yc,xs,yc,C.m,1.2,'4 4')+ar(xs-16,yc,xs-16,yc-ye,C.c,2)+tx(xs-22,yc-ye/2,'y = ?',{cl:'m',c:C.c,a:'end'});
+s+=ln(xp,yc+gap+22,xq,yc+gap+22,C.m,1)+tx((xp+xq)/2,yc+gap+38,'L = 3,0 cm',{cl:'s',a:'middle'})+ln(xq,H*0.94,xs,H*0.94,C.m,1)+tx((xq+xs)/2,H*0.94-6,'D = 20,0 cm',{cl:'s',a:'middle'});
+s+=ar(xp-30,yc-30,xp+20,yc-30,C.b,2)+tx(xp-30,yc-38,'v₀',{cl:'m',c:C.b})+tx(xp+4,yc-gap-14,'aᵧ ↑',{cl:'s'})+tx(W*0.5,14,'düşey ölçek abartılı',{cl:'s',a:'middle'});return s});
+mount('p4',(W,H)=>{const g=world(W,H,[-0.55,1.15],[-0.55,0.22],{l:12,r:12,t:12,b:12});let s='';const D=0.154;
+s+=`<rect x="${g.X(-0.5).toFixed(1)}" y="${g.Y(D/2).toFixed(1)}" width="${(0.5*g.k).toFixed(1)}" height="${(D*g.k).toFixed(1)}" style="fill:var(--mute);fill-opacity:.4;stroke:var(--ink)" stroke-width="1.5"/>`;
+const v=3.056;s+=pa(fp(t=>-G*t*t/2,t=>g.X(v*t),g.Y,0,0.33),C.b,D*g.k*0.8,'opacity=".25"')+pa(fp(t=>-G*t*t/2,t=>g.X(v*t),g.Y,0,0.33),C.b,2);
+s+=ln(g.X(0),g.Y(0),g.X(0.762),g.Y(0),C.m,1.2,'4 4')+ln(g.X(0.762),g.Y(0),g.X(0.762),g.Y(-0.305),C.c,2)+dot(g.X(0.762),g.Y(-0.305),C.a,5);
+s+=tx(g.X(0.38),g.Y(0)-8,'x = 76,2 cm',{a:'middle'})+tx(g.X(0.762)+8,g.Y(-0.16),'y = 30,5 cm',{c:C.c})+tx(g.X(-0.25),g.Y(-0.13),'iç çap 154 mm',{cl:'s',a:'middle'});return s});
+mount('p5',(W,H)=>{const d=3.891,h0=2.10,ring=3.048,bb=d+0.381;const g=world(W,H,[-0.7,bb+0.4],[-0.15,4.0],{l:12,r:12,t:12,b:12});let s='';
+s+=ln(g.X(-0.7),g.Y(0),g.X(bb+0.4),g.Y(0),C.k,2)+ln(g.X(bb),g.Y(2.9),g.X(bb),g.Y(3.95),C.k,4)+ln(g.X(bb),g.Y(2.9),g.X(bb+0.15),g.Y(2.9),C.k,3);
+s+=ln(g.X(bb-0.152),g.Y(ring),g.X(bb-0.152-0.457),g.Y(ring),C.c,3)+dot(g.X(d),g.Y(ring),C.c,3);
+s+=ln(g.X(0.3),g.Y(0),g.X(0.3),g.Y(0.12),C.m,3)+tx(g.X(0.3),g.Y(0)+15,'çizgi',{cl:'s',a:'middle'});
+const th=52*R,v0=6.9705,vx=v0*Math.cos(th),vy=v0*Math.sin(th);s+=pa(fp(t=>h0+vy*t-G*t*t/2,t=>g.X(vx*t),g.Y,0,d/vx),C.a,2,'stroke-dasharray="6 5"');
+s+=dot(g.X(0),g.Y(h0),C.a,6)+va(g,0,h0,vx*0.12,vy*0.12,C.b,2.6)+tx(g.X(0)+16,g.Y(h0)+4,'52°',{cl:'s'})+ln(g.X(0),g.Y(h0),g.X(0.7),g.Y(h0),C.m,1,'3 3');
+s+=ln(g.X(0),g.Y(0.55),g.X(d),g.Y(0.55),C.m,1)+tx(g.X(d/2),g.Y(0.55)-6,'d = ?',{cl:'m',a:'middle'})+tx(g.X(0)-6,g.Y(h0/2),'2,10 m',{cl:'s',a:'end'});
+s+=ln(g.X(d+0.05),g.Y(h0),g.X(d+0.05),g.Y(ring),C.m,1,'3 3')+tx(g.X(d)-6,g.Y((h0+ring)/2),'Δy',{cl:'m',a:'end'})+tx(g.X(bb)-4,g.Y(3.95)+12,'panya',{cl:'s',a:'end'});return s});
+mount('p6',(W,H)=>{const cx=W/2,cy=H*1.15,Re=H*0.95,Ro=Re*1.16;let s='';
+s+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${Re.toFixed(1)}" style="fill:var(--b);fill-opacity:.15;stroke:var(--b)" stroke-width="2"/><circle cx="${cx}" cy="${cy.toFixed(1)}" r="${Ro.toFixed(1)}" style="fill:none;stroke:var(--mute)" stroke-width="1.4" stroke-dasharray="6 5"/>`;
+const py=cy-Ro;s+=dot(cx,py,C.a,6)+ar(cx,py,cx+Math.min(90,W*0.2),py,C.b,3)+ar(cx,py,cx,py+40,C.a,3)+tx(cx+Math.min(90,W*0.2)+4,py+4,'v',{cl:'m',c:C.b})+tx(cx+6,py+44,'a = ?',{cl:'m',c:C.a});
+s+=tx(12,20,'h = 400 km (abartılı ölçek)',{cl:'s'})+tx(12,38,'R_D = 6371 km, T = 92,7 dk',{cl:'s'})+tx(cx,H-10,'Dünya',{cl:'s',a:'middle'});return s});
+mount('p7',(W,H)=>{let s='';const wide=W>=480;const cx=wide?W*0.28:W*0.5,R0=Math.min(wide?W*0.22:W*0.36,H*0.7),cy=H*0.12+R0;
+s+=pa(`M${(cx-R0*Math.sin(1)).toFixed(1)},${(cy-R0*Math.cos(1)).toFixed(1)} A${R0.toFixed(1)},${R0.toFixed(1)} 0 0 1 ${(cx+R0*Math.sin(1)).toFixed(1)},${(cy-R0*Math.cos(1)).toFixed(1)}`,C.m,12,'opacity=".35"');
+s+=ln(cx,cy-R0,cx,Math.min(cy,H-6),C.m,1,'4 4')+tx(cx+6,Math.min(cy-R0*0.4,H-12),'r = 60,0 m',{cl:'s'});
+s+=`<rect x="${(cx-10).toFixed(1)}" y="${(cy-R0-6).toFixed(1)}" width="20" height="12" rx="3" style="fill:var(--ink)"/>`+ar(cx,cy-R0,cx-40,cy-R0,C.c,3)+ar(cx,cy-R0,cx,cy-R0+40,C.b,3)+tx(cx-44,cy-R0-8,'fren',{cl:'s',a:'end'})+tx(cx+14,cy-R0-10,'72 km/sa →',{cl:'s'});
+if(wide){const c2=W*0.75,c2y=H*0.5,rad=Math.min(W*0.18,H*0.38);s+=`<circle cx="${c2}" cy="${c2y}" r="${rad.toFixed(1)}" style="fill:var(--ok);fill-opacity:.07;stroke:var(--ok)" stroke-width="1.6" stroke-dasharray="6 4"/>`+ln(c2-rad*1.2,c2y,c2+rad*1.2,c2y,C.m,1)+ln(c2,c2y+rad*1.2,c2,c2y-rad*1.2,C.m,1);
+const ar0=6.667/7.848*rad;s+=ln(c2-rad,c2y-ar0,c2+rad,c2y-ar0,C.b,1.4,'4 3')+tx(c2+rad*1.2,c2y-ar0-6,'aᵣ',{cl:'m',c:C.b,a:'end'})+tx(c2,c2y+rad+18,'0,80 g sınırı',{cl:'s',a:'middle'})+tx(c2-rad*1.2,c2y-6,'aₜ = ?',{cl:'m',c:C.c})}return s});
+mount('p8',(W,H)=>{const g=world(W,H,[-60,470],[-80,90],{l:12,r:12,t:12,b:12});let s='';const ha=81.14*R,ax=450*Math.sin(ha),ay=450*Math.cos(ha);
+s+=va(g,0,0,ax,ay,C.a,3)+va(g,ax,ay,-40,-69.28,C.b,3)+va(g,0,0,404.6,0,C.c,3.2);
+s+=tx(g.X(ax/2),g.Y(ay/2)-8,'hava hızı 450 km/sa (baş?)',{c:C.a,a:'middle'})+tx(g.X(ax-40)-6,g.Y(ay-60),'rüzgâr',{c:C.b,a:'end'})+tx(g.X(200),g.Y(0)+20,'yer hızı (doğuya) = ?',{c:C.c,a:'middle'});
+s+=ar(g.X(-40),g.Y(20),g.X(-40),g.Y(75),C.m,2)+tx(g.X(-40)+6,g.Y(70),'K',{cl:'s'});return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="01-vektorler-tek-boyut.html"><small>Önceki ünite</small><b>Vektörler ve tek boyutta hareket</b></a><a class="f111-pn-r" href="03-hareket-yasalari.html"><small>Sonraki ünite</small><b>Hareket yasaları ve uygulamaları</b></a></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>

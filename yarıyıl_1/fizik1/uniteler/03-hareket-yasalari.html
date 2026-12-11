@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizik 111 · Hareket Yasaları, Dairesel Hareket ve Newton Yasalarının Uygulamaları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}.fig.vtall{min-height:520px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.partb button[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+.ctl .read2{grid-column:1/-1;font-size:14.5px;font-variant-numeric:tabular-nums;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left;white-space:normal;line-height:1.9}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.hard .hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.map a{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 12px;color:#fff;text-decoration:none;font-size:15px}
+.map a b{display:block;font-family:Archivo,sans-serif;font-size:16px}
+.map a:hover{background:rgba(255,255,255,.2)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.hard .hgrid{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px;white-space:normal;line-height:1.9}.eq .fr{white-space:nowrap}.fig{min-height:300px}.fig.tall{min-height:380px}.fig.vtall{min-height:480px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.map{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="newton">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 3/6</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<p class="meta">Fizik 111 · Sakarya Üniversitesi · Serway Bölüm 5 ve 6</p>
+<h1>Hareket Yasaları, Dairesel Hareket ve Newton Yasalarının Diğer Uygulamaları</h1>
+<p class="lede">Kinematik bize hareketin <em>nasıl</em> olduğunu anlattı: konum, hız, ivme. Bu bölüm <em>neden</em> sorusunu soruyor. Bir cismin ivmesini ne belirler? Cevap üç cümlelik bir yasa takımı ve tek bir alışkanlık: her problemde cismi yalnız bırakıp üzerine etkiyen kuvvetleri tek tek çizmek.</p>
+<p class="meta">Her alt başlıkta: fikrin nereden çıktığı, etkileşimli bir şekil, cevaplı kısa alıştırmalar ve sonda gerçek verilerle kurulmuş bir zor problem. Zor problemin çözümü, bir cevap denedikten sonra açılır.</p>
+<nav class="map" aria-label="Konu haritası">
+<a href="#s1"><b>1 · Kuvvet ve eylemsizlik</b>1. yasa, eylemsiz çerçeve, kütle</a>
+<a href="#s2"><b>2 · İkinci yasa ve ağırlık</b>ΣF = ma, kütleçekim, g</a>
+<a href="#s3"><b>3 · Üçüncü yasa</b>etki-tepki, serbest cisim diyagramı</a>
+<a href="#s4"><b>4 · Analiz modelleri</b>denge, eğik düzlem, makara, asansör</a>
+<a href="#s5"><b>5 · Sürtünme</b>statik ve kinetik, μ ölçümü</a>
+<a href="#s6"><b>6 · Düzgün dairesel hareket</b>merkezcil kuvvet, viraj, eğimli yol</a>
+<a href="#s7"><b>7 · Düzgün olmayan dairesel hareket</b>teğetsel + radyal ivme, düşey çember</a>
+<a href="#s8"><b>8 · İvmeli çerçeveler</b>hayali kuvvetler, ivmeölçer</a>
+<a href="#s9"><b>9 · Dirençli kuvvetler</b>R = bv, R ∝ v², limit hız</a>
+</nav>
+</div></header>
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#s1">1 Eylemsizlik</a><a class="pa" href="#s2">2 İkinci yasa</a><a class="pa" href="#s3">3 Üçüncü yasa</a><a class="pa" href="#s4">4 Analiz modelleri</a><a class="pa" href="#s5">5 Sürtünme</a><a class="pb" href="#s6">6 Dairesel</a><a class="pb" href="#s7">7 Düzgün olmayan</a><a class="pb" href="#s8">8 İvmeli çerçeve</a><a class="pb" href="#s9">9 Direnç</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+<main>
+<!-- ===================== 1 ===================== -->
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Kuvvet, eylemsizlik ve kütle</h2>
+<p>Günlük dilde kuvvet "itmek ya da çekmek" demektir. Fizikte kuvveti, yaptığı işten tanırız: <b>bir cismin hızını değiştiren etki</b>. Hızın büyüklüğü de yönü de değişebilir; ikisi de kuvvet ister. Kuvvetler iki aileye ayrılır: <em>temas kuvvetleri</em> (ipteki gerilme, masanın tepkisi, sürtünme) ve aradaki boşluğu aşarak etkiyen <em>alan kuvvetleri</em> (kütleçekim, elektrik, manyetik) (Serway, Böl. 5.1).</p>
+<p>Kuvvet bir vektördür. Bir cisme aynı anda birçok kuvvet etkiyebilir; hareketi belirleyen, bunların vektörel toplamı olan <b>net kuvvettir</b>, <b class="v">ΣF</b>.</p>
+
+<div class="box hist"><h4>Fikrin kökü: hareket bir sebep mi ister?</h4>
+<p>Gündelik deneyim açık konuşur: kutuyu itmeyi bırakırsan durur. Aristoteles doğal hareketi cismin kendi doğasına, zorlanmış hareketi dışarıdaki bir etkene bağladı. Bu çerçevede elden çıkan bir taşın neden uçmaya devam ettiği gerçek bir bilmeceydi; Aristoteles hareketi sürdüren ve sonunda durduran rolü çevredeki havaya verdi (Stanford Encyclopedia of Philosophy, "Aristotle's Natural Philosophy"; "Aristotle, projectiles and guns", arXiv:1804.00716).</p>
+<p>Galileo soruyu tersine çevirdi: cisim neden <em>duruyor</em>? Kayan bir cismin yolunu talk pudrası ya da yağla kaydırgan yaparsan daha uzağa gider; hava yastıklı masada disk neredeyse yavaşlamadan kayar. Sürtünmeyi sıfıra götürdüğünü hayal edersen cisim sonsuza dek giderdi. Yani yavaşlamanın sebebi hareketin kendisi değil, sürtünmedir (OpenStax University Physics 1 §5.2). Newton bu fikri, 1687'de yayımlanan <i>Principia</i>'da hareketin birinci yasası olarak yazdı (Cambridge University Library, Newton Papers).</p></div>
+
+<h3>Birinci yasa ve eylemsiz çerçeve</h3>
+<div class="eq">Σ<b class="v">F</b> = 0 &nbsp;⇔&nbsp; <b class="v">v</b> = sabit &nbsp;(<b class="v">a</b> = 0)</div>
+<p>Net kuvvet yoksa cisim ya durur ya da sabit hızla düz çizgide gider. Bu cümle aslında bir <b>ölçüm ortamı tanımı</b>dır: bu yasanın geçerli olduğu gözlem çerçevesine <b>eylemsiz (inersiyal) çerçeve</b> denir. Eylemsiz bir çerçeveye göre sabit hızla giden her çerçeve de eylemsizdir (OpenStax §5.2). Fren yapan otobüste askıda sallanan tutamak, kimse ona dokunmadan "kendi kendine" öne gider: otobüsün çerçevesi o anda eylemsiz değildir. Dünya'nın dönmesi yüzünden yere bağlı çerçeve de tam eylemsiz değildir, ama çoğu problemde etkisi küçüktür; büyüklüğünü 8. bölümde hesaplayacağız.</p>
+
+<h3>Kütle: eylemsizliğin ölçüsü</h3>
+<p>Aynı itmeyi bir basketbol topuna ve bir kayaya uygula: kaya hızını çok daha zor değiştirir. Hız değişimine bu direnç <b>eylemsizliktir</b>, ölçüsü de <b>kütledir</b> (OpenStax §5.2). Kütleyi ivme üzerinden tanımlayabiliriz: aynı kuvvet iki cisme etkiyince ivmelerin oranı kütlelerin ters oranıdır.</p>
+<div class="eq"><span class="fr"><span><i>m</i><sub>1</sub></span><span><i>m</i><sub>2</sub></span></span> = <span class="fr"><span><i>a</i><sub>2</sub></span><span><i>a</i><sub>1</sub></span></span></div>
+<p>Kütle ağırlık değildir. Ağırlık bir kuvvettir ve bulunduğun yerin kütleçekimine bağlıdır; kütle cismin kendisine aittir. Bu ayrım 1901'de 3. Genel Ölçüler ve Ağırlıklar Konferansı'nda resmen karara bağlandı (BIPM, SI Broşürü, Ek 1). Kilogramın kendisi 20 Mayıs 2019'dan beri bir metal silindire değil, Planck sabitinin <i>h</i> = 6,626 070 15 × 10<sup>−34</sup> J·s olarak sabitlenmesine dayanır (BIPM, kilogram için <i>mise en pratique</i>).</p>
+
+<div class="box eng"><h4>Mühendislikte: ağırlıksız ortamda kütle ölçmek</h4>
+<p>Uluslararası Uzay İstasyonu'nda baskül işe yaramaz, çünkü istasyon ve astronot birlikte serbest düşer. NASA'nın SLAMMD cihazı astronota bilinen bir kuvvet uygular, oluşan ivmeyi ölçer ve kütleyi Newton'un ikinci yasasıyla hesaplar (NASA, SLAMMD görsel notu). Ölçülen şey doğrudan eylemsizliktir. Bölüm sonundaki zor problem bu cihazın ilkesine dayanıyor.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Otobüs sert fren yapınca yolcular öne savrulur. Yolcuyu öne iten kuvvet nedir?
+<details class="ans"><summary>Cevap</summary><div>Öne doğru bir kuvvet yoktur. Otobüs geriye doğru bir kuvvetle (yoldan gelen sürtünme) yavaşlar; yolcunun üzerinde ise ilk anda yatay net kuvvet yoktur, bu yüzden birinci yasaya göre aynı hızla gitmeye devam eder. Otobüse göre "öne gitmesi" bundan ibarettir. Kemer ya da koltuk ona geriye doğru kuvvet uygulayınca o da yavaşlar.</div></details></li>
+<li>Aynı <i>F</i> kuvveti <i>m</i><sub>1</sub> = 2,0 kg'lık cisme 3,0 m/s², bilinmeyen <i>m</i><sub>2</sub>'ye 1,2 m/s² ivme veriyor. <i>F</i> ve <i>m</i><sub>2</sub> nedir?
+<details class="ans"><summary>Cevap</summary><div><i>F</i> = <i>m</i><sub>1</sub><i>a</i><sub>1</sub> = (2,0 kg)(3,0 m/s²) = 6,0 kg·m/s² = 6,0 N. <i>m</i><sub>2</sub> = <i>m</i><sub>1</sub>·<i>a</i><sub>1</sub>/<i>a</i><sub>2</sub> = 2,0 kg × 3,0/1,2 = 5,0 kg. Kontrol: (5,0 kg)(1,2 m/s²) = 6,0 N.</div></details></li>
+<li>Hangileri eylemsiz çerçevedir (yaklaşık olarak)? (a) Düz rayda sabit 90 km/h giden tren, (b) dönen atlıkarınca, (c) pistte hızlanan uçak.
+<details class="ans"><summary>Cevap</summary><div>Yalnız (a). Sabit hızla düz giden çerçeve, eylemsiz bir çerçeveye göre ivmesizdir. (b)'de yön sürekli değişir (merkezcil ivme), (c)'de hız artar; ikisinde de masada duran serbest bir top "kendiliğinden" kayar.</div></details></li>
+<li>Uzay istasyonundaki 70 kg'lık bir astronotun kütlesi nedir? Onu itmek Dünya'dakinden kolay mıdır?
+<details class="ans"><summary>Cevap</summary><div>Kütle hâlâ 70 kg'dır. Onu belli bir ivmeyle hızlandırmak için gereken kuvvet de aynıdır (<i>F</i> = <i>ma</i>). Kolaylaşan tek şey, ağırlığını taşımak zorunda olmamandır; eylemsizlik yerinde durur.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f1" role="img" aria-label="Sürtünme katsayısına göre kayan diskin hız-zaman grafiği"></svg></div>
+<div class="ctl"><label for="s1mu">Kinetik sürtünme μ</label><input type="range" id="s1mu" min="0" max="0.3" step="0.01" value="0.10"><output id="o1mu"></output></div></div>
+<p class="cap">Galileo'nun düşünce deneyi: disk 2,0 m/s ile kaymaya başlıyor. μ'yü küçült; durma mesafesi <i>d</i> = <i>v</i><sub>0</sub>²/(2μ<i>g</i>) büyür. μ = 0'da hız hiç değişmez: birinci yasa.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="72.0" data-tol="0.01"><span class="tag">Zor problem 1</span><h3>Yörüngede tartısız tartı</h3>
+<div class="hgrid"><div>
+<p>Uzay istasyonundaki bir kütle ölçüm düzeneği, raya bağlı hareketli bir kola sabit <i>F</i> = 120,0 N'luk kuvvet uygular ve kolun durgun hâlden <i>d</i> = 0,300 m yol alma süresini ölçer. Düzeneği SLAMMD'nin ilkesiyle (bilinen kuvvet, ölçülen ivme) modelliyoruz; sayılar bu problem için seçildi.</p>
+<p><b>Kalibrasyon:</b> kol boşken süre <i>t</i><sub>0</sub> = 0,1304 s.<br><b>Ölçüm:</b> astronot kola sıkıca tutturulunca süre <i>t</i><sub>1</sub> = 0,614 s.</p>
+<p>Astronotun kütlesi kaç kg'dır? Ayrıca: zaman ölçümündeki ±1 ms'lik hata kütlede ne kadar belirsizlik yaratır?</p>
+</div><div class="panel"><div class="fig short"><svg id="h1" role="img" aria-label="Kütle ölçüm düzeneği şeması"></svg></div></div></div>
+<div class="try"><label for="i1">Astronotun kütlesi (kg):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Astronotun kütlesini yörüngede ölçmek gerekir; NASA bunun için SLAMMD'yi geliştirdi (NASA). Yörüngede istasyon, astronot ve baskül aynı ivmeyle serbest düştüğü için baskülün yayı sıkışmaz: ağırlık ölçülemez. Ama kütle, yani ivmeye direnç, her yerde aynıdır. Mühendis bu yüzden "ağırlık" yerine "eylemsizlik" ölçen bir cihaz tasarlar.</li>
+<li><b>Formül nereden geliyor?</b> Sabit kuvvet sabit ivme demektir. Durgun hâlden başlayan sabit ivmeli harekette <i>d</i> = ½<i>at</i>², buradan <i>a</i> = 2<i>d</i>/<i>t</i>². Kola ve astronota birlikte etkiyen net kuvvet <i>F</i> olduğundan <i>m</i><sub>top</sub> = <i>F</i>/<i>a</i> = <i>Ft</i>²/(2<i>d</i>). Kolun kendi kütlesi de hızlandırıldığı için önce onu (kalibrasyonla) bulup çıkarmalıyız.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>a</i><sub>0</sub> = 2(0,300 m)/(0,1304 s)² = 0,600 m / 0,017 004 s² = 35,286 m/s²</div>
+<div class="eq l"><i>m</i><sub>kol</sub> = 120,0 N / 35,286 m/s² = 3,401 kg</div>
+<div class="eq l"><i>a</i><sub>1</sub> = 0,600 m/(0,614 s)² = 0,600 m / 0,376 996 s² = 1,5915 m/s²</div>
+<div class="eq l"><i>m</i><sub>top</sub> = 120,0 N / 1,5915 m/s² = 75,40 kg</div>
+<div class="eq l"><i>m</i><sub>astronot</sub> = 75,40 kg − 3,40 kg = <b>72,0 kg</b></div>
+<p>Birim kontrolü: N/(m/s²) = (kg·m/s²)/(m/s²) = kg. ✓ Büyüklük: yetişkin bir insan için makul.</p>
+<p>Hata: <i>m</i> ∝ <i>t</i>² olduğundan Δ<i>m</i>/<i>m</i> ≈ 2Δ<i>t</i>/<i>t</i> = 2(0,001 s)/(0,614 s) = 0,33 %. Δ<i>m</i> ≈ 0,0033 × 75,40 kg ≈ 0,25 kg. Kalibrasyondaki aynı hata kol kütlesinde 2(0,001)/0,1304 = 1,5 % yani yaklaşık 0,05 kg fark yaratır. Zaman ölçümü cihazın en hassas halkasıdır.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Kütleyi ağırlıktan bağımsız tanımlamamız, yani "aynı kuvvet altında ivmeye direnç" fikri, bu cihazın var olma sebebi. Astronotun kola "sıkıca" bağlı olması da birinci yasadan gelir: gevşek bağlıysa vücudu kola göre geride kalır (eylemsizlik), ölçülen ivme gerçek toplam kütleye ait olmaz.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>m</i> = <i>F</i>/<i>a</i>, <i>a</i> = 2<i>d</i>/<i>t</i>². Kol kütlesi 3,40 kg, toplam 75,40 kg, astronot <b>72,0 kg</b>; ±1 ms → yaklaşık ±0,25 kg. Ağırlıksız ortamda ölçülen şey eylemsizliktir.</div></details></div></div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 2 ===================== -->
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> İkinci yasa ve ağırlık</h2>
+<p>Birinci yasa, kuvvet yoksa ne olduğunu söyler. İkinci yasa, kuvvet varsa <em>ne kadar</em> ivme olduğunu söyler. Laboratuvarda sürtünmesiz bir arabayı farklı kuvvetlerle çektiğini düşün. İki gözlem öne çıkar: kuvveti iki katına çıkarınca ivme iki katına çıkar (<i>a</i> ∝ <i>F</i>); aynı kuvvetle iki kat kütleli arabayı çekince ivme yarıya düşer (<i>a</i> ∝ 1/<i>m</i>). İkisini birleştirip orantı sabitini 1 seçecek şekilde kuvvet birimini tanımlarsak:</p>
+<div class="eq">Σ<b class="v">F</b> = <i>m</i><b class="v">a</b><span class="no">(vektörel)</span></div>
+<div class="eq">Σ<i>F<sub>x</sub></i> = <i>ma<sub>x</sub></i>, &nbsp; Σ<i>F<sub>y</sub></i> = <i>ma<sub>y</sub></i>, &nbsp; Σ<i>F<sub>z</sub></i> = <i>ma<sub>z</sub></i></div>
+<p>Kuvvet birimi bu tanımdan çıkar: 1 N, 1 kg'lık kütleye 1 m/s² ivme veren kuvvettir, yani 1 N = 1 kg·m/s². Denklemin vektörel olması önemlidir: ivme her zaman <b>net kuvvetle aynı yöndedir</b>, hızla aynı yönde olmak zorunda değildir.</p>
+<p>Newton yasayı aslında "hareket miktarındaki değişim" üzerinden yazmıştı. Hocanın notlarında da geçen genel biçim <b class="v">F</b><sub>net</sub> = d<b class="v">p</b>/d<i>t</i>'dir; kütle sabitse d(<i>m</i><b class="v">v</b>)/d<i>t</i> = <i>m</i><b class="v">a</b> olur (Ders notu, Böl. 10.9 ve 11-3). Kütlesi değişen roketlerde bu ayrım önemlidir.</p>
+
+<h3>Kütleçekim kuvveti ve ağırlık</h3>
+<p>Serbest düşen her cisim, kütlesinden bağımsız olarak aynı <i>g</i> ivmesiyle düşer. İkinci yasa bunun anlamını söyler: cisme etkiyen kütleçekim kuvveti kütlesiyle orantılı olmalıdır.</p>
+<div class="eq"><i>F<sub>g</sub></i> = <i>mg</i>, &nbsp;&nbsp; <i>g</i> = <span class="fr"><span><i>GM</i><sub>D</sub></span><span><i>R</i><sub>D</sub>²</span></span></div>
+<p>Dünya'nın kütlesi <i>M</i><sub>D</sub> = 5,9722 × 10<sup>24</sup> kg, ekvator yarıçapı 6378,137 km (NASA Earth Fact Sheet). <i>G</i> = 6,674 × 10<sup>−11</sup> N·m²/kg² ile <i>g</i> ≈ 9,80 m/s² çıkar. Standart yerçekimi ivmesi tanım gereği tam 9,806 65 m/s²'dir; Dünya yüzeyinde ortalama değer 9,820 m/s²'dir (NASA Earth Fact Sheet). Ağırlık bu yüzden yere göre değişir, kütle değişmez.</p>
+
+<div class="box eng"><h4>Mühendislikte: itki/ağırlık oranı</h4>
+<p>Bir roketin kalkabilmesi için motor itkisi ağırlığından büyük olmalıdır. SpaceX Falcon 9'un deniz seviyesindeki toplam itkisi 7607 kN, kalkış kütlesi 549 054 kg'dır (SpaceX). İtki/ağırlık oranı 7,607×10<sup>6</sup> N / (549 054 kg × 9,807 m/s²) ≈ 1,41. Oran 1'in altında olsaydı roket rampada kalırdı; bu oranın üzerindeki kısım net kuvvettir ve ivmeyi o belirler.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>1200 kg'lık bir otomobil 0'dan 100 km/h'e 8,0 s'de düzgün hızlanıyor. Ortalama net kuvvet nedir?
+<details class="ans"><summary>Cevap</summary><div><i>v</i> = 100 km/h = 100 000 m / 3600 s = 27,78 m/s. <i>a</i> = 27,78 m/s / 8,0 s = 3,47 m/s². Σ<i>F</i> = (1200 kg)(3,47 m/s²) = 4,17 × 10³ N ≈ 4,2 kN. Bu, aracın ağırlığının (≈ 11,8 kN) yaklaşık üçte biri; tipik bir aile otomobili için makul.</div></details></li>
+<li>2,0 kg'lık bir cisme doğuya 4,0 N ve kuzeye 3,0 N kuvvet etkiyor. İvmenin büyüklüğü ve yönü?
+<details class="ans"><summary>Cevap</summary><div>Σ<i>F</i> = √(4,0² + 3,0²) N = 5,0 N. <i>a</i> = 5,0 N / 2,0 kg = 2,5 m/s². Yön: tan<sup>−1</sup>(3,0/4,0) = 36,9° doğudan kuzeye. İvme net kuvvetle aynı yönde.</div></details></li>
+<li>NASA verileriyle <i>g</i> = <i>GM</i>/<i>R</i>² hesapla ve 9,806 65 m/s² ile karşılaştır.
+<details class="ans"><summary>Cevap</summary><div><i>g</i> = (6,674×10<sup>−11</sup> N·m²/kg²)(5,9722×10<sup>24</sup> kg)/(6,378 137×10<sup>6</sup> m)² = 9,798 m/s². Birim: N·m²/kg² × kg / m² = N/kg = m/s². Ekvator yarıçapını kullandık; kutuplarda yarıçap daha küçük olduğu için <i>g</i> biraz daha büyüktür. Dünya'nın dönmesi ekvatorda görünen değeri ayrıca azaltır (8. bölüm).</div></details></li>
+<li>Bir kutuya hareket yönünde 15 N, ters yönde 6 N kuvvet etkiyor; kutu 3,0 kg. Duruştan başlarsa 2,0 s sonra hızı?
+<details class="ans"><summary>Cevap</summary><div>Σ<i>F</i> = 15 N − 6 N = 9 N. <i>a</i> = 9 N/3,0 kg = 3,0 m/s². <i>v</i> = <i>at</i> = (3,0 m/s²)(2,0 s) = 6,0 m/s.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f2" role="img" aria-label="Kuvvet ve kütleye göre ivme"></svg></div>
+<div class="ctl"><label for="s2F">Net kuvvet F</label><input type="range" id="s2F" min="0" max="20" step="0.5" value="10"><output id="o2F"></output>
+<label for="s2m">Kütle m</label><input type="range" id="s2m" min="0.5" max="5" step="0.1" value="2"><output id="o2m"></output></div></div>
+<p class="cap">Üstte araba: pembe ok net kuvvet, turuncu ok ivme. Altta <i>a</i>–<i>F</i> grafiği: her kütle için bir doğru, eğimi 1/<i>m</i>. Soluk doğrular 1, 2 ve 4 kg içindir.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="4.05" data-tol="0.02"><span class="tag">Zor problem 2</span><h3>Falcon 9 rampadan ayrılırken</h3>
+<div class="hgrid"><div>
+<p>Falcon 9'un kalkış kütlesi 549 054 kg, birinci kademesinin deniz seviyesi itkisi 7607 kN (SpaceX). Kalkış anını düşün: roket dikey, hız henüz sıfıra yakın olduğu için hava direnci ihmal edilebilir, <i>g</i> = 9,81 m/s².</p>
+<p>(a) Kalkış anındaki ivme kaç m/s²'dir?<br>(b) 80 kg'lık bir astronotun koltuğa uyguladığı kuvvet, Dünya'daki ağırlığının kaç katıdır?<br>(c) Yakıt yandıkça ivme neden artar?</p>
+<p>Kutuya (a)'nın cevabını yaz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h2" role="img" aria-label="Roketin serbest cisim diyagramı"></svg></div></div></div>
+<div class="try"><label for="i2">İvme (m/s²):</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Fırlatma mühendisi kalkış ivmesini bilmek zorundadır: yapı, faydalı yük ve mürettebat bu ivmeye göre tasarlanır. Ayrıca itki/ağırlık oranı 1'in altında kalan bir araç hiç kalkamaz.</li>
+<li><b>Formül nereden geliyor?</b> Roketi tek başına çiz: yukarı itki <i>T</i>, aşağı ağırlık <i>mg</i>. Yukarıyı pozitif seçip ikinci yasayı yaz: <i>T</i> − <i>mg</i> = <i>ma</i>, buradan <i>a</i> = <i>T</i>/<i>m</i> − <i>g</i>. Astronot için: koltuğun ona uyguladığı <i>N</i> yukarı, ağırlığı aşağı; aynı ivmeyle hareket ettiğinden <i>N</i> − <i>m</i><sub>a</sub><i>g</i> = <i>m</i><sub>a</sub><i>a</i> → <i>N</i> = <i>m</i><sub>a</sub>(<i>g</i> + <i>a</i>). Üçüncü yasaya göre astronotun koltuğa kuvveti de bu büyüklüktedir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>T</i>/<i>m</i> = 7,607 × 10<sup>6</sup> N / 549 054 kg = 13,855 m/s²</div>
+<div class="eq l"><i>a</i> = 13,855 m/s² − 9,81 m/s² = <b>4,05 m/s²</b></div>
+<div class="eq l"><i>N</i> = 80 kg × (9,81 + 4,05) m/s² = 80 kg × 13,86 m/s² = 1108 N</div>
+<div class="eq l"><i>N</i>/(<i>m</i><sub>a</sub><i>g</i>) = 13,86/9,81 = 1,41</div>
+<p>Birim: N/kg = m/s². ✓ Büyüklük: 0,4 <i>g</i> civarında yumuşak bir kalkış; roketler kalkışta yavaş, yükseldikçe hızlı ivmelenir.</p>
+<p>(c) Motorlar saniyede tonlarca yakıt yakar, <i>m</i> azalır. <i>T</i> yaklaşık sabit kalırken <i>T</i>/<i>m</i> büyür, dolayısıyla <i>a</i> = <i>T</i>/<i>m</i> − <i>g</i> artar. Üstelik atmosfer inceldikçe itki de artar: aynı sayfada vakum itkisi 8227 kN olarak verilir (SpaceX).</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İvmeyi belirleyen itki değil, <em>net</em> kuvvettir. Roketin ağırlığı itkinin yaklaşık %71'ini "yer"; ivmeyi kalan %29 üretir. Astronotun hissettiği "1,41 <i>g</i>" de bir kuvvet değil, koltuğun normal kuvvetinin ağırlığa oranıdır.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>a</i> = <i>T</i>/<i>m</i> − <i>g</i> = 13,855 − 9,81 = <b>4,05 m/s²</b>. Koltuk kuvveti ağırlığın 1,41 katı. Kütle azaldıkça ivme artar.</div></details></div></div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 3 ===================== -->
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> Üçüncü yasa ve serbest cisim diyagramı</h2>
+<p>Kuvvet tek başına var olmaz; her kuvvet iki cisim arasındaki bir <b>etkileşimin</b> yarısıdır. Newton bunu <i>Principia</i>'da gündelik örneklerle anlatır: taşı parmağınla bastırırsan taş da parmağını bastırır; ipe bağlı taşı çeken at da ip tarafından taşa doğru geri çekilir (Newton, <i>Principia</i>, Yasa III).</p>
+<div class="eq"><b class="v">F</b><sub>12</sub> = −<b class="v">F</b><sub>21</sub></div>
+<p>Okuma kuralı: <b class="v">F</b><sub>12</sub>, 1. cismin 2. cisme uyguladığı kuvvet. Etki-tepki çiftinin üç özelliği vardır: büyüklükleri eşittir, yönleri zıttır ve <b>farklı cisimlere etki ederler</b>. Bu yüzden bir çiftin iki kuvveti asla birbirini "yok etmez": biri bir cismin denkleminde, öteki başka bir cismin denkleminde yer alır.</p>
+
+<h3>En sık yapılan hata</h3>
+<p>Masadaki kitapta normal kuvvet <i>N</i> ile ağırlık <i>mg</i> eşit ve zıttır, ama bir etki-tepki çifti değildir: ikisi de <em>aynı</em> cisme (kitaba) etkir. Eşit olmaları üçüncü yasadan değil, kitabın ivmesiz olmasından (ikinci yasa) gelir. Gerçek çiftler şunlardır: Dünya'nın kitabı çekmesi ↔ kitabın Dünya'yı çekmesi; masanın kitabı itmesi ↔ kitabın masayı itmesi. Kitabı aşağı bastırırsan <i>N</i> büyür ama <i>mg</i> değişmez: ikisinin eşitliği bir yasa değil, özel bir durumdu.</p>
+
+<h3>Serbest cisim diyagramı (SCD): tek alışkanlık</h3>
+<ol>
+<li>İlgilendiğin cismi çevresinden ayır, nokta ya da kutu olarak çiz.</li>
+<li>Yalnızca <b>o cisme</b> etkiyen kuvvetleri çiz: ağırlık, değdiği her yüzeyden normal ve sürtünme, bağlı her ipten gerilme, varsa itki/direnç.</li>
+<li>Her kuvvetin "kim tarafından?" sorusuna cevabı olsun. Cevabı olmayan kuvvet (ör. "hareket kuvveti") yoktur.</li>
+<li>İvme yönünde bir eksen seç, bileşenlere ayır, Σ<i>F</i> = <i>ma</i>'yı her eksen için yaz.</li>
+</ol>
+
+<div class="box eng"><h4>Mühendislikte: itki her zaman bir şeyi geri itmektir</h4>
+<p>Pervane havayı aşağı ve geriye iter, hava da pervaneyi yukarı ve ileri iter. Bir dronun yatay hızlanması için gövdesini eğmesi bundandır: itki vektörü pervane düzlemine dik olduğu için yatay bileşen ancak eğimle doğar. DJI Mavic 3'ün kalkış ağırlığı 895 g, S modunda azami yunuslama (pitch) açısı 35°'dir (DJI teknik özellikler). Zor problem bu iki sayıyı kullanıyor.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>At arabayı çekiyor, araba da atı aynı büyüklükte geri çekiyor. Öyleyse sistem nasıl hareket ediyor?
+<details class="ans"><summary>Cevap</summary><div>Çiftin kuvvetleri farklı cisimlere etkir. Arabanın hareketini yalnız <em>arabaya</em> etkiyen kuvvetler belirler: atın çekişi ileri, yolun sürtünmesi geri. Atın hareketini atın kendi kuvvetleri belirler: ayaklarıyla yeri geriye iter, yer de onu ileri iter (statik sürtünme). Bu ileri kuvvet arabanın geri çekişinden büyükse at ivmelenir.</div></details></li>
+<li>Sürtünmesiz yüzeyde yan yana duran <i>m</i><sub>1</sub> = 4,0 kg ve <i>m</i><sub>2</sub> = 2,0 kg'lık bloklar, <i>m</i><sub>1</sub>'e soldan uygulanan 24 N ile itiliyor. İvme ve bloklar arası temas kuvveti?
+<details class="ans"><summary>Cevap</summary><div>Bütün sistem: <i>a</i> = 24 N / 6,0 kg = 4,0 m/s². Yalnız <i>m</i><sub>2</sub>'nin SCD'si: tek yatay kuvvet temas kuvveti <i>P</i>, yani <i>P</i> = <i>m</i><sub>2</sub><i>a</i> = (2,0 kg)(4,0 m/s²) = 8,0 N. Kontrol <i>m</i><sub>1</sub>: 24 N − 8,0 N = (4,0 kg)(4,0 m/s²) = 16 N ✓. Kuvvet sağdan <i>m</i><sub>2</sub>'ye uygulansaydı <i>P</i> = <i>m</i><sub>1</sub><i>a</i> = 16 N olurdu: arkadaki kütle büyüdükçe temas kuvveti büyür.</div></details></li>
+<li>Dünya 1,0 kg'lık elmayı 9,8 N ile çekiyor. Elmanın Dünya'yı çektiği kuvvet ve Dünya'nın bu kuvvetten aldığı ivme?
+<details class="ans"><summary>Cevap</summary><div>Kuvvet yine 9,8 N (üçüncü yasa). Dünya'nın ivmesi 9,8 N / 5,9722×10<sup>24</sup> kg ≈ 1,6×10<sup>−24</sup> m/s²: ölçülemeyecek kadar küçük. Kuvvetler eşit, ivmeler kütlelerle ters orantılı.</div></details></li>
+<li>Asansör kablosu kabini yukarı çekiyor. Bu kuvvetin tepkisi nedir: kabinin ağırlığı mı?
+<details class="ans"><summary>Cevap</summary><div>Hayır. Tepki, kabinin kabloyu aşağı çekmesidir. Kabinin ağırlığının tepkisi ise kabinin Dünya'yı yukarı çekmesidir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f3" role="img" aria-label="Temas eden iki blok ve etki-tepki çifti"></svg></div>
+<div class="ctl"><label for="s3F">İtme F</label><input type="range" id="s3F" min="0" max="30" step="0.5" value="24"><output id="o3F"></output>
+<label for="s3a">m₁</label><input type="range" id="s3a" min="1" max="6" step="0.5" value="4"><output id="o3a"></output>
+<label for="s3b">m₂</label><input type="range" id="s3b" min="1" max="6" step="0.5" value="2"><output id="o3b"></output></div></div>
+<p class="cap">Üstte sistem, altta her bloğun ayrı serbest cisim diyagramı (yalnız yatay kuvvetler). Mavi oklar bir etki-tepki çifti: eşit, zıt, farklı bloklarda.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="9.48" data-tol="0.015"><span class="tag">Zor problem 3</span><h3>Dron sabit irtifada hızlanıyor</h3>
+<div class="hgrid"><div>
+<p>Kalkış ağırlığı 895 g olan bir DJI Mavic 3 (DJI) havada asılı dururken ileri doğru 4,0 m/s²'lik yatay ivmeyle hızlanmaya başlıyor ve <b>irtifasını koruyor</b>. Hız küçük olduğundan hava direncini ihmal et, <i>g</i> = 9,81 m/s². Dört pervanenin toplam itkisi gövdeye dik doğrultudadır.</p>
+<p>(a) Gövde düşeyden kaç derece eğilmelidir?<br>(b) Toplam itki kaç N'dur?<br>(c) Azami yunuslama açısı 35° ise sabit irtifada ulaşılabilecek en büyük yatay ivme?</p>
+<p>Kutuya (b)'nin cevabını yaz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h3" role="img" aria-label="Eğik dron ve itki bileşenleri"></svg></div></div></div>
+<div class="try"><label for="i3">Toplam itki (N):</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Uçuş kontrol yazılımı her an "istenen ivme için hangi açı ve hangi motor gücü" sorusunu çözer. İtki sınırı motor ve batarya ile belirlenir; açı sınırı ise kontrol güvenliği için konur. İkisi birlikte aracın ne kadar çevik olabileceğini belirler.</li>
+<li><b>Formül nereden geliyor?</b> SCD'de yalnız iki kuvvet var: itki <i>T</i> (gövdeye dik, düşeyden θ kadar öne eğik) ve ağırlık <i>mg</i>. İtkinin kaynağı üçüncü yasa: pervaneler havayı aşağı-geri iter, hava pervaneleri yukarı-ileri iter. Eksenler: <i>x</i> yatay ileri, <i>y</i> düşey yukarı.
+<div class="eq l">Σ<i>F<sub>x</sub></i>: <i>T</i> sin θ = <i>ma</i> &nbsp;&nbsp; Σ<i>F<sub>y</sub></i>: <i>T</i> cos θ − <i>mg</i> = 0</div>
+Taraf tarafa bölersek tan θ = <i>a</i>/<i>g</i>; karelerini toplarsak <i>T</i> = <i>m</i>√(<i>g</i>² + <i>a</i>²).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l">θ = tan<sup>−1</sup>(4,0/9,81) = tan<sup>−1</sup>(0,4077) = 22,2°</div>
+<div class="eq l"><i>T</i> = (0,895 kg)√((9,81)² + (4,0)²) m/s² = (0,895 kg)√(96,24 + 16,00) m/s²</div>
+<div class="eq l"><i>T</i> = (0,895 kg)(10,594 m/s²) = <b>9,48 N</b></div>
+<p>Karşılaştırma: asılı dururken <i>T</i> = <i>mg</i> = 8,78 N. Hızlanmak için itki %8 artmalı.</p>
+<div class="eq l">(c) <i>a</i><sub>maks</sub> = <i>g</i> tan 35° = (9,81 m/s²)(0,7002) = 6,87 m/s²</div>
+<p>Birim: kg·m/s² = N ✓. Büyüklük: 1 kg'a yakın bir araç için 10 N civarı itki makul.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İtki, dronun havaya uyguladığı kuvvetin tepkisidir: dron "itmeyi" ancak bir şeyi iterek elde eder. İrtifanın korunması düşey yönde ikinci yasanın sıfır ivmeli hâlidir; yatay ivme ise itkinin bileşeninden gelir. Hava direnci hız arttıkça büyür; 9. bölümde bu modele eklenir.</li>
+</ol><div class="ozet"><h4>Özet</h4>tan θ = <i>a</i>/<i>g</i> → θ = 22,2°. <i>T</i> = <i>m</i>√(<i>g</i>² + <i>a</i>²) = <b>9,48 N</b> (asılıyken 8,78 N). 35° sınırı yatay ivmeyi 6,87 m/s² ile sınırlar.</div></details></div></div>
+</section>
+<hr class="sep">
+<!-- ===================== 4 ===================== -->
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> İkinci yasayla analiz modelleri</h2>
+<p>Serway, problemlerin büyük kısmının iki kalıba oturduğunu söyler (Serway, Böl. 5.7). Kalıbı tanımak, çözümün yarısıdır.</p>
+<table class="dt"><thead><tr><th>Model</th><th>Koşul</th><th>Denklem</th></tr></thead><tbody>
+<tr><td>Dengedeki parçacık</td><td><i>a</i> = 0</td><td>Σ<i>F<sub>x</sub></i> = 0, Σ<i>F<sub>y</sub></i> = 0</td></tr>
+<tr><td>Net kuvvet altındaki parçacık</td><td><i>a</i> ≠ 0</td><td>Σ<i>F<sub>x</sub></i> = <i>ma<sub>x</sub></i>, Σ<i>F<sub>y</sub></i> = <i>ma<sub>y</sub></i></td></tr>
+</tbody></table>
+<p>Dengede olmak durmak demek değildir: sabit hızla giden asansör de dengededir. Gerilme kuvveti için iki ideal kabul kullanırız: <b>kütlesiz ip</b> gerilmeyi bir uçtan ötekine aynen taşır (ipin kendi kütlesi yoksa üzerindeki net kuvvet sıfır olmak zorundadır); <b>sürtünmesiz, kütlesiz makara</b> yalnızca ipin yönünü değiştirir.</p>
+
+<h3>Eğik düzlem: eksen seçmenin gücü</h3>
+<p>Eğik düzlemdeki blok düzleme paralel ivmelenir. Ekseni yatay-düşey değil, <b>düzleme paralel-dik</b> seçersek ivmenin tek bileşeni kalır. Ağırlığı bileşenlerine ayırırız: düzleme paralel <i>mg</i> sin θ, düzleme dik <i>mg</i> cos θ. Açının neden θ olduğu geometriden gelir: ağırlık düşeye, normal düzleme diktir; iki doğrunun arasındaki açı, onlara dik iki doğrunun arasındaki açıya eşittir.</p>
+<div class="eq">Σ<i>F</i><sub>∥</sub>: <i>mg</i> sin θ = <i>ma</i> → <i>a</i> = <i>g</i> sin θ &nbsp;&nbsp; Σ<i>F</i><sub>⊥</sub>: <i>N</i> = <i>mg</i> cos θ</div>
+<p>Sınır kontrolü alışkanlık olmalı: θ = 0'da <i>a</i> = 0, <i>N</i> = <i>mg</i> (düz masa); θ = 90°'de <i>a</i> = <i>g</i>, <i>N</i> = 0 (serbest düşme). Sonuç kütleden bağımsız: Galileo'nun eğik düzlemle düşmeyi "yavaşlatarak" incelemesinin fiziği budur.</p>
+
+<h3>Makara ve bağlı cisimler (Atwood makinesi)</h3>
+<p>Makaranın iki yanına asılı <i>m</i><sub>1</sub> &lt; <i>m</i><sub>2</sub>. İp gerilmez ve kaymaz, bu yüzden iki cismin ivmesinin büyüklüğü aynıdır. Her cisme ayrı SCD, hareket yönünü pozitif seçerek:</p>
+<div class="eq"><i>T</i> − <i>m</i><sub>1</sub><i>g</i> = <i>m</i><sub>1</sub><i>a</i>, &nbsp; <i>m</i><sub>2</sub><i>g</i> − <i>T</i> = <i>m</i><sub>2</sub><i>a</i></div>
+<div class="eq"><i>a</i> = <span class="fr"><span>(<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span>, &nbsp; <i>T</i> = <span class="fr"><span>2<i>m</i><sub>1</sub><i>m</i><sub>2</sub><i>g</i></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span></div>
+<p>Payda iki kütlenin toplamıdır, çünkü ağırlık farkı <em>iki</em> kütleyi birden hızlandırır. Eşit kütlelerde <i>a</i> = 0: asansör karşı ağırlığının fikri buradan çıkar.</p>
+
+<h3>Asansörde "görünür ağırlık"</h3>
+<p>Baskül ağırlığı değil, sana uyguladığı normal kuvveti gösterir. Yukarı ivmeli asansörde <i>N</i> − <i>mg</i> = <i>ma</i>, yani <i>N</i> = <i>m</i>(<i>g</i> + <i>a</i>). Aşağı ivmede <i>N</i> azalır; serbest düşmede (<i>a</i> = −<i>g</i>) sıfır olur.</p>
+<div class="panel" style="margin:.6em 0"><div class="fig short"><svg id="f4b" role="img" aria-label="Asansörde baskül okuması"></svg></div>
+<div class="ctl"><label for="s4e">Asansör ivmesi (yukarı +)</label><input type="range" id="s4e" min="-9.81" max="4" step="0.01" value="1.5"><output id="o4e"></output></div></div>
+
+<div class="box eng"><h4>Mühendislikte: karşı ağırlık</h4>
+<p>Halatlı asansörlerde kabin, makaranın öbür tarafındaki bir karşı ağırlıkla dengelenir. Karşı ağırlık, kabin ağırlığı artı anma yükünün %40–50'si olarak seçilir (TK Elevator, "Counterweights"). Böylece motor kabinin tamamını değil, yalnızca iki taraf arasındaki farkı ve ivme için gereken kuvveti karşılar.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Sürtünmesiz 30° eğik düzlemde 2,0 kg'lık blok: ivme ve normal kuvvet?
+<details class="ans"><summary>Cevap</summary><div><i>a</i> = (9,81 m/s²) sin 30° = 4,91 m/s² (düzlem boyunca aşağı). <i>N</i> = (2,0 kg)(9,81 m/s²) cos 30° = 17,0 N.</div></details></li>
+<li>Atwood makinesi: <i>m</i><sub>1</sub> = 3,0 kg, <i>m</i><sub>2</sub> = 5,0 kg. İvme ve ip gerilmesi?
+<details class="ans"><summary>Cevap</summary><div><i>a</i> = (2,0 kg)(9,81 m/s²)/(8,0 kg) = 2,45 m/s². <i>T</i> = 2(3,0)(5,0)(9,81)/8,0 N = 36,8 N. Kontrol: <i>m</i><sub>1</sub><i>g</i> = 29,4 N &lt; <i>T</i> &lt; <i>m</i><sub>2</sub><i>g</i> = 49,1 N ✓ (hafif cisim yukarı hızlanıyor, ağır cisim aşağı).</div></details></li>
+<li>70 kg'lık biri baskülde. Asansör 2,0 m/s² ile (a) yukarı, (b) aşağı ivmelenirken baskül kaç N gösterir?
+<details class="ans"><summary>Cevap</summary><div>(a) <i>N</i> = 70 kg × (9,81 + 2,0) m/s² = 827 N. (b) <i>N</i> = 70 kg × (9,81 − 2,0) m/s² = 547 N. Not: "yukarı ivme" yukarı hızlanan ya da aşağı inerken yavaşlayan asansör olabilir; baskül yalnız ivmeyi bilir, hızın yönünü bilmez.</div></details></li>
+<li>122 N'luk trafik lambası, yatayla 37° ve 53° açı yapan iki kabloyla asılı. Gerilmeler?
+<details class="ans"><summary>Cevap</summary><div>Denge: <i>T</i><sub>1</sub> cos 37° = <i>T</i><sub>2</sub> cos 53° ve <i>T</i><sub>1</sub> sin 37° + <i>T</i><sub>2</sub> sin 53° = 122 N. İlkinden <i>T</i><sub>2</sub> = 1,327 <i>T</i><sub>1</sub>; ikinciye koyunca <i>T</i><sub>1</sub>(0,6018 + 1,0598) = 122 N → <i>T</i><sub>1</sub> = 73,4 N, <i>T</i><sub>2</sub> = 97,4 N. Dikliğe yakın kablo yükün çoğunu taşır.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f4" role="img" aria-label="Eğik düzlemde blok ve kuvvet bileşenleri"></svg></div>
+<div class="ctl"><label for="s4t">Eğim açısı θ</label><input type="range" id="s4t" min="0" max="70" step="1" value="30"><output id="o4t"></output>
+<label for="s4m">Kütle m</label><input type="range" id="s4m" min="0.5" max="10" step="0.5" value="2"><output id="o4m"></output></div></div>
+<p class="cap">Sürtünmesiz eğik düzlem. Kesikli oklar ağırlığın bileşenleri. Kütleyi değiştir: kuvvetler büyür, ivme değişmez.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="9046" data-tol="0.01"><span class="tag">Zor problem 4</span><h3>Asansör makarasındaki kuvvet farkı</h3>
+<div class="hgrid"><div>
+<p>Halatlı bir asansörde boş kabin 1100 kg, anma yükü 1000 kg. Karşı ağırlık, kabin + anma yükünün %45'i olarak seçilmiş (üreticilerin %40–50 aralığında, TK Elevator). Kabin <b>tam yüklü</b> ve yukarı doğru 1,0 m/s² ile hızlanıyor. Halat ve makara kütlelerini, sürtünmeyi ihmal et; halatlar 1:1 bağlı, <i>g</i> = 9,81 m/s².</p>
+<p>(a) Kabin tarafı ve karşı ağırlık tarafı halat gerilmeleri?<br>(b) Tahrik makarasının sağlaması gereken gerilme farkı <i>T</i><sub>k</sub> − <i>T</i><sub>a</sub> kaç N'dur?<br>(c) Karşı ağırlık olmasaydı bu kuvvet ne olurdu?</p>
+<p>Kutuya (b)'nin cevabını N cinsinden yaz.</p>
+</div><div class="panel"><div class="fig tall"><svg id="h4" role="img" aria-label="Asansör kabini, makara ve karşı ağırlık"></svg></div></div></div>
+<div class="try"><label for="i4">T<sub>k</sub> − T<sub>a</sub> (N):</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Motor ve fren, makaraya gelen gerilme farkına göre boyutlandırılır. Karşı ağırlık doğru seçilmezse motor gereğinden büyük olur, enerji boşa harcanır, halat-makara arasındaki çekiş (traction) sınırları zorlanır.</li>
+<li><b>Formül nereden geliyor?</b> Bu, Atwood makinesinin gerçek hayattaki hâli. Kabin (yükle) ve karşı ağırlık için ayrı SCD: kabinde yukarı <i>T</i><sub>k</sub>, aşağı <i>m</i><sub>k</sub><i>g</i>; karşı ağırlıkta yukarı <i>T</i><sub>a</sub>, aşağı <i>m</i><sub>a</sub><i>g</i>. Kabin yukarı hızlanırken karşı ağırlık aşağı hızlanır (ip uzamaz, ivmeler eşit büyüklükte).
+<div class="eq l"><i>T</i><sub>k</sub> − <i>m</i><sub>k</sub><i>g</i> = <i>m</i><sub>k</sub><i>a</i> → <i>T</i><sub>k</sub> = <i>m</i><sub>k</sub>(<i>g</i> + <i>a</i>)</div>
+<div class="eq l"><i>m</i><sub>a</sub><i>g</i> − <i>T</i><sub>a</sub> = <i>m</i><sub>a</sub><i>a</i> → <i>T</i><sub>a</sub> = <i>m</i><sub>a</sub>(<i>g</i> − <i>a</i>)</div>
+Makarayı sürtünmesiz ideal makara sayamayız: tahrik makarası iki taraf arasındaki farkı motor torku ve halat-oluk sürtünmesiyle sağlar.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>m</i><sub>k</sub> = 1100 kg + 1000 kg = 2100 kg; &nbsp; <i>m</i><sub>a</sub> = 1100 kg + 0,45 × 1000 kg = 1550 kg</div>
+<div class="eq l"><i>T</i><sub>k</sub> = (2100 kg)(9,81 + 1,0) m/s² = (2100 kg)(10,81 m/s²) = 22 701 N</div>
+<div class="eq l"><i>T</i><sub>a</sub> = (1550 kg)(9,81 − 1,0) m/s² = (1550 kg)(8,81 m/s²) = 13 655,5 N</div>
+<div class="eq l"><i>T</i><sub>k</sub> − <i>T</i><sub>a</sub> = 22 701 N − 13 655,5 N = <b>9045,5 N ≈ 9,05 kN</b></div>
+<p>(c) Karşı ağırlık olmasaydı makara tüm <i>T</i><sub>k</sub> = 22,7 kN'u sağlamak zorundaydı: yük 2,5 kattan fazla.</p>
+<p>Birim: kg·m/s² = N ✓. Kontrol: Σ<i>F</i> = <i>m</i><sub>top</sub><i>a</i> mantığıyla, fark kuvveti hem ağırlık farkını (2100 − 1550)(9,81) = 5395,5 N hem de iki kütlenin ivmesini (3650 kg)(1,0 m/s²) = 3650 N karşılar: toplam 9045,5 N ✓.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Her cisme ayrı SCD, ipin gerilmeyi taşıması ve bağlı cisimlerin aynı ivmeyi paylaşması. Kontrol satırındaki toplam bakış, iç kuvvetlerin (aynı halattaki gerilmeler) sistemin toplam denkleminde görünmediğini gösteriyor.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>T</i><sub>k</sub> = <i>m</i><sub>k</sub>(<i>g</i> + <i>a</i>) = 22 701 N, <i>T</i><sub>a</sub> = <i>m</i><sub>a</sub>(<i>g</i> − <i>a</i>) = 13 656 N, fark <b>≈ 9,05 kN</b>. Karşı ağırlık makara yükünü 22,7 kN'dan 9,05 kN'a indirir.</div></details></div></div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 5 ===================== -->
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> Sürtünme kuvvetleri</h2>
+<p>Galileo'nun düşünce deneyinde "suçlu" ilan edilen sürtünme, mühendisliğin en yararlı kuvvetlerinden biridir: yürümek, fren yapmak, cıvatanın gevşememesi, yükün kamyonda durması ona bağlıdır.</p>
+<div class="box hist"><h4>Fikrin kökü: ağırlıkla orantılı, alandan bağımsız</h4>
+<p>Leonardo da Vinci, Amontons'tan yaklaşık iki yüz yıl önce defterlerine sürtünmenin yükle orantılı olduğunu yazdı, ama notları yüzyıllarca etkisiz kaldı; bu "yasaları" 1699'da yayımlayan Guillaume Amontons oldu ve yasalar bugün onun adıyla anılır (Hutchings 2016, Cambridge Üniversitesi). Coulomb 1785'te statik sürtünmenin temas süresine bağlı olabileceğini fark etti (Popova ve Popov 2015, <i>Friction</i>). Şaşırtıcı olan, sürtünmenin görünür temas alanından bağımsız olmasıdır. Mikroskobik açıklama: yüzeyler yalnızca pürüzlerin tepelerinden değer, gerçek temas alanı küçüktür ve normal kuvvetle büyür (OpenStax §6.2).</p></div>
+<h3>İki model</h3>
+<div class="eq"><i>f<sub>s</sub></i> ≤ μ<i><sub>s</sub></i><i>N</i> &nbsp;&nbsp;(statik) &nbsp;&nbsp;&nbsp; <i>f<sub>k</sub></i> = μ<i><sub>k</sub></i><i>N</i> &nbsp;&nbsp;(kinetik)</div>
+<p><b>Statik sürtünme</b> bir "gerektiği kadar" kuvvettir: uygulanan kuvvet 10 N ise o da 10 N'dur, ta ki üst sınır μ<i><sub>s</sub>N</i>'ye ulaşana dek. Kayma başlayınca sürtünme genellikle daha küçük, yaklaşık sabit μ<i><sub>k</sub>N</i> değerine düşer. Bunlar deneyden çıkmış yaklaşık modellerdir, temel yasa değil (OpenStax §6.2). Sürtünme her zaman yüzeye paraleldir ve göreli kaymaya (ya da kayma eğilimine) karşı koyar.</p>
+<div class="scroll"><table class="dt"><thead><tr><th>Yüzeyler</th><th>μ<sub>s</sub></th><th>μ<sub>k</sub></th></tr></thead><tbody>
+<tr><td>Kauçuk – kuru beton</td><td>1,0</td><td>0,7</td></tr>
+<tr><td>Kauçuk – ıslak beton</td><td>0,5–0,7</td><td>0,3–0,5</td></tr>
+<tr><td>Tahta – tahta</td><td>0,5</td><td>0,3</td></tr>
+<tr><td>Çelik – çelik (kuru)</td><td>0,6</td><td>0,3</td></tr>
+<tr><td>Çelik – çelik (yağlı)</td><td>0,05</td><td>0,03</td></tr>
+<tr><td>Teflon – çelik</td><td>0,04</td><td>0,04</td></tr>
+</tbody></table></div>
+<p class="src">Kaynak: OpenStax University Physics 1, Tablo 6.1 (yaklaşık değerler).</p>
+<h3>μ<sub>s</sub>'yi ölçmenin en basit yolu</h3>
+<p>Bloğu bir rampaya koy, açıyı yavaşça artır. Kaymanın başladığı θ<sub>c</sub> açısında statik sürtünme sınırdadır: <i>mg</i> sin θ<sub>c</sub> = μ<sub>s</sub><i>mg</i> cos θ<sub>c</sub>, yani μ<sub>s</sub> = tan θ<sub>c</sub>. Kütle sadeleşir; ölçüm için terazi bile gerekmez.</p>
+<div class="box eng"><h4>Mühendislikte: ABS neden işe yarar?</h4>
+<p>Kuru betonda kauçuk için μ<sub>s</sub> = 1,0 iken μ<sub>k</sub> = 0,7'dir. Tekerlek kilitlenip kaymaya başlarsa fren kuvveti kinetik sınıra düşer. Kilitlenme önleyici fren sisteminin fikri, tekerleği dönmeye devam ettirerek lastik-yol temasını statik sürtünme bölgesinde tutmaktır. Aşağıdaki alıştırma iki durumu sayıyla karşılaştırıyor.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Tahta blok, tahta rampa 26,6°'ye gelince kaymaya başlıyor. μ<sub>s</sub>?
+<details class="ans"><summary>Cevap</summary><div>μ<sub>s</sub> = tan 26,6° = 0,50. Tablodaki tahta-tahta değeriyle uyumlu.</div></details></li>
+<li>10 kg'lık sandık yerde; μ<sub>s</sub> = 0,50, μ<sub>k</sub> = 0,30. Harekete geçirmek için gereken yatay kuvvet? Bu kuvvet uygulanmaya devam ederse kayma başladıktan sonraki ivme?
+<details class="ans"><summary>Cevap</summary><div><i>N</i> = <i>mg</i> = 98,1 N. Başlatma: <i>F</i> &gt; μ<sub>s</sub><i>N</i> = 49,1 N. Kaydıktan sonra <i>f<sub>k</sub></i> = 0,30 × 98,1 N = 29,4 N; <i>a</i> = (49,1 − 29,4) N / 10 kg = 1,96 m/s². Sandığın "birden fırlaması" bu farktan gelir.</div></details></li>
+<li>90 km/h'teki bir otomobil kuru betonda fren yapıyor. (a) Tekerlek kilitliyse (μ<sub>k</sub> = 0,7), (b) ideal ABS ile μ<sub>s</sub> = 1,0 sınırında frenleniyorsa durma mesafeleri?
+<details class="ans"><summary>Cevap</summary><div><i>v</i> = 25 m/s. Yalnız sürtünme yavaşlatıyorsa <i>μmg</i> = <i>ma</i> → <i>a</i> = μ<i>g</i>; <i>d</i> = <i>v</i>²/(2μ<i>g</i>). (a) 625 m²/s² / (2 × 0,7 × 9,81 m/s²) = 45,5 m. (b) 625/(2 × 1,0 × 9,81) m = 31,9 m. Tepki süresi dahil değil; aradaki ≈ 14 m bir yaya geçidinden fazladır.</div></details></li>
+<li>Aynı tuğlayı geniş yüzü ya da dar yüzü üzerinde itmek arasında sürtünme farkı olur mu (model içinde)?
+<details class="ans"><summary>Cevap</summary><div>Hayır. <i>N</i> aynı (tuğlanın ağırlığı), μ aynı malzeme çiftine ait; <i>f</i> = μ<i>N</i> alanı içermez. Mikroskobik gerçek temas alanı her iki durumda da yükle belirlenir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f5" role="img" aria-label="Uygulanan kuvvete göre sürtünme kuvveti grafiği"></svg></div>
+<div class="ctl"><label for="s5F">Uygulanan F</label><input type="range" id="s5F" min="0" max="60" step="0.5" value="20"><output id="o5F"></output>
+<label for="s5s">μ<sub>s</sub></label><input type="range" id="s5s" min="0.1" max="1" step="0.01" value="0.6"><output id="o5s"></output>
+<label for="s5k">μ<sub>k</sub></label><input type="range" id="s5k" min="0.05" max="1" step="0.01" value="0.4"><output id="o5k"></output>
+<div class="read2" id="r5"></div></div></div>
+<p class="cap">5,0 kg'lık blok yatay masada (<i>N</i> = 49,05 N). Uygulanan kuvveti artır: statik sürtünme ona eşit kalır, μ<sub>s</sub><i>N</i>'de kopar ve μ<sub>k</sub><i>N</i>'ye düşer.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="6" data-tol="0.001"><span class="tag">Zor problem 5</span><h3>Kamyonda yük bağlama: kaç kayış?</h3>
+<div class="hgrid"><div>
+<p>Avustralya ağır taşıt yönetmeliğinin yük bağlama performans standardı, yükün öne doğru ağırlığının <b>%80'i</b> (0,8 <i>g</i>), yanlara ve geriye %50'si kadar kuvvete dayanabilmesini ister (NHVR, Loading Performance Standards). 2400 kg'lık bir paleti kasaya üstten geçen (top-over) kayışlarla sabitliyoruz.</p>
+<p>Veriler: palet-kasa sürtünme katsayısı μ = 0,30. Her kayışın gerdirme kuvveti <i>F<sub>T</sub></i> = 4,0 kN ve her iki kolu kasa tabanıyla α = 60° yapıyor. Kayışlar yalnızca paleti kasaya bastırarak (normal kuvveti artırarak) çalışıyor; <i>g</i> = 9,81 m/s².</p>
+<p>Sert frende (kasa 0,8 <i>g</i> ile yavaşlarken) paletin kaymaması için <b>en az kaç kayış</b> gerekir?</p>
+<p class="src">Not: EN 12195-1 gibi gerçek tasarım standartları ek güvenlik ve kayıp katsayıları içerir; burada yalnız Newton modelini kuruyoruz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h5" role="img" aria-label="Kamyon kasasında palet, kayışlar ve kuvvetler"></svg></div></div></div>
+<div class="try"><label for="i5">Kayış sayısı:</label><input id="i5" type="text" inputmode="numeric"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Frende kamyon yavaşlar, bağlanmamış yük birinci yasa gereği aynı hızla gitmek ister ve kabine doğru kayar. Yük güvenliği hesabı, yükü kamyonla birlikte yavaşlatacak kadar kuvvetin sürtünme ve bağlantılarla sağlanıp sağlanamayacağını sorar.</li>
+<li><b>Formül nereden geliyor?</b> Paletin kamyonla birlikte <i>a</i> = 0,8<i>g</i> ile yavaşlaması için üzerine geriye doğru <i>ma</i> = 0,8<i>mg</i> büyüklüğünde net kuvvet gerekir. Bunu sağlayan tek yatay kuvvet sürtünmedir (kayışlar burada yalnız bastırıyor). Düşey yönde ivme yok: <i>N</i> = <i>mg</i> + <i>F<sub>v</sub></i>, burada <i>F<sub>v</sub></i> kayışların toplam aşağı bastırma kuvveti. Her kayışın iki kolu var, her kolun düşey bileşeni <i>F<sub>T</sub></i> sin α:
+<div class="eq l"><i>F<sub>v</sub></i> = <i>n</i> · 2<i>F<sub>T</sub></i> sin α</div>
+Kaymama koşulu: gereken sürtünme ≤ μ<i>N</i>:
+<div class="eq l">0,8<i>mg</i> ≤ μ(<i>mg</i> + <i>n</i> · 2<i>F<sub>T</sub></i> sin α) → <i>n</i> ≥ <span class="fr"><span><i>mg</i>(0,8 − μ)</span><span>μ · 2<i>F<sub>T</sub></i> sin α</span></span></div></li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>mg</i> = (2400 kg)(9,81 m/s²) = 23 544 N</div>
+<div class="eq l">Yalnız sürtünme: μ<i>mg</i> = 0,30 × 23 544 N = 7063 N &nbsp;&lt;&nbsp; gereken 0,8 × 23 544 N = 18 835 N</div>
+<div class="eq l">Kayış başına: 2 × 4000 N × sin 60° = 8000 N × 0,8660 = 6928 N</div>
+<div class="eq l"><i>n</i> ≥ (23 544 N)(0,8 − 0,30) / (0,30 × 6928 N) = 11 772 N / 2078,5 N = 5,66</div>
+<p>Kayış sayısı tam sayı olmalı ve yukarı yuvarlanır: <b>en az 6 kayış</b>. Kontrol: 6 kayışla <i>N</i> = 23 544 + 6(6928) = 65 112 N, μ<i>N</i> = 19 534 N &gt; 18 835 N ✓; 5 kayışla μ<i>N</i> = 0,30 × 58 184 N = 17 455 N &lt; 18 835 N ✗.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Statik sürtünme "gerektiği kadar"dır ve üst sınırı normal kuvvetle orantılıdır. Kayışlar sürtünmeyi doğrudan değil, <i>N</i>'yi büyüterek artırır. μ = 0,30 küçük olduğu için bu yol verimsizdir: gerekli 11,8 kN'luk ek sürtünme için 39 kN'luk bastırma lazım. Uygulamada bu yüzden yükü öne dayayan bloklama ya da kaydırmaz paspas (μ'yü büyütür) tercih edilir.</li>
+</ol><div class="ozet"><h4>Özet</h4>Koşul: 0,8<i>mg</i> ≤ μ(<i>mg</i> + 2<i>nF<sub>T</sub></i> sin α). <i>n</i> ≥ 5,66 → <b>6 kayış</b>. Sürtünme katsayısını artırmak, kayış eklemekten çok daha etkilidir.</div></details></div></div>
+</section>
+<hr class="sep">
+
+<div class="partb">
+<!-- ===================== 6 ===================== -->
+<section class="band" id="s6"><div class="wrap sec"><div>
+<h2><span class="n">6</span> Düzgün dairesel hareket ve Newton yasaları</h2>
+<p>Sabit süratle çember üzerinde dönen bir cismin hızı sabit <em>değildir</em>: yönü her an değişir. Kinematikte bunun ivmesini bulduk: merkeze doğru, büyüklüğü <i>a<sub>c</sub></i> = <i>v</i>²/<i>r</i>. Bu ivmeyi hatırlamanın en kolay yolu geometri: kısa Δ<i>t</i> sürede hız vektörü Δθ kadar döner, büyüklüğü değişmez; uçları arasındaki fark |Δ<b class="v">v</b>| ≈ <i>v</i>Δθ'dır ve yarıçap boyunca içeri bakar. Δθ = <i>v</i>Δ<i>t</i>/<i>r</i> olduğundan |Δ<b class="v">v</b>|/Δ<i>t</i> = <i>v</i>²/<i>r</i>.</p>
+<p>Newton'un ikinci yasası şimdi şunu söyler: <b>bu ivmeyi üretecek bir net kuvvet olmalıdır</b>.</p>
+<div class="eq">Σ<i>F<sub>r</sub></i> = <i>m</i><span class="fr"><span><i>v</i>²</span><span><i>r</i></span></span> &nbsp;(merkeze doğru)</div>
+<p>"Merkezcil kuvvet" yeni bir kuvvet türü değildir; ip gerilmesi, sürtünme, normal kuvvet ya da kütleçekim gibi tanıdık kuvvetlerin merkeze bakan bileşeninin adıdır. SCD'ye asla ayrı bir "merkezcil kuvvet" oku çizilmez. İp koparsa cisim teğet doğrultuda düz gider (birinci yasa); dışa doğru fırlamaz.</p>
+<div class="box hist"><h4>Fikrin kökü: elma ile Ay</h4>
+<p>Newton'un sorusu şuydu: elmayı düşüren kuvvet Ay'a kadar uzanıp onu yörüngede tutuyor olabilir mi? Ay'ın merkezcil ivmesini yörünge verilerinden hesaplayıp, yerdeki <i>g</i>'nin uzaklığın karesiyle azalmış değeriyle karşılaştırdı (<i>Principia</i>, Kitap III, Önerme IV). Bugünkü verilerle: Ay'ın yörünge yarı büyük ekseni 384 400 km, yıldızlara göre dolanım süresi 27,3217 gün (NASA Moon Fact Sheet).</p>
+<div class="eq"><i>a</i><sub>Ay</sub> = <span class="fr"><span>4π²<i>r</i></span><span><i>T</i>²</span></span> = <span class="fr"><span>4π²(3,844×10<sup>8</sup> m)</span><span>(2,3606×10<sup>6</sup> s)²</span></span> = 2,72×10<sup>−3</sup> m/s²</div>
+<p>Ay, Dünya yarıçapının yaklaşık 60 katı uzakta: <i>g</i>/60² = 9,807/3600 = 2,72×10<sup>−3</sup> m/s². Aynı kuvvet.</p></div>
+<h3>Üç klasik düzenek</h3>
+<p><b>Düz viraj:</b> aracı çembere sokan tek yatay kuvvet lastiklerin statik sürtünmesidir (lastik yola göre yanal kaymıyor). μ<sub>s</sub><i>mg</i> ≥ <i>mv</i>²/<i>r</i> → <i>v</i><sub>maks</sub> = √(μ<sub>s</sub><i>gr</i>). Kütle sadeleşir: kamyon da bisiklet de aynı hız sınırına tabidir (aynı μ ile).</p>
+<p><b>Eğimli (dever verilmiş) viraj:</b> yol θ kadar içe eğilirse normal kuvvetin yatay bileşeni de merkeze bakar. Sürtünmesiz ideal hız: <i>N</i> sin θ = <i>mv</i>²/<i>r</i>, <i>N</i> cos θ = <i>mg</i> → tan θ = <i>v</i>²/(<i>rg</i>). Sürtünme de varsa güvenli bir hız <em>aralığı</em> doğar; şekildeki araç bunu gösteriyor.</p>
+<p><b>Konik sarkaç:</b> ipin düşey bileşeni ağırlığı dengeler, yatay bileşeni merkezcil kuvveti sağlar: tan θ = <i>v</i>²/(<i>rg</i>). Eğimli yolla aynı denklem: fizik, kuvvetin kaynağını değil yönünü önemser.</p>
+<div class="box eng"><h4>Mühendislikte: yol virajı tasarımı</h4>
+<p>Karayolu mühendisleri en küçük viraj yarıçapını bir "nokta kütle" modeliyle hesaplar: <i>R</i><sub>min</sub> = <i>V</i>²/(127(<i>e</i> + <i>f</i>)), <i>V</i> km/h, <i>e</i> dever oranı (eğimin tanjantı), <i>f</i> yanal sürtünme faktörü (University of Idaho NIATT; FHWA). Buradaki <i>f</i>, lastiğin sağlayabileceği en büyük sürtünme değil, sürücü konforuna göre seçilen bir talep değeridir (FHWA-HRT-17-098). 127 sayısının nereden geldiği zor problemde.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>1,5 kg'lık top, sürtünmesiz masada 0,80 m'lik iple 4,0 m/s süratle dönüyor. İp gerilmesi?
+<details class="ans"><summary>Cevap</summary><div><i>T</i> = <i>mv</i>²/<i>r</i> = (1,5 kg)(16 m²/s²)/(0,80 m) = 30 N. Masada düşey kuvvetler (<i>N</i> ve <i>mg</i>) dengede; merkezcil kuvveti yalnız ip sağlıyor.</div></details></li>
+<li>50 m yarıçaplı düz virajda azami hız: kuru (μ<sub>s</sub> = 1,0) ve ıslak (μ<sub>s</sub> = 0,5) betonda?
+<details class="ans"><summary>Cevap</summary><div>Kuru: √(1,0 × 9,81 × 50) m/s = 22,1 m/s ≈ 80 km/h. Islak: √(0,5 × 9,81 × 50) = 15,7 m/s ≈ 56 km/h. μ yarıya inince hız √2 kat düşer.</div></details></li>
+<li>200 m yarıçaplı virajın 90 km/h'te sürtünmeye ihtiyaç duymaması için dever açısı?
+<details class="ans"><summary>Cevap</summary><div>tan θ = <i>v</i>²/(<i>rg</i>) = (25 m/s)²/((200 m)(9,81 m/s²)) = 0,3186 → θ = 17,7°. Otoyollarda böyle dik eğim kullanılmaz; aradaki fark sürtünmeyle kapatılır (zor problem).</div></details></li>
+<li>Uydu neden düşmüyor?
+<details class="ans"><summary>Cevap</summary><div>Düşüyor. Kütleçekimi onu sürekli merkeze çekiyor ve bu kuvvet tam olarak <i>mv</i>²/<i>r</i>'ye eşit. Uydu düşerken yan hızı yüzünden yeryüzünü "ıskalıyor": düşüş yolu çember oluyor. Ay hesabı bunun ta kendisi.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f6" role="img" aria-label="Eğimli virajda aracın kesit görünümü ve kuvvetler"></svg></div>
+<div class="ctl"><label for="s6v">Hız</label><input type="range" id="s6v" min="0" max="200" step="1" value="90"><output id="o6v"></output>
+<label for="s6R">Yarıçap R</label><input type="range" id="s6R" min="30" max="800" step="5" value="200"><output id="o6R"></output>
+<label for="s6t">Dever açısı θ</label><input type="range" id="s6t" min="0" max="35" step="0.5" value="5"><output id="o6t"></output>
+<label for="s6m">μ<sub>s</sub></label><input type="range" id="s6m" min="0" max="1" step="0.01" value="0.5"><output id="o6m"></output>
+<div class="read2" id="r6"></div></div></div>
+<p class="cap">Virajın merkezi solda. Turuncu ok gereken merkezcil ivme yönü. Hız ideal değerin altındaysa sürtünme yukarı (dışa), üstündeyse aşağı (içe) doğru gerekir.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="661.5" data-tol="0.004"><span class="tag">Zor problem 6</span><h3>120 km/h otoyol virajının en küçük yarıçapı</h3>
+<div class="hgrid"><div>
+<p>Tasarım hızı <i>V</i> = 120 km/h olan bir otoyol virajı için dever oranı <i>e</i> = 0,08 (yani tan θ = 0,08) ve yanal sürtünme faktörü <i>f</i> = 0,09 seçilmiş (bu problem için verilen tasarım değerleri). Tasarım el kitaplarındaki formül <i>R</i><sub>min</sub> = <i>V</i>²/(127(<i>e</i> + <i>f</i>)) (University of Idaho NIATT).</p>
+<p>(a) Bu formülün 127 sayısını Newton yasalarından türet.<br>(b) Eğimli düzlemdeki tam fizik modeliyle (sürtünme yol yüzeyine paralel, <i>f</i> = μ gibi davranır) <i>R</i><sub>min</sub>'i m cinsinden bul.<br>(c) İki sonuç arasındaki farkın kaynağı nedir?</p>
+<p>Kutuya (b)'nin cevabını yaz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h6" role="img" aria-label="Eğimli otoyol kesiti ve kuvvetler"></svg></div></div></div>
+<div class="try"><label for="i6">R<sub>min</sub> (m):</label><input id="i6" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Virajın yarıçapı, arazi maliyeti ile güvenlik arasındaki pazarlıktır. Küçük yarıçap ucuzdur ama aynı hızda daha büyük yanal ivme demektir; sürücü rahatsız olur, ıslak zeminde kayma riski artar. Mühendis, seçtiği dever ve sürtünme talebiyle "bu hızda en az hangi yarıçap" sorusunu cevaplar.</li>
+<li><b>Formül nereden geliyor?</b> Aracın SCD'si: <i>mg</i> aşağı, <i>N</i> yol yüzeyine dik, sürtünme <i>f</i><sub>s</sub> = μ<i>N</i> yüzey boyunca aşağı-içe (araç sınır hızda dışa kaymak üzere). Yatay eksen merkeze doğru:
+<div class="eq l"><i>N</i> sin θ + μ<i>N</i> cos θ = <i>mv</i>²/<i>R</i></div>
+<div class="eq l"><i>N</i> cos θ − μ<i>N</i> sin θ = <i>mg</i></div>
+Bölüp cos θ ile sadeleştirince:
+<div class="eq l"><span class="fr"><span><i>v</i>²</span><span><i>gR</i></span></span> = <span class="fr"><span>tan θ + μ</span><span>1 − μ tan θ</span></span> = <span class="fr"><span><i>e</i> + <i>f</i></span><span>1 − <i>ef</i></span></span> → <i>R</i> = <span class="fr"><span><i>v</i>²(1 − <i>ef</i>)</span><span><i>g</i>(<i>e</i> + <i>f</i>)</span></span></div>
+(a) <i>ef</i> küçük olduğundan (0,08 × 0,09 = 0,0072) payda ihmal edilir: <i>R</i> ≈ <i>v</i>²/(<i>g</i>(<i>e</i> + <i>f</i>)). <i>v</i>'yi km/h cinsinden <i>V</i> ile yazarsak <i>v</i> = <i>V</i>/3,6 ve <i>v</i>²/<i>g</i> = <i>V</i>²/(3,6² × 9,81) = <i>V</i>²/127,1. Sayı buradan gelir: birim dönüşümü çarpı <i>g</i>.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>v</i> = 120 km/h ÷ 3,6 = 33,333 m/s; &nbsp; <i>v</i>² = 1111,1 m²/s²</div>
+<div class="eq l"><i>g</i>(<i>e</i> + <i>f</i>) = (9,81 m/s²)(0,17) = 1,6677 m/s²</div>
+<div class="eq l">Basit model: <i>R</i> = 1111,1 / 1,6677 m = 666,3 m (formülle 120²/(127 × 0,17) = 667,0 m)</div>
+<div class="eq l">Tam model: <i>R</i> = 666,3 m × (1 − 0,0072) = 666,3 m × 0,9928 = <b>661,5 m</b></div>
+<p>Birim: (m²/s²)/(m/s²) = m ✓. Büyüklük: otoyolda yüzlerce metrelik virajlar olağan.</p>
+<p>(c) Fark %0,7 ve iki kaynaklı: (1 − <i>ef</i>) çarpanının atılması ve 127 ile 127,1 yuvarlaması. Basit model biraz daha büyük yarıçap verdiği için güvenli taraftadır.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Merkezcil ivmeyi tek bir kuvvet değil, normal kuvvetin ve sürtünmenin <em>yatay bileşenleri</em> birlikte sağlıyor. Dever açısı, normal kuvveti "işe koşarak" sürtünmeye düşen payı azaltır. Şekildeki etkileşimli araçta θ = 4,5° (tan θ ≈ 0,08), μ<sub>s</sub> = 0,09, <i>R</i> = 660 m ayarlarsan güvenli aralığın üst sınırı yaklaşık 119 km/h çıkar: 120 km/h tam sınırda.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>v</i>²/(<i>gR</i>) = (<i>e</i> + <i>f</i>)/(1 − <i>ef</i>). 127 = 3,6² × 9,81. Basit model 667 m, tam model <b>661,5 m</b>.</div></details></div></div>
+</section>
+<hr class="sep">
+<!-- ===================== 7 ===================== -->
+<section class="band" id="s7"><div class="wrap sec"><div>
+<h2><span class="n">7</span> Düzgün olmayan dairesel hareket</h2>
+<p>Çember üzerinde giden cismin sürati de değişiyorsa ivmenin iki bileşeni olur (Serway, Böl. 6.2):</p>
+<div class="eq"><b class="v">a</b> = <b class="v">a</b><sub>r</sub> + <b class="v">a</b><sub>t</sub>, &nbsp; <i>a<sub>r</sub></i> = <span class="fr"><span><i>v</i>²</span><span><i>r</i></span></span>, &nbsp; <i>a<sub>t</sub></i> = <span class="fr"><span>d<i>v</i></span><span>d<i>t</i></span></span>, &nbsp; <i>a</i> = √(<i>a<sub>r</sub></i>² + <i>a<sub>t</sub></i>²)</div>
+<p>Radyal bileşen yönü değiştirir, teğetsel bileşen sürati. Newton'un yasası her eksen için ayrı yazılır: kuvvetlerin merkeze bakan toplamı <i>mv</i>²/<i>r</i>'yi, teğete bakan toplamı <i>m</i>·d<i>v</i>/d<i>t</i>'yi verir.</p>
+<h3>Düşey çember: ip ucunda top</h3>
+<p>Kütlesi <i>m</i> olan top, <i>R</i> uzunluklu ipin ucunda düşey çember çiziyor. θ en alt noktadan ölçülsün. Topa iki kuvvet etkir: ip gerilmesi <i>T</i> (her zaman merkeze) ve ağırlık. Ağırlığın radyal bileşeni <i>mg</i> cos θ (dışa), teğetsel bileşeni <i>mg</i> sin θ'dır.</p>
+<div class="eq">Radyal: <i>T</i> − <i>mg</i> cos θ = <span class="fr"><span><i>mv</i>²</span><span><i>R</i></span></span> &nbsp;→&nbsp; <i>T</i> = <i>m</i><span class="fr"><span><i>v</i>²</span><span><i>R</i></span></span> + <i>mg</i> cos θ</div>
+<div class="eq">Teğetsel: <i>a<sub>t</sub></i> = −<i>g</i> sin θ</div>
+<p>Sürat, enerji korunumundan gelir (hocanın 7–8. bölüm notları): <i>v</i>² = <i>v</i><sub>0</sub>² − 2<i>gR</i>(1 − cos θ). En üstte (θ = 180°) <i>T</i> = <i>mv</i><sub>üst</sub>²/<i>R</i> − <i>mg</i>. İp itemez, <i>T</i> ≥ 0 olmalı: <b><i>v</i><sub>üst</sub> ≥ √(<i>gR</i>)</b>. Bu sınırda topu çemberde tutan tek kuvvet ağırlığıdır. En alt ile en üst arasındaki gerilme farkı her zaman 6<i>mg</i>'dir; bunu kendin göster (alıştırma 2).</p>
+<div class="box eng"><h4>Mühendislikte: pilotun "g" yükü</h4>
+<p>Dalıştan çıkış manevrasında uçak, düşey bir çemberin en alt noktasından geçer. Koltuğun pilota uyguladığı kuvvet <i>N</i> = <i>m</i>(<i>g</i> + <i>v</i>²/<i>r</i>)'dir ve <i>N</i>/(<i>mg</i>) oranına yük faktörü denir. ABD Hava Kuvvetleri'ne göre F-16, tam iç yakıtla 9 <i>g</i>'ye kadar dayanabilir (U.S. Air Force, F-16 bilgi notu). Bu sınır, verilen hızda dönülebilecek en küçük yarıçapı belirler.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>1,0 m'lik ipin ucundaki top düşey çemberin tepesinden ip gevşemeden geçmek için en az hangi süratte olmalı?
+<details class="ans"><summary>Cevap</summary><div><i>T</i> = 0 sınırı: <i>mg</i> = <i>mv</i>²/<i>R</i> → <i>v</i> = √(<i>gR</i>) = √(9,81 × 1,0) m/s = 3,13 m/s. Kütle sadeleşir.</div></details></li>
+<li>0,50 kg'lık top, 1,0 m'lik ipte en altta 7,5 m/s ile geçiyor. Alttaki ve üstteki gerilme? Farkın 6<i>mg</i> olduğunu doğrula.
+<details class="ans"><summary>Cevap</summary><div>Alt: <i>T</i> = (0,50)(56,25)/1,0 + (0,50)(9,81) = 28,13 + 4,91 = 33,0 N. Üst: <i>v</i>² = 56,25 − 2(9,81)(2,0) = 17,01 m²/s² (<i>v</i> = 4,12 m/s); <i>T</i> = (0,50)(17,01) − 4,91 = 3,60 N. Fark 29,4 N = 6 × 0,50 × 9,81 N ✓. Genel: (<i>mv</i><sub>0</sub>²/<i>R</i> + <i>mg</i>) − (<i>m</i>(<i>v</i><sub>0</sub>² − 4<i>gR</i>)/<i>R</i> − <i>mg</i>) = 6<i>mg</i>.</div></details></li>
+<li>Aynı top yatay konumdayken (θ = 90°) gerilme, teğetsel ve toplam ivme?
+<details class="ans"><summary>Cevap</summary><div><i>v</i>² = 56,25 − 2(9,81)(1,0) = 36,63 m²/s². cos 90° = 0 → <i>T</i> = (0,50)(36,63)/1,0 = 18,3 N. <i>a<sub>r</sub></i> = 36,6 m/s², <i>a<sub>t</sub></i> = <i>g</i> = 9,81 m/s² (aşağı). <i>a</i> = √(36,63² + 9,81²) = 37,9 m/s².</div></details></li>
+<li>Bir araç 40 m yarıçaplı bir tepeden geçiyor. Tekerlekler yerden kesilmeden geçebileceği en büyük sürat?
+<details class="ans"><summary>Cevap</summary><div>Tepede <i>mg</i> − <i>N</i> = <i>mv</i>²/<i>r</i>; <i>N</i> ≥ 0 → <i>v</i> ≤ √(<i>gr</i>) = √(9,81 × 40) = 19,8 m/s ≈ 71 km/h.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig vtall"><svg id="f7" role="img" aria-label="Düşey çemberde top ve ip gerilmesi grafiği"></svg></div>
+<div class="ctl"><label for="s7v">Alttaki sürat v₀</label><input type="range" id="s7v" min="3" max="9" step="0.05" value="7.5"><output id="o7v"></output>
+<label for="s7t">Konum θ</label><input type="range" id="s7t" min="0" max="360" step="1" value="120"><output id="o7t"></output>
+<div class="read2" id="r7"></div></div></div>
+<p class="cap"><i>m</i> = 0,50 kg, <i>R</i> = 1,0 m. Üstte top ve kuvvetler (pembe: <i>T</i>, mavi: <i>mg</i>, turuncu: teğetsel ivme yönü). Altta <i>T</i>(θ). <i>v</i><sub>0</sub>'ı √(5<i>gR</i>) = 7,0 m/s'nin altına indir: ip tepeye varmadan gevşer. √(2<i>gR</i>) = 4,43 m/s'nin altında ise top yatay seviyeye bile çıkamaz, sarkaç gibi salınır.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="796" data-tol="0.01"><span class="tag">Zor problem 7</span><h3>F-16 dalıştan çıkıyor</h3>
+<div class="hgrid"><div>
+<p>Bir F-16 dalıştan çıkarken, düşey çember yayının en alt noktasından 250 m/s süratle geçiyor. Pilot ve uçak yük faktörünü 9 <i>g</i> ile sınırlı tutmak istiyor (U.S. Air Force). En alt noktada motor itkisi ile sürüklenme tam dengelenmiyor: uçak 20 m/s² ile yavaşlıyor. <i>g</i> = 9,81 m/s².</p>
+<p>(a) En alt noktadaki yayın en küçük yarıçapı?<br>(b) Bu noktada toplam ivmenin büyüklüğü?<br>(c) 80 kg'lık pilota koltuğun düşey kuvveti?</p>
+<p>Kutuya (a)'nın cevabını m cinsinden yaz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h7" role="img" aria-label="Uçağın dalıştan çıkış yayı ve ivme bileşenleri"></svg></div></div></div>
+<div class="try"><label for="i7">R<sub>min</sub> (m):</label><input id="i7" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Alçak irtifada dalıştan çıkışta yer yaklaşırken pilotun bilmesi gereken: bu hızda en az ne kadar yarıçapla dönebilirim? Yarıçap küçüldükçe <i>v</i>²/<i>r</i> büyür; yapı ve insan vücudu bir sınır koyar. Sınır aşılırsa ya yapı zorlanır ya pilot bilincini kaybedebilir.</li>
+<li><b>Formül nereden geliyor?</b> En alt noktada pilotun SCD'si: koltuktan yukarı <i>N</i>, ağırlık aşağı. Radyal yön (yukarı, merkeze): <i>N</i> − <i>mg</i> = <i>mv</i>²/<i>r</i>. Yük faktörü <i>n</i> = <i>N</i>/(<i>mg</i>) tanımıyla:
+<div class="eq l"><i>n</i> = 1 + <span class="fr"><span><i>v</i>²</span><span><i>gr</i></span></span> &nbsp;→&nbsp; <i>r</i> = <span class="fr"><span><i>v</i>²</span><span><i>g</i>(<i>n</i> − 1)</span></span></div>
+Teğetsel yavaşlama yatay yöndedir (en altta hız yataydır); koltuğun düşey kuvvetini değiştirmez ama toplam ivmeyi büyütür.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>r</i> = (250 m/s)² / ((9,81 m/s²)(9 − 1)) = 62 500 m²/s² / 78,48 m/s² = <b>796 m</b></div>
+<div class="eq l"><i>a<sub>r</sub></i> = <i>v</i>²/<i>r</i> = 78,48 m/s² (= 8<i>g</i>), &nbsp; <i>a<sub>t</sub></i> = 20 m/s²</div>
+<div class="eq l"><i>a</i> = √(78,48² + 20²) m/s² = √(6159 + 400) m/s² = 81,0 m/s²</div>
+<div class="eq l"><i>N</i> = <i>n m g</i> = 9 × 80 kg × 9,81 m/s² = 7063 N ≈ 7,06 kN</div>
+<p>Birim: (m²/s²)/(m/s²) = m ✓. Büyüklük: 900 km/h'te 1 km mertebesinde dönüş makul. Dikkat: "9 <i>g</i>" merkezcil ivmenin 9<i>g</i> olduğu anlamına gelmez; merkezcil ivme 8<i>g</i>, koltuk kuvveti ağırlığın 9 katı.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Radyal ve teğetsel bileşenler ayrı denklemlerdir. Merkezcil kuvveti burada koltuğun normal kuvveti ile ağırlığın farkı sağlıyor. Yavaşlama yalnız teğetsel ivmeye katılır; ivme vektörü yarıçaptan tan<sup>−1</sup>(20/78,5) ≈ 14° sapar.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>n</i> = 1 + <i>v</i>²/(<i>gr</i>) → <i>r</i> = <i>v</i>²/(<i>g</i>(<i>n</i> − 1)) = <b>796 m</b>. <i>a</i> = 81,0 m/s², koltuk kuvveti 7,06 kN.</div></details></div></div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 8 ===================== -->
+<section class="band" id="s8"><div class="wrap sec"><div>
+<h2><span class="n">8</span> İvmeli çerçevelerde hareket</h2>
+<p>Newton yasaları eylemsiz çerçevede geçerlidir. Peki hızlanan bir otomobilin içinden bakarsak? Dikiz aynasındaki koku kartı geriye doğru açılır ve öyle kalır. Araç içindeki gözlemciye göre kart duruyor (<i>a</i>' = 0), ama üzerindeki gerçek kuvvetler (ip ve ağırlık) dengede değil: ipin yatay bileşeni ileri bakıyor. Gözlemci ya "Newton yasası burada çalışmıyor" diyecek ya da dengesizliği kapatan bir terim ekleyecek:</p>
+<div class="eq">Σ<b class="v">F</b><sub>gerçek</sub> + <b class="v">F</b><sub>hayali</sub> = <i>m</i><b class="v">a</b>' , &nbsp; <b class="v">F</b><sub>hayali</sub> = −<i>m</i><b class="v">a</b><sub>çerçeve</sub></div>
+<p>Bu <b>hayali (fiktif) kuvvet</b>in bir kaynağı yoktur, tepkisi de yoktur; çerçevenin ivmesinin bir muhasebe kaydıdır (Serway, Böl. 6.3). Aynı olayı yerdeki gözlemci daha basit anlatır: ipin yatay bileşeni kartı araçla birlikte hızlandırıyor. İki anlatım aynı açıyı verir: tan φ = <i>a</i>/<i>g</i>.</p>
+<h3>Dönen çerçeve: merkezkaç ve Coriolis</h3>
+<p>Dönen bir platformda duran gözlemci, cisimlerin dışa "itildiğini" görür: <i>m</i>ω²<i>r</i> büyüklüğünde, dışa bakan <b>merkezkaç kuvveti</b>. Yerdeki gözlemci için bu kuvvet yoktur; orada cisim teğet doğrultuda düz gitmek ister ve onu çemberde tutan içe doğru gerçek bir kuvvettir. Dönen çerçevede hareket eden cisimler ayrıca hızlarına dik bir hayali kuvvet daha hisseder (Coriolis kuvveti). Dünya da döndüğü için yere bağlı çerçeve tam eylemsiz değildir.</p>
+<div class="eq">Ekvatorda: ω²<i>R</i> = (7,292×10<sup>−5</sup> s<sup>−1</sup>)²(6,378×10<sup>6</sup> m) = 0,0339 m/s²</div>
+<p>(ω = 2π / 23,9345 h, NASA Earth Fact Sheet.) Bu, <i>g</i>'nin yaklaşık %0,35'i: ekvatorda baskül bu oranda az gösterir. Çoğu problemde ihmal edilir ama hassas gravimetride ve uzun menzilli balistikte hesaba katılır.</p>
+<div class="box eng"><h4>Mühendislikte: ivmeölçer neyi ölçer?</h4>
+<p>MEMS ivmeölçerin içinde yaylara asılı küçük bir "kanıt kütlesi" vardır; kütlenin kasaya göre yer değiştirmesi ölçülür. Bu yüzden sensör, kendi (ivmeli) çerçevesinde kütleye etkiyen hayali kuvvet ile ağırlığın bileşkesini görür. Analog Devices ADXL345 veri sayfası bunu açıkça söyler: sensör eğim algılamada yerçekiminin statik ivmesini, hareket ve darbeden gelen dinamik ivmeyi ölçer; ayrıca bir "serbest düşme algılama" işlevi vardır (ADXL345 veri sayfası). Masada düz duran sensör +1 <i>g</i> okur, serbest düşen sensör 0 okur. ±2 <i>g</i>, 10 bit modunda tipik duyarlılık 256 LSB/<i>g</i>'dir; aynı tabloda en küçük-en büyük değerler 230 ile 282 LSB/<i>g</i> olarak verilir (ADXL345 veri sayfası, Rev. B).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Otobüs 2,0 m/s² ile hızlanırken tavandaki tutamak düşeyle kaç derece yapar? Hangi yöne?
+<details class="ans"><summary>Cevap</summary><div>tan φ = <i>a</i>/<i>g</i> = 2,0/9,81 = 0,204 → φ = 11,5°, otobüsün hareket yönünün tersine (geriye) açılır.</div></details></li>
+<li>70 kg'lık biri ekvatorda baskülde. Dünya'nın dönmesi okumayı kaç N azaltır?
+<details class="ans"><summary>Cevap</summary><div>Δ<i>N</i> = <i>m</i>ω²<i>R</i> = 70 kg × 0,0339 m/s² = 2,37 N. Ağırlığın (≈ 687 N) %0,35'i.</div></details></li>
+<li>Telefonun ivmeölçeri masada düz dururken z ekseninde ne okur? Telefon düşerken?
+<details class="ans"><summary>Cevap</summary><div>Masada +1 <i>g</i> (≈ 9,8 m/s²): ivmesi sıfır olduğu hâlde! Sensör, masanın yukarı itişine karşılık gelen "özgül kuvveti" ölçer. Serbest düşmede kanıt kütlesi ve kasa aynı ivmeyle düşer, yay gerilmez: 0 okur. ADXL345'in serbest düşme algılama işlevi bu farka dayanır (ADXL345 veri sayfası).</div></details></li>
+<li>Yarıçapı 100 m olan dönen bir uzay istasyonunda dış çeperde <i>g</i> = 9,81 m/s² hissettirmek için dönme periyodu?
+<details class="ans"><summary>Cevap</summary><div>ω²<i>R</i> = <i>g</i> → ω = √(9,81/100) s<sup>−1</sup> = 0,313 rad/s; <i>T</i> = 2π/ω = 20,1 s (≈ 3 devir/dakika). İstasyondaki kişi bunu dışa doğru "ağırlık" olarak hisseder; dışarıdan bakan için zemin onu içe doğru iten normal kuvvettir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f8" role="img" aria-label="Hızlanan araçta asılı cisim, iki gözlem çerçevesi"></svg></div>
+<div class="ctl"><label for="s8a">Aracın ivmesi a</label><input type="range" id="s8a" min="-6" max="6" step="0.1" value="2.5"><output id="o8a"></output>
+<div class="full btns" role="group" aria-label="Gözlem çerçevesi"><button type="button" id="b8i" aria-pressed="true">Yerden (eylemsiz)</button><button type="button" id="b8n" aria-pressed="false">Araç içinden</button></div>
+<div class="read2" id="r8"></div></div></div>
+<p class="cap">Aynı sarkaç, iki anlatım. Yerden: gerçek kuvvetlerin bileşkesi <i>ma</i>'dır (turuncu). Araçtan: cisim durur, dengeyi hayali −<i>ma</i> (kesikli pembe) sağlar.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="102.4" data-tol="0.02"><span class="tag">Zor problem 8</span><h3>İvmeölçer verisinden viraj yarıçapı</h3>
+<div class="hgrid"><div>
+<p>Bir otomobilin ön konsoluna ADXL345 yerleştirilmiş: <i>x</i> ileri, <i>y</i> sola, <i>z</i> yukarı. Sensör ±2 <i>g</i>, 10 bit modunda ve tipik duyarlılık 256 LSB/<i>g</i> (ADXL345 veri sayfası). Araç düz ve yatay bir yolda, hız göstergesi sabit 72 km/h iken sola dönüyor. Ofset hatası düzeltilmiş ham okumalar: <i>x</i> = 0, <i>y</i> = +102 LSB, <i>z</i> = +256 LSB. 1 <i>g</i> = 9,806 65 m/s² al.</p>
+<p>(a) Virajın yarıçapı kaç m?<br>(b) Tavandan asılı bir koku kartı düşeyle kaç derece yapar, hangi yöne?<br>(c) Duyarlılık veri sayfasındaki 230–282 LSB/<i>g</i> aralığının herhangi bir yerinde olabilirse, yarıçap tahmini hangi aralıkta değişir?</p>
+<p>Kutuya (a)'nın cevabını yaz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h8" role="img" aria-label="Virajdaki araç ve ivmeölçer eksenleri"></svg></div></div></div>
+<div class="try"><label for="i8">Yarıçap (m):</label><input id="i8" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Araç içi kayıt cihazları, sigorta telematiği ve sürüş dinamiği kontrol sistemleri yanal ivmeyi ivmeölçerden okur. Mühendisin ham sayıyı (LSB) fiziksel büyüklüğe çevirmesi, neyin ölçüldüğünü bilmesi ve belirsizliği raporlaması gerekir.</li>
+<li><b>Formül nereden geliyor?</b> Sensör, kanıt kütlesine gerçek kuvvetlerin uyguladığı "özgül kuvveti" ölçer: <b class="v">s</b> = <b class="v">a</b> − <b class="v">g</b> (yerçekimi ivmesi aşağı olduğundan duran sensör +1 <i>g</i> yukarı okur). Viraj sırasında aracın ivmesi merkeze (sola) <i>v</i>²/<i>R</i>; düşeyde ivme yok. Bu yüzden <i>s<sub>y</sub></i> = <i>v</i>²/<i>R</i>, <i>s<sub>z</sub></i> = <i>g</i>. Araç içinden bakan için aynı şey: sola ivmeli çerçevede sağa doğru <i>mv</i>²/<i>R</i>'lik merkezkaç kuvveti var; kanıt kütlesi sağa itilir, yay onu sola çeker; sensör yayın kuvvetini okur.
+<div class="eq l"><i>a<sub>y</sub></i> = (okuma / duyarlılık) × <i>g</i>, &nbsp; <i>R</i> = <i>v</i>²/<i>a<sub>y</sub></i></div></li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>a<sub>y</sub></i> = (102 LSB / 256 LSB/<i>g</i>) × 9,806 65 m/s² = 0,3984 × 9,806 65 m/s² = 3,907 m/s²</div>
+<div class="eq l"><i>v</i> = 72 km/h ÷ 3,6 = 20,0 m/s; &nbsp; <i>v</i>² = 400 m²/s²</div>
+<div class="eq l"><i>R</i> = 400 m²/s² / 3,907 m/s² = <b>102,4 m</b></div>
+<div class="eq l">(b) tan φ = <i>a<sub>y</sub></i>/<i>g</i> = 102/256 = 0,3984 → φ = 21,7°, virajın dışına (sağa)</div>
+<div class="eq l">(c) 230 LSB/<i>g</i>: <i>R</i> = 92,0 m; &nbsp; 282 LSB/<i>g</i>: <i>R</i> = 112,8 m</div>
+<p>Birim: (m²/s²)/(m/s²) = m ✓. Büyüklük: 72 km/h'te 100 m'lik viraj ve 0,4 <i>g</i> yanal ivme, sert ama gerçekçi bir şehirlerarası dönüş. z okumasının tam 256 olması (1 <i>g</i>) bu cihazın duyarlılığının gerçekten 256'ya yakın olduğunu da söylüyor: z eksenini kalibrasyon için kullanmak (c)'deki ±%10'luk belirsizliği azaltır; ama bu, y ve z eksenlerinin duyarlılıklarının birbirine yakın olduğunu varsayar.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İvmeölçer bir ivmeli çerçeve cihazıdır: kendi kanıt kütlesinin gördüğü hayali kuvveti (artı ağırlığı) ölçer. Koku kartının açısı ile sensörün <i>y</i>/<i>z</i> oranı aynı fiziği iki ayrı yoldan gösteriyor.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>a<sub>y</sub></i> = (102/256)<i>g</i> = 3,91 m/s², <i>R</i> = <i>v</i>²/<i>a<sub>y</sub></i> = <b>102,4 m</b>, φ = 21,7°. Duyarlılık toleransı → 92–113 m; z ekseni ile kalibre et.</div></details></div></div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 9 ===================== -->
+<section class="band" id="s9"><div class="wrap sec"><div>
+<h2><span class="n">9</span> Dirençli kuvvetler varlığında hareket</h2>
+<p>Hava ya da su içinde hareket eden cisme, hızına karşı koyan bir <b>direnç (sürüklenme) kuvveti</b> etkir. Sürtünmeden farkı: hızla birlikte büyür. İki model kullanırız (Serway, Böl. 6.4; OpenStax §6.4).</p>
+<h3>Model 1: hızla orantılı direnç, <i>R</i> = <i>bv</i></h3>
+<p>Çok küçük ya da çok yavaş cisimlerde (toz, damlacık, bakteri) ve viskoz ortamlarda geçerlidir. Küresel bir cisim için Stokes yasası <i>b</i> = 6π<i>η</i><i>r</i> verir (OpenStax §6.4). Düşen cisim için:</p>
+<div class="eq"><i>mg</i> − <i>bv</i> = <i>m</i><span class="fr"><span>d<i>v</i></span><span>d<i>t</i></span></span> &nbsp;→&nbsp; <i>v</i>(<i>t</i>) = <i>v<sub>L</sub></i>(1 − <i>e</i><sup>−<i>t</i>/τ</sup>), &nbsp; <i>v<sub>L</sub></i> = <span class="fr"><span><i>mg</i></span><span><i>b</i></span></span>, &nbsp; τ = <span class="fr"><span><i>m</i></span><span><i>b</i></span></span></div>
+<p>Mantığı denklemin kendisinde: hız arttıkça direnç büyür, net kuvvet ve ivme küçülür. Direnç ağırlığa eşit olunca ivme biter: <b>limit (terminal) hız</b>. Hız hiçbir zaman tam ulaşmaz, ama τ sürede %63'üne, 3τ'da %95'ine varır.</p>
+<h3>Model 2: hızın karesiyle orantılı direnç</h3>
+<p>Arabalar, bisikletçiler, paraşütçüler gibi gündelik ölçekte cisimler için direnç hızın karesiyle büyür (OpenStax §6.4):</p>
+<div class="eq"><i>R</i> = ½<i>C</i>ρ<i>Av</i>², &nbsp;&nbsp; <i>v<sub>L</sub></i> = √<span style="text-decoration:overline">(2<i>mg</i>/(<i>C</i>ρ<i>A</i>))</span></div>
+<p>Formülün sezgisi: cisim saniyede yaklaşık <i>ρAv</i> kütleli havayı önünden süpürür ve ona <i>v</i> mertebesinde hız kazandırır; momentum değişim hızı ~ρ<i>Av</i>². <i>C</i> (sürüklenme katsayısı) biçime bağlı boyutsuz bir sayıdır: küre 0,45; ayakları önde paraşütçü 0,70; yatay paraşütçü 1,0; Toyota Camry 0,28 (OpenStax Tablo 6.2).</p>
+<div class="box hist"><h4>Fikrin kökü: hangi model?</h4>
+<p>İki model arasındaki seçimi cismin boyutu, hızı ve akışkanın viskozitesi belirler. Bu üçünü tek sayıda toplayan Reynolds sayısıdır: Re = ρ<i>vd</i>/η. Re ≪ 1'de viskozite baskındır ve Stokes yasası geçerlidir; Re büyüdükçe direnç, cismin ittiği akışkanın eylemsizliğinden gelir ve <i>v</i>² modeli işler. Zor problemde yanlış modeli seçmenin bedelini sayıyla göreceğiz.</p></div>
+<div class="box eng"><h4>Mühendislikte: güç ∝ v³</h4>
+<p>Sabit hızda giden bir araçta motorun hava direncini yenmek için harcadığı güç <i>P</i> = <i>Rv</i> = ½<i>C</i>ρ<i>Av</i>³'tür. Hızı %10 artırmak hava direnci gücünü 1,1³ = 1,33 kat, yani %33 artırır. Yüksek hızda enerji tüketiminin hızla artmasının sebebi budur; tasarımcılar bu yüzden <i>C</i>·<i>A</i> çarpımını küçültmeye uğraşır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>OpenStax örneği: 75 kg'lık paraşütçü baş aşağı düşüyor, <i>C</i> = 0,70, <i>A</i> = 0,18 m², ρ = 1,21 kg/m³. Limit hız?
+<details class="ans"><summary>Cevap</summary><div><i>v<sub>L</sub></i> = √(2 × 75 kg × 9,81 m/s² / (0,70 × 1,21 kg/m³ × 0,18 m²)) = √(1471,5 / 0,1525) m/s = √9652 m/s = 98 m/s ≈ 350 km/h. Kitapla aynı (OpenStax §6.4). Birim: N/(kg/m³ · m²) = (kg·m/s²)/(kg/m) = m²/s² → karekök m/s ✓.</div></details></li>
+<li><i>R</i> = <i>bv</i> modelinde limit hızın %95'ine ulaşma süresi kaç τ'dur?
+<details class="ans"><summary>Cevap</summary><div>1 − <i>e</i><sup>−<i>t</i>/τ</sup> = 0,95 → <i>e</i><sup>−<i>t</i>/τ</sup> = 0,05 → <i>t</i> = τ ln 20 = 3,00 τ.</div></details></li>
+<li><i>v</i>² modelinde hız iki katına çıkarsa direnç kuvveti ve direnci yenmek için gereken güç kaç katına çıkar?
+<details class="ans"><summary>Cevap</summary><div>Kuvvet 2² = 4 kat, güç (<i>Rv</i>) 2³ = 8 kat.</div></details></li>
+<li>OpenStax'a göre 1 μm boyutlu bakterilerin limit hızı yaklaşık 2 μm/s. Suda (η = 1,002×10<sup>−3</sup> Pa·s) Reynolds sayısı? Hangi model?
+<details class="ans"><summary>Cevap</summary><div>Re = (1000 kg/m³)(2×10<sup>−6</sup> m/s)(1×10<sup>−6</sup> m)/(1,002×10<sup>−3</sup> Pa·s) ≈ 2×10<sup>−6</sup>. Re ≪ 1: tamamen viskoz rejim, <i>R</i> = <i>bv</i> (Stokes). Bakteri için su, bizim için bal gibidir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f9" role="img" aria-label="Doğrusal ve karesel direnç modellerinde hız-zaman grafiği"></svg></div>
+<div class="ctl"><label for="s9m">Kütle m</label><input type="range" id="s9m" min="40" max="120" step="1" value="75"><output id="o9m"></output>
+<label for="s9c">C·A</label><input type="range" id="s9c" min="0.05" max="1.2" step="0.005" value="0.126"><output id="o9c"></output>
+<label for="s9r">Hava yoğunluğu ρ</label><input type="range" id="s9r" min="0.1" max="1.3" step="0.01" value="1.21"><output id="o9r"></output>
+<div class="read2" id="r9"></div></div></div>
+<p class="cap">Pembe: <i>v</i>² modeli, <i>v</i> = <i>v<sub>L</sub></i> tanh(<i>gt</i>/<i>v<sub>L</sub></i>). Mavi kesikli: aynı limit hıza sahip <i>bv</i> modeli. Başlangıç: <i>C</i>·<i>A</i> = 0,70 × 0,18 m² (OpenStax örneği). ρ'yu küçültmek yüksek irtifayı temsil eder: limit hız büyür.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="8.49" data-tol="0.02"><span class="tag">Zor problem 9</span><h3>Yağmur damlası ne hızla düşer?</h3>
+<div class="hgrid"><div>
+<p>Çapı 3,0 mm olan bir yağmur damlasını küre say (ρ<sub>su</sub> = 1000 kg/m³). Hava: ρ = 1,21 kg/m³, η = 1,81×10<sup>−5</sup> Pa·s (OpenStax §14.7), <i>g</i> = 9,81 m/s². Kaldırma kuvvetini ihmal et.</p>
+<p>(a) <i>v</i>² modeliyle (küre için <i>C</i> = 0,45, OpenStax Tablo 6.2) limit hız?<br>(b) Stokes modeliyle (<i>b</i> = 6π<i>ηr</i>) limit hız?<br>(c) Laboratuvar ölçümleri 3 mm'lik damlaların limit hızının 8 m/s'ye yakın olduğunu gösterir (Gunn–Kinzer laboratuvar verisiyle karşılaştırmalı ölçümler, NSF PAR 10232030). Hangi model doğru, neden? Kalan küçük farkın sebebi ne olabilir?</p>
+<p>Kutuya (a)'nın cevabını m/s cinsinden yaz.</p>
+</div><div class="panel"><div class="fig short"><svg id="h9" role="img" aria-label="Damla üzerindeki kuvvetler ve model karşılaştırması"></svg></div></div></div>
+<div class="try"><label for="i9">v<sub>L</sub> (m/s):</label><input id="i9" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Damla gibi bir cismin düşüşünü modellerken ilk karar direnç modelidir. Yanlış model, aşağıda görüleceği gibi 30 kattan büyük hata üretir; mühendis bunu sonuç tablosuna geçmeden yakalamalıdır.</li>
+<li><b>Formül nereden geliyor?</b> Limit hızda ivme sıfır: direnç = ağırlık. Kütle <i>m</i> = ρ<sub>su</sub>(4/3)π<i>r</i>³, kesit alanı <i>A</i> = π<i>r</i>².
+<div class="eq l"><i>v</i>²: &nbsp; <i>mg</i> = ½<i>C</i>ρ<i>Av<sub>L</sub></i>² → <i>v<sub>L</sub></i> = √(2<i>mg</i>/(<i>C</i>ρ<i>A</i>))</div>
+<div class="eq l">Stokes: &nbsp; <i>mg</i> = 6π<i>ηrv<sub>L</sub></i> → <i>v<sub>L</sub></i> = <i>mg</i>/(6π<i>ηr</i>)</div></li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq l"><i>r</i> = 1,5×10<sup>−3</sup> m; &nbsp; <i>m</i> = (1000)(4/3)π(1,5×10<sup>−3</sup>)³ kg = 1,414×10<sup>−5</sup> kg</div>
+<div class="eq l"><i>mg</i> = 1,387×10<sup>−4</sup> N; &nbsp; <i>A</i> = π(1,5×10<sup>−3</sup> m)² = 7,069×10<sup>−6</sup> m²</div>
+<div class="eq l">(a) <i>v<sub>L</sub></i> = √(2 × 1,387×10<sup>−4</sup> / (0,45 × 1,21 × 7,069×10<sup>−6</sup>)) m/s = √(2,774×10<sup>−4</sup> / 3,849×10<sup>−6</sup>) m/s</div>
+<div class="eq l"><i>v<sub>L</sub></i> = √72,06 m/s = <b>8,49 m/s</b></div>
+<div class="eq l">(b) <i>b</i> = 6π(1,81×10<sup>−5</sup>)(1,5×10<sup>−3</sup>) kg/s = 5,118×10<sup>−7</sup> kg/s; &nbsp; <i>v<sub>L</sub></i> = 1,387×10<sup>−4</sup> / 5,118×10<sup>−7</sup> m/s = 271 m/s</div>
+<p>(c) Stokes sonucu (271 m/s, havadaki ses hızının yaklaşık %80'i!) açıkça saçma. Reynolds sayısı kontrolü: (a) için Re = (1,21)(8,49)(3,0×10<sup>−3</sup>)/(1,81×10<sup>−5</sup>) ≈ 1,7×10³ ≫ 1. Stokes yasası Re ≪ 1 için türetildiği için bu damlaya uygulanamaz; <i>v</i>² modeli doğru rejimdir. Ölçülen ≈ 8 m/s'den %6 kadar büyük çıkmamızın makul sebebi biçimdir: milimetrik damlalar düşerken alttan yassılaşır (Illinois State Water Survey, Circular 77), yatay kesitleri büyür ve <i>C</i>·<i>A</i> artar. Ölçülen hızı verecek etkin katsayı: <i>C</i> = 2<i>mg</i>/(ρ<i>Av</i>²) = 0,51.</p>
+<p>Birim (a): N/(kg/m³ · m²) = m²/s² → m/s ✓; (b): N/(kg/s) = m/s ✓.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Limit hız, ikinci yasada net kuvvetin sıfırlandığı yerdir; ama hangi direnç yasasının yazılacağı fiziksel rejime bağlıdır. İyi bir mühendis sonucu her zaman bir büyüklük kontrolünden geçirir: 271 m/s'lik yağmur, pencereleri kırardı.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>v</i>² modeli: <b>8,49 m/s</b> (ölçülen ≈ 8 m/s). Stokes: 271 m/s (Re ≈ 10³'te geçersiz). Model seçimini Reynolds sayısı yapar.</div></details></div></div>
+</section>
+</div>
+
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Serway, R. A. ve Jewett, J. W., <i>Physics for Scientists and Engineers</i> (Türkçe: <i>Fen ve Mühendislik için Fizik</i>), Bölüm 5 "Hareket Yasaları" ve Bölüm 6 "Dairesel Hareket ve Newton Yasalarının Diğer Uygulamaları". Ders ana kitabı.</li>
+<li>Ders notları (proje dosyaları): Bölüm 10.9 "Açısal formda Newton'un II. yasası" ve Bölüm 11-3 "Denge koşulları" (<b class="v">F</b><sub>net</sub> = d<b class="v">p</b>/d<i>t</i>).</li>
+<li>OpenStax, <i>University Physics Volume 1</i>: §5.2 Newton's First Law — https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law ; §6.2 Friction — https://openstax.org/books/university-physics-volume-1/pages/6-2-friction ; §6.4 Drag Force and Terminal Speed — https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed ; §14.7 Viscosity and Turbulence — https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence</li>
+<li>Stanford Encyclopedia of Philosophy, "Aristotle's Natural Philosophy" — https://plato.stanford.edu/entries/aristotle-natphil/ ; "Aristotle, projectiles and guns", arXiv:1804.00716 — https://arxiv.org/pdf/1804.00716</li>
+<li>Cambridge University Library, Newton Papers: <i>Philosophiæ naturalis principia mathematica</i> (1687) — https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001</li>
+<li>BIPM, SI Broşürü 9. baskı (2019), Ek 1 (CGPM kararları; 3. CGPM 1901, kütle ve ağırlık ayrımı) — https://www.bipm.org/en/publications/si-brochure ; Kilogram için <i>mise en pratique</i> — https://www.bipm.org/utils/en/pdf/si-mep/SI-App2-kilogram.pdf</li>
+<li>NASA, Earth Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html ; Moon Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</li>
+<li>NASA, SLAMMD (Space Linear Acceleration Mass Measurement Device) görsel notu — https://www.nasa.gov/?p=668373</li>
+<li>SpaceX, Falcon 9 araç sayfası — https://www.spacex.com/vehicles/falcon-9/</li>
+<li>DJI, Mavic 3 teknik özellikleri — https://www.dji.com/mavic-3/downloads ; https://www.dji.com/at/support/product/mavic-3</li>
+<li>TK Elevator, "Counterweights" — https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html</li>
+<li>Hutchings, I. M. (2016), "Leonardo da Vinci's studies of friction", <i>Wear</i>, Cambridge Üniversitesi — https://www.ifm.eng.cam.ac.uk/uploads/Hutchings_Leonardo_Friction_2016_v2.pdf</li>
+<li>Popova, E. ve Popov, V. L. (2015), "The research works of Coulomb and Amontons and generalized laws of friction", <i>Friction</i> 3(2) — https://link.springer.com/article/10.1007/s40544-015-0074-6</li>
+<li>NHVR (National Heavy Vehicle Regulator, Avustralya), Loading Performance Standards — https://www.nhvr.gov.au/road-access/loading/loading-performance-standards</li>
+<li>University of Idaho NIATT, Minimum Radius Calculations — https://www.webpages.uidaho.edu/niatt_labmanual/Chapters/geometricdesign/theoryandconcepts/MinimumRadiusCalculations.htm ; FHWA-HRT-17-098, Self-Enforcing Roadways — https://www.fhwa.dot.gov/publications/research/safety/17098/004.cfm</li>
+<li>U.S. Air Force, F-16 Fighting Falcon bilgi notu — https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/</li>
+<li>Analog Devices, ADXL345 veri sayfası (Rev. B tablosu) — https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf ; AN-1077 Quick Start Guide — https://www.analog.com/en/resources/app-notes/an-1077.html</li>
+<li>Türbülans altında 2 ve 3 mm damla düşme hızı ölçümleri, Gunn–Kinzer limit hızlarıyla karşılaştırma (NSF Public Access Repository) — https://par.nsf.gov/servlets/purl/10232030 ; Illinois State Water Survey, Circular 77 (damla biçimi) — https://www.isws.illinois.edu/pubdoc/C/ISWSC-77.pdf</li>
+</ol>
+<footer><p>Sayısal sonuçların tamamı kodla yeniden hesaplandı. Zor problemlerde "seçildi" diye belirtilen sayılar problem verisidir; kaynak gösterilen sayılar ilgili kaynaktandır.</p></footer>
+</div></section>
+</main>
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3,d)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w,d)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18,sc)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}${sc?';stroke:'+sc:''}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const rc=(x,y,w,h,c,op=.2,rx=4)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" style="fill:${c};fill-opacity:${op};stroke:${c}" stroke-width="1.5"/>`;
+const circ=(x,y,r,c,op=0,w=1.5,d)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" style="fill:${op?c:'none'};fill-opacity:${op};stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?1:0,dpy=dy<1?1:0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+const G=9.81;
+const spring=(x1,y,x2,n=8,amp=7)=>{let d=`M${x1.toFixed(1)},${y.toFixed(1)}`;const L=x2-x1,st=L/(2*n+2);d+=`L${(x1+st).toFixed(1)},${y}`;for(let i=0;i<2*n;i++){d+=`L${(x1+st*(i+1.5)).toFixed(1)},${(y+(i%2?amp:-amp)).toFixed(1)}`}d+=`L${(x2-st).toFixed(1)},${y}L${x2.toFixed(1)},${y}`;return d};
+
+/* ---------- 1: Galileo ---------- */
+const d1=mount('f1',(W,H)=>{const mu=val('s1mu'),v0=2;let s='';const x0=44,x1=W-18,ty=58;const Xm=v=>x0+(x1-x0)*v/10;
+s+=tx(x0,20,'Hava yastıklı masada kayan disk',{cl:'s'});
+s+=ln(x0,ty,x1,ty,C.m,2);for(let k=0;k<=10;k+=2)s+=ln(Xm(k),ty,Xm(k),ty+6,C.m,1)+tx(Xm(k),ty+20,k+(k==10?' m':''),{a:'middle',cl:'s'});
+const d=mu>0?v0*v0/(2*mu*G):Infinity;
+s+=`<ellipse cx="${Xm(0)}" cy="${ty-8}" rx="12" ry="7" style="fill:var(--b);fill-opacity:.3;stroke:var(--b)"/>`;
+if(d<=10){s+=`<ellipse cx="${Xm(d).toFixed(1)}" cy="${ty-8}" rx="12" ry="7" style="fill:var(--a);fill-opacity:.35;stroke:var(--a)"/>`+tx(Math.min(Math.max(Xm(d),60),W-40),ty-22,'d = '+F(d,2)+' m',{a:'middle',c:C.a})}
+else s+=ar(Xm(0)+16,ty-8,x1,ty-8,C.a,2.5)+tx(x1,ty-22,d===Infinity?'durmaz: sabit hızla sürer':'d = '+F(d,1)+' m (ölçek dışı)',{a:'end',c:C.a});
+const g=axes(W,H,{x:[0,10],y:[0,2.5],m:{t:112,l:48,r:14,b:32},xl:'t (s)',yl:'v (m/s)'});s+=g.s;
+s+=pa(fp(()=>v0,g.X,g.Y,0,10,2),C.m,1.5,'stroke-dasharray="5 4"')+tx(g.X(10)-4,g.Y(2)-6,'μ = 0',{a:'end',cl:'s'});
+s+=pa(fp(t=>Math.max(0,v0-mu*G*t),g.X,g.Y,0,10),C.a,2.6);
+const ts=mu>0?v0/(mu*G):Infinity;
+s+=tx(W-16,100,mu>0?'a = −μg = '+F(-mu*G,2)+' m/s² · durma: '+F(ts,2)+' s':'a = 0: birinci yasa',{a:'end'});
+return s});
+bindRange(['s1mu'],d1,[v=>F(v,2)]);
+
+/* ---------- 2: F = ma ---------- */
+const d2=mount('f2',(W,H)=>{const Fv=val('s2F'),m=val('s2m'),a=Fv/m;let s='';const cy=86,cw=Math.min(120,46+14*m),cx=26;
+s+=ln(14,cy+30,W-14,cy+30,C.m,2)+rc(cx,cy-10,cw,32,C.b,.18)+circ(cx+16,cy+26,6,C.k,0,2)+circ(cx+cw-16,cy+26,6,C.k,0,2)+tx(cx+cw/2,cy+11,F(m,1)+' kg',{a:'middle'});
+const room=W-cx-cw-26,kF=Math.min(6,room/20);
+s+=ar(cx+cw,cy+6,cx+cw+Fv*kF,cy+6,C.a,3.5);if(Fv>0)s+=tx(cx+cw+Math.max(Fv*kF,40)/2+4,cy-2,'F = '+F(Fv,1)+' N',{a:'middle',c:C.a});
+const ka=Math.min((W-cx-cw/2-30)/40,8),La=Math.min(a*ka,W-cx-cw/2-20);
+s+=ar(cx+cw/2,cy-28,cx+cw/2+La,cy-28,C.c,3)+tx(cx+cw/2,cy-40,'a = F/m = '+F(a,2)+' m/s²',{c:C.c});
+const ym=Math.max(10,Math.ceil(20/m/5)*5);const g=axes(W,H,{x:[0,20],y:[0,ym],m:{t:146},xl:'F (N)',yl:'a (m/s²)'});s+=g.s;
+[1,2,4].forEach(mm=>{const fe=Math.min(20,ym*mm);s+=pa(fp(f=>f/mm,g.X,g.Y,0,fe,2),C.m,1.3,'stroke-dasharray="4 4"')+tx(g.X(fe)-3,g.Y(fe/mm)+(fe<20?14:-5),mm+' kg',{a:'end',cl:'s'})});
+const fe=Math.min(20,ym*m);s+=pa(fp(f=>f/m,g.X,g.Y,0,fe,2),C.a,2.6)+dot(g.X(Fv),g.Y(a),C.a,6);
+return s});
+bindRange(['s2F','s2m'],d2,[v=>F(v,1)+' N',v=>F(v,1)+' kg']);
+
+/* ---------- 3: üçüncü yasa ---------- */
+const d3=mount('f3',(W,H)=>{const Fv=val('s3F'),m1=val('s3a'),m2=val('s3b'),a=Fv/(m1+m2),P=m2*a;let s='';
+const w1=30+9*m1,w2=30+9*m2,h1=26+8*Math.sqrt(m1),h2=26+8*Math.sqrt(m2),fy=118;
+const k=Math.min(3.2,(W-w1-w2-40)/34);const bx=Math.max(16+Fv*k,(W-w1-w2)/2+Fv*k/2);
+s+=tx(14,20,'Sistem (sürtünmesiz zemin)',{cl:'s'})+ln(10,fy,W-10,fy,C.m,2);
+s+=rc(bx,fy-h1,w1,h1,C.b,.15)+tx(bx+w1/2,fy-h1/2+5,'m₁',{a:'middle'})+rc(bx+w1,fy-h2,w2,h2,C.c,.15)+tx(bx+w1+w2/2,fy-h2/2+5,'m₂',{a:'middle'});
+s+=ar(bx-Fv*k,fy-h1/2,bx,fy-h1/2,C.a,3.5)+(Fv>0?tx(bx-Fv*k/2,fy-h1/2-10,'F',{a:'middle',c:C.a,cl:'m'}):'');
+s+=ar(bx+w1/2,fy-h1-14,bx+w1/2+Math.min(a*8,90),fy-h1-14,C.c,2.5)+tx(bx+w1/2,fy-h1-24,'a = '+F(a,2)+' m/s²',{c:C.c});
+const y2=fy+120,c1=W*0.30,c2=W*0.74;const k2=Math.min(2.6,(c1-w1/2-10)/30,(c2-c1-(w1+w2)/2-24)/30);
+s+=tx(14,fy+30,'Ayrı serbest cisim diyagramları',{cl:'s'});
+s+=rc(c1-w1/2,y2-h1,w1,h1,C.b,.15)+tx(c1,y2-h1/2+5,'m₁',{a:'middle'});
+s+=ar(c1-w1/2-Fv*k2,y2-h1/2,c1-w1/2,y2-h1/2,C.a,3)+ar(c1+w1/2+P*k2,y2-h1/2+8,c1+w1/2,y2-h1/2+8,C.b,3);
+s+=rc(c2-w2/2,y2-h2,w2,h2,C.c,.15)+tx(c2,y2-h2/2+5,'m₂',{a:'middle'});
+s+=ar(c2-w2/2-P*k2,y2-h2/2+8,c2-w2/2,y2-h2/2+8,C.b,3);
+s+=tx(c1,y2+18,'P (m₂→m₁) = '+F(P,1)+' N',{a:'middle',cl:'s',c:C.b})+tx(c2,y2+18,'P (m₁→m₂) = '+F(P,1)+' N',{a:'middle',cl:'s',c:C.b});
+s+=pa(`M${(c1+w1/2+P*k2/2).toFixed(1)},${(y2-h1/2+18).toFixed(1)} Q${((c1+c2)/2).toFixed(1)},${(y2+64).toFixed(1)} ${(c2-w2/2-P*k2/2).toFixed(1)},${(y2-h2/2+18).toFixed(1)}`,C.b,1.2,'stroke-dasharray="4 4"');
+s+=tx(W/2,y2+80,'etki-tepki çifti: eşit, zıt, farklı cisimlerde',{a:'middle',cl:'s',c:C.b});
+s+=tx(14,H-14,'a = F/(m₁+m₂) = '+F(a,2)+' m/s² · P = m₂a = '+F(P,2)+' N');
+return s});
+bindRange(['s3F','s3a','s3b'],d3,[v=>F(v,1)+' N',v=>F(v,1)+' kg',v=>F(v,1)+' kg']);
+
+/* ---------- 4: eğik düzlem ---------- */
+const d4=mount('f4',(W,H)=>{const thd=val('s4t'),th=thd*R,m=val('s4m');let s='';const x0=24,yb=H-34;let L=W-48,hg=L*Math.tan(th);const hm=H-120;if(hg>hm){L=hm/Math.tan(th);hg=hm}
+const top=[x0,yb-hg],br=[x0+L,yb];s+=pg([[x0,yb],br,top],C.m,.12,C.m);
+const len=Math.hypot(L,hg),u=[L/len,hg/len],n=[hg/len,-L/len];const bs=36;const P0=[top[0]+u[0]*len*.45,top[1]+u[1]*len*.45];const Cc=[P0[0]+n[0]*bs/2,P0[1]+n[1]*bs/2];
+const cr=(a,b)=>[Cc[0]+u[0]*a+n[0]*b,Cc[1]+u[1]*a+n[1]*b];s+=pg([cr(-bs/2,-bs/2),cr(bs/2,-bs/2),cr(bs/2,bs/2),cr(-bs/2,bs/2)],C.b,.2,C.b);
+const Lg=78,sn=Math.sin(th),cs=Math.cos(th);
+s+=ar(Cc[0],Cc[1],Cc[0]+u[0]*Lg*sn,Cc[1]+u[1]*Lg*sn,C.c,2,'5 4')+ar(Cc[0],Cc[1],Cc[0]-n[0]*Lg*cs,Cc[1]-n[1]*Lg*cs,C.c,2,'5 4');
+s+=ar(Cc[0],Cc[1],Cc[0],Cc[1]+Lg,C.b,3)+ar(Cc[0],Cc[1],Cc[0]+n[0]*Lg*cs,Cc[1]+n[1]*Lg*cs,C.a,3);
+s+=tx(Cc[0]+6,Cc[1]+Lg+4,'mg',{cl:'m',c:C.b})+tx(Cc[0]+n[0]*Lg*cs+6,Cc[1]+n[1]*Lg*cs-4,'N',{cl:'m',c:C.a});
+if(thd>4){s+=tx(Cc[0]+u[0]*Lg*sn+6,Cc[1]+u[1]*Lg*sn+14,'mg sin θ',{cl:'s',c:C.c});s+=tx(Cc[0]-n[0]*Lg*cs-8,Cc[1]-n[1]*Lg*cs+14,'mg cos θ',{a:'end',cl:'s',c:C.c})}
+if(thd>0){const r=34;s+=pa(`M${(br[0]-r).toFixed(1)},${br[1]} A${r},${r} 0 0 1 ${(br[0]-r*Math.cos(th)).toFixed(1)},${(br[1]-r*Math.sin(th)).toFixed(1)}`,C.k,1.4)+tx(br[0]-r-14,br[1]-6,'θ',{cl:'m',a:'end'})}
+s+=tx(14,22,'a = g sin θ = '+F(G*sn,2)+' m/s²')+tx(14,42,'N = mg cos θ = '+F(m*G*cs,1)+' N',{c:C.a})+tx(14,62,'mg = '+F(m*G,1)+' N',{c:C.b});
+return s});
+bindRange(['s4t','s4m'],d4,[v=>F(v,0)+'°',v=>F(v,1)+' kg']);
+
+/* ---------- 4b: asansör ---------- */
+const d4b=mount('f4b',(W,H)=>{const a=val('s4e'),m=70,N=Math.max(0,m*(G+a));let s='';const bw=Math.min(150,W*.36),bx=20,by=26,bh=H-42;
+s+=ln(bx+bw/2,0,bx+bw/2,by,C.k,2)+`<rect x="${bx}" y="${by}" width="${bw.toFixed(1)}" height="${bh}" rx="4" style="fill:var(--b);fill-opacity:.06;stroke:var(--ink)" stroke-width="1.6"/>`;
+const sx=bx+bw/2,sy=by+bh-12;s+=rc(sx-26,sy,52,10,C.k,.25,2);
+const hh=Math.min(bh-40,110),hy=sy-hh;s+=circ(sx,hy+10,10,C.k,0,2)+ln(sx,hy+20,sx,hy+hh*.62,C.k,2.5)+ln(sx,hy+hh*.62,sx-12,sy,C.k,2.5)+ln(sx,hy+hh*.62,sx+12,sy,C.k,2.5)+ln(sx,hy+32,sx-16,hy+hh*.48,C.k,2.5)+ln(sx,hy+32,sx+16,hy+hh*.48,C.k,2.5);
+const ax=bx+bw+22,ay=by+bh/2;s+=ar(ax,ay,ax,ay-a*9,C.c,3)+tx(ax+8,ay-a*9+(a>0?6:0),'a',{cl:'m',c:C.c});
+const tx0=ax+40;s+=tx(tx0,by+18,'Baskül: N = m(g + a)',{cl:'s'})+tx(tx0,by+44,'N = '+F(N,0)+' N',{c:C.a})+tx(tx0,by+66,'gösterge ≈ '+F(N/G,1)+' kg',{});
+const bwid=Math.max(60,W-tx0-20),f=N/(2*m*G);s+=rc(tx0,by+82,bwid,12,C.m,.12,3)+rc(tx0,by+82,Math.max(.1,bwid*Math.min(1,f)),12,C.a,.5,3)+ln(tx0+bwid/2,by+76,tx0+bwid/2,by+100,C.k,1.5)+tx(tx0+bwid/2,by+116,'mg',{a:'middle',cl:'s'});
+s+=tx(tx0,by+142,a<=-9.8?'serbest düşme: N = 0':(a>0?'yukarı ivme: ağır':(a<0?'aşağı ivme: hafif':'sabit hız: N = mg')),{cl:'s'});
+return s});
+bindRange(['s4e'],d4b,[v=>F(v,2)+' m/s²']);
+
+/* ---------- 5: sürtünme ---------- */
+const d5=mount('f5',(W,H)=>{const Fa=val('s5F'),ms=val('s5s');let mk=val('s5k');const clamp=mk>ms;if(clamp)mk=ms;const m=5,N=m*G,fs=ms*N,fk=mk*N;const sl=Fa>fs,f=sl?fk:Fa,a=sl?(Fa-fk)/m:0;let s='';
+const fy=84,bx=W/2-40;s+=ln(10,fy,W-10,fy,C.m,2)+rc(bx,fy-40,80,40,C.b,.18)+tx(bx+40,fy-15,'5,0 kg',{a:'middle'});
+const k=Math.min(2.6,(W/2-60)/60);s+=ar(bx+80,fy-22,bx+80+Fa*k,fy-22,C.a,3.5)+ar(bx,fy-4,bx-f*k,fy-4,C.b,3.5);
+s+=tx(bx+86,fy-30,'F',{cl:'m',c:C.a})+tx(bx-8,fy-10,sl?'fₖ':'fₛ',{a:'end',cl:'m',c:C.b});
+s+=tx(14,22,sl?'KAYIYOR · a = '+F(a,2)+' m/s²':'DURUYOR · fₛ = F (gerektiği kadar)',{c:sl?C.a:C.ok});
+const g=axes(W,H,{x:[0,60],y:[0,60],m:{t:112},xl:'uygulanan F (N)',yl:'sürtünme f (N)'});s+=g.s;
+s+=pa(`M${g.X(0)},${g.Y(0)}L${g.X(Math.min(fs,60))},${g.Y(Math.min(fs,60))}`,C.b,2.6);
+if(fs<60)s+=ln(g.X(fs),g.Y(fs),g.X(fs),g.Y(fk),C.b,1.5,'4 4')+pa(`M${g.X(fs)},${g.Y(fk)}L${g.X(60)},${g.Y(fk)}`,C.b,2.6)+tx(g.X(fs)+4,g.Y(fs)-6,'μₛN = '+F(fs,1)+' N',{cl:'s'})+tx(g.X(60)-4,g.Y(fk)-6,'μₖN = '+F(fk,1)+' N',{a:'end',cl:'s'});
+s+=dot(g.X(Fa),g.Y(f),C.a,6);
+$('r5').textContent='N = 49,05 N · f = '+F(f,1)+' N · net kuvvet = '+F(Fa-f,1)+' N'+(clamp?' · (μₖ ≤ μₛ olmalı; μₖ = μₛ alındı)':'');
+return s});
+bindRange(['s5F','s5s','s5k'],d5,[v=>F(v,1)+' N',v=>F(v,2),v=>F(v,2)]);
+
+/* ---------- 6: eğimli viraj ---------- */
+const d6=mount('f6',(W,H)=>{const v=val('s6v')/3.6,Rr=val('s6R'),thd=val('s6t'),th=thd*R,mu=val('s6m');const ac=v*v/Rr,cs=Math.cos(th),sn=Math.sin(th);
+const Nn=G*cs+ac*sn,f=ac*cs-G*sn,need=Math.abs(f)/Nn;const vid=Math.sqrt(G*Rr*Math.tan(th));const den=cs-mu*sn;const vmax=den>0?Math.sqrt(G*Rr*(sn+mu*cs)/den):Infinity;const n2=sn-mu*cs;const vmin=n2>0?Math.sqrt(G*Rr*n2/(cs+mu*sn)):0;
+let s='';const cx=W*0.55,cy=H*0.6,L=W*0.62;const u=[cs,-sn],n=[-sn,-cs];
+s+=pg([[cx-L*cs,cy+L*sn],[cx+L*cs,cy-L*sn],[cx+L*cs,H],[cx-L*cs,H]],C.m,.12)+ln(cx-L*cs,cy+L*sn,cx+L*cs,cy-L*sn,C.k,2.5);
+const P=(a,b)=>[cx+u[0]*a+n[0]*b,cy+u[1]*a+n[1]*b];s+=pg([P(-44,8),P(44,8),P(38,40),P(-30,40)],C.b,.18,C.b)+circ(...P(-26,7),7,C.k,0,2)+circ(...P(26,7),7,C.k,0,2);
+const Gp=P(0,24),k=7;s+=ar(Gp[0],Gp[1],Gp[0],Gp[1]+G*k,C.b,3)+tx(Gp[0]+6,Gp[1]+G*k+4,'mg',{cl:'m',c:C.b});
+s+=ar(Gp[0],Gp[1],Gp[0]+n[0]*Nn*k,Gp[1]+n[1]*Nn*k,C.a,3)+tx(Gp[0]+n[0]*Nn*k-6,Gp[1]+n[1]*Nn*k-4,'N',{a:'end',cl:'m',c:C.a});
+const B=P(0,0),fl=Math.min(Math.abs(f)*k,110),dir=f>0?-1:1;if(fl>2)s+=ar(B[0],B[1],B[0]+u[0]*fl*dir,B[1]+u[1]*fl*dir,C.ok,3)+tx(B[0]+u[0]*fl*dir+(dir<0?-6:6),B[1]+u[1]*fl*dir+16,'f',{a:dir<0?'end':'start',cl:'m',c:C.ok});
+s+=ar(Gp[0]-24,Gp[1]-112,Gp[0]-24-Math.min(ac*k,120),Gp[1]-112,C.c,3)+tx(Gp[0]-24,Gp[1]-120,'a_c = v²/R = '+F(ac,2)+' m/s²',{a:'end',c:C.c});
+s+=tx(14,22,'← virajın merkezi',{cl:'s'});
+const ok=need<=mu+1e-9;s+=tx(14,44,ok?'Tutunur: gereken f/N = '+F(need,2)+' ≤ μₛ':(f>0?'Dışa kayar: hız çok yüksek':'İçe kayar: hız çok düşük'),{c:ok?C.ok:C.no});
+$('r6').textContent='İdeal (sürtünmesiz) hız: '+F(vid*3.6,0)+' km/h · Güvenli aralık: '+F(vmin*3.6,0)+' – '+(isFinite(vmax)?F(vmax*3.6,0)+' km/h':'sınırsız');
+return s});
+bindRange(['s6v','s6R','s6t','s6m'],d6,[v=>F(v,0)+' km/h',v=>F(v,0)+' m',v=>F(v,1)+'°',v=>F(v,2)]);
+
+/* ---------- 7: düşey çember ---------- */
+const d7=mount('f7',(W,H)=>{const v0=val('s7v'),thd=val('s7t'),th=thd*R,m=0.5,Rr=1;const v2=t=>v0*v0-2*G*Rr*(1-Math.cos(t)),T=t=>m*v2(t)/Rr+m*G*Math.cos(t);
+let ts=null,swing=false;for(let i=0;i<=1800;i++){const t=Math.PI*i/1800;if(v2(t)<0){ts=t;swing=true;break}if(T(t)<0){ts=t;break}}
+let s='';const hc=Math.min(H*0.5,W*0.9),rr=hc/2-30,cx=W/2,cy=12+hc/2;
+s+=circ(cx,cy,rr,C.m,0,1.5,'5 5')+dot(cx,cy,C.k,3);
+if(ts!==null&&!swing){const a1=ts,a2=2*Math.PI-ts;const p1=[cx+rr*Math.sin(a1),cy+rr*Math.cos(a1)],p2=[cx+rr*Math.sin(a2),cy+rr*Math.cos(a2)];s+=pa(`M${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${rr},${rr} 0 0 0 ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`,C.no,4,'opacity=".55"')}
+if(swing)ts=Math.acos(1-v0*v0/(2*G*Rr));const bad=ts!==null&&th>ts&&th<2*Math.PI-ts;const tt=bad?ts:th;const bxp=cx+rr*Math.sin(tt),byp=cy+rr*Math.cos(tt);
+s+=ln(cx,cy,bxp,byp,C.k,1.6);
+if(!bad){const Tv=T(th),k=Math.min(2.2,rr/30);s+=ar(bxp,byp,bxp+(cx-bxp)/rr*Tv*k,byp+(cy-byp)/rr*Tv*k,C.a,3)+ar(bxp,byp,bxp,byp+m*G*k*3,C.b,3);
+const at=-G*Math.sin(th),tu=[Math.cos(th),-Math.sin(th)];s+=ar(bxp,byp,bxp+tu[0]*at*3,byp+tu[1]*at*3,C.c,2.5,'5 3')}
+s+=dot(bxp,byp,bad?C.no:C.k,9);
+s+=tx(cx,cy+rr+22,'en alt (θ = 0)',{a:'middle',cl:'s'})+tx(cx,cy-rr-12,'tepe (θ = 180°)',{a:'middle',cl:'s'});
+const g=axes(W,H,{x:[0,360],y:[-15,50],m:{t:hc+26,l:44},dx:90,xl:'θ (°)',yl:'T (N)'});s+=g.s;
+let dA='',dB='';for(let i=0;i<=360;i++){const t=i*R;if(v2(t)<0)continue;const Y=g.Y(Math.max(-15,T(t)));const p=g.X(i).toFixed(1)+','+Y.toFixed(1);const valid=ts===null||t<=ts||t>=2*Math.PI-ts;if(valid){dA+=(dA&&dA.endsWith('|')?'M':(dA?'L':'M'))+p}else{dB+=(dB?'L':'M')+p;if(dA&&!dA.endsWith('|'))dA+='|'}}
+s+=pa(dB,C.m,1.4,'stroke-dasharray="4 4"')+pa(dA.replace(/\|/g,''),C.a,2.6);
+if(!bad)s+=dot(g.X(thd),g.Y(Math.max(-15,T(th))),C.a,6);
+const rd=$('r7');if(bad)rd.textContent=swing?'Top θmax = '+F(Math.acos(1-v0*v0/(2*G*Rr))/R,0)+'°’de durup geri döner: sarkaç gibi salınır, ip gergin kalır.':'İp θ = '+F(ts/R,0)+'°’de gevşer (T = 0); top artık çember üzerinde değil, eğik atış yapar.';
+else rd.textContent='v = '+F(Math.sqrt(v2(th)),2)+' m/s · T = '+F(T(th),2)+' N · aᵣ = '+F(v2(th)/Rr,1)+' · aₜ = '+F(-G*Math.sin(th),2)+' m/s²';
+return s});
+bindRange(['s7v','s7t'],d7,[v=>F(v,2)+' m/s',v=>F(v,0)+'°']);
+
+/* ---------- 8: ivmeli çerçeve ---------- */
+let fr8='i';
+const d8=mount('f8',(W,H)=>{const a=val('s8a'),ph=Math.atan(a/G);let s='';const x0=W*0.08,x1=W*0.92,yt=40,yb=H-70;
+s+=ln(6,yb+34,W-6,yb+34,C.m,2)+`<rect x="${x0.toFixed(1)}" y="${yt}" width="${(x1-x0).toFixed(1)}" height="${yb-yt}" rx="16" style="fill:var(--b);fill-opacity:.05;stroke:var(--ink)" stroke-width="1.6"/>`+circ(x0+50,yb+18,16,C.k,0,2.5)+circ(x1-50,yb+18,16,C.k,0,2.5);
+if(fr8==='i')s+=ar(W/2-40,24,W/2-40+a*12,24,C.c,3)+tx(W/2-48,30,'a',{a:'end',cl:'m',c:C.c});
+const px=W/2,py=yt+6,L=Math.min(yb-yt-70,150);const bx=px-L*Math.sin(ph),by=py+L*Math.cos(ph);
+s+=ln(px-14,py,px+14,py,C.k,3)+ln(px,py,bx,by,C.k,1.6)+ln(px,py,px,py+L+10,C.m,1,'3 4');
+const k=6.5,Tm=Math.hypot(G,a);s+=ar(bx,by,bx+(px-bx)/L*Tm*k,by+(py-by)/L*Tm*k,C.a,3)+tx(bx+(px-bx)/L*Tm*k+(a>=0?-8:8),by+(py-by)/L*Tm*k+4,'T',{a:a>=0?'end':'start',cl:'m',c:C.a});
+s+=ar(bx,by,bx,by+G*k,C.b,3)+tx(bx+6,by+G*k+12,'mg',{cl:'m',c:C.b});
+if(fr8==='i'){s+=ar(bx,by,bx+a*k,by,C.c,3,'6 3');if(Math.abs(a)>.3)s+=tx(bx+a*k+(a>0?6:-6),by-6,'ΣF = ma',{a:a>0?'start':'end',c:C.c})}
+else{s+=ar(bx,by,bx-a*k,by,C.a,3,'6 3');if(Math.abs(a)>.3)s+=tx(bx-a*k+(a>0?-6:6),by-6,'−ma (hayali)',{a:a>0?'end':'start',c:C.a})}
+s+=dot(bx,by,C.k,8);
+if(Math.abs(a)>.05){const r=40,a0=Math.PI/2,a1=Math.PI/2+ph;s+=pa(`M${px},${py+r} A${r},${r} 0 0 ${a>0?1:0} ${(px+r*Math.cos(a1)).toFixed(1)},${(py+r*Math.sin(a1)).toFixed(1)}`,C.k,1.3)+tx(px+(a>0?8:-8),py+r+16,'φ',{a:a>0?'start':'end',cl:'m'})}
+s+=tx(x0+12,yt+24,fr8==='i'?'Yerden: cisim araçla birlikte ivmeli':'Araçtan: cisim durgun, ΣF + F_hayali = 0',{cl:'s'});
+$('r8').textContent='φ = tan⁻¹(a/g) = '+F(Math.abs(ph)/R,1)+'° '+(a>0?'(geriye)':a<0?'(öne)':'')+' · ivmeölçer x: '+F(a/G,3)+' g, z: 1,000 g';
+return s});
+bindRange(['s8a'],d8,[v=>F(v,1)+' m/s²']);
+[['b8i','i'],['b8n','n']].forEach(([id,f])=>$(id).addEventListener('click',()=>{fr8=f;$('b8i').setAttribute('aria-pressed',f==='i');$('b8n').setAttribute('aria-pressed',f==='n');d8()}));
+
+/* ---------- 9: direnç ---------- */
+const d9=mount('f9',(W,H)=>{const m=val('s9m'),CA=val('s9c'),rho=val('s9r');const vt=Math.sqrt(2*m*G/(rho*CA)),tau=vt/G;let tm=Math.max(10,Math.ceil(3.2*tau/5)*5);const ym=Math.ceil(vt*1.15/10)*10;
+const g=axes(W,H,{x:[0,tm],y:[0,ym],m:{t:20,l:50},xl:'t (s)',yl:'v (m/s)'});let s=g.s;
+s+=ln(g.X(0),g.Y(vt),g.X(tm),g.Y(vt),C.k,1.2,'6 4')+tx(g.X(tm)-4,g.Y(vt)-6,'v_L = '+F(vt,1)+' m/s',{a:'end'});
+const tf=Math.min(tm,ym/G);s+=pa(fp(t=>G*t,g.X,g.Y,0,tf,2),C.m,1.2,'stroke-dasharray="2 4"')+tx(g.X(tf)+4,g.Y(G*tf)+14,'serbest düşme',{cl:'s'});
+s+=pa(fp(t=>vt*(1-Math.exp(-t/tau)),g.X,g.Y,0,tm),C.b,2.2,'stroke-dasharray="7 4"')+pa(fp(t=>vt*Math.tanh(t/tau),g.X,g.Y,0,tm),C.a,2.8);
+s+=tx(g.X(tm*0.55),g.Y(vt*0.62),'v² modeli',{c:C.a})+tx(g.X(tm*0.55),g.Y(vt*0.42),'bv modeli',{c:C.b});
+$('r9').textContent='v_L = '+F(vt,1)+' m/s ('+F(vt*3.6,0)+' km/h) · %95’e: v² modeli '+F(tau*Math.atanh(.95),1)+' s, bv modeli '+F(tau*Math.log(20),1)+' s';
+return s});
+bindRange(['s9m','s9c','s9r'],d9,[v=>F(v,0)+' kg',v=>F(v,3)+' m²',v=>F(v,2)+' kg/m³']);
+
+/* ---------- zor problem şekilleri ---------- */
+mount('h1',(W,H)=>{let s='';const y=H*0.58,wx=18;s+=ln(wx,y-60,wx,y+40,C.k,4)+ln(wx,y+34,W-10,y+34,C.m,2);
+const ax=Math.min(W*0.42,170);s+=pa(spring(wx,y,ax-4,7,8),C.k,1.8)+rc(ax-4,y-12,40,46,C.b,.2)+tx(ax+16,y+48,'kol',{a:'middle',cl:'s'});
+s+=circ(ax+16,y-64,11,C.a,0,2)+ln(ax+16,y-53,ax+16,y-14,C.a,3)+ln(ax+16,y-42,ax-2,y-26,C.a,2.5)+ln(ax+16,y-42,ax+34,y-26,C.a,2.5)+tx(ax+40,y-58,'astronot',{cl:'s',c:C.a});
+s+=ar(ax+40,y+8,ax+40+Math.min(90,W-ax-70),y+8,C.c,3.5)+tx(ax+46,y-2,'F = 120,0 N',{c:C.c});
+const dx=Math.min(110,W-ax-60);s+=ln(ax+16,y+60,ax+16+dx,y+60,C.k,1.3)+ln(ax+16,y+54,ax+16,y+66,C.k,1.3)+ln(ax+16+dx,y+54,ax+16+dx,y+66,C.k,1.3)+tx(ax+16+dx/2,y+78,'d = 0,300 m, t ölçülür',{a:'middle',cl:'s'});
+s+=tx(12,20,'Bilinen kuvvet → ölçülen ivme → kütle',{cl:'s'});return s});
+mount('h2',(W,H)=>{let s='';const cx=W*0.36,top=22,bot=H-58,w=26;s+=pg([[cx-w/2,top+26],[cx,top],[cx+w/2,top+26]],C.k,.3,C.k)+rc(cx-w/2,top+26,w,bot-top-26,C.m,.15,2)+pg([[cx-w/2,bot-24],[cx-w/2-12,bot],[cx-w/2,bot]],C.k,.4)+pg([[cx+w/2,bot-24],[cx+w/2+12,bot],[cx+w/2,bot]],C.k,.4);
+const k=(H-90)/150;s+=ar(cx,bot+40,cx,bot+40-13.855*k*8,C.a,4)+tx(cx-10,bot+30,'T = 7607 kN',{a:'end',c:C.a});
+const mid=(top+bot)/2;s+=ar(cx+40,mid-30,cx+40,mid-30+9.81*k*8,C.b,3.5)+tx(cx+48,mid-20,'mg = 5386 kN',{c:C.b});
+s+=ar(W-40,mid+20,W-40,mid+20-4.05*k*8,C.c,3)+tx(W-46,mid+34,'a = ?',{a:'end',c:C.c});return s});
+mount('h3',(W,H)=>{let s='';const cx=W*0.42,cy=H*0.56,th=22.18*R,L=Math.min(W*0.3,110);const u=[Math.cos(th),Math.sin(th)];const p1=[cx-u[0]*L,cy-u[1]*L],p2=[cx+u[0]*L,cy+u[1]*L];
+s+=ln(p1[0],p1[1],p2[0],p2[1],C.k,5)+ln(cx,cy-80,cx,cy+60,C.m,1,'3 4');[p1,p2].forEach(p=>{s+=`<ellipse cx="${p[0].toFixed(1)}" cy="${(p[1]-8).toFixed(1)}" rx="24" ry="5" transform="rotate(${(th/R).toFixed(1)} ${p[0].toFixed(1)} ${(p[1]-8).toFixed(1)})" style="fill:var(--b);fill-opacity:.25;stroke:var(--b)"/>`});
+const n=[Math.sin(th),-Math.cos(th)],T=96;s+=ar(cx,cy,cx+n[0]*T,cy+n[1]*T,C.a,3.5)+tx(cx+n[0]*T+6,cy+n[1]*T,'T',{cl:'m',c:C.a});
+s+=ar(cx,cy,cx,cy+n[1]*T,C.a,2,'5 4')+ar(cx,cy,cx+n[0]*T,cy,C.a,2,'5 4')+tx(cx+n[0]*T+4,cy+16,'T sin θ = ma',{cl:'s'})+tx(cx-6,cy+n[1]*T+4,'T cos θ',{a:'end',cl:'s'});
+s+=ar(cx,cy,cx,cy+T*0.926,C.b,3)+tx(cx+6,cy+T*0.926,'mg',{cl:'m',c:C.b});s+=ar(W-80,22,W-20,22,C.c,3)+tx(W-80,16,'a = 4,0 m/s²',{c:C.c});
+const r=44;s+=pa(`M${cx},${cy-r} A${r},${r} 0 0 1 ${(cx+r*Math.sin(th)).toFixed(1)},${(cy-r*Math.cos(th)).toFixed(1)}`,C.k,1.2)+tx(cx+10,cy-r-6,'θ',{cl:'m'});return s});
+mount('h4',(W,H)=>{let s='';const cx=W/2,sy=54,r=Math.min(32,W*0.09);s+=circ(cx,sy,r,C.k,0,2.5)+dot(cx,sy,C.k,4)+tx(cx,sy-r-8,'tahrik makarası',{a:'middle',cl:'s'});
+const lx=cx-r,rx=cx+r,cyc=H*0.5,cyw=H*0.62;s+=ln(lx,sy,lx,cyc-40,C.k,2)+ln(rx,sy,rx,cyw-30,C.k,2);
+const cw=Math.min(96,W*0.3);s+=rc(lx-cw/2,cyc-40,cw,90,C.b,.15)+tx(lx,cyc+8,'kabin',{a:'middle'})+tx(lx,cyc+26,'2100 kg',{a:'middle',cl:'s'});
+s+=rc(rx-20,cyw-30,40,70,C.m,.3)+tx(rx+26,cyw+8,'karşı ağırlık',{cl:'s'})+tx(rx+26,cyw+26,'1550 kg',{cl:'s'});
+s+=ar(lx-cw/2-14,cyc-10,lx-cw/2-14,cyc-62,C.a,3)+tx(lx-cw/2-18,cyc-30,'T_k',{a:'end',c:C.a})+ar(lx-cw/2-14,cyc+50,lx-cw/2-14,cyc+104,C.b,3)+tx(lx-cw/2-18,cyc+90,'m_k g',{a:'end',c:C.b});
+s+=ar(rx+44,cyw-30,rx+44,cyw-70,C.a,3)+tx(rx+50,cyw-50,'T_a',{c:C.a})+ar(rx,cyw+40,rx,cyw+84,C.b,3)+tx(rx+6,cyw+78,'m_a g',{c:C.b});
+s+=ar(lx+cw/2+12,cyc+30,lx+cw/2+12,cyc-10,C.c,2.5)+tx(lx+cw/2+16,cyc+20,'a',{cl:'m',c:C.c})+ar(rx-30,cyw-10,rx-30,cyw+30,C.c,2.5);return s});
+mount('h5',(W,H)=>{let s='';const dy=H-70;s+=rc(10,dy,W-20,12,C.m,.3,2)+rc(W-60,dy-110,50,110,C.k,.08,8)+tx(W-35,dy-116,'kabin',{a:'middle',cl:'s'})+ar(W-80,22,W-30,22,C.k,2)+tx(W-84,27,'gidiş',{a:'end',cl:'s'});
+const px=W*0.3,pw=Math.min(120,W*0.32),ph=70;s+=rc(px,dy-ph,pw,ph,C.b,.18)+tx(px+pw/2,dy-ph/2+4,'2400 kg',{a:'middle'});
+const al=60*R,run=ph/Math.tan(al);s+=pa(`M${(px-run).toFixed(1)},${dy} L${px},${dy-ph} L${px+pw},${dy-ph} L${(px+pw+run).toFixed(1)},${dy}`,C.a,2.5)+tx(px-run-4,dy-8,'α = 60°',{a:'end',cl:'s',c:C.a});
+s+=ar(px+pw/2-30,dy-ph-40,px+pw/2-30,dy-ph-4,C.a,2.5)+ar(px+pw/2+30,dy-ph-40,px+pw/2+30,dy-ph-4,C.a,2.5)+tx(px+pw/2,dy-ph-46,'Fᵥ (bastırma)',{a:'middle',c:C.a,cl:'s'});
+s+=ar(px+pw/2,dy+16,px+pw/2-90,dy+16,C.ok,3.5)+tx(px+pw/2-92,dy+36,'f ≤ μN (geriye)',{c:C.ok,cl:'s'});
+s+=ar(px+pw/2-20,dy-ph+18,px+pw/2+30,dy-ph+18,C.c,2,'5 4')+tx(px+pw/2,dy-8,'kayma eğilimi →',{a:'middle',cl:'s',c:C.c});
+s+=tx(12,20,'Fren: kamyon 0,8g ile yavaşlıyor',{cl:'s'});return s});
+mount('h6',(W,H)=>{let s='';const th=12*R,cx=W*0.55,cy=H*0.62,L=W*0.6,cs=Math.cos(th),sn=Math.sin(th);const u=[cs,-sn],n=[-sn,-cs];
+s+=pg([[cx-L*cs,cy+L*sn],[cx+L*cs,cy-L*sn],[cx+L*cs,H],[cx-L*cs,H]],C.m,.12)+ln(cx-L*cs,cy+L*sn,cx+L*cs,cy-L*sn,C.k,2.5)+ln(cx-L*cs,cy+L*sn,cx+L*cs,cy+L*sn,C.m,1,'4 4');
+const P=(a,b)=>[cx+u[0]*a+n[0]*b,cy+u[1]*a+n[1]*b];s+=pg([P(-40,8),P(40,8),P(34,36),P(-28,36)],C.b,.18,C.b);const Gp=P(0,22);
+s+=ar(Gp[0],Gp[1],Gp[0],Gp[1]+64,C.b,3)+tx(Gp[0]+6,Gp[1]+66,'mg',{cl:'m',c:C.b})+ar(Gp[0],Gp[1],Gp[0]+n[0]*72,Gp[1]+n[1]*72,C.a,3)+tx(Gp[0]+n[0]*72-6,Gp[1]+n[1]*72,'N',{a:'end',cl:'m',c:C.a});
+const B=P(0,0);s+=ar(B[0],B[1],B[0]-u[0]*54,B[1]-u[1]*54,C.ok,3)+tx(B[0]-u[0]*54-4,B[1]-u[1]*54+16,'f = μN',{a:'end',cl:'s',c:C.ok});
+s+=ar(Gp[0]-24,Gp[1]-104,Gp[0]-104,Gp[1]-104,C.c,3)+tx(Gp[0]-24,Gp[1]-112,'v²/R → merkez',{a:'end',c:C.c,cl:'s'});
+s+=tx(12,20,'Kesit (açı abartılı; gerçekte tan θ = 0,08)',{cl:'s'});return s});
+mount('h7',(W,H)=>{let s='';const cx=W/2,r=Math.min(W*0.42,H*0.9),cy=H-26-r;s+=pa(`M${(cx-r*Math.sin(.9)).toFixed(1)},${(cy+r*Math.cos(.9)).toFixed(1)} A${r},${r} 0 0 0 ${(cx+r*Math.sin(.9)).toFixed(1)},${(cy+r*Math.cos(.9)).toFixed(1)}`,C.m,2,'stroke-dasharray="6 5"');
+const by=cy+r;s+=ln(cx,by,cx,Math.max(cy,14),C.m,1,'3 4')+tx(cx+6,Math.max(cy,14)+28,'r = ?',{cl:'m'});
+s+=pg([[cx+26,by],[cx-26,by-3],[cx-26,by+3]],C.k,.6)+pg([[cx+4,by-14],[cx-6,by],[cx+4,by+14]],C.k,.4);
+s+=ar(cx+30,by,cx+110,by,C.b,3)+tx(Math.min(cx+112,W-6),by+18,'v = 250 m/s',{a:'end',c:C.b,cl:'s'})+ar(cx-30,by+8,cx-80,by+8,C.c,2.5,'5 3')+tx(cx-82,by+24,'aₜ = 20',{a:'end',c:C.c,cl:'s'});
+s+=ar(cx-14,by-8,cx-14,by-78,C.c,3)+tx(cx-20,by-50,'aᵣ = v²/r',{a:'end',c:C.c});s+=tx(12,20,'Dalıştan çıkış: yayın en alt noktası',{cl:'s'});return s});
+mount('h8',(W,H)=>{let s='';const cx=-W*0.55,cy=H*0.5,r1=W*1.05,r2=W*1.05+56;s+=circ(W*0.55+cx+W*0.45,cy,0,C.k);
+const arc=(rr)=>`M${(W*0.05).toFixed(1)},${(cy-Math.sqrt(Math.max(rr*rr-(W*0.05-(cx+W*0.55))**2,0))).toFixed(1)}`;
+s+=pa(`M${W*0.62},${H-6} Q${W*0.66},${H*0.35} ${W*0.2},${16}`,C.m,40,'opacity=".18"')+pa(`M${W*0.62},${H-6} Q${W*0.66},${H*0.35} ${W*0.2},${16}`,C.k,1.2,'stroke-dasharray="8 8"');
+const px=W*0.62,py=H*0.52;s+=rc(px-14,py-26,28,52,C.b,.25,6);s+=ar(px,py,px,py-60,C.a,2.5)+tx(px+6,py-62,'x (ileri)',{cl:'s',c:C.a})+ar(px,py,px-64,py,C.ok,2.5)+tx(px-66,py-6,'y (sol)',{a:'end',cl:'s',c:C.ok});
+s+=tx(12,H-40,'Ham okuma',{cl:'s'})+tx(12,H-22,'y = +102 LSB · z = +256 LSB',{});s+=tx(12,20,'Üstten görünüş: sola viraj',{cl:'s'})+tx(12,40,'← merkez',{cl:'s'});return s});
+mount('h9',(W,H)=>{let s='';const cx=50,cy=H/2;s+=`<path d="M${cx},${cy-22} C${cx+16},${cy-2} ${cx+16},${cy+16} ${cx},${cy+16} C${cx-16},${cy+16} ${cx-16},${cy-2} ${cx},${cy-22}Z" style="fill:var(--b);fill-opacity:.3;stroke:var(--b)"/>`;
+s+=ar(cx,cy+18,cx,cy+70,C.b,3)+tx(cx+6,cy+66,'mg',{cl:'m',c:C.b})+ar(cx,cy-24,cx,cy-76,C.a,3)+tx(cx+6,cy-66,'R',{cl:'m',c:C.a});
+const x0=110,x1=W-16,lg=v=>x0+(x1-x0)*Math.log10(v)/3;const rows=[['Stokes',271,C.no],['v² modeli',8.49,C.a],['ölçülen ≈',8,C.ok]];
+[1,10,100,1000].forEach(v=>{s+=ln(lg(v),30,lg(v),H-28,C.g,1)+tx(lg(v),H-12,v+'',{a:'middle',cl:'s'})});s+=tx(x1,20,'limit hız (m/s, log)',{a:'end',cl:'s'});
+rows.forEach((r,i)=>{const y=48+i*((H-90)/3+6);s+=rc(x0,y,Math.max(2,lg(r[1])-x0),20,r[2],.45,3)+tx(x0+4,y-4,r[0]+': '+F(r[1],r[1]>100?0:2),{cl:'s'})});return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="02-iki-boyutta-hareket.html"><small>Önceki ünite</small><b>İki boyutta hareket</b></a><a class="f111-pn-r" href="04-is-kinetik-enerji.html"><small>Sonraki ünite</small><b>İş ve kinetik enerji</b></a></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>

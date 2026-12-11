@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizik 111 · Konu anlatımları</title>
+<meta name="description" content="Sakarya Üniversitesi Fizik 111 için etkileşimli konu anlatımları: vektörlerden momentuma, çözümlü alıştırmalar ve zor problemler.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8135a'/%3E%3Cpath d='M10 50 Q32 -2 54 50' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='24' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--band1:light-dark(#c8135a,#5a0a2a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,60px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}
+p{margin:.55em 0}
+a{color:var(--b)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff;padding-bottom:0}
+.hero .kick{font:600 14px "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin:0 0 .6em}
+.hero .lede{font-size:18px;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0;padding:0;list-style:none}
+.stats b{font:800 28px Archivo,sans-serif;display:block;line-height:1}
+.stats span{font-size:14px;opacity:.9}
+.map{margin-top:26px;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-radius:14px 14px 0 0;color:var(--ink);position:relative;height:230px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:600 13px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.map text.s{font-weight:400;fill:var(--mute);font-size:12.5px}
+.map a:focus-visible circle{stroke:var(--c);stroke-width:4}
+.map .cap{position:absolute;right:14px;top:8px;font-size:13px;color:var(--mute);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.tools h2{margin:0}
+.search{display:flex;align-items:center;gap:8px;flex:1 1 280px;max-width:420px}
+.search input{flex:1;font:16px "IBM Plex Sans",sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+.resume{display:none;align-items:center;gap:8px 16px;flex-wrap:wrap;border:2px solid var(--c);border-radius:14px;padding:12px 16px;margin:0 0 24px;background:var(--bg)}
+.resume.on{display:flex}
+.resume b{font-family:Archivo,sans-serif;font-size:17px}
+.resume small{color:var(--mute);display:block}
+.resume .go{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--tint)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.c{background:var(--c);border-color:var(--c);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.card .top{display:flex;gap:14px;align-items:flex-start;padding:16px 18px 0}
+.num{flex:none;width:48px;height:48px;border-radius:12px;background:var(--tint);color:var(--a);font:800 24px/48px Archivo,sans-serif;text-align:center}
+.card.done .num{background:var(--ok);color:var(--bg)}
+.card h3{font-size:21px;margin:2px 0 4px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--a)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);font-size:13px;color:var(--mute)}
+.pill.ok{background:var(--ok);color:var(--bg);font-weight:600}
+.card .body{padding:8px 18px 0;flex:1}
+.card .body>p{color:var(--mute);font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:8px 0}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .4s}
+.barl{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+details.subs{margin:10px 0 4px;border-top:1px solid var(--line)}
+details.subs summary{cursor:pointer;font-weight:600;color:var(--b);padding:10px 0;min-height:44px;display:flex;align-items:center}
+details.subs ol{list-style:none;margin:0 0 8px;padding:0}
+details.subs li a{display:flex;gap:10px;padding:7px 0;text-decoration:none;color:var(--ink);border-bottom:1px dashed var(--line);font-size:15px;line-height:1.35}
+details.subs li a:hover{color:var(--a)}
+details.subs li a span{flex:none;min-width:2em;font-weight:600;color:var(--a)}
+details.subs li a.part span{color:var(--b)}
+mark{background:color-mix(in srgb,var(--c) 30%,transparent);color:inherit;border-radius:3px}
+.card .act{padding:12px 18px 16px;display:flex;gap:10px}
+.card .act .btn{flex:1}
+.card.soon{border-style:dashed;background:var(--tint);opacity:.85}
+.card.soon .num{background:var(--bg);color:var(--mute)}
+.card.soon h3{color:var(--mute)}
+.card.hide{display:none}
+.empty{display:none;color:var(--mute);padding:20px 0}
+.empty.on{display:block}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.how div{background:var(--tint);border-radius:12px;padding:14px 16px}
+.how h3{font-size:18px;margin:0 0 .3em}
+.how p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+@media(max-width:600px){body{font-size:16px}.map{height:200px}.stats b{font-size:24px}.resume .go{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <p class="kick">Sakarya Üniversitesi · Fizik 111</p>
+  <h1>Fizik 111 konu anlatımları</h1>
+  <p class="lede">Her ünite tek sayfa: formüllerin nereden geldiği, kimin hangi soruyu sorarak bulduğu, gerçek mühendislik örnekleri ve oynayabileceğin grafikler. Her alt başlığın sonunda cevaplı alıştırmalar ve çözümü ancak denedikten sonra açılan zor bir problem var.</p>
+  <ul class="stats" id="stats"></ul>
+  <div class="map" aria-label="Ünite yol haritası"><svg id="map"></svg><p class="cap">Yol haritası · dolu daire: bitirdiğin ünite</p></div>
+ </div>
+</header>
+
+<main>
+ <section class="band" aria-labelledby="h-un">
+  <div class="wrap">
+   <div class="resume" id="resume" aria-live="polite"></div>
+   <div class="tools">
+    <h2 id="h-un">Üniteler</h2>
+    <label class="search"><span class="sr" style="position:absolute;left:-9999px">Konu ara</span>
+     <input id="q" type="search" placeholder="Konu ara: sürtünme, eğik atış, yay…" autocomplete="off">
+    </label>
+   </div>
+   <div class="grid" id="grid"></div>
+   <p class="empty" id="empty">Bu aramayla eşleşen konu yok.</p>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0" aria-labelledby="h-how">
+  <div class="wrap">
+   <h2 id="h-how">Nasıl çalışılır?</h2>
+   <div class="how">
+    <div><h3>1 · Sırayla git</h3><p>Üniteler dersteki sırayla dizili. Her ünite bir öncekinin dilini kullanır; vektörleri atlayıp momentuma geçme.</p></div>
+    <div><h3>2 · Grafiklerle oyna</h3><p>Kaydırıcıları değiştir, sonucu tahmin et, sonra bak. Formülün nereden geldiğini görmek ezberden kalıcıdır.</p></div>
+    <div><h3>3 · Önce dene, sonra aç</h3><p>Zor problemlerin çözümü bir cevap yazmadan açılmaz. Doğru çözdüklerin burada ilerleme olarak görünür.</p></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap row">
+  <p>İlerlemen yalnızca bu tarayıcıda saklanır; hiçbir yere gönderilmez. Başka cihazda sıfırdan başlar.</p>
+  <button class="btn" id="reset" type="button">İlerlemeyi sıfırla</button>
+ </div>
+ <div class="wrap"><p>Kaynaklar: Serway &amp; Jewett, <i>Physics for Scientists and Engineers</i>; ders hocasının notları; OpenStax <i>University Physics</i> Cilt 1. Her ünitenin kendi kaynakçası sayfasının sonundadır.</p></div>
+</footer>
+
+<script src="assets/uniteler.js"></script>
+<script>
+(function(){
+var D=window.F111,U=D.uniteler,Y=D.yakinda;
+var S={get:function(k,d){try{var v=localStorage.getItem('f111:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+       set:function(k,v){try{localStorage.setItem('f111:'+k,JSON.stringify(v))}catch(e){}}};
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var href=function(u,sec){return 'uniteler/'+u.dosya+(sec?'#'+sec:'')};
+function st(u){var c=S.get('u:'+u.id+':cozulen',[]).length;return{c:Math.min(c,u.zor),done:S.get('u:'+u.id+':bitti',false)}}
+function split(t){var m=t.match(/^([A-Z]?\d+)\s+(.*)$/);return m?[m[1],m[2]]:['',t]}
+
+/* istatistikler */
+var tot={b:0,a:0,z:0};U.forEach(function(u){tot.b+=u.bolumler.length;tot.a+=u.alistirma;tot.z+=u.zor});
+$('stats').innerHTML=[[U.length,'hazır ünite'],[tot.b,'alt başlık'],[tot.a,'cevaplı alıştırma'],[tot.z,'zor problem']]
+ .map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('');
+
+/* kartlar */
+function render(){
+ var h=U.map(function(u){var s=st(u),pct=u.zor?Math.round(100*s.c/u.zor):0;
+  var subs=u.bolumler.map(function(b){var p=split(b.t);return '<li data-t="'+esc(b.t.toLocaleLowerCase('tr'))+'"><a href="'+href(u,b.id)+'"'+(/^B\d/.test(p[0])?' class="part"':'')+'><span>'+esc(p[0])+'</span><em style="font-style:normal">'+esc(p[1])+'</em></a></li>'}).join('');
+  return '<article class="card'+(s.done?' done':'')+'" data-u="'+u.id+'" data-t="'+esc((u.kisa+' '+u.baslik+' '+u.ozet+' '+u.serway).toLocaleLowerCase('tr'))+'">'+
+   '<div class="top"><div class="num" aria-hidden="true">'+(s.done?'✓':u.no)+'</div><div><h3><a href="'+href(u)+'">'+esc(u.kisa)+'</a></h3>'+
+   '<span class="pill">'+esc(u.serway)+'</span>'+(s.done?' <span class="pill ok">Bitti</span>':'')+'</div></div>'+
+   '<div class="body"><p>'+esc(u.ozet)+'</p>'+
+   '<div class="meta"><span><b>'+u.bolumler.length+'</b> alt başlık</span><span><b>'+u.alistirma+'</b> alıştırma</span><span><b>'+u.zor+'</b> zor problem</span></div>'+
+   '<div class="bar" role="progressbar" aria-label="Çözülen zor problemler" aria-valuemin="0" aria-valuemax="'+u.zor+'" aria-valuenow="'+s.c+'"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="barl">Çözülen zor problem: '+s.c+'/'+u.zor+'</div>'+
+   '<details class="subs"><summary>Alt başlıklar</summary><ol>'+subs+'</ol></details></div>'+
+   '<div class="act"><a class="btn pri" href="'+href(u)+'">Üniteyi aç</a></div></article>'}).join('');
+ h+=Y.map(function(y,i){return '<article class="card soon" data-t="'+esc((y.kisa+' '+y.serway).toLocaleLowerCase('tr'))+'"><div class="top"><div class="num" aria-hidden="true">'+(U.length+i+1)+'</div><div><h3>'+esc(y.kisa)+'</h3><span class="pill">'+esc(y.serway)+'</span></div></div><div class="body"><p>Hazırlanıyor.</p></div><div class="act"></div></article>'}).join('');
+ $('grid').innerHTML=h;
+}
+render();
+
+/* kaldığın yer */
+(function(){var l=S.get('son',null);if(!l)return;var u=U.filter(function(x){return x.id===l.u})[0];if(!u)return;
+ var b=u.bolumler.filter(function(x){return x.id===l.sec})[0];
+ var r=$('resume');r.classList.add('on');
+ r.innerHTML='<div><small>Kaldığın yerden devam et</small><b>'+u.no+' · '+esc(u.kisa)+'</b>'+(b?'<small>'+esc(b.t)+'</small>':'')+'</div><a class="btn c go" href="'+href(u,b?b.id:'')+'">Devam et →</a>';
+})();
+
+/* arama */
+function norm(s){return s.toLocaleLowerCase('tr').trim()}
+$('q').addEventListener('input',function(){var q=norm(this.value),any=false;
+ [].forEach.call(document.querySelectorAll('.card'),function(c){
+  var lis=c.querySelectorAll('.subs li'),hit=!q||c.dataset.t.indexOf(q)>=0,sub=0;
+  [].forEach.call(lis,function(li){var m=q&&li.dataset.t.indexOf(q)>=0;li.querySelector('em').innerHTML=m?hl(li.querySelector('em').textContent,q):esc(li.querySelector('em').textContent);if(m)sub++});
+  var d=c.querySelector('details.subs');if(d)d.open=!!(q&&sub);
+  var show=hit||sub>0;c.classList.toggle('hide',!show);if(show)any=true});
+ $('empty').classList.toggle('on',!any)});
+function hl(t,q){var i=t.toLocaleLowerCase('tr').indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+
+/* yol haritası */
+var svg=$('map');
+function draw(){var W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ var all=U.concat(Y),n=all.length,mob=W<600,pad=mob?26:44,x0=pad,x1=W-pad,base=H-(mob?30:52),top=mob?52:44;
+ var P=all.map(function(_,i){var t=i/(n-1),x=x0+(x1-x0)*t,y=base-(base-top)*4*t*(1-t);return[x,y]});
+ var s='',d='M'+P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L');
+ var dr='';for(var i=0;i<=80;i++){var t=i/80;dr+=(i?'L':'M')+(x0+(x1-x0)*t).toFixed(1)+','+(base-(base-top)*4*t*(1-t)).toFixed(1)}
+ var kRdy=(U.length-1)/(n-1),dReady='';for(i=0;i<=80;i++){t=kRdy*i/80;dReady+=(i?'L':'M')+(x0+(x1-x0)*t).toFixed(1)+','+(base-(base-top)*4*t*(1-t)).toFixed(1)}
+ s+='<path d="'+dr+'" style="stroke:var(--grid2);fill:none" stroke-width="3" stroke-dasharray="6 7"/>';
+ s+='<path d="'+dReady+'" style="stroke:var(--a);fill:none" stroke-width="3.5" stroke-linecap="round"/>';
+ all.forEach(function(u,i){var p=P[i],ready=i<U.length,stt=ready?st(u):null,r=mob?13:16;
+  var fill=ready?(stt.done?'var(--ok)':'var(--bg)'):'var(--paper)',stroke=ready?(stt.done?'var(--ok)':'var(--a)'):'var(--grid2)';
+  var g='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" style="fill:'+fill+';stroke:'+stroke+'" stroke-width="3"/>'+
+   '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4.5).toFixed(1)+'" text-anchor="middle" style="stroke:none;fill:'+(ready?(stt.done?'var(--bg)':'var(--a)'):'var(--mute)')+'">'+(stt&&stt.done?'✓':i+1)+'</text>';
+  if(!mob){g+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+r+18).toFixed(1)+'" text-anchor="middle" class="'+(ready?'':'s')+'">'+esc(u.harita)+'</text>'}
+  s+=ready?'<a href="'+href(u)+'" aria-label="Ünite '+(i+1)+': '+esc(u.kisa)+'"><title>'+esc(u.kisa)+'</title>'+g+'</a>':'<g aria-hidden="true">'+g+'</g>'});
+ svg.innerHTML=s}
+new ResizeObserver(draw).observe(svg);
+
+/* sıfırla */
+var rb=$('reset'),armed=false,tm;
+rb.addEventListener('click',function(){
+ if(!armed){armed=true;rb.textContent='Emin misin? Tekrar bas: hepsi silinir';rb.classList.add('c');tm=setTimeout(function(){armed=false;rb.textContent='İlerlemeyi sıfırla';rb.classList.remove('c')},5000);return}
+ clearTimeout(tm);armed=false;
+ try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('f111:')===0)localStorage.removeItem(k)})}catch(e){}
+ rb.textContent='Sıfırlandı';rb.classList.remove('c');setTimeout(function(){rb.textContent='İlerlemeyi sıfırla'},2000);
+ $('resume').classList.remove('on');render();draw()});
+})();
+</script>
+</body>
+</html>

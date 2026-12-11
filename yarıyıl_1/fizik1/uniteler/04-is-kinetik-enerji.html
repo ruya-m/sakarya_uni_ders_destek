@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizik 111 · İş ve Kinetik Enerji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+.ctl p.full{margin:.2em 0 0;font-variant-numeric:tabular-nums;line-height:1.5}
+.ctl p.full b{color:var(--c)}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.eng h4{color:var(--c)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.hard .hp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.hard .hp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="is-enerji">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 4/6</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<p class="meta">Fizik 111 · Sakarya Üniversitesi · Serway Bölüm 7 (ve 8.5 Güç)</p>
+<h1>İş ve kinetik enerji</h1>
+<p class="lede">Newton yasaları bir cismin her an ne yaptığını söyler. Ama çoğu mühendislik sorusu "an" sormaz, "yol boyunca" sorar: Bu fren bu arabayı kaç metrede durdurur? Bu tampon bu kabini tutar mı? Bu motor bu yükü kaç saniyede kaldırır? İş ve kinetik enerji, kuvveti zamanın yerine <b>yol</b> üzerinden toplayan muhasebedir.</p>
+<p class="meta">Her bölümde: fikrin nereden geldiği → formül ve sezgisi → etkileşimli şekil → cevaplı alıştırmalar → gerçek hayattan zor problem (cevabını denedikten sonra çözüm açılır).</p>
+</div></header>
+<nav class="toc" aria-label="İçindekiler"><div class="scroll">
+<a class="pa" href="#s1">1 Sabit kuvvetin işi</a><a class="pa" href="#s2">2 Skaler çarpım</a><a class="pa" href="#s3">3 Değişken kuvvet ve yay</a><a class="pa" href="#s4">4 İş–kinetik enerji teoremi</a><a class="pa" href="#s5">5 Güç</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+<main>
+
+<!-- ================= 1 ================= -->
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Sabit bir kuvvetin yaptığı iş</h2>
+<p><b>Soru:</b> Bir makinenin "ne kadar iş gördüğünü" nasıl ölçersiniz? Su çarkı mühendisinin cevabı sezgiseldi: kaldırılan yük ne kadar ağırsa ve ne kadar yükseğe çıkıyorsa, iş o kadar büyük. Yani iş hem kuvvetle hem de <i>yol</i> ile orantılı olmalı.</p>
+<p>Ama kuvvetin yönü de önemli. Bir kızağı ipten eğik çektiğinizi düşünün. İpteki kuvvetin dik bileşeni kızağı biraz hafifletir ama ilerletmez; ilerletici olan yalnızca hareket yönündeki bileşendir, <i>F</i> cos θ. Bu gözlem tanımı verir:</p>
+<div class="eq"><i>W</i> = <i>F</i> <i>d</i> cos θ<span class="no">(7.1)</span></div>
+<p>Burada <i>d</i> uygulama noktasının yer değiştirmesinin büyüklüğü, θ kuvvet ile yer değiştirme arasındaki açıdır. Birim: N·m = <b>joule (J)</b>. 1 J, yaklaşık 102 g'lık bir kütleyi Dünya yüzeyinde 1 m kaldırmak için gereken iştir (1 J ÷ (9,80665 m/s² × 1 m) = 0,102 kg).</p>
+<h4>İşaret neyi anlatır?</h4>
+<ul>
+<li>0 ≤ θ &lt; 90°: <i>W</i> &gt; 0. Kuvvet harekete <b>yardım ediyor</b>, cisme enerji aktarıyor.</li>
+<li>θ = 90°: <i>W</i> = 0. Kuvvet hareketi ne hızlandırıyor ne yavaşlatıyor (tepsiyi taşıyan garsonun yukarı kuvveti, dairesel hareketteki merkezcil kuvvet).</li>
+<li>90° &lt; θ ≤ 180°: <i>W</i> &lt; 0. Kuvvet harekete <b>direniyor</b>, cisimden enerji çekiyor (kinetik sürtünme).</li>
+</ul>
+<p>Dikkat: Bir duvarı dakikalarca itip yoruluyorsanız bile duvar kımıldamıyorsa <i>d</i> = 0 ve duvara yapılan iş sıfırdır. Fizikteki "iş" günlük yorgunluk değil, kuvvetin yer değiştirme boyunca aktardığı enerjidir. (Kaslarınızdaki kimyasal enerji yine harcanır; o kasın içinde ısıya dönüşür.)</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>"İş" (Fransızca <i>travail</i>) sözcüğünü kuvvetin bir mesafe boyunca aktardığı enerji anlamında ilk kullanan, Fransız mühendis-matematikçi Gaspard-Gustave de Coriolis'tir. Kendisi 1829'da yayımladığı <i>Du calcul de l'effet des machines</i> ("Makinelerin etkisinin hesabı") adlı kitapta bu kavrama teknik anlam verdi (Britannica, Coriolis). Kitabın amacı mekaniği sanayinin doğrudan kullanabileceği bir dille anlatmaktı; Coriolis'in derdi su çarkları gibi dönen makinelerdeki enerji aktarımıydı (Wikipedia, Coriolis; St Andrews MacTutor). Yani "iş" bir felsefecinin değil, makinenin verimini ölçmek isteyen bir mühendisin kavramıdır.</p></div>
+<div class="box eng"><h4>Mühendislikte: rampa, kuvveti yola takas eder</h4>
+<p>ABD erişilebilirlik standardı (2010 ADA Standards) tekerlekli sandalye rampalarında eğimi en fazla 1:12, tek bir rampa kolunun yükselişini en fazla 760 mm ile sınırlar (§405.2, §405.6; U.S. Access Board kılavuzu). 100 kg'lık (kişi + sandalye) bir yükü 0,76 m yükseltmek için yerçekimine karşı gereken iş <i>mgh</i> = 100 × 9,807 × 0,76 ≈ 745 J'dür. Düşey kaldırma 981 N kuvvet ister; 1:12 rampada (sürtünmesiz) eğim boyunca gereken kuvvet ise yalnızca <i>mg</i> sin α ≈ 81 N. Bedeli: yol 0,76 m yerine ≈ 9,15 m. <b>Kuvvet × yol aynı kalır; rampa işi azaltmaz, kuvveti azaltır.</b></p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Bir kızak, yatayla 30° açı yapan ipten 50 N'luk kuvvetle 8,0 m yatay çekiliyor. İpteki kuvvetin yaptığı iş?<details class="ans"><summary>Cevap</summary><div><i>W</i> = 50 N × 8,0 m × cos 30° = 346 J.</div></details></li>
+<li>Garson tepsiyi sabit yükseklikte sabit hızla 6 m taşıyor. Elinin tepsiye uyguladığı yukarı kuvvetin işi nedir?<details class="ans"><summary>Cevap</summary><div>0 J. Kuvvet düşey, yer değiştirme yatay: θ = 90°, cos 90° = 0.</div></details></li>
+<li>Bir kutu 5,0 m kayarken üzerine 12 N kinetik sürtünme etkiyor. Sürtünmenin işi?<details class="ans"><summary>Cevap</summary><div>Sürtünme harekete zıt: θ = 180°. <i>W</i> = 12 N × 5,0 m × (−1) = −60 J. Kutudan 60 J enerji çekilip (ısı olarak) yüzeye ve kutuya dağılır.</div></details></li>
+<li>Yukarıdaki rampa kutusundaki 81 N'luk eğim boyunca kuvvet, 9,15 m boyunca ne kadar iş yapar? Bu sayıyı <i>mgh</i> ile karşılaştırın.<details class="ans"><summary>Cevap</summary><div>81,4 N × 9,152 m ≈ 745 J = <i>mgh</i>. Sürtünmesiz rampada itenin işi, yükü düşey kaldırmanın işine eşittir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Eğik çekilen blok, kuvvet bileşenleri ve yer değiştirme"></svg></div>
+<div class="ctl"><label for="s1a">Açı θ</label><input type="range" id="s1a" min="0" max="180" step="1" value="30"><output id="o1a"></output>
+<label for="s1b">Kuvvet F</label><input type="range" id="s1b" min="0" max="100" step="1" value="50"><output id="o1b"></output>
+<p class="full" id="r1" aria-live="polite"></p></div></div>
+<p class="cap">Blok <i>d</i> = 4 m sağa gidiyor (kesikli kutu: başlangıç). Pembe: kuvvet; açık pembe kesikli: bileşenleri. Yalnızca yatay bileşen iş yapar. θ'yı 90°'nin üstüne çıkarıp işin işaretini izleyin.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="837.8" data-tol="0.02"><span class="tag">Zor problem · gerçek standart</span><h3>Standarda uygun rampada tekerlekli sandalyeyi itmek</h3>
+<div class="hp"><div>
+<p>Bir refakatçi, toplam kütlesi 100 kg olan (kişi + sandalye) tekerlekli sandalyeyi ADA 2010 sınırlarındaki bir rampa kolunda iter: eğim tam 1:12 (yükseliş/yatay mesafe), yükseliş tam 760 mm. Sandalye <b>sabit hızla</b> çıkar. Refakatçi kollardan, kuvveti eğim yönünün 20° <b>altına</b> (rampaya doğru) yönelterek uygular. Yuvarlanma direnci, normal kuvvetle orantılı alınsın: <i>f</i><sub>r</sub> = <i>C</i><sub>rr</sub><i>N</i>, <i>C</i><sub>rr</sub> = 0,010. <i>g</i> = 9,80665 m/s².</p>
+<p><b>Refakatçinin rampa kolu boyunca yaptığı iş kaç joule'dür?</b> (Bunu <i>mgh</i> ile karşılaştırın: fark nereye gitti?)</p>
+</div><div class="panel"><div class="fig short"><svg id="fh1" role="img" aria-label="Rampa üzerinde tekerlekli sandalye serbest cisim diyagramı"></svg></div></div></div>
+<div class="try"><label for="i1">İş (J):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Rampa tasarımcısı ve sağlık personeli, bir refakatçinin bir rampa kolunda ne kadar enerji harcadığını bilmek ister; rampa eğimi ve uzunluğu insan kapasitesine göre sınırlanır. Problemde itme açısı veri olarak verildi: itiş eğime paralel değil aşağı doğruysa bu, işi artırır.</li>
+<li><b>Formül nereden geliyor?</b> İş tanımı <i>W</i> = <i>F d</i> cos θ. Kuvvetin büyüklüğünü bilmiyoruz; onu Newton'un 2. yasasından buluruz: sabit hız ⇒ net kuvvet sıfır. Eğim boyunca ve eğime dik iki denklem yazarız. Püf nokta: aşağı itiş normal kuvveti artırır, o da yuvarlanma direncini artırır.
+<div class="eq">eğime dik: <i>N</i> = <i>mg</i> cos α + <i>F</i> sin φ</div>
+<div class="eq">eğim boyunca: <i>F</i> cos φ − <i>mg</i> sin α − <i>C</i><sub>rr</sub><i>N</i> = 0</div>
+<div class="eq"><i>F</i> = <span class="fr"><span><i>mg</i>(sin α + <i>C</i><sub>rr</sub> cos α)</span><span>cos φ − <i>C</i><sub>rr</sub> sin φ</span></span></div></li>
+<li><b>Adım adım çözüm.</b>
+<p>a) Eğim açısı: tan α = 1/12 ⇒ α = 4,764°. sin α = 0,08305, cos α = 0,99655.</p>
+<p>b) Rampa boyu: <i>L</i> = <i>h</i> / sin α = 0,760 m / 0,08305 = 9,152 m. (Kontrol: √(0,76² + 9,12²) = 9,152 m ✓.)</p>
+<p>c) <i>mg</i> = 100 kg × 9,80665 m/s² = 980,67 N.</p>
+<p>d) Pay: 980,67 N × (0,08305 + 0,010 × 0,99655) = 980,67 × 0,09301 = 91,21 N.</p>
+<p>e) Payda: cos 20° − 0,010 × sin 20° = 0,93969 − 0,00342 = 0,93627.</p>
+<p>f) <i>F</i> = 91,21 N / 0,93627 = 97,42 N. Eğim boyunca bileşeni: <i>F</i> cos 20° = 91,55 N.</p>
+<p>g) <i>N</i> = 980,67 × 0,99655 + 97,42 × 0,34202 = 977,28 + 33,32 = 1010,6 N.</p>
+<p>h) İş: <i>W</i> = <i>F L</i> cos 20° = 97,42 N × 9,152 m × 0,93969 = <b>837,8 J</b>.</p>
+<p>i) Muhasebe: yerçekimine karşı <i>mgh</i> = 745,3 J; yuvarlanma direncinin aldığı = <i>C</i><sub>rr</sub><i>NL</i> = 0,010 × 1010,6 × 9,152 = 92,5 J. Toplam 745,3 + 92,5 = 837,8 J ✓. Kinetik enerji değişmedi (sabit hız), yani net iş sıfır.</p>
+<p>j) Birim/büyüklük: N·m = J ✓. 838 J, 100 kg'ı ≈ 0,85 m kaldırmaya denk; 0,76 m'lik yükseliş için makul, %12 fazlası sürtünme.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> (1) İşi yalnızca kuvvetin yer değiştirmeye paralel bileşeni yapar: dik bileşen (33 N) hiç iş yapmaz ama <i>N</i>'yi artırarak dolaylı yoldan direnci büyütür. (2) Yerçekiminin işi yolun uzunluğuna değil yalnız yüksekliğe bağlıdır (−745 J), rampayı uzatmak bunu değiştirmez.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>W</i> = <i>F d</i> cos θ; <i>F</i>'yi denge denklemlerinden bul. Sonuç 837,8 J = 745,3 J (yükseklik) + 92,5 J (yuvarlanma). Aşağı doğru itmek, iş yapmayan ama sürtünmeyi artıran bir bileşen doğurur.</div></details></div></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> Skaler çarpım: işi bileşenlerle hesaplamak</h2>
+<p><b>Soru:</b> Kuvvet ve yer değiştirme üç boyutta, bileşenleriyle verildiyse açıyı mı bulacağız? Hayır. "<i>F</i>'nin <i>d</i> doğrultusundaki izdüşümü × <i>d</i>" işlemine bir ad ve bir hesap kuralı veririz:</p>
+<div class="eq"><b class="v">A</b> · <b class="v">B</b> = <i>AB</i> cos θ<span class="no">(7.2)</span></div>
+<p>Böylece iş: <i>W</i> = <b class="v">F</b> · <b class="v">d</b>. Birim vektörler birbirine dik olduğundan <b class="v">î</b>·<b class="v">î</b> = <b class="v">ĵ</b>·<b class="v">ĵ</b> = <b class="v">k̂</b>·<b class="v">k̂</b> = 1, karışık çarpımlar 0'dır. Çarpımı dağıtınca dokuz terimden yalnızca üçü kalır:</p>
+<div class="eq"><b class="v">A</b> · <b class="v">B</b> = <i>A<sub>x</sub>B<sub>x</sub></i> + <i>A<sub>y</sub>B<sub>y</sub></i> + <i>A<sub>z</sub>B<sub>z</sub></i><span class="no">(7.3)</span></div>
+<p>İki ifade aynı sayıyı verir; birinci geometrik anlamı (izdüşüm), ikinci hesap kolaylığını taşır. İkisini eşitleyerek iki vektör arasındaki açıyı da buluruz: cos θ = <b class="v">A</b>·<b class="v">B</b> / (<i>AB</i>).</p>
+<p>Özellikler: değişme (<b class="v">A</b>·<b class="v">B</b> = <b class="v">B</b>·<b class="v">A</b>) ve dağılma özelliği vardır; sonuç bir <b>skalerdir</b> (yönü yoktur). Bu yüzden iş, kinetik enerji gibi yönsüz bir niceliktir.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Bugünkü nokta (·) gösterimi, Yale'de matematiksel fizik profesörü J. Willard Gibbs'in 1881–1884 arasında öğrencileri için bastırdığı, yayımlanmamış <i>Elements of Vector Analysis</i> broşürüne dayanır (Gibbs 1881–4, archive.org). Gibbs, Hamilton'un kuaterniyon çarpımını skaler ve vektörel çarpım diye ikiye ayırma fikrinde Clifford'un etkisi görülür (Wikipedia, <i>Vector Analysis</i>). Heaviside de benzer araçları bağımsız geliştirdi; Gibbs'e saygı duysa da gösterim seçimlerini eleştirdi (Caparrini &amp; Guerraggio, arXiv:2010.09679). Gösterimi standartlaştıran, Gibbs'in derslerinden E. B. Wilson'ın 1901'de yazdığı <i>Vector Analysis</i> ders kitabıdır (AMS Bulletin 1902 incelemesi).</p></div>
+<div class="box eng"><h4>Mühendislikte: yerçekiminin işi yola değil yüksekliğe bağlıdır</h4>
+<p>Ağırlık sabit bir vektördür: <i>m</i><b class="v">g</b> = −<i>mg</i> <b class="v">ĵ</b>. Herhangi bir yer değiştirme Δ<b class="v">r</b> = Δ<i>x</i> <b class="v">î</b> + Δ<i>y</i> <b class="v">ĵ</b> için <i>W<sub>g</sub></i> = <i>m</i><b class="v">g</b>·Δ<b class="v">r</b> = −<i>mg</i>Δ<i>y</i>. Yatay bileşen skaler çarpımda sıfırla çarpılıp kaybolur. Bölüm 1'deki rampa ister 1:12 ister 1:20 olsun, 0,76 m çıkan 100 kg için yerçekiminin işi hep −745 J'dür. Mühendis rampayı uzatarak toplam işi değil, anlık gereken kuvveti küçültür.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li><b class="v">A</b> = 3<b class="v">î</b> − 2<b class="v">ĵ</b> + <b class="v">k̂</b>, <b class="v">B</b> = 4<b class="v">î</b> + 5<b class="v">ĵ</b> − 2<b class="v">k̂</b>. <b class="v">A</b>·<b class="v">B</b> ve aralarındaki açı?<details class="ans"><summary>Cevap</summary><div>12 − 10 − 2 = 0 ⇒ vektörler diktir, θ = 90°.</div></details></li>
+<li><b class="v">F</b> = (10<b class="v">î</b> − 4<b class="v">ĵ</b>) N kuvveti altında cisim Δ<b class="v">r</b> = (3<b class="v">î</b> + 6<b class="v">ĵ</b>) m yer değiştiriyor. İş ve açı?<details class="ans"><summary>Cevap</summary><div><i>W</i> = 10·3 + (−4)·6 = 6 J. |<b class="v">F</b>| = 10,77 N, |Δ<b class="v">r</b>| = 6,708 m ⇒ cos θ = 6/72,25 = 0,0830 ⇒ θ ≈ 85,2°. Büyük kuvvet, büyük yol, ama neredeyse dik: iş küçük.</div></details></li>
+<li>100 kg'lık sandalye 9,15 m'lik rampayı çıkıp 0,76 m yükseliyor. Yerçekiminin işini skaler çarpımla bulun.<details class="ans"><summary>Cevap</summary><div><i>W</i> = (−980,7 <b class="v">ĵ</b>) · (9,12 <b class="v">î</b> + 0,76 <b class="v">ĵ</b>) = −980,7 × 0,76 = −745 J.</div></details></li>
+<li><b class="v">A</b>·<b class="v">B</b> negatif ise açı hakkında ne söylenebilir?<details class="ans"><summary>Cevap</summary><div>cos θ &lt; 0 ⇒ 90° &lt; θ ≤ 180°. İş bağlamında: kuvvet harekete karşı koyuyor.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="İki vektör ve birinin diğeri üzerindeki izdüşümü"></svg></div>
+<div class="ctl"><label for="s2a">A'nın yönü</label><input type="range" id="s2a" min="0" max="360" step="1" value="50"><output id="o2a"></output>
+<label for="s2b">B'nin yönü</label><input type="range" id="s2b" min="0" max="360" step="1" value="10"><output id="o2b"></output>
+<p class="full" id="r2" aria-live="polite"></p></div></div>
+<p class="cap">|<b class="v">A</b>| = 4, |<b class="v">B</b>| = 5 birim. Turuncu çizgi <b class="v">A</b>'nın <b class="v">B</b> doğrultusundaki izdüşümü (<i>A</i> cos θ); geriye bakıyorsa çarpım negatiftir. Altta iki hesap yolu aynı sayıyı veriyor.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="2761" data-tol="0.02"><span class="tag">Zor problem · vektörlerle iş</span><h3>İki römorkörle mavna çekmek</h3>
+<div class="hp"><div>
+<p>Bir mavna, iki römorkörün halatlarıyla sakin suda çekiliyor. Yatay düzlemde (<b class="v">î</b> doğu, <b class="v">ĵ</b> kuzey) halat kuvvetleri:</p>
+<p><b class="v">F</b><sub>1</sub> = (6,0 <b class="v">î</b> + 2,5 <b class="v">ĵ</b>) kN, &nbsp; <b class="v">F</b><sub>2</sub> = (5,0 <b class="v">î</b> − 3,5 <b class="v">ĵ</b>) kN.</p>
+<p>Mavna <b>sabit hızla</b> düz bir çizgide 250 m ilerliyor; su direnci hıza zıt yönde. Rüzgâr ve akıntı yok.</p>
+<p><b>İki römorkörün birlikte yaptığı toplam iş kaç kJ'dür?</b> Çözümde ayrıca her römorkörün işini, halatların hareketle yaptığı açıları ve su direncinin işini bulun.</p>
+</div><div class="panel"><div class="fig short"><svg id="fh2" role="img" aria-label="Römorkör kuvvet vektörleri ve hareket doğrultusu"></svg></div></div></div>
+<div class="try"><label for="i2">Toplam iş (kJ):</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Liman operasyonlarında çoğu zaman tek bir çekici yetmez, birden fazla römorkör farklı açılardan çeker. Her birinin yakıtının ne kadarının gerçekten "ileri" gittiğini bilmek, halat açılarını planlamanın temelidir: harekete dik bileşen yalnızca yanal dengeyi sağlar, iş yapmaz.</li>
+<li><b>Formül nereden geliyor?</b> Yer değiştirme vektörü verilmedi; yönünü fizikten çıkarırız. Sabit hız ⇒ net kuvvet sıfır ⇒ <b class="v">F</b><sub>1</sub> + <b class="v">F</b><sub>2</sub> + <b class="v">f</b><sub>su</sub> = 0. Direnç hıza zıt olduğuna göre <b class="v">F</b><sub>1</sub> + <b class="v">F</b><sub>2</sub> hız yönündedir. Sonra her kuvvet için <i>W</i> = <b class="v">F</b>·Δ<b class="v">r</b>.</li>
+<li><b>Adım adım çözüm.</b>
+<p>a) Toplam çekiş: <b class="v">F</b><sub>T</sub> = (11,0 <b class="v">î</b> − 1,0 <b class="v">ĵ</b>) kN; |<b class="v">F</b><sub>T</sub>| = √(121 + 1) = 11,045 kN.</p>
+<p>b) Hareket yönü birim vektörü: <b class="v">u</b> = (11,0; −1,0)/11,045 = (0,99589; −0,09054). Açısı: atan(−1/11) = −5,19° (doğunun 5,19° güneyi).</p>
+<p>c) Δ<b class="v">r</b> = 250 m × <b class="v">u</b> = (248,97 <b class="v">î</b> − 22,63 <b class="v">ĵ</b>) m.</p>
+<p>d) <i>W</i><sub>1</sub> = 6,0 × 248,97 + 2,5 × (−22,63) = 1493,8 − 56,6 = 1437,3 kJ (kN·m = kJ).</p>
+<p>e) <i>W</i><sub>2</sub> = 5,0 × 248,97 + (−3,5) × (−22,63) = 1244,9 + 79,2 = 1324,1 kJ.</p>
+<p>f) Toplam: <i>W</i><sub>T</sub> = 1437,3 + 1324,1 = <b>2761 kJ</b>. Kontrol: |<b class="v">F</b><sub>T</sub>| × 250 m = 11,045 × 250 = 2761 kJ ✓ (toplam kuvvet hareket yönünde olduğu için cos θ = 1).</p>
+<p>g) Açılar: |<b class="v">F</b><sub>1</sub>| = 6,5 kN ⇒ cos θ<sub>1</sub> = 1437,3/(6,5 × 250) = 0,8845 ⇒ θ<sub>1</sub> = 27,8°. |<b class="v">F</b><sub>2</sub>| = 6,103 kN ⇒ cos θ<sub>2</sub> = 1324,1/(6,103 × 250) = 0,8678 ⇒ θ<sub>2</sub> = 29,8°.</p>
+<p>h) Su direnci: <b class="v">f</b> = −<b class="v">F</b><sub>T</sub> ⇒ <i>W</i><sub>su</sub> = −2761 kJ. Net iş 0, kinetik enerji değişmedi ✓.</p>
+<p>i) Büyüklük: 2,76 MJ ≈ 0,77 kWh. 250 m'de 11 kN'luk çekiş için makul.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Skaler çarpım hem bileşen formülüyle (d, e) hem de <i>FL</i> cos θ ile (f, g) hesaplandı ve aynı sonucu verdi. Halat kuvvetlerinin harekete dik bileşenleri (±3,03 kN) birbirini tam olarak dengeler ve iş yapmaz; toplam çekiş bu yüzden tam hareket yönündedir.</li>
+</ol><div class="ozet"><h4>Özet</h4>Sabit hız ⇒ çekiş toplamı hareket yönünde. <i>W</i> = <b class="v">F</b>·Δ<b class="v">r</b>: <i>W</i><sub>1</sub> = 1437 kJ (27,8°), <i>W</i><sub>2</sub> = 1324 kJ (29,8°), toplam 2761 kJ; su direnci −2761 kJ.</div></details></div></div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> Değişken kuvvetin işi ve yay kuvveti</h2>
+<p><b>Soru:</b> Kuvvet yol boyunca değişiyorsa <i>F d</i> neyin <i>F</i>'si olacak? Çözüm, kalkülüsün temel fikridir: yolu, kuvvetin neredeyse sabit sayılabileceği küçük Δ<i>x</i> parçalarına böl, her parçada <i>F</i>Δ<i>x</i> hesapla, topla. Parçalar küçüldükçe toplam, <i>F–x</i> grafiğinin altındaki alana yakınsar:</p>
+<div class="eq"><i>W</i> = <span class="fr"><span>lim</span><span>Δ<i>x</i>→0</span></span> Σ <i>F<sub>x</sub></i> Δ<i>x</i> = ∫<sub><i>x<sub>i</sub></i></sub><sup><i>x<sub>s</sub></i></sup> <i>F<sub>x</sub></i> d<i>x</i><span class="no">(7.7)</span></div>
+<p>Grafik altındaki alan yorumu, deney verisiyle çalışan mühendis için altın değerindedir: elinizde formül değil ölçülmüş bir tablo varsa, işi yamuk kuralıyla bulursunuz (Bölüm 3'ün zor problemi).</p>
+<h4>Yay kuvveti (Hooke yasası)</h4>
+<p>Bir yayı denge konumundan <i>x</i> kadar çektiğinizde yay sizi geri çeker ve küçük şekil değiştirmelerde kuvvet uzamayla orantılıdır:</p>
+<div class="eq"><i>F<sub>y</sub></i> = −<i>k x</i><span class="no">(7.9)</span></div>
+<p>Eksi işareti "geri çağırıcı" demektir: kuvvet hep dengeye doğru. <i>k</i> (N/m) yay sabitidir; sertliği ölçer. Yayın 0'dan <i>x</i><sub>maks</sub>'a uzarken yaptığı iş:</p>
+<div class="eq"><i>W<sub>y</sub></i> = ∫<sub>0</sub><sup><i>x</i><sub>maks</sub></sup> (−<i>kx</i>) d<i>x</i> = −½ <i>k x</i><sub>maks</sub>²</div>
+<p>Yayı yavaşça (ivmesiz) çeken dış etken ise tam ters işaretli işi yapar: +½<i>kx</i>². Genel olarak <i>x<sub>i</sub></i>'den <i>x<sub>s</sub></i>'ye: <i>W<sub>y</sub></i> = ½<i>kx<sub>i</sub></i>² − ½<i>kx<sub>s</sub></i>². <b>Karesel</b> bağımlılığa dikkat: uzamayı iki katına çıkarmak işi dört katına çıkarır, çünkü hem ortalama kuvvet hem yol iki katına çıkar (üçgenin alanı).</p>
+<h4>Yol önemli mi? Hocanın örneği</h4>
+<p>İki boyutta d<b class="v">l</b> = d<i>x</i> <b class="v">î</b> + d<i>y</i> <b class="v">ĵ</b> ve <i>W</i> = ∫<b class="v">F</b>·d<b class="v">l</b> = ∫(<i>F<sub>x</sub></i>d<i>x</i> + <i>F<sub>y</sub></i>d<i>y</i>). Ders notundaki örnekte <b class="v">F</b> = (2<i>y</i> <b class="v">î</b> + <i>x</i>² <b class="v">ĵ</b>) N kuvveti altında parçacık O(0,0)'dan C(5,5) m'ye üç farklı yoldan gidiyor (Hoca notları, Bölüm 7-2):</p>
+<div class="panel"><div class="fig mini"><svg id="f3b" role="img" aria-label="O'dan C'ye üç yol ve yapılan işler"></svg></div></div>
+<ul>
+<li><b>OAC</b>: OA boyunca <i>y</i> = 0 ⇒ ∫2<i>y</i>d<i>x</i> = 0; AC boyunca <i>x</i> = 5 ⇒ ∫<sub>0</sub><sup>5</sup>25 d<i>y</i> = 125 J.</li>
+<li><b>OBC</b>: OB boyunca <i>x</i> = 0 ⇒ 0; BC boyunca <i>y</i> = 5 ⇒ ∫<sub>0</sub><sup>5</sup>10 d<i>x</i> = 50 J.</li>
+<li><b>OC</b> (<i>y</i> = <i>x</i>): ∫<sub>0</sub><sup>5</sup>2<i>x</i> d<i>x</i> + ∫<sub>0</sub><sup>5</sup><i>y</i>² d<i>y</i> = 25 + 41,67 = 66,67 J.</li>
+</ul>
+<p>Aynı uç noktalar, üç farklı iş: bu kuvvet <b>korunumsuzdur</b> (iş yola bağlı). Yerçekimi ve yay kuvveti için ise iş yalnızca uç noktalara bağlıdır; potansiyel enerji tanımlamamızı sağlayan özellik budur (bir sonraki konu).</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Robert Hooke, yay yasasını önce bir harf karışıklığı (anagram) olarak duyurdu: "ceiiinosssttuv"; harfler dizildiğinde Latince <i>ut tensio, sic vis</i>, yani "uzama nasılsa kuvvet de öyle" çıkar (Princeton MAE glossary; St Andrews MacTutor). Anagram, buluşun önceliğini ayrıntıları ele vermeden kayda geçirmenin yoluydu. Hooke yasayı saat mekanizmalarında kullanmayı umuyordu ve rakiplerinin önce davranmasını istemiyordu (physics.info). Sınır: Hooke yasası yalnızca esnek bölgede geçerli bir yaklaşımdır; malzemeyi esneklik sınırının ötesine çekerseniz kalıcı şekil değiştirir ve doğrusal ilişki bozulur.</p></div>
+<div class="box eng"><h4>Mühendislikte: doğrusal ve doğrusal olmayan tampon</h4>
+<p>Asansör kuyusunun dibindeki tamponlar, kabinin enerjisini bir stroke boyunca iş yaparak alır. Helezon yaylı tamponlar doğrusal (<i>F</i> = <i>kx</i>) çalışır; poliüretan (elastomer) tamponlar ise sıkıştıkça sertleşen, doğrusal olmayan bir karakteristiğe sahiptir. EN 81-1, doğrusal olmayan enerji biriktiren tamponların kullanımını 1,0 m/s'yi aşmayan beyan hızlarıyla sınırlar (Mellor, LEIA, 3. Asansör Sempozyumu). Doğrusal olmayan bir tamponun ne kadar enerji alacağını bulmanın yolu, ölçülen <i>F–x</i> eğrisinin altındaki alanı hesaplamaktır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li><i>k</i> = 400 N/m'lik yay 0'dan 0,15 m'ye yavaşça çekiliyor. Çekenin işi ve yayın işi?<details class="ans"><summary>Cevap</summary><div>½ × 400 × 0,15² = 4,5 J (çeken, +); yay −4,5 J.</div></details></li>
+<li>Aynı yay 0,10 m'den 0,20 m'ye çekiliyor. İş, ilk 0,10 m'deki işin kaç katı?<details class="ans"><summary>Cevap</summary><div>½ × 400 × (0,20² − 0,10²) = 6,0 J. İlk 0,10 m: 2,0 J. Yani 3 katı: aynı Δ<i>x</i> ama ortalama kuvvet 3 kat.</div></details></li>
+<li><i>F<sub>x</sub></i> = 3<i>x</i>² N kuvvetinin <i>x</i> = 0'dan 2 m'ye işi?<details class="ans"><summary>Cevap</summary><div>∫<sub>0</sub><sup>2</sup>3<i>x</i>² d<i>x</i> = <i>x</i>³|<sub>0</sub><sup>2</sup> = 8 J.</div></details></li>
+<li>Hocanın örneğinde parçacık O→A→C→B→O kapalı yolunu dolaşsaydı toplam iş ne olurdu? Bu, kuvvetin türü hakkında ne söyler?<details class="ans"><summary>Cevap</summary><div>O→A→C = 125 J; C→B→O, OBC yolunun tersi: −50 J. Toplam 75 J ≠ 0. Korunumlu kuvvette kapalı yoldaki iş sıfır olurdu; bu kuvvet korunumsuz.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Yay kuvveti-uzama grafiği ve altındaki alan"></svg></div>
+<div class="ctl"><label for="s3a">Yay sabiti k</label><input type="range" id="s3a" min="100" max="1000" step="10" value="400"><output id="o3a"></output>
+<label for="s3b">Uzama x</label><input type="range" id="s3b" min="0" max="0.3" step="0.005" value="0.15"><output id="o3b"></output>
+<p class="full" id="r3" aria-live="polite"></p></div></div>
+<p class="cap">Grafik dış kuvveti gösterir (<i>F</i> = <i>kx</i>). Taralı üçgenin alanı, yayı 0'dan <i>x</i>'e çekmek için yapılan iştir. <i>x</i>'i iki katına çıkarıp alanın dört katına çıktığını görün.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="0.70" data-tol="0.04"><span class="tag">Zor problem · ölçüm verisinden iş</span><h3>Poliüretan asansör tamponu ne kadar hızı karşılar?</h3>
+<div class="hp"><div>
+<p>Bir test düzeneğinde poliüretan tamponun statik sıkıştırma eğrisi ölçülmüştür (problem verisi):</p>
+<div class="scroll"><table class="dt"><tr><th>x (mm)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr><tr><th>F (kN)</th><td>0</td><td>4</td><td>9</td><td>16</td><td>26</td><td>40</td><td>60</td></tr></table></div>
+<p>Kullanılabilir stroke 60 mm'dir. Toplam kütlesi 1500 kg olan kabin (yükü dahil) tampona düşey olarak çarpar ve tam stroke sonunda durur. Tamponu, ölçülen statik eğriyle tanımlanan bir kuvvet olarak alın (dinamik etkileri ihmal edin); işi <b>yamuk kuralıyla</b> hesaplayın. <i>g</i> = 9,80665 m/s².</p>
+<p><b>Kabinin tampona değme hızı en fazla kaç m/s olabilir?</b></p>
+</div><div class="panel"><div class="fig short"><svg id="fh3" role="img" aria-label="Tampon kuvvet-sıkışma verisi ve yamuklar"></svg></div></div></div>
+<div class="try"><label for="i3">Hız (m/s):</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Elastomer tamponların karakteristiği bir formülle değil ölçümle bilinir. Tasarımcı "bu tampon hangi hızda gelen kabini stroke içinde durdurabilir?" sorusunu, ölçülen eğrinin altındaki alandan cevaplar. Ayrıca son mm'lerdeki kuvvetin ağırlığa oranı, yolcuya binen ivmeyi belirler.</li>
+<li><b>Formül nereden geliyor?</b> Tamponun işi <i>W</i> = ∫<i>F</i> d<i>x</i> = eğri altındaki alan. Elimizde nokta var: ardışık noktaları doğruyla birleştirip yamukların alanını toplarız: <i>A</i> ≈ Σ ½(<i>F<sub>i</sub></i> + <i>F</i><sub><i>i</i>+1</sub>)Δ<i>x</i>. Sonra kabine etkiyen bütün kuvvetlerin işini yazarız (ayrıntılı türetim Bölüm 4'te): yerçekimi aşağı +<i>mgx</i>, tampon yukarı −<i>W</i><sub>t</sub>; toplam iş = Δ<i>K</i> = 0 − ½<i>mv</i>².
+<div class="eq"><i>mgx</i> − <i>W</i><sub>t</sub> = −½ <i>m v</i>² &nbsp;⇒&nbsp; <i>v</i> = √(2(<i>W</i><sub>t</sub> − <i>mgx</i>)/<i>m</i>)</div></li>
+<li><b>Adım adım çözüm.</b>
+<p>a) Δ<i>x</i> = 10 mm = 0,010 m. Yamuk ortalamaları (kN): 2; 6,5; 12,5; 21; 33; 50. Toplam = 125 kN.</p>
+<p>b) <i>W</i><sub>t</sub> = 125 kN × 0,010 m = 1,250 kN·m = 1250 J. (Simpson kuralı 1233 J verir; fark %1,3: eğri pürüzsüz, yamuk biraz fazla tahmin ediyor.)</p>
+<p>c) Stroke boyunca yerçekiminin işi: <i>mgx</i> = 1500 × 9,80665 × 0,060 = 882,6 J. Tampon bu enerjiyi de almak zorunda!</p>
+<p>d) Kinetik enerji için kalan: 1250 − 882,6 = 367,4 J.</p>
+<p>e) <i>v</i> = √(2 × 367,4 J / 1500 kg) = √(0,4899 m²/s²) = <b>0,70 m/s</b>.</p>
+<p>f) Kontrol: birim √(J/kg) = √(m²/s²) = m/s ✓. Stroke sonunda <i>F</i>/(<i>mg</i>) = 60 000/14 710 = 4,1 ⇒ net yukarı ivme ≈ 3,1 <i>g</i>: kısa süreli. EN 81-1'in bu tür tamponlar için 1,0 m/s sınırı beyan hızına uygulanır; çarpma hızı beyan hızının %115'i alınırsa bu tampon ≈ 0,70/1,15 = 0,61 m/s beyan hızına karşılık gelir, sınırın altında.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Değişken kuvvetin işi = <i>F–x</i> eğrisinin altındaki alan. Eğri progresif (sıkıştıkça sertleşen) olduğu için enerjinin yarıdan fazlası son 20 mm'de birikir (33 + 50 = 83 kN·0,01 m = 830 J / 1250 J). İkinci tuzak: tamponun yaptığı iş yalnız kinetik enerjiye gitmez; stroke boyunca düşmeye devam eden kabinin yerçekimi işi de karşılanmalıdır (%71!).</li>
+</ol><div class="ozet"><h4>Özet</h4><i>W</i><sub>t</sub> = Σ½(<i>F<sub>i</sub></i> + <i>F</i><sub><i>i</i>+1</sub>)Δ<i>x</i> = 1250 J; <i>mgx</i> = 883 J; ½<i>mv</i>² = 367 J ⇒ <i>v</i> ≈ 0,70 m/s.</div></details></div></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> Kinetik enerji ve iş–kinetik enerji teoremi</h2>
+<p><b>Soru:</b> Bir cisme net bir iş yapıldığında cisimde ne değişir? Newton'un 2. yasasını yol boyunca toplayalım. Net kuvvet <i>x</i> yönünde: Σ<i>F</i> = <i>ma</i> = <i>m</i> d<i>v</i>/d<i>t</i>. Zincir kuralıyla d<i>v</i>/d<i>t</i> = (d<i>v</i>/d<i>x</i>)(d<i>x</i>/d<i>t</i>) = <i>v</i> d<i>v</i>/d<i>x</i>. O hâlde</p>
+<div class="eq"><i>W</i><sub>net</sub> = ∫ Σ<i>F</i> d<i>x</i> = ∫ <i>m v</i> <span class="fr"><span>d<i>v</i></span><span>d<i>x</i></span></span> d<i>x</i> = ∫<sub><i>v<sub>i</sub></i></sub><sup><i>v<sub>s</sub></i></sup> <i>m v</i> d<i>v</i> = ½<i>mv<sub>s</sub></i>² − ½<i>mv<sub>i</sub></i>²</div>
+<p>Sağ tarafta ortaya çıkan ½<i>mv</i>² niceliğine <b>kinetik enerji</b> deriz. Sonuç, mekaniğin en kullanışlı cümlelerinden biridir:</p>
+<div class="eq"><i>W</i><sub>net</sub> = <i>K<sub>s</sub></i> − <i>K<sub>i</sub></i> = Δ<i>K</i>, &nbsp; <i>K</i> = ½ <i>m v</i>²<span class="no">(7.16–7.17)</span></div>
+<p>Kinetik enerji, cismin hızı sayesinde iş yapabilme kapasitesidir: hızla gelen çekiç, durana kadar çiviye ½<i>mv</i>² kadar iş yapar. Birimi: kg·m²/s² = N·m = J ✓. Teorem zaman içermez: "kaç saniyede" değil "kaç metrede" sorularını doğrudan cevaplar.</p>
+<p><b>Uyarılar.</b> (1) <i>W</i><sub>net</sub> <i>bütün</i> kuvvetlerin işlerinin toplamıdır. (2) <i>K</i> hızın karesine bağlıdır ve hiç negatif olmaz. (3) Teorem, cismi bir parçacık gibi ele aldığımızda geçerlidir; sürtünme gibi cismin içinde ısı üreten etkiler varsa sistem yaklaşımı gerekir (Serway §8.3).</p>
+<div class="box hist"><h4>Fikrin kökü: <i>mv</i> mi, <i>mv</i>² mi?</h4>
+<p>17. ve 18. yüzyılda "hareketin kuvvetinin ölçüsü" üzerine büyük bir tartışma yaşandı. Kartezyenler <i>mv</i>'yi savunurken Leibniz <i>mv</i>² ile orantılı bir "canlı kuvvet" (<i>vis viva</i>) önerdi (Otago Experimental Philosophy blog; Ortiz, arXiv:2212.12665). Hollandalı Willem 's Gravesande 1722'de pirinç bilyeleri farklı yüksekliklerden yumuşak kile bıraktığı deneylerin sonuçlarını yayımladı (Wikipedia, 's Gravesande). Émilie du Châtelet bu sonuçları <i>Institutions de physique</i> kitabında tanıttı ve <i>vis viva</i>'yı savundu (St Andrews MacTutor, du Châtelet; APS News 2008). Coriolis 1829'da <i>mv</i>²'nin önüne ½ koyarak bugünkü kinetik enerjiyi tanımladı ve onu işle ilişkilendirdi (Britannica; Encyclopedia.com DSB). Bugünkü bakış: iki büyüklük de doğrudur ama farklı soruların cevabıdır: <i>mv</i>, kuvvetin <i>zaman</i> boyunca toplamına (itme); ½<i>mv</i>², kuvvetin <i>yol</i> boyunca toplamına (iş) karşılık gelir.</p></div>
+<div class="box eng"><h4>Mühendislikte: çarpışma testi ve Charpy</h4>
+<p><b>Çarpışma testleri.</b> Euro NCAP'ın 2020'ye kadar kullandığı ofset deforme olabilen bariyer testi 64 km/h idi; yeni MPDB testinde araç ve 1400 kg'lık hareketli bariyer arabası 50 km/h ile birbirine sürülür (Euro NCAP; Sandner vd., ESV 2017). 1500 kg'lık bir otomobil için <i>K</i>(50 km/h) = 145 kJ, <i>K</i>(64 km/h) = 237 kJ: hız %28 artınca deforme olacak yapının yutması gereken enerji %64 artıyor, (64/50)² = 1,64.</p>
+<p><b>Charpy darbe testi.</b> Malzemenin ne kadar enerji yutarak kırıldığını ölçen ISO 148 testinde ağır bir sarkaç bir yükseklikten bırakılır, çentikli numuneyi kırar ve öbür tarafta daha alçağa çıkar. Standart, çarpma hızını 5–5,5 m/s aralığında tanımlar (ISO 148:1983, Tablo 1). Kırılma enerjisi, sarkacın kinetik enerjisinin numuneye yaptığı iştir: KV = <i>mgL</i>(cos β − cos α). Sağdaki şekil, standart hız aralığına uyan örnek bir 300 J sarkacı (<i>L</i> = 0,80 m, α = 150°) canlandırıyor.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>1500 kg'lık otomobilin 50 km/h'te kinetik enerjisi?<details class="ans"><summary>Cevap</summary><div><i>v</i> = 50/3,6 = 13,89 m/s; <i>K</i> = ½ × 1500 × 13,89² = 1,447 × 10⁵ J ≈ 145 kJ.</div></details></li>
+<li>Fren kuvveti aynı kalırsa, hızı iki katına çıkan aracın durma mesafesi kaç katına çıkar?<details class="ans"><summary>Cevap</summary><div><i>f d</i> = ½<i>mv</i>² ⇒ <i>d</i> ∝ <i>v</i>². 4 katı.</div></details></li>
+<li>0,20 kg'lık top 5,0 m'den serbest düşüyor. Yerçekiminin işi ve yere çarpma hızı?<details class="ans"><summary>Cevap</summary><div><i>W</i> = <i>mgh</i> = 0,20 × 9,807 × 5,0 = 9,81 J = ½<i>mv</i>² ⇒ <i>v</i> = √(2<i>gh</i>) = 9,90 m/s. Kütle sadeleşti.</div></details></li>
+<li>2,0 kg'lık blok durgun hâlden yatay 10 N'luk kuvvetle 4,0 m itiliyor; μ<sub>k</sub> = 0,25. Son hız?<details class="ans"><summary>Cevap</summary><div><i>W</i><sub>net</sub> = (10 − 0,25 × 2,0 × 9,807) × 4,0 = (10 − 4,903) × 4,0 = 20,39 J ⇒ <i>v</i> = √(2 × 20,39/2,0) = 4,52 m/s.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Charpy sarkacı, başlangıç ve son konumları, enerji çubuğu"></svg></div>
+<div class="ctl"><label for="s4a">Kırıldıktan sonra çıkış açısı β</label><input type="range" id="s4a" min="0" max="150" step="1" value="80"><output id="o4a"></output>
+<p class="full" id="r4" aria-live="polite"></p></div></div>
+<p class="cap">Örnek sarkaç: <i>L</i> = 0,80 m, α = 150°, <i>m</i> = 20,49 kg ⇒ başlangıç enerjisi 300 J, çarpma hızı √(2<i>gL</i>(1 − cos α)) = 5,41 m/s. Çubuk: pembe = numunenin yuttuğu iş, mavi = sarkaçta kalan enerji. β = 150° ise numune hiç enerji almamış demektir (sürtünme ihmal).</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="0.2065" data-tol="0.03"><span class="tag">Zor problem · bir standardın sayısını türetmek</span><h3>Asansör tamponu için gereken en kısa stroke</h3>
+<div class="hp"><div>
+<p>EN 81-20, enerji sönümleyen (yağlı) asansör tamponlarında kullanılabilir stroke'un en az 0,067<i>v</i>² (metre, <i>v</i> m/s) olmasını ve beyan yüküyle yüklü kabin tampona çarptığında ortalama yavaşlamanın 1,0 <i>g</i>'yi aşmamasını ister; çarpma hızı olarak beyan hızının %115'i alınır (Vöth &amp; Vöth 2025, EN 81-20:2020 §5.8.2.2.1 ve §5.8.2.2.3).</p>
+<p>Kabin kütlesi 1200 kg, beyan yükü 1000 kg, beyan hızı 1,75 m/s. Tampon kuvvetini stroke boyunca, yavaşlamayı tam 1,0 <i>g</i> yapan sabit bir ortalama değerle temsil edin. <i>g</i> = 9,80665 m/s².</p>
+<p><b>Gereken en kısa stroke kaç metredir?</b> Çözümde tampon kuvvetini, tamponun yaptığı işi ve standarttaki 0,067 katsayısının nereden geldiğini gösterin.</p>
+</div><div class="panel"><div class="fig short"><svg id="fh4" role="img" aria-label="Asansör kabini tampona çarpıyor: kuvvetler ve stroke"></svg></div></div></div>
+<div class="try"><label for="i4">Stroke (m):</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Halat ya da fren arızasında kabin kuyu dibine düşebilir. Tampon, kabinin kinetik enerjisini insan vücudunun dayanabileceği bir ivmeyle almalıdır. Kısa stroke = büyük kuvvet = tehlikeli ivme; uzun stroke = derin kuyu = pahalı bina. Mühendis en kısa güvenli stroke'u bilmek zorunda.</li>
+<li><b>Formül nereden geliyor?</b> Kabin tampona <i>v</i><sub>ç</sub> hızıyla değer, <i>d</i> kadar sıkıştırıp durur. Kabine iki kuvvet iş yapar: yerçekimi (aşağı, hareket yönünde, +<i>mgd</i>) ve tampon (yukarı, hareket ters, −<i>F d</i>). İş–kinetik enerji teoremi:
+<div class="eq"><i>mgd</i> − <i>Fd</i> = 0 − ½<i>m v</i><sub>ç</sub>²</div>
+Ortalama yavaşlama <i>a</i> = (<i>F</i> − <i>mg</i>)/<i>m</i> = <i>g</i> ⇒ <i>F</i> = 2<i>mg</i>. Yerine koyunca:
+<div class="eq"><i>mgd</i> = ½<i>m v</i><sub>ç</sub>² ⇒ <i>d</i> = <span class="fr"><span><i>v</i><sub>ç</sub>²</span><span>2<i>g</i></span></span> = <span class="fr"><span>(1,15<i>v</i>)²</span><span>2 × 9,80665</span></span> = 0,0674 <i>v</i>²</div>
+Standarttaki 0,067 katsayısı tam olarak budur: 1 <i>g</i> ile durma mesafesi, 1,15 × beyan hızından serbest düşme mesafesine eşittir.</li>
+<li><b>Adım adım çözüm.</b>
+<p>a) Toplam kütle <i>m</i> = 1200 + 1000 = 2200 kg.</p>
+<p>b) Çarpma hızı <i>v</i><sub>ç</sub> = 1,15 × 1,75 = 2,0125 m/s; <i>v</i><sub>ç</sub>² = 4,0502 m²/s².</p>
+<p>c) <i>d</i> = 4,0502 / (2 × 9,80665) = 4,0502 / 19,6133 = <b>0,2065 m</b> (≈ 207 mm). Standart formülle: 0,067 × 1,75² = 0,2052 m (katsayı yuvarlatılmış).</p>
+<p>d) Kinetik enerji: <i>K</i> = ½ × 2200 × 4,0502 = 4455 J.</p>
+<p>e) Ortalama tampon kuvveti: <i>F</i> = 2<i>mg</i> = 2 × 2200 × 9,80665 = 43,15 kN.</p>
+<p>f) Tamponun işi: <i>F d</i> = 43 149 N × 0,2065 m = 8910 J. Yerçekiminin işi: <i>mgd</i> = 4455 J. Kontrol: 4455 − 8910 = −4455 J = Δ<i>K</i> ✓.</p>
+<p>g) Büyüklük: 20 cm stroke'la 2 m/s'den durmak ≈ 0,2 s sürer (<i>t</i> = <i>v</i>/<i>g</i>); yolcu için sert ama tasarım sınırında.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Teorem, durma "mesafesini" zamanı hiç hesaplamadan verdi. Şaşırtıcı sonuç: tampon kabinin kinetik enerjisinin <b>iki katı</b> iş yapmak zorunda, çünkü stroke boyunca yerçekimi de kabine enerji pompalamaya devam ediyor. 1 <i>g</i> sınırında bu iki katkı tam eşit çıkıyor.</li>
+</ol><div class="ozet"><h4>Özet</h4><i>W</i><sub>net</sub> = Δ<i>K</i>: (<i>mg</i> − <i>F</i>)<i>d</i> = −½<i>mv</i>², <i>F</i> = 2<i>mg</i> ⇒ <i>d</i> = <i>v</i><sub>ç</sub>²/(2<i>g</i>) = 0,0674<i>v</i>² = 0,2065 m. Tampon 8,9 kJ iş yapar, bunun yarısı KE, yarısı stroke boyunca yerçekiminin işi.</div></details></div></div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> Güç: işin ne kadar hızlı yapıldığı</h2>
+<p><b>Soru:</b> Asansör de merdiven de sizi aynı kata çıkarır; yerçekimine karşı yapılan iş aynıdır. Fark, bu işin <i>ne kadar sürede</i> yapıldığıdır. Bir motoru seçerken sorulan soru budur. Güç, işin zamana göre değişim hızıdır:</p>
+<div class="eq"><i>P</i><sub>ort</sub> = <span class="fr"><span><i>W</i></span><span>Δ<i>t</i></span></span>, &nbsp; <i>P</i> = <span class="fr"><span>d<i>W</i></span><span>d<i>t</i></span></span><span class="no">(8.18–8.19)</span></div>
+<p>Kuvvet sabitken küçük bir yer değiştirmede d<i>W</i> = <b class="v">F</b>·d<b class="v">r</b>; d<i>t</i>'ye bölünce çok kullanışlı bir sonuç çıkar:</p>
+<div class="eq"><i>P</i> = <b class="v">F</b> · <b class="v">v</b><span class="no">(8.21)</span></div>
+<p>Birim: J/s = <b>watt (W)</b>. Elektrik faturasındaki kWh bir <i>enerji</i> birimidir: 1 kWh = 1000 W × 3600 s = 3,6 × 10⁶ J.</p>
+<p><i>P</i> = <i>Fv</i> sezgisi: Sabit güçteki bir motor yavaşken büyük kuvvet, hızlıyken küçük kuvvet verebilir. Bu yüzden araçlarda vites, asansörlerde redüktör vardır: aynı gücü farklı kuvvet–hız oranlarına çevirirler.</p>
+<p><b>Hocanın örneği (Hoca notları, Bölüm 7-2):</b> 15 kg'lık blok 2 m/s² ivmeyle 10 m/s'den 30 m/s'ye hızlanıyor. Δ<i>K</i> = ½ × 15 × (30² − 10²) = 6000 J; süre (30 − 10)/2 = 10 s; ortalama güç 600 W. Anlık güç <i>P</i> = <i>Fv</i> = (15 × 2)<i>v</i>: başta 300 W, sonda 900 W. Sağdaki grafikte <i>P–t</i> eğrisinin altındaki alanın işe eşit olduğunu görün.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Güç kavramı, iş yapan makinelerin hızını karşılaştırma ihtiyacından çıktı. İngiliz beygirgücü (hp) 550 ft·lbf/s olarak tanımlanır (NBS Circular 34); SI'ya çevrilince 550 ft·lbf/s × 0,3048 m/ft × 4,448 N/lbf = 745,7 W eder (NIST SP 811). Yerçekimi ivmesinin hangi değeri kullanıldığına göre çevirmenin farklı sonuç vermesi, ABD Ulusal Standartlar Bürosu'nun yüzyıl başında watt'ı önermesinin gerekçelerinden biriydi (NBS Circular 34).</p></div>
+<div class="box eng"><h4>Mühendislikte: asansör motoru seçimi</h4>
+<p>Halatlı (traksiyonlu) asansörde kabin, makara üzerinden bir karşı ağırlıkla dengelenir. Motor, kabin + yükün tamamını değil, yalnızca kabin tarafı ile karşı ağırlık tarafı arasındaki <b>fark</b> ağırlığı kaldırır: <i>P</i> = Δ<i>m g v</i>. Hızlanma anında tüm hareketli kütleyi ivmelendirmek için ek kuvvet gerekir: tepe güç buradan gelir (zor problem).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>75 kg'lık öğrenci 3,0 m yüksekliğindeki merdiveni 4,0 s'de çıkıyor. Ortalama güç (W ve hp)?<details class="ans"><summary>Cevap</summary><div><i>P</i> = <i>mgh</i>/<i>t</i> = 75 × 9,807 × 3,0 / 4,0 = 552 W ≈ 0,74 hp.</div></details></li>
+<li>Bir otomobil düz yolda sabit 25 m/s ile gidiyor; toplam direnç 600 N. Tekerleklere aktarılan güç?<details class="ans"><summary>Cevap</summary><div>Sabit hız ⇒ itici kuvvet = 600 N; <i>P</i> = <i>Fv</i> = 600 × 25 = 15 kW (≈ 20 hp).</div></details></li>
+<li>1 hp'nin 745,7 W olduğunu 550 ft·lbf/s'den gösterin (1 ft = 0,3048 m, 1 lbf = 4,44822 N).<details class="ans"><summary>Cevap</summary><div>550 × 0,3048 × 4,44822 = 745,70 N·m/s = 745,7 W.</div></details></li>
+<li>Hocanın örneğinde (15 kg, 2 m/s²) blok 20 m/s hızdayken anlık güç ne? Bu, ortalama güçle neden aynı?<details class="ans"><summary>Cevap</summary><div><i>P</i> = 30 N × 20 m/s = 600 W. İvme sabitken <i>v</i>(<i>t</i>) doğrusal, dolayısıyla <i>P</i>(<i>t</i>) doğrusal; ortalaması, ortadaki (20 m/s) değerdir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f5" role="img" aria-label="Güç-zaman grafiği ve altındaki alan"></svg></div>
+<div class="ctl"><label for="s5a">Zaman t</label><input type="range" id="s5a" min="0" max="10" step="0.1" value="5"><output id="o5a"></output>
+<p class="full" id="r5" aria-live="polite"></p></div></div>
+<p class="cap">Hocanın örneği: <i>P</i>(<i>t</i>) = <i>ma</i> · <i>v</i>(<i>t</i>) = 30 N × (10 + 2<i>t</i>) m/s. Taralı alan, 0'dan <i>t</i>'ye kadar yapılan iş; <i>t</i> = 10 s'de 6000 J = Δ<i>K</i>.</p></aside></div>
+
+<div class="wrap"><div class="hard" data-ans="18.54" data-tol="0.03"><span class="tag">Zor problem · motor boyutlandırma</span><h3>Asansör motorunun tepe gücü</h3>
+<div class="hp"><div>
+<p>Halatlı bir asansörde kabin 1200 kg, beyan yükü 1000 kg, beyan hızı 1,75 m/s. Karşı ağırlık, kabin kütlesi artı beyan yükünün %45'i olarak seçilmiş: 1650 kg. Tam yüklü kabin <b>yukarı</b> kalkarken 0,80 m/s² sabit ivmeyle beyan hızına ulaşıyor. Mekanik verim (motor milinden halata) η = 0,80. Halat kütlesi, makara eylemsizliği ve kılavuz sürtünmesi ihmal (verimin içinde sayılsın). <i>g</i> = 9,80665 m/s².</p>
+<p><b>Motor milinin hızlanmanın sonundaki (tepe) gücü kaç kW'tır?</b> Çözümde sabit hızdaki gücü de bulun.</p>
+</div><div class="panel"><div class="fig short"><svg id="fh5" role="img" aria-label="Halatlı asansör: makara, kabin ve karşı ağırlık"></svg></div></div></div>
+<div class="try"><label for="i5">Güç (kW):</label><input id="i5" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b> Motor gücü katalogdan seçilir. Sabit hızdaki güce göre seçilirse motor her kalkışta aşırı yüklenir; gereğinden büyük seçilirse yatırım ve verim kaybı olur. Mühendis, hem sürekli hem tepe gücü bilmek zorundadır.</li>
+<li><b>Formül nereden geliyor?</b> Makara iki tarafı birbirine bağlar: kabin yukarı <i>v</i> ile giderken karşı ağırlık aşağı <i>v</i> ile gider. Sistemi (kabin + yük + karşı ağırlık) halat boyunca tek boyutlu düşünürüz. Motorun halata verdiği net çekiş kuvveti <i>F</i>:
+<div class="eq"><i>F</i> − (<i>m</i><sub>k</sub> + <i>m</i><sub>y</sub> − <i>m</i><sub>ka</sub>)<i>g</i> = (<i>m</i><sub>k</sub> + <i>m</i><sub>y</sub> + <i>m</i><sub>ka</sub>) <i>a</i></div>
+Halata verilen güç <i>P</i><sub>h</sub> = <i>F v</i>; motor milinde <i>P</i><sub>m</sub> = <i>P</i><sub>h</sub>/η. Tepe, ivmenin hâlâ sürdüğü ve hızın en büyük olduğu andadır (<i>v</i> = 1,75 m/s, <i>a</i> = 0,80 m/s²).</li>
+<li><b>Adım adım çözüm.</b>
+<p>a) Dengesiz kütle: 1200 + 1000 − 1650 = 550 kg ⇒ dengesiz ağırlık 550 × 9,80665 = 5393,7 N.</p>
+<p>b) Sabit hızda: <i>P</i><sub>h</sub> = 5393,7 N × 1,75 m/s = 9438,9 W; motor milinde 9438,9/0,80 = <b>11,80 kW</b>.</p>
+<p>c) Toplam hareketli kütle: 1200 + 1000 + 1650 = 3850 kg. İvme için ek kuvvet: 3850 × 0,80 = 3080 N.</p>
+<p>d) <i>F</i> = 5393,7 + 3080 = 8473,7 N.</p>
+<p>e) Tepe halat gücü: 8473,7 N × 1,75 m/s = 14 829 W.</p>
+<p>f) Tepe mil gücü: 14 829 / 0,80 = 18 536 W ≈ <b>18,5 kW</b>.</p>
+<p>g) Kontrol: N·m/s = W ✓. Karşı ağırlık olmasaydı sabit hızda 2200 × 9,807 × 1,75 / 0,8 = 47,2 kW gerekirdi: karşı ağırlık sürekli gücü 4 kat düşürüyor. Tepe/sürekli oranı 1,57: kısa süreli aşırı yük, motorların kaldırabildiği aralıkta.</p></li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> <i>P</i> = <i>Fv</i>: güç kuvvet ile hızın çarpımı. Karşı ağırlık, yerçekiminin işinin büyük kısmını sistemin içinde dengeler (karşı ağırlığın inişinde yerçekiminin yaptığı pozitif iş, kabinin çıkışındaki negatif işi karşılar). İvmelenme sırasında ek güç, sistemin kinetik enerjisinin artış hızıdır: d<i>K</i>/d<i>t</i> = <i>M a v</i> = 3850 × 0,80 × 1,75 = 5390 W.</li>
+</ol><div class="ozet"><h4>Özet</h4>Sabit hız: <i>P</i> = Δ<i>m g v</i>/η = 11,8 kW. Kalkış sonu: <i>P</i> = [Δ<i>m g</i> + <i>M<sub>top</sub> a</i>]<i>v</i>/η = 18,5 kW. Motor, tepe gücü kısa süre taşıyabilmeli.</div></details></div></div>
+</section>
+
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Serway, R. A. &amp; Jewett, J. W., <i>Physics for Scientists and Engineers</i>, Bölüm 7 (Bir Sistemin Enerjisi) ve §8.5 (Güç). Denklem numaraları bu kitaba göredir.</li>
+<li>Ders hocasının el notları, Bölüm 7-2 (proje dosyası "BÖLÜM7_2"): <b class="v">F</b> = 2<i>y</i><b class="v">î</b> + <i>x</i>²<b class="v">ĵ</b> yol örneği ve 15 kg'lık blok güç örneği.</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, §2.4 (Vektör çarpımları), §7.1–7.4 (İş, Kinetik enerji, İş–enerji teoremi, Güç). https://openstax.org/books/university-physics-volume-1</li>
+<li>Britannica, "Gustave-Gaspard Coriolis". https://www.britannica.com/biography/Gustave-Gaspard-Coriolis</li>
+<li>Encyclopedia.com (Dictionary of Scientific Biography), "Coriolis, Gaspard Gustave De". https://encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/coriolis-gaspard-gustave-de</li>
+<li>MacTutor History of Mathematics (St Andrews), Coriolis; du Châtelet; Hooke alıntıları. https://mathshistory.st-andrews.ac.uk</li>
+<li>Wikipedia, "Gaspard-Gustave de Coriolis"; "Willem 's Gravesande"; "Vector Analysis".</li>
+<li>APS News (2008), "December 1706: Birth of Émilie du Châtelet". https://aps.org/apsnews/2008/12/emilie-du-chatelet</li>
+<li>Ortiz (2022), Euler–Châtelet yazışması ve vis viva, arXiv:2212.12665; Otago Üniversitesi Experimental Philosophy blogu (du Châtelet ve kuvvet ölçüsü).</li>
+<li>Gibbs, J. W. (1881–4), <i>Elements of Vector Analysis</i> (yayımlanmamış baskı), archive.org; AMS Bulletin (1902), Wilson'ın <i>Vector Analysis</i> incelemesi; Caparrini &amp; Guerraggio, "Heaviside versus Gibbs", arXiv:2010.09679.</li>
+<li>Princeton MAE glossary, "Hooke, Hooke's Law"; physics.info, "Springs".</li>
+<li>U.S. Access Board, ADA Standards kılavuzu Bölüm 4: Rampalar (§405.2, §405.6). https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/</li>
+<li>ISO 148:1983, <i>Steel — Charpy impact test (V-notch)</i>, Tablo 1 (çarpma hızı 5–5,5 m/s); güncel sürüm ISO 148-1:2016.</li>
+<li>Euro NCAP, MPDB ve tam genişlik testi açıklamaları (euroncap.com); Sandner, Ellway, van Ratingen, "Euro NCAP Frontal Impact Working Group Report", ESV 2017, Paper 17-0205.</li>
+<li>Vöth, S. &amp; Vöth, P. (2025), "Evaluation of EN 81-20 Requirements with regard to Car Deceleration during Buffering Process of Lifts", <i>Transportation Systems in Buildings</i> 6.</li>
+<li>Mellor, N., "Non-linear energy accumulation buffers", 3rd Symposium on Lift and Escalator Technologies (LEIA).</li>
+<li>NBS Circular 34 (ABD Ulusal Standartlar Bürosu), beygirgücü ve watt; NIST SP 811, <i>Guide for the Use of the International System of Units</i>, Ek B.8.</li>
+</ol>
+<footer><p>Problemlerdeki tampon ölçüm tablosu, römorkör kuvvetleri, itme açısı, yuvarlanma katsayısı, asansör kütleleri ve verim, problem verisi olarak seçilmiştir; standart değerler (1:12, 760 mm, 5–5,5 m/s, 0,067<i>v</i>², 1 <i>g</i>, 50/64 km/h, 550 ft·lbf/s) kaynaklıdır.</p></footer>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const rect=(x,y,w,h,st,rx=4)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" style="${st}"/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=o.dpx??(dx<1?(dx<0.1?2:1):0),dpy=dy<1?1:0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+const g=9.80665;
+const ground=(x0,x1,y)=>{let s=ln(x0,y,x1,y,C.m,2);for(let x=x0+8;x<x1;x+=14)s+=ln(x,y,x-8,y+8,C.g,1);return s};
+
+/* ---------- Şekil 1: sabit kuvvetin işi ---------- */
+const d1=mount('f1',(W,H)=>{const th=val('s1a')*R,Fm=val('s1b'),d=4;
+const gy=H*0.66,bw=Math.min(64,W*.15),bh=bw*.7,x0=12+bw/2,x1=W-12-bw/2-Math.min(110,W*.22)*0.0+0;
+const sc=(x1-x0)/d;let s=ground(8,W-8,gy);
+s+=rect(x0-bw/2,gy-bh,bw,bh,'fill:none;stroke:var(--mute);stroke-dasharray:5 4');
+const bx=x0+d*sc*0.55; // hareketin ortasındaki an
+s+=rect(bx-bw/2,gy-bh,bw,bh,'fill:var(--tint);stroke:var(--ink);stroke-width:1.5');
+const cx=bx,cy=gy-bh/2,Lf=Fm/100*Math.min(W*0.42,H*0.55);
+const ex=cx+Lf*Math.cos(th),ey=cy-Lf*Math.sin(th);
+if(Fm>0){s+=ln(cx,cy,ex,cy,C.a,1.6,'5 4')+ln(ex,cy,ex,ey,C.a,1.2,'3 4');
+s+=pa(`M${cx+22},${cy} A22,22 0 0 0 ${(cx+22*Math.cos(th)).toFixed(1)},${(cy-22*Math.sin(th)).toFixed(1)}`,C.m,1.2);
+s+=ar(cx,cy,ex,ey,C.a,3.2)+tx(ex+(Math.cos(th)>=0?6:-6),ey-6,'F',{cl:'m',a:Math.cos(th)>=0?'start':'end',c:C.a});
+s+=tx(cx+28*Math.cos(th/2)+4,cy-28*Math.sin(th/2)-2,'θ',{cl:'m'});
+if(Math.abs(ex-cx)>bw*0.6)s+=tx(ex+(ex>cx?6:-6),cy+16,'F cos θ',{a:ex>cx?'start':'end',cl:'s',c:C.a});}
+s+=ar(x0,gy+30,x0+d*sc,gy+30,C.b,2.5)+tx(x0+d*sc/2,gy+50,'d = 4 m',{a:'middle',c:C.b});
+const Wv=Fm*d*Math.cos(th);
+$('r1').innerHTML=`<i>W</i> = ${F(Fm,0)} N × 4 m × cos ${F(th/R,0)}° = <b>${F(Wv,1)} J</b> · ${Math.abs(Wv)<0.05?'kuvvet harekete dik: iş yok':Wv>0?'kuvvet harekete yardım ediyor':'kuvvet harekete direniyor'}`;
+return s});
+bindRange(['s1a','s1b'],d1,[v=>F(v,0)+'°',v=>F(v,0)+' N']);
+
+/* ---------- Şekil 2: skaler çarpım ---------- */
+const d2=mount('f2',(W,H)=>{const ta=val('s2a')*R,tb=val('s2b')*R,A=4,B=5;
+const ox=W/2,oy=H/2,sc=Math.min(W*0.085,H*0.088);let s='';
+// koordinat ekseni
+s+=ln(ox-5.6*sc,oy,ox+5.6*sc,oy,C.g,1)+ln(ox,oy-5.6*sc,ox,oy+5.6*sc,C.g,1);
+const P=(r,t)=>[ox+r*sc*Math.cos(t),oy-r*sc*Math.sin(t)];
+const [ax,ay]=P(A,ta),[bx,by]=P(B,tb);
+const dotv=A*B*Math.cos(ta-tb),proj=A*Math.cos(ta-tb);const [px,py]=P(proj,tb);
+// B doğrultusu uzantısı
+const [l1x,l1y]=P(-5.5,tb),[l2x,l2y]=P(5.5,tb);s+=ln(l1x,l1y,l2x,l2y,C.b,1,'2 5');
+s+=ln(ax,ay,px,py,C.m,1.3,'4 4');
+s+=ln(ox,oy,px,py,C.c,6)+tx(...P(proj/2,tb-0.0).map((v,i)=>v+(i?18:0)),'A cos θ',{a:'middle',cl:'s',c:C.c});
+s+=ar(ox,oy,bx,by,C.b,3)+tx(bx+8*Math.cos(tb),by-8*Math.sin(tb)+4,'B',{cl:'m bold',c:C.b,a:Math.cos(tb)>=0?'start':'end'});
+s+=ar(ox,oy,ax,ay,C.a,3)+tx(ax+8*Math.cos(ta),ay-8*Math.sin(ta)+4,'A',{cl:'m bold',c:C.a,a:Math.cos(ta)>=0?'start':'end'});
+let dth=((ta-tb)/R)%360;if(dth<0)dth+=360;const theta=dth>180?360-dth:dth;
+const Ax=A*Math.cos(ta),Ay=A*Math.sin(ta),Bx=B*Math.cos(tb),By=B*Math.sin(tb);
+$('r2').innerHTML=`θ = ${F(theta,0)}° · |A||B| cos θ = 20 × ${F(Math.cos(theta*R),3)} = <b>${F(dotv,2)}</b><br>A<sub>x</sub>B<sub>x</sub> + A<sub>y</sub>B<sub>y</sub> = (${F(Ax,2)})(${F(Bx,2)}) + (${F(Ay,2)})(${F(By,2)}) = <b>${F(Ax*Bx+Ay*By,2)}</b>`;
+return s+dot(ox,oy,C.k,3.5)});
+bindRange(['s2a','s2b'],d2,[v=>F(v,0)+'°',v=>F(v,0)+'°']);
+
+/* ---------- Şekil 3: yay ---------- */
+const d3=mount('f3',(W,H)=>{const k=val('s3a'),x=val('s3b');
+const G=axes(W,H,{x:[0,0.3],y:[0,300],xl:'x (m)',yl:'F = kx (N)',dx:0.05,dpx:2});let s=G.s;
+s+=pg([[G.X(0),G.Y(0)],[G.X(x),G.Y(0)],[G.X(x),G.Y(k*x)]],C.a,.22);
+s+=pa(fp(t=>k*t,G.X,G.Y,0,Math.min(0.3,300/k)),C.a,2.5);
+s+=ln(G.X(x),G.Y(0),G.X(x),G.Y(k*x),C.a,1.2,'4 4')+dot(G.X(x),G.Y(k*x),C.a);
+const Wv=0.5*k*x*x;
+if(x>0.02)s+=tx(G.X(x*0.66),G.Y(k*x*0.22)+5,'alan = W',{a:'middle',cl:'s'});
+$('r3').innerHTML=`<i>F</i>(<i>x</i>) = ${F(k*x,1)} N · <i>W</i> = ½<i>kx</i>² = ½ × ${F(k,0)} × ${F(x,3)}² = <b>${F(Wv,2)} J</b> · yayın işi ${F(-Wv,2)} J`;
+return s});
+bindRange(['s3a','s3b'],d3,[v=>F(v,0)+' N/m',v=>F(v,3)+' m']);
+
+/* ---------- Şekil 3b: yol örneği ---------- */
+mount('f3b',(W,H)=>{const m=30,sz=Math.min(W-2*m-120,H-2*m);const ox=m+10,oy=H-m;const P=(x,y)=>[ox+x/5*sz,oy-y/5*sz];let s='';
+for(let i=0;i<=5;i++){const [a1,b1]=P(i,0),[a2,b2]=P(i,5);s+=ln(a1,b1,a2,b2,C.g,1);const [c1,d1]=P(0,i),[c2,d2]=P(5,i);s+=ln(c1,d1,c2,d2,C.g,1)}
+const O=P(0,0),A=P(5,0),B=P(0,5),Cc=P(5,5);
+s+=pa(`M${O}L${A}L${Cc}`,C.a,3)+pa(`M${O}L${B}L${Cc}`,C.b,3)+pa(`M${O}L${Cc}`,C.c,3);
+s+=tx(O[0]-6,O[1]+16,'O',{a:'end'})+tx(A[0]+6,A[1]+16,'A (5,0)')+tx(B[0]-6,B[1]-6,'B (0,5)',{a:'start'})+tx(Cc[0]+6,Cc[1]-6,'C (5,5)');
+const lx=Cc[0]+14;s+=tx(lx,H/2-18,'OAC: 125 J',{c:C.a,cl:'bold'})+tx(lx,H/2+2,'OBC: 50 J',{c:C.b,cl:'bold'})+tx(lx,H/2+22,'OC: 66,7 J',{c:C.c,cl:'bold'});
+return s});
+
+/* ---------- Şekil 4: Charpy ---------- */
+const Lp=0.8,al=150*R,mp=300/(g*Lp*(1-Math.cos(al)));
+const d4=mount('f4',(W,H)=>{const be=val('s4a')*R;
+const Lpx=Math.min(W*0.36,(H-112)/1.866),px=W/2,py=0.866*Lpx+22;let s='';
+const P=t=>[px+Lpx*Math.sin(t),py+Lpx*Math.cos(t)];
+s+=pa(`M${P(-al).map(v=>v.toFixed(1))} A${Lpx},${Lpx} 0 0 0 ${P(0).map(v=>v.toFixed(1))} A${Lpx},${Lpx} 0 0 0 ${P(be).map(v=>v.toFixed(1))}`,C.m,1.2,'stroke-dasharray="4 5"');
+const [sx,sy]=P(-al);s+=ln(px,py,sx,sy,C.m,2,'5 4')+`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="13" style="fill:none;stroke:var(--mute)" stroke-dasharray="4 3"/>`;
+s+=tx(sx-16,sy+4,'α',{cl:'m',a:'end'});
+const [ex,ey]=P(be);s+=ln(px,py,ex,ey,C.k,3)+`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="13" style="fill:var(--b)"/>`;
+s+=tx(ex+(be>0.05?16:0),ey+(be>0.05?4:28),'β',{cl:'m'});
+const [bx,by]=P(0);s+=rect(bx-5,by+12,10,14,'fill:var(--a)',1)+tx(bx,by+44,'numune',{a:'middle',cl:'s'});
+s+=dot(px,py,C.k,5)+ln(px-24,py-6,px+24,py-6,C.m,3);
+// enerji çubuğu
+const E2=mp*g*Lp*(1-Math.cos(be)),KV=300-E2,bw=W-24,y0=H-22;
+s+=rect(12,y0,bw*KV/300,12,'fill:var(--a)',2)+rect(12+bw*KV/300,y0,bw*E2/300,12,'fill:var(--b)',2);
+s+=tx(12,y0-6,'0',{cl:'s'})+tx(W-12,y0-6,'300 J',{cl:'s',a:'end'});
+$('r4').innerHTML=`Kalan enerji <i>mgL</i>(1 − cos β) = ${F(E2,1)} J · Numunenin yuttuğu iş <b>KV = ${F(KV,1)} J</b>`;
+return s});
+bindRange(['s4a'],d4,[v=>F(v,0)+'°']);
+
+/* ---------- Şekil 5: güç–zaman ---------- */
+const d5=mount('f5',(W,H)=>{const t=val('s5a');const P=u=>30*(10+2*u);
+const G=axes(W,H,{x:[0,10],y:[0,1000],xl:'t (s)',yl:'P (W)',m:{l:52}});let s=G.s;
+s+=pg([[G.X(0),G.Y(0)],[G.X(0),G.Y(P(0))],[G.X(t),G.Y(P(t))],[G.X(t),G.Y(0)]],C.c,.25);
+s+=pa(fp(P,G.X,G.Y,0,10,2),C.a,2.5);
+s+=ln(G.X(t),G.Y(0),G.X(t),G.Y(P(t)),C.c,1.2,'4 4')+dot(G.X(t),G.Y(P(t)),C.a);
+s+=ln(G.X(0),G.Y(600),G.X(10),G.Y(600),C.b,1.2,'6 5')+tx(G.X(10),G.Y(600)-6,'ortalama 600 W',{a:'end',cl:'s',c:C.b});
+const Wt=30*(10*t+t*t);
+$('r5').innerHTML=`<i>v</i> = ${F(10+2*t,1)} m/s · <i>P</i> = <i>Fv</i> = ${F(P(t),0)} W · 0–${F(t,1)} s arası iş (alan) = <b>${F(Wt,0)} J</b>`;
+return s});
+bindRange(['s5a'],d5,[v=>F(v,1)+' s']);
+
+/* ---------- Zor problem şekilleri ---------- */
+mount('fh1',(W,H)=>{const a=Math.atan(3/12);// ölçek ×3 abartılı
+const x0=14,x1=W-14,yb=H-44,run=x1-x0,top=yb-run*Math.tan(a);let s='';
+s+=pg([[x0,yb],[x1,yb],[x1,top]],C.m,.12)+ln(x0,yb,x1,top,C.k,2)+ln(x0,yb,x1,yb,C.m,1.5);
+s+=tx(x1-6,(yb+top)/2,'0,76 m',{a:'end',cl:'s'})+tx(x0+40,yb-6,'α',{cl:'m'});
+s+=tx(x0+4,yb+20,'eğim 1:12 (çizimde ×3 abartılı)',{cl:'s'});
+const u=[Math.cos(a),-Math.sin(a)],n=[-Math.sin(a),-Math.cos(a)];
+const t0=0.5,cx=x0+run*t0,cy=yb-run*t0*Math.tan(a);
+const w=44,h=32;const c=[cx+n[0]*(h/2+2),cy+n[1]*(h/2+2)];
+s+=`<g transform="translate(${c[0].toFixed(1)},${c[1].toFixed(1)}) rotate(${(-a/R).toFixed(2)})">${rect(-w/2,-h/2,w,h,'fill:var(--tint);stroke:var(--ink);stroke-width:1.5')}<circle cx="-12" cy="${h/2-2}" r="9" style="fill:none;stroke:var(--ink)" stroke-width="2"/></g>`;
+const sc=Math.min(60,H*0.28);
+s+=ar(c[0],c[1],c[0],c[1]+sc*1.05,C.k,2.4)+tx(c[0]+6,c[1]+sc*1.05,'mg',{cl:'m'});
+s+=ar(c[0],c[1],c[0]+n[0]*sc,c[1]+n[1]*sc,C.b,2.4)+tx(c[0]+n[0]*sc-4,c[1]+n[1]*sc-4,'N',{cl:'m',c:C.b,a:'end'});
+const p=20*R,fd=[Math.cos(a-p),-Math.sin(a-p)];const st=[c[0]-u[0]*w*0.5-fd[0]*sc*0.9,c[1]-u[1]*w*0.5-fd[1]*sc*0.9];
+s+=ar(st[0],st[1],c[0]-u[0]*w*0.5,c[1]-u[1]*w*0.5,C.a,2.8)+tx(st[0]-4,st[1]-6,'F (20° aşağı)',{cl:'s',c:C.a,a:'middle'});
+s+=ar(c[0]+u[0]*w*0.55,c[1]+u[1]*w*0.55+8,c[0]+u[0]*w*0.55-u[0]*sc*0.5,c[1]+u[1]*w*0.55+8-u[1]*sc*0.5,C.c,2.2);
+s+=tx(c[0]+u[0]*w*0.55+6,c[1]+u[1]*w*0.55+24,'fᵣ',{cl:'m',c:C.c});
+return s});
+
+mount('fh2',(W,H)=>{const m=34;const sc=(W-2*m)/12;const ox=m,oy=H/2;let s='';
+const P=(x,y)=>[ox+x*sc,oy-y*sc];
+for(let i=0;i<=12;i+=2){const [a1]=P(i,0);s+=ln(a1,oy-4,a1,oy+4,C.m,1)+tx(a1,oy+18,i,{a:'middle',cl:'s'})}
+s+=ln(ox,oy,ox+12*sc,oy,C.m,1)+tx(W-6,oy-8,'x (kN)',{a:'end',cl:'s'});
+const A=P(6,2.5),B=P(5,-3.5),T=P(11,-1);
+s+=ln(A[0],A[1],T[0],T[1],C.m,1,'4 4')+ln(B[0],B[1],T[0],T[1],C.m,1,'4 4');
+const U=P(12*0.99589,-12*0.09054);s+=ln(ox,oy,U[0],U[1],C.b,1.4,'8 5');
+s+=ar(ox,oy,A[0],A[1],C.a,2.6)+tx(A[0],A[1]-8,'F₁',{cl:'m',c:C.a,a:'middle'});
+s+=ar(ox,oy,B[0],B[1],C.a,2.6)+tx(B[0],B[1]+20,'F₂',{cl:'m',c:C.a,a:'middle'});
+s+=ar(ox,oy,T[0],T[1],C.c,3)+tx(T[0]-4,T[1]+22,'F₁+F₂',{cl:'m',c:C.c,a:'end'});
+s+=tx(ox+4,22,'mavi kesikli: hareket doğrultusu',{cl:'s',c:C.b});
+return s+dot(ox,oy,C.k,4)});
+
+mount('fh3',(W,H)=>{const xs=[0,10,20,30,40,50,60],Fs=[0,4,9,16,26,40,60];
+const G=axes(W,H,{x:[0,60],y:[0,60],xl:'x (mm)',yl:'F (kN)',dx:10,dy:10});let s=G.s;
+for(let i=0;i<6;i++)s+=pg([[G.X(xs[i]),G.Y(0)],[G.X(xs[i]),G.Y(Fs[i])],[G.X(xs[i+1]),G.Y(Fs[i+1])],[G.X(xs[i+1]),G.Y(0)]],i%2?C.a:C.c,.22);
+s+=pa(xs.map((x,i)=>(i?'L':'M')+G.X(x).toFixed(1)+','+G.Y(Fs[i]).toFixed(1)).join(''),C.a,2);
+xs.forEach((x,i)=>s+=dot(G.X(x),G.Y(Fs[i]),C.a,4));
+s+=ln(G.X(0),G.Y(1500*g*1e-3*1.0),G.X(60),G.Y(1500*g*1e-3),C.b,1.2,'6 5')+tx(G.X(2),G.Y(14.7)-6,'mg = 14,7 kN',{cl:'s',c:C.b});
+return s});
+
+mount('fh4',(W,H)=>{let s='';const cx=W*0.36,pit=H-20;
+s+=ground(10,W-10,pit);
+const bh=Math.min(70,H*0.3),bwid=26;s+=rect(cx-bwid/2,pit-bh,bwid,bh,'fill:var(--tint);stroke:var(--ink);stroke-width:1.5',3)+rect(cx-5,pit-bh-14,10,14,'fill:var(--mute)',1);
+const ch=Math.min(90,H*0.36),cw=Math.min(120,W*0.34),cy=pit-bh-14-ch;
+s+=rect(cx-cw/2,cy,cw,ch,'fill:var(--paper);stroke:var(--ink);stroke-width:2',4)+tx(cx,cy+ch/2+4,'kabin + yük',{a:'middle',cl:'s'});
+s+=tx(cx,cy+ch/2+20,'2200 kg',{a:'middle',cl:'s'});
+const rx=cx+cw/2+26;
+s+=ar(rx,cy+10,rx,cy+ch*0.75,C.k,2.4)+tx(rx+6,cy+ch*0.75,'mg',{cl:'m'});
+s+=ar(rx+40,pit-bh-14,rx+40,cy+ch*0.2,C.a,2.6)+tx(rx+46,cy+ch*0.2+10,'F = 2mg',{cl:'m',c:C.a});
+s+=ar(cx-cw/2-18,cy,cx-cw/2-18,cy+ch*0.7,C.b,2.4)+tx(cx-cw/2-24,cy+ch*0.4,'v',{cl:'m',c:C.b,a:'end'});
+s+=ln(cx+bwid/2+6,pit-bh-14,cx+bwid/2+6,pit-bh+bh*0.55,C.c,1.5)+tx(cx+bwid/2+10,pit-bh+bh*0.35,'d',{cl:'m',c:C.c});
+s+=tx(cx-bwid/2-6,pit-bh+bh/2+4,'tampon',{a:'end',cl:'s'});
+return s});
+
+mount('fh5',(W,H)=>{let s='';const cx=W/2,r=Math.min(60,W*0.16),sy=34+r;
+s+=`<circle cx="${cx}" cy="${sy}" r="${r}" style="fill:none;stroke:var(--ink)" stroke-width="2.5"/>`+dot(cx,sy,C.k,4)+tx(cx,sy-r-8,'makara + motor (η = 0,80)',{a:'middle',cl:'s'});
+const lx=cx-r,rx=cx+r;const ch=Math.min(80,H*0.3),cw=Math.min(100,W*0.28),cy=H-ch-14;
+s+=ln(lx,sy,lx,cy,C.k,1.6)+ln(rx,sy,rx,H*0.42,C.k,1.6);
+s+=rect(lx-cw/2,cy,cw,ch,'fill:var(--paper);stroke:var(--ink);stroke-width:2',4)+tx(lx,cy+ch/2-4,'kabin 1200 kg',{a:'middle',cl:'s'})+tx(lx,cy+ch/2+14,'+ yük 1000 kg',{a:'middle',cl:'s'});
+const kw=Math.min(48,W*0.13),kh=Math.min(64,H*0.25);s+=rect(rx-kw/2,H*0.42,kw,kh,'fill:var(--tint);stroke:var(--ink);stroke-width:2',3)+tx(rx+kw/2+6,H*0.42+kh/2,'1650 kg',{cl:'s'});
+s+=ar(lx-cw/2-16,cy+ch*0.8,lx-cw/2-16,cy+ch*0.2,C.b,2.4)+tx(lx-cw/2-20,cy+ch*0.5,'v, a',{cl:'m',c:C.b,a:'end'});
+s+=ar(rx+kw/2+18,H*0.42+kh+4,rx+kw/2+18,H*0.42+kh+40,C.b,2.4);
+return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="03-hareket-yasalari.html"><small>Önceki ünite</small><b>Hareket yasaları ve uygulamaları</b></a><a class="f111-pn-r" href="05-enerjinin-korunumu.html"><small>Sonraki ünite</small><b>Enerjinin korunumu</b></a></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>

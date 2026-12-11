@@ -1,0 +1,26 @@
+/* Fizik 111 · ünite sayfalarına eklenen ortak parçalar (üst bar, alt gezinti).
+   Renkler ünite sayfalarındaki şablon değişkenlerinden gelir (--a, --b, --ink, --line ...). */
+.f111-bar{background:var(--ink);color:var(--bg);font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif}
+.f111-in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.f111-bar .f111-in{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:44px;padding-top:4px;padding-bottom:4px}
+.f111-bar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;margin-left:-10px;border-radius:8px}
+.f111-bar a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.f111-bar a:focus-visible{outline:3px solid var(--c);outline-offset:1px}
+.f111-pos{opacity:.75;font-weight:400}
+.f111-prog{margin-left:auto;font-weight:400;opacity:.9;font-variant-numeric:tabular-nums}
+.f111-prog b{color:var(--c)}
+.f111-pn{border-top:1px solid var(--line);background:var(--tint);padding:28px 0 36px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.f111-done{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
+.f111-donebtn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ok);background:var(--bg);color:var(--ok);cursor:pointer}
+.f111-donebtn[aria-pressed=true]{background:var(--ok);color:var(--bg)}
+.f111-donebtn[aria-pressed=true]::before{content:"✓ "}
+.f111-done a{color:var(--b);font-weight:600}
+.f111-pn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f111-pn-row a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:44px}
+.f111-pn-row a:hover{border-color:var(--a)}
+.f111-pn-row a small{display:block;color:var(--mute);font-size:13px}
+.f111-pn-row a b{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;line-height:1.2}
+.f111-pn-r{text-align:right;grid-column:2}
+.f111-pn-l small::before{content:"← "}.f111-pn-r small::after{content:" →"}
+@media(max-width:600px){.f111-pn-row{grid-template-columns:1fr}.f111-pn-r{grid-column:1}.f111-pn-bos{display:none}.f111-pos{display:none}}
+@media print{.f111-bar,.f111-pn{display:none}}

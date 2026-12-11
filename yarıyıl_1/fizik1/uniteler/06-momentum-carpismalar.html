@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doğrusal Momentum ve Çarpışmalar · Fizik 111</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a careful engineering lab notebook, calm and exact
+   IDEA the lecturer's graph-paper notebook: pink pen for the big ideas, blue for components
+   PICTURE a collision track where the momentum bars never change height while the carts trade speed
+   COLOUR white paper, ink #16202a, pen pink #c8135a leads, blue #1f5fbf supports, orange #d96400 marks results
+   TYPE Archivo 800 display + IBM Plex Sans text + STIX Two Text for symbols
+   LAYOUT coloured title band with the live figure full width beneath; sections: text left, sticky figure right; phone stacks title, picture, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:430px;touch-action:none;cursor:crosshair}
+.read{background:var(--bg);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.hero.b button.pri{background:var(--b);border-color:var(--b)}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+/* --- bu konu için eklemeler --- */
+.hero .ctl{color:var(--ink)}
+.hero .herofig{border-radius:12px 12px 0 0}
+.hfig{margin:14px 0 4px}
+.hfig .fig{min-height:280px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.calc{font-variant-numeric:tabular-nums}
+.k{color:var(--c);font-weight:600}
+sub,sup{line-height:0}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:340px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.two{grid-template-columns:minmax(0,1fr)}.hfig .fig{min-height:250px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="momentum">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 6/6</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<h1>Doğrusal Momentum ve Çarpışmalar</h1>
+<p class="lede">İki araba çarpıştığında hızlar, enerji, biçim değişir. Değişmeyen bir şey vardır: kütle ile hızın çarpımlarının toplamı. Bu sayfa o tek korunum yasasından yola çıkıp itmeye, çarpışma türlerine, kütle merkezine ve rokete kadar gider.</p>
+<p class="meta">Fizik 111 · Serway, Bölüm 9 (Linear Momentum and Collisions) · Hocanın notları, 8. bölüm (Örnek 11–25) · Aşağıdaki rayda kütleleri, hızları ve esneklik katsayısını değiştir, <b>Oynat</b>'a bas: arabalar hız takas ederken alttaki toplam momentum çubuğunun boyu hiç değişmez.</p>
+<div class="panel herofig">
+<div class="fig"><svg id="fH" role="img" aria-label="İki arabalı çarpışma rayı ve momentum çubukları"></svg></div>
+<div class="read"><h4>Ölçümler</h4>
+<table>
+<tr><td><i class="v">v</i><sub>1</sub>′</td><td id="rv1">–</td></tr>
+<tr><td><i class="v">v</i><sub>2</sub>′</td><td id="rv2">–</td></tr>
+<tr><td>Toplam <i class="v">p</i> önce</td><td id="rp0">–</td></tr>
+<tr><td>Toplam <i class="v">p</i> sonra</td><td id="rp1">–</td></tr>
+<tr><td><i class="v">K</i> önce</td><td id="rk0">–</td></tr>
+<tr><td><i class="v">K</i> sonra</td><td id="rk1">–</td></tr>
+<tr><td>Isıya/şekil değiştirmeye giden</td><td id="rkl">–</td></tr>
+<tr><td>Kütle merkezi hızı</td><td id="rvc">–</td></tr>
+</table>
+<p class="cap" id="rmsg" style="color:var(--mute)">Pozitif yön sağa doğrudur.</p>
+</div></div>
+<div class="ctl">
+<label for="hm1">Kütle <i class="v">m</i><sub>1</sub> (pembe)</label><input type="range" id="hm1" min="0.5" max="5" step="0.1" value="2"><output id="ohm1"></output>
+<label for="hm2">Kütle <i class="v">m</i><sub>2</sub> (mavi)</label><input type="range" id="hm2" min="0.5" max="5" step="0.1" value="1"><output id="ohm2"></output>
+<label for="hv1">İlk hız <i class="v">v</i><sub>1</sub></label><input type="range" id="hv1" min="-2" max="5" step="0.1" value="3"><output id="ohv1"></output>
+<label for="hv2">İlk hız <i class="v">v</i><sub>2</sub></label><input type="range" id="hv2" min="-4" max="2" step="0.1" value="0"><output id="ohv2"></output>
+<label for="he">Esneklik katsayısı <i class="v">e</i></label><input type="range" id="he" min="0" max="1" step="0.05" value="1"><output id="ohe"></output>
+<div class="full btns"><button class="pri" type="button" id="hplay">Oynat</button><button type="button" id="hreset">Başa sar</button><button type="button" id="hin">Tam esnek olmayan (e = 0)</button><button type="button" id="hel">Tam esnek (e = 1)</button></div>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="İçindekiler"><div class="scroll">
+<a class="pa" href="#s1">1 Momentum</a><a class="pa" href="#s2">2 Korunum</a><a class="pa" href="#s3">3 İtme</a><a class="pa" href="#s4">4 Tek boyutlu çarpışma</a><a class="pa" href="#s5">5 İki boyutlu çarpışma</a><a class="pa" href="#s6">6 Kütle merkezi</a><a class="pa" href="#s7">7 Roket</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- =================== 1 =================== -->
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Doğrusal momentum: hareketin “miktarı”</h2>
+<p>Yokuş aşağı kayan bir kamyonla aynı hızla gelen bir alışveriş arabasından hangisini durdurmak daha zordur? Cevap açık: kamyonu. Peki aynı kütledeki iki arabadan hızlı olanı mı yavaş olanı mı? Yine açık: hızlıyı. “Durdurmanın zorluğu” kütleyle de hızla da büyüyor. En basit birleşim çarpımdır:</p>
+<div class="eq"><b class="v">p</b> = <i>m</i> <b class="v">v</b></div>
+<p><b class="v">p</b> <b>doğrusal momentum</b>dur. Hız bir vektör olduğu için momentum da vektördür; yönü hızın yönüdür. Birimi kg·m/s'dir. 1 N = 1 kg·m/s² olduğundan kg·m/s = N·s; bu ikinci yazılış birazdan (itme) anlam kazanacak.</p>
+
+<h3>Newton'un ikinci yasası aslında momentumla yazılır</h3>
+<p>Momentumun zamana göre türevini alalım. Kütle sabitse</p>
+<div class="eq"><span class="fr"><span>d<b class="v">p</b></span><span>d<i>t</i></span></span> = <i>m</i> <span class="fr"><span>d<b class="v">v</b></span><span>d<i>t</i></span></span> = <i>m</i><b class="v">a</b> = <b class="v">F</b><sub>net</sub></div>
+<p>Yani <b class="v">F</b><sub>net</sub> = d<b class="v">p</b>/d<i>t</i>, “kuvvet, momentumun değişme hızıdır”. Hocanın notlarında da (10. bölüm, açısal momentuma geçerken) yasa bu biçimde yazılır. Bu biçim <i>m</i><b class="v">a</b>'dan daha geneldir: kütlesi değişen sistemlerde (hortumdan akan su, yakıt yakan roket, konveyöre dökülen kum) <i>m</i><b class="v">a</b> yanlış sonuç verir, d<b class="v">p</b>/d<i>t</i> doğru sonucu verir.</p>
+
+<h3>Momentum ile kinetik enerji farklı şeyleri ölçer</h3>
+<p><i>K</i> = ½<i>mv</i>² ifadesinde <i>v</i> = <i>p</i>/<i>m</i> koyarsak</p>
+<div class="eq"><i>K</i> = <span class="fr"><span><i>p</i><sup>2</sup></span><span>2<i>m</i></span></span></div>
+<p>Aynı momentuma sahip iki cisimden <b>hafif olanın kinetik enerjisi daha büyüktür</b>. Momentum “durdurmak için ne kadar süre boyunca ne kadar kuvvet gerekir” sorusunu, kinetik enerji “durdurmak için ne kadar yol boyunca ne kadar kuvvet gerekir” sorusunu cevaplar. Biri zamanla, öbürü yolla ilgilidir.</p>
+
+<h3>Akan madde için: <i>F</i> = <i>ṁv</i></h3>
+<p>Bir lanstan her saniye <i>ṁ</i> kg su, durgun hâlden <i>v</i> hızına çıkarılarak atılıyorsa, suya her saniye <i>ṁv</i> kadar momentum verilir. d<i>p</i>/d<i>t</i> = <i>ṁv</i> olduğundan lans suya bu kadar kuvvet uygular; su da (üçüncü yasa) lansı geriye o kadar iter. Bu <b>tepki kuvvetidir</b>. Sağdaki şekilde lans basıncı <i>P</i> ve uç çapı <i>D</i> ile oynayınca tepki kuvvetinin nasıl değiştiğini görebilirsin. Suyun hızı basınçtan gelir: basınç birim hacim başına enerjidir ve jette ½<i>ρv</i>²'ye dönüşür, yani <i>v</i> = √(2<i>P</i>/<i>ρ</i>). O zaman</p>
+<div class="eq"><i>F</i> = <i>ṁv</i> = <i>ρAv</i>·<i>v</i> = <i>ρAv</i><sup>2</sup> = 2<i>PA</i></div>
+
+<div class="box hist"><h4>Fikrin kökü: Descartes'ın eksik korunum yasası</h4>
+<p>Descartes 1644'teki <i>Principia Philosophiae</i>'de evrendeki toplam “hareket miktarının” hiç değişmediğini ileri sürdü. Bunu Tanrı'nın değişmezliğinden çıkardı. Ancak onun hareket miktarı yön içermeyen bir büyüklüktü: hacim çarpı sürat (Cambridge Descartes Lexicon, “Conservation of Motion”). Çarpışma kuralları bu yüzden deneyle çelişti. 1668'de John Wallis ve Christopher Wren Royal Society'ye sundukları makalelerde korunan şeyin işaretli <i>mv</i> olduğunu, yani yönün hesaba katılması gerektiğini gösterdiler. Huygens ise esnek çarpışmalarda bir şeyin daha (bugünkü kinetik enerjinin iki katı, <i>mv</i>²) korunduğunu yayımladı (Berkeley ESPM tarih makalesi; arXiv:1301.3097, §III). Newton 1687'de <i>Principia</i>'nın II. Tanımında “hareket miktarını” hız ile madde miktarının çarpımı olarak tanımladı. Bugünkü <b class="v">p</b> = <i>m</i><b class="v">v</b> budur.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: yangın lansı tepki kuvveti</h4>
+<p>ABD Orman Servisi'nin pompa testi notu, düz uçlu lanslar için tepki kuvvetini <i>NR</i> = 1,57·<i>D</i>²·<i>NP</i> ile hesaplar (pound, inç, psi) ve hortumu sabitleyen kum torbalarının bu kuvvetin 2–3 katına göre seçilmesini önerir (USDA Forest Service, Sicking). 1,57 sayısı rastgele değildir: π/2 = 1,5708. Yani formül, yukarıda bulduğumuz 2<i>PA</i> = 2·<i>P</i>·(π/4)<i>D</i>²'nin ta kendisidir. DTU'dan bir çalışma, itfaiyede kullanılan tepki formüllerinin türetiminin ve varsayımlarının hiçbir yerde açıkça yazılmadığını belirtip bunları sıvı momentumunun korunumundan yeniden türetmiştir (Chin, Jomaas, Sunderland, <i>Fire Technology</i>).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>0,145 kg'lık bir top 40 m/s hızla gidiyor. 1500 kg'lık bir otomobil hangi hızla giderse aynı momentuma sahip olur?
+<details class="ans"><summary>Cevap</summary><div><i>p</i> = 0,145 kg × 40 m/s = 5,8 kg·m/s. <i>v</i> = 5,8 kg·m/s ÷ 1500 kg = 3,87×10⁻³ m/s ≈ 3,9 mm/s. Otomobil neredeyse duruyor olmalı; momentumda kütlenin ağırlığı bu kadar büyük.</div></details></li>
+<li>Aynı momentuma sahip iki cisimden birinin kütlesi diğerinin 4 katı. Kinetik enerjilerinin oranı <i>K</i><sub>ağır</sub>/<i>K</i><sub>hafif</sub> nedir?
+<details class="ans"><summary>Cevap</summary><div><i>K</i> = <i>p</i>²/(2<i>m</i>) ve <i>p</i> aynı olduğundan <i>K</i> ∝ 1/<i>m</i>. Oran 1/4 = 0,25. Hafif cisim 4 kat fazla enerji taşır.</div></details></li>
+<li>1500 kg'lık bir otomobil 10 s'de duruştan 25 m/s'ye çıkıyor. Üzerindeki ortalama net kuvvet nedir?
+<details class="ans"><summary>Cevap</summary><div><i>F</i> = Δ<i>p</i>/Δ<i>t</i> = (1500 kg × 25 m/s) / 10 s = 3750 kg·m/s² = 3750 N. Büyüklük kontrolü: otomobilin ağırlığının (≈14,7 kN) dörtte biri kadar; 0,25<i>g</i> ivme, sıradan bir otomobil için makul.</div></details></li>
+<li>Sağdaki şekilde basıncı sabit tutup uç çapını iki katına çıkarırsan tepki kuvveti ve debi kaç katına çıkar?
+<details class="ans"><summary>Cevap</summary><div>Basınç sabitse jet hızı <i>v</i> = √(2<i>P</i>/<i>ρ</i>) değişmez. Alan <i>D</i>² ile 4 katına çıkar. Debi <i>Q</i> = <i>Av</i> 4 kat, kuvvet <i>F</i> = 2<i>PA</i> de 4 kat olur.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Lans ve tepki kuvveti"></svg></div>
+<div class="ctl">
+<label for="s1p">Lans basıncı <i class="v">P</i></label><input type="range" id="s1p" min="150" max="700" step="5" value="350"><output id="o1p"></output>
+<label for="s1d">Uç çapı <i class="v">D</i></label><input type="range" id="s1d" min="15" max="45" step="0.5" value="31.75"><output id="o1d"></output>
+</div></div><p class="cap">Lans her saniye <i>ṁ</i> kg suyu <i>v</i> hızına çıkarıyor. Suya verilen momentum akışı <i>ṁv</i>, lansı geri iten kuvvete eşit. Varsayılan uç 31,75 mm (1¼ inç). Sürtünmesiz jet varsayılmıştır.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="804" data-tol="0.03"><span class="tag">Zor problem 1 · F = dp/dt ile akış</span>
+<h3>Pompa testinde lansı ne tutacak?</h3>
+<p>Orman yangını ekipleri, yangın aracı pompalarının yıllık testinde yüksek debiyle su akıtır. ABD Orman Servisi'nin bu test için yazdığı notta örnek durum şudur: 1¼ inç (31,75 mm) çaplı düz uçlu lanstan dakikada 400 ABD galonu su akıyor (USDA Forest Service, Sicking). Suyun lanstan tek boyutlu, düzgün hızlı bir jet olarak çıktığını varsay (<i>ρ</i> = 1000 kg/m³, 1 galon = 3,785 L).</p>
+<p><b>Jetin taşıdığı momentum akışını</b>, yani lansa etki eden tepki kuvvetinin bu modeldeki büyüklüğünü newton cinsinden bul. Sonucu notun verdiği <i>NR</i> = 182 lbf ile karşılaştır (1 lbf = 4,448 N).</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf1" role="img" aria-label="Lans etrafında kontrol hacmi"></svg></div></div>
+<div class="try"><label for="i1">Kuvvet (N):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Test sırasında lans elde tutulmaz; hortum yere sabitlenir. Sabitleme yetersizse hortum kırbaç gibi savrulur. Kaç kilo kum torbası gerektiğini bilmek için tepki kuvvetini sayıyla bilmek gerekir. Notun önerisi de bu kuvvetin 2–3 katı kadar karşı ağırlıktır.</li>
+<li><b>Formül nereden geliyor?</b>Lansın çevresine hayalî bir kutu (kontrol hacmi) çiz. Kutudan her saniye <i>ṁ</i> kg su <i>v</i> hızıyla çıkıyor; içeri giren suyun momentumu, hortum tarafından taşındığı varsayılarak bu modelde hesaba katılmıyor. Kutunun içindeki momentum zamanla değişmiyor (akış sürekli). Yani dışarı taşınan momentum akışı <i>ṁv</i>'yi sağlayan bir dış kuvvet olmalı: d<i>p</i>/d<i>t</i> = <i>ṁv</i>. Kütle debisi <i>ṁ</i> = <i>ρQ</i>, hız <i>v</i> = <i>Q</i>/<i>A</i>. Böylece
+<div class="eq"><i>F</i> = <i>ρQv</i> = <span class="fr"><span><i>ρQ</i><sup>2</sup></span><span><i>A</i></span></span></div></li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Debi: <i>Q</i> = 400 gal/dk × 3,785×10⁻³ m³/gal ÷ 60 s/dk = 0,02524 m³/s<br>
+Alan: <i>A</i> = π(0,03175 m)²/4 = 7,917×10⁻⁴ m²<br>
+Hız: <i>v</i> = 0,02524 m³/s ÷ 7,917×10⁻⁴ m² = 31,87 m/s<br>
+Kütle debisi: <i>ṁ</i> = 1000 kg/m³ × 0,02524 m³/s = 25,24 kg/s<br>
+Kuvvet: <i>F</i> = 25,24 kg/s × 31,87 m/s = <b>804 N</b> (kg·m/s² = N)<br>
+Pound'a çevir: 804 N ÷ 4,448 N/lbf = 181 lbf</div>
+Notun sonucu 182 lbf; fark %1'in altında. Bir kontrol daha: bu hız için gereken basınç ½<i>ρv</i>² = 0,5 × 1000 × 31,87² = 5,08×10⁵ Pa = 73,7 psi. Notta lans basıncı 74,25 psi bulunuyor. Büyüklük kontrolü: 804 N, yaklaşık 82 kg'lık bir kütlenin ağırlığı. Tek bir kişinin bu kuvvete uzun süre dayanması zordur; kum torbası önerisi bundandır.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Kuvvet = momentumun değişme hızı. Burada hiçbir cisim “ivmelenmiyor” gibi görünür; lans sabit durur. Ama sürekli yeni su kütlesi sıfır hızdan 31,9 m/s'ye çıkarılıyor. <i>m</i><b class="v">a</b> yerine d<b class="v">p</b>/d<i>t</i> düşünmek bu yüzden gereklidir. Gerçek hortumda giriş tarafındaki basınç ve hortum eğrilikleri tabloyu değiştirir; DTU çalışması saha formüllerinin bu yüzden gerçek değerin altında kalabildiğini gösterir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>F</i> = <i>ṁv</i> = <i>ρQ</i>²/<i>A</i> ≈ 804 N ≈ 181 lbf. İtfaiye formülündeki 1,57, 2<i>PA</i>'daki 2·π/4'tür. Sabit görünen bir lans, içinden geçen suyun momentumunu sürekli değiştirdiği için kuvvet hisseder.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 2 =================== -->
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> Yalıtılmış sistemde momentumun korunumu</h2>
+<p>İki cisim yalnızca birbirine kuvvet uyguluyorsa ne olur? Newton'un üçüncü yasasına göre 1'in 2'ye uyguladığı kuvvet, 2'nin 1'e uyguladığına eşit ve zıttır: <b class="v">F</b><sub>21</sub> = −<b class="v">F</b><sub>12</sub>. Her birine ikinci yasayı yazıp toplayalım:</p>
+<div class="eq"><span class="fr"><span>d<b class="v">p</b><sub>1</sub></span><span>d<i>t</i></span></span> + <span class="fr"><span>d<b class="v">p</b><sub>2</sub></span><span>d<i>t</i></span></span> = <b class="v">F</b><sub>12</sub> + <b class="v">F</b><sub>21</sub> = 0</div>
+<p>Toplamın türevi sıfırsa toplam sabittir:</p>
+<div class="eq"><b class="v">p</b><sub>1</sub> + <b class="v">p</b><sub>2</sub> = sabit &nbsp;⇒&nbsp; <b class="v">p</b><sub>1i</sub> + <b class="v">p</b><sub>2i</sub> = <b class="v">p</b><sub>1s</sub> + <b class="v">p</b><sub>2s</sub></div>
+<p>Bu sonucun gücü şuradadır: <b>iç kuvvetlerin ne olduğunu bilmemiz gerekmez</b>. Yay, yapıştırıcı, patlama, sürtünmeli ezilme; ne olursa olsun, sistem dışından net kuvvet gelmiyorsa toplam momentum değişmez. Enerji ise bu iç süreçlerde ısıya, sese, kalıcı biçim değişikliğine gidebilir. Çarpışma problemlerinde momentumun ilk başvurulan yasa olmasının nedeni budur.</p>
+<h3>Uygulamada dikkat edilecekler</h3>
+<p><b>Sistemi seç.</b> Düşen bir topun momentumu korunmaz (yerçekimi dış kuvvettir). Top + Dünya sistemininki korunur. <b>Bileşen bileşen düşün.</b> Yalnızca yatayda dış kuvvet yoksa yalnızca yatay momentum korunur. Hocanın notlarındaki Örnek 20'de (sürtünmesiz masada kutuya çarpan bilye) çarpışma anında yatay momentum korunur, sonra düşüşte yerçekimi devreye girer. <b>Kısa süreli olaylar.</b> Çarpışma çok kısa sürüyorsa dış kuvvetlerin (sürtünme, yerçekimi) o kısa sürede yaptığı itme, iç kuvvetlerinkine göre ihmal edilebilir. Bu yüzden yerdeki arabaların çarpışmasında da momentum korunumu kullanılır.</p>
+<p><b>Geri tepme.</b> Durgun bir sistem iki parçaya ayrılırsa (sağdaki yay örneği, buz pateninde itişen iki kişi) toplam momentum sıfır kalır: <i>m</i><sub>1</sub><i>v</i><sub>1</sub> = −<i>m</i><sub>2</sub><i>v</i><sub>2</sub>. Hafif olan hızlı, ağır olan yavaş gider; momentumları eşit büyüklükte ve zıt yönlüdür.</p>
+
+<div class="box hist"><h4>Fikrin kökü: ipe asılı toplar</h4>
+<p>Huygens 1661'de Londra'dayken Wallis, Wren ve arkadaşları onu ziyaret edip ona iki kürenin çarpışmasıyla ilgili durumlar sordular. Wren ile Laurence Rooke, “ipe asılı tahta ve başka malzemeden toplarla” bu çarpışmaları zaten deneyle ölçmüştü. Huygens, kurallarını açıklamadan sonuçları hesapladı ve deneylerle uyuştu (Cambridge University Press, Huygens ve İngiliz matematikçiler üzerine kitap bölümü). Sarkaç kullanmak akıllıcaydı: topun çarpışma anındaki hızı, bırakıldığı yükseklikten hesaplanabiliyordu. Aynı fikir 80 yıl sonra balistik sarkaçta (Bölüm 4) yeniden ortaya çıkacak.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: gezegen savunması (DART)</h4>
+<p>NASA'nın DART aracı 26 Eylül 2022'de Didymos'un uydusu Dimorphos'a çarptı. Araç çarpma anında 579,4 kg kütleye ve 6,1449 km/s hıza sahipti (Daly vd., <i>Nature</i> 616, 2023). Çarpma, Dimorphos'un yörünge periyodunu 33,0 ± 1,0 dakika kısalttı (Thomas vd., <i>Nature</i> 616, 2023; momentum hesabı Cheng vd., aynı sayı). Bu çok esnek olmayan bir çarpışmadır: enerjinin neredeyse tamamı krater açmaya ve ısıya gider. Yine de hesap momentumla yapılır. Zor problem 2'de bunu sayılarla göreceğiz.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Uzay yürüyüşündeki 80 kg'lık bir astronot (donanımıyla), başlangıçta istasyona göre durgunken 2,0 kg'lık bir aleti 5,0 m/s hızla fırlatıyor. Astronotun hızı ne olur?
+<details class="ans"><summary>Cevap</summary><div>0 = (2,0 kg)(5,0 m/s) + (80 kg)<i>v</i> ⇒ <i>v</i> = −10 kg·m/s ÷ 80 kg = −0,125 m/s. Alete zıt yönde 12,5 cm/s ile süzülür.</div></details></li>
+<li>Buz üzerinde durgun 60 kg ve 90 kg'lık iki patenci birbirini itiyor. 60 kg'lık olan 1,5 m/s ile uzaklaşıyor. Diğeri ne hızla gider?
+<details class="ans"><summary>Cevap</summary><div>60 × 1,5 = 90 × <i>v</i> ⇒ <i>v</i> = 1,0 m/s, zıt yönde. Momentumlar 90 kg·m/s büyüklüğünde ve zıt.</div></details></li>
+<li>Serbest düşen bir topun momentumu korunur mu? Hangi sistem seçilirse korunur?
+<details class="ans"><summary>Cevap</summary><div>Topun momentumu korunmaz; Dünya'nın çekim kuvveti top için dış kuvvettir ve momentumu <i>mg</i> hızıyla değiştirir. Top + Dünya sistemi seçilirse çekim iç kuvvet olur ve toplam momentum korunur. Dünya, topun kazandığı momentumun eşitini zıt yönde kazanır; kütlesi çok büyük olduğundan hızı ölçülemeyecek kadar küçüktür.</div></details></li>
+<li>Durgun bir cisim üç parçaya patlıyor. Kütlesi <i>m</i> olan iki parça birbirine dik doğrultularda, her biri <i>v</i> süratiyle gidiyor. Kütlesi 2<i>m</i> olan üçüncü parçanın sürati nedir?
+<details class="ans"><summary>Cevap</summary><div>İlk ikisinin momentum toplamı, kenarları <i>mv</i> olan dik üçgenin hipotenüsü: √2·<i>mv</i>. Üçüncü parça bunun tam tersine gitmeli: 2<i>m</i>·<i>V</i> = √2·<i>mv</i> ⇒ <i>V</i> = <i>v</i>/√2 ≈ 0,707<i>v</i>.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Yayla birbirinden itilen iki blok"></svg></div>
+<div class="ctl">
+<label for="s2a">Kütle <i class="v">m</i><sub>1</sub></label><input type="range" id="s2a" min="1" max="10" step="0.5" value="2"><output id="o2a"></output>
+<label for="s2b">Kütle <i class="v">m</i><sub>2</sub></label><input type="range" id="s2b" min="1" max="10" step="0.5" value="6"><output id="o2b"></output>
+</div></div><p class="cap">Sıkıştırılmış yay 12 J enerjiyle iki bloğu ayırıyor. Hız okları kütleye göre çok farklı; momentum okları her zaman eşit boyda ve zıt yönde. Kütle merkezi (▲) yerinden kıpırdamıyor.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="3.26" data-tol="0.03"><span class="tag">Zor problem 2 · Momentum korunumu, çok esnek olmayan çarpışma</span>
+<h3>DART bir asteroidi ne kadar itti?</h3>
+<p>DART aracı çarpma anında <i>m</i> = 579,4 kg kütleye ve Dimorphos'a göre <i>U</i> = 6,1449 km/s hıza sahipti. Dimorphos'un kütlesi yaklaşık <i>M</i> = 4,3×10⁹ kg olarak çıkarıldı (Daly vd. 2023, Tablo 1). Yörünge periyodundaki değişimden, Dimorphos'un yörünge doğrultusundaki hız değişimi Δ<i>v</i> = 2,70 mm/s olarak bulundu (Cheng vd. 2023).</p>
+<p>Basit bir tek boyutlu model kur: araç, ona doğru gelen asteroide yapışıyor ve çarpışmadan fırlayan enkaz (ejekta) varsa geriye, aracın geldiği yöne doğru gidiyor. Momentum artırma çarpanı <i>β</i> = <i>M</i>Δ<i>v</i>/(<i>mU</i>) olarak tanımlanıyor. Ölçülen Δ<i>v</i>'ye göre <b><i>β</i> kaçtır?</b> (Asteroidin çarpışmadan önceki yörünge hareketini, aracın yaklaştığı çerçevede başlangıçta durgun kabul et.)</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf2" role="img" aria-label="DART momentum dengesi"></svg></div></div>
+<div class="try"><label for="i2">β:</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Dünya'ya çarpma yolunda bir asteroid bulunursa, onu yıllar öncesinden küçük bir hız değişimiyle saptırmak bir seçenektir. Kaç ton, ne hızla çarpması gerektiğini planlamak için “gelen momentumun ne kadarı asteroide geçer” sorusunun ölçülmüş bir cevabı gerekir. DART bu ölçümü yapmak için gönderildi.</li>
+<li><b>Formül nereden geliyor?</b>Sistem: araç + asteroid + ejekta. Çarpışma milisaniyeler sürer; bu sürede dış kuvvet (Didymos'un çekimi) ihmal edilebilir. Toplam momentum korunur:
+<div class="eq"><i>mU</i> = <i>M</i>Δ<i>v</i> + <i>p</i><sub>ejekta</sub></div>
+Ejekta hiç olmasaydı (<i>p</i><sub>ejekta</sub> = 0) tam esnek olmayan bir çarpışma olurdu: Δ<i>v</i><sub>0</sub> = <i>mU</i>/(<i>M</i> + <i>m</i>). Ejekta geriye fırlarsa <i>p</i><sub>ejekta</sub> negatiftir; asteroid daha fazla itilir. <i>β</i> = <i>M</i>Δ<i>v</i>/(<i>mU</i>) bu yüzden 1'den büyük çıkar. Makaledeki tanım da budur (Cheng vd. 2023, denklem 1); orada doğrultular üç boyutlu ele alınır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Gelen momentum: <i>mU</i> = 579,4 kg × 6144,9 m/s = 3,560×10⁶ kg·m/s<br>
+Ejekta olmasaydı: Δ<i>v</i><sub>0</sub> = 3,560×10⁶ ÷ (4,3×10⁹ + 579) kg = 8,28×10⁻⁴ m/s = 0,828 mm/s<br>
+Asteroide geçen momentum: <i>M</i>Δ<i>v</i> = 4,3×10⁹ kg × 2,70×10⁻³ m/s = 1,161×10⁷ kg·m/s<br>
+<i>β</i> = 1,161×10⁷ ÷ 3,560×10⁶ = <b>3,26</b><br>
+Ejektanın geriye taşıdığı momentum: (<i>β</i> − 1)<i>mU</i> = 8,05×10⁶ kg·m/s</div>
+Kontrol: aracın kinetik enerjisi ½ × 579,4 × 6144,9² = 1,094×10¹⁰ J = 10,94 GJ; Daly vd. de 10,94 GJ verir. Asteroidin kazandığı kinetik enerji ise ½ × 4,3×10⁹ × (2,70×10⁻³)² ≈ 16 kJ. Enerjinin milyonda birinden azı ötelenme hareketine gitmiş, gerisi krater, ısı ve ejektaya. Makale, gerçek geometriyi ve Dimorphos'un yoğunluğunu hesaba katarak <i>β</i> ≈ 3,61 bulur (Cheng vd. 2023). Bizim 1B modelimiz aynı büyüklük mertebesini verir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Enerji korunumu burada işe yaramaz: ne kadar enerjinin ısıya gittiğini bilmiyoruz. Momentum korunumu iç süreçlerden bağımsız olduğu için yine de geçerlidir. <i>β</i> &gt; 1 olması, “sistem”e ejektayı da katmanın önemini gösterir: asteroidden fırlayan madde, roket egzozu gibi asteroidi ileri iter.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>mU</i> = <i>M</i>Δ<i>v</i> + <i>p</i><sub>ejekta</sub>. Ejekta olmasaydı 0,83 mm/s; ölçülen 2,70 mm/s. <i>β</i> ≈ 3,3: asteroide geçen momentum, aracın getirdiğinin üç katından fazla.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 3 =================== -->
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> İtme (impuls): kuvvetin zamanla birikimi</h2>
+<p>Çarpışmada kuvvet çok kısa sürede çok büyük değerlere çıkar ve hızla değişir; anlık değerini ölçmek zordur. Ama <b class="v">F</b> = d<b class="v">p</b>/d<i>t</i>'yi zamanla çarpıp toplarsak (integral) kuvvetin ayrıntısından kurtuluruz:</p>
+<div class="eq"><b class="v">J</b> = ∫ <b class="v">F</b> d<i>t</i> = Δ<b class="v">p</b> = <b class="v">p</b><sub>s</sub> − <b class="v">p</b><sub>i</sub></div>
+<p><b class="v">J</b> <b>itme</b>dir (impuls). Birimi N·s; kg·m/s ile aynıdır. Geometrik anlamı: kuvvet-zaman grafiğinin altındaki alan. Gerçek kuvvet nasıl bir tepe çizerse çizsin, aynı alanı veren sabit bir <b>ortalama kuvvet</b> tanımlayabiliriz:</p>
+<div class="eq"><i>F</i><sub>ort</sub> = <span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span></div>
+<p>Buradan güvenlik mühendisliğinin temel fikri çıkar. Durdurulacak cismin momentumu (yani alan) bellidir. <b>Durdurma süresini uzatırsan tepe kuvvet düşer.</b> Hava yastığı, kask köpüğü, dizini bükerek yere inmek, emniyet kemerinin hafifçe esneyen dokusu aynı işi yapar. Sağdaki grafikte durdurma süresini değiştir: eğrinin altındaki alan (itme) sabit kalırken tepe kuvvet nasıl değişiyor?</p>
+<p><b>Yönler önemlidir.</b> Duvardan geri seken bir top için Δ<i>p</i> = <i>m</i>(<i>v</i> − (−<i>v</i>)) = 2<i>mv</i>; duvara yapışan topun Δ<i>p</i>'si yalnızca <i>mv</i>'dir. Geri sekme, iki kat itme gerektirir. Hocanın notlarındaki Örnek 15 (duvara 45°'yle çarpan top) ve Örnek 16 (sopa ile geri gönderilen beyzbol topu) bu fikre dayanır.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Newton'un yasası aslında itme yasasıydı</h4>
+<p>Newton'un <i>Principia</i>'daki (1687) ikinci yasası “hareketin değişimi, etki eden hareket ettirici kuvvetle orantılıdır ve kuvvetin etki ettiği doğru boyunca olur” biçimindedir. “Hareket” sözcüğüyle kastedilen, II. Tanımdaki hareket miktarıdır, yani momentum. Yani orijinal ifade bir değişim (Δ<i>p</i>) ile bir kuvvet etkisini ilişkilendirir. Bugün okullarda gösterilen <b class="v">F</b> = <i>m</i><b class="v">a</b> yazılışı, sonradan Euler gibi matematikçilerin türev diliyle yaptığı bir yeniden yazımdır.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: düşüş durdurma sistemi standardı</h4>
+<p>ABD iş güvenliği mevzuatı OSHA 1926.502(d)(16), inşaatta kullanılan kişisel düşüş durdurma sistemleri için şunları ister: tam vücut kemeriyle kullanıldığında çalışana etkiyen en büyük durdurma kuvveti 1800 pound (8 kN) ile sınırlanmalı; çalışan en fazla 6 ft (1,8 m) serbest düşebilmeli; sistem çalışanı tamamen durdurmalı ve yavaşlama mesafesini en fazla 3,5 ft (1,07 m) ile sınırlamalı (OSHA 29 CFR 1926.502). Bu üç sayı bir itme problemidir: yavaşlama mesafesi, durdurma süresini; durdurma süresi de kuvveti belirler.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>0,057 kg'lık bir top raketle 30 m/s'de karşılanıp ters yönde 40 m/s ile gönderiliyor. Temas süresi 4,0 ms. İtme ve ortalama kuvvet nedir?
+<details class="ans"><summary>Cevap</summary><div>Geliş yönünü negatif al: Δ<i>p</i> = 0,057 × (40 − (−30)) = 3,99 kg·m/s ≈ 4,0 N·s. <i>F</i><sub>ort</sub> = 3,99 N·s ÷ 0,0040 s ≈ 998 N ≈ 1,0 kN. Topun ağırlığının (0,56 N) yaklaşık 1800 katı.</div></details></li>
+<li>Bir kuvvet-zaman grafiği, 0'dan 10 ms'de 1200 N tepeye çıkıp 20 ms'de sıfıra inen bir üçgen. 0–20 ms arasındaki itme nedir?
+<details class="ans"><summary>Cevap</summary><div>Üçgen alanı: ½ × 0,020 s × 1200 N = 12 N·s.</div></details></li>
+<li>0,10 kg'lık bir top, duvar yüzeyiyle 30° açı yapan bir doğrultuda 20 m/s ile gelip esnek olarak (aynı açıyla, aynı süratle) sekiyor. Duvarın topa uyguladığı itmenin büyüklüğü ve yönü nedir?
+<details class="ans"><summary>Cevap</summary><div>Duvara paralel bileşen değişmez. Duvara dik bileşen <i>v</i> sin 30° = 10 m/s'dir ve yön değiştirir: <i>J</i> = 2 × 0,10 × 10 = 2,0 N·s, duvardan dışarı doğru, duvara dik.</div></details></li>
+<li>Yüksekten atlayan biri, dizlerini bükerek inerse dizleri kilitli inmesine göre neden daha az yaralanır? Cevabı itme ile açıkla.
+<details class="ans"><summary>Cevap</summary><div>İnişte durdurulacak momentum (<i>mv</i>) iki durumda da aynıdır, yani gereken itme aynıdır. Dizleri bükmek gövdenin durma yolunu, dolayısıyla durma süresini uzatır. <i>F</i><sub>ort</sub> = Δ<i>p</i>/Δ<i>t</i> olduğundan süre birkaç kat uzarsa kuvvet de o kadar kat küçülür.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Kuvvet-zaman grafiği ve itme"></svg></div>
+<div class="ctl">
+<label for="s3t">Durdurma süresi Δ<i class="v">t</i></label><input type="range" id="s3t" min="50" max="600" step="5" value="360"><output id="o3t"></output>
+</div></div><p class="cap">100 kg'lık bir çalışan 1,8 m serbest düştükten sonra kemerle durduruluyor (Zor problem 3). Kemer kuvveti burada yarım sinüs biçiminde varsayıldı. Gölgeli alan, net kuvvetin itmesi: her durumda 594 N·s. Kesikli çizgi OSHA'nın 8 kN sınırı.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="2631" data-tol="0.02"><span class="tag">Zor problem 3 · İtme-momentum</span>
+<h3>Düşüş durdurma: kemer çalışana ne kadar kuvvet uygular?</h3>
+<p>Donanımıyla birlikte 100 kg olan bir çalışan, OSHA'nın izin verdiği en büyük serbest düşüş mesafesi olan 1,8 m kadar düşüyor. Sonra şok emici halatı devreye giriyor ve onu standardın izin verdiği en uzun yavaşlama mesafesi olan 1,07 m içinde durduruyor (OSHA 1926.502(d)(16)). Yavaşlama boyunca kemer kuvvetinin sabit olduğunu varsay (<i>g</i> = 9,81 m/s², hava direnci yok).</p>
+<p><b>Kemerin çalışana uyguladığı ortalama kuvvet kaç N'dur?</b> Bu kuvvet 8 kN sınırının altında mı? Sınıra tam ulaşılsaydı durdurma ne kadar sürerdi?</p>
+<div class="two hfig"><div class="panel"><div class="fig short"><svg id="hf3a" role="img" aria-label="Düşüş evreleri"></svg></div></div><div class="panel"><div class="fig short"><svg id="hf3b" role="img" aria-label="Hız-zaman grafiği"></svg></div></div></div>
+<div class="try"><label for="i3">Kuvvet (N):</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Düşüş durdurma ekipmanını seçen iş güvenliği mühendisi iki şeyi aynı anda sağlamak zorundadır: çalışan alttaki zemine çarpmadan durmalı (mesafe kısa olmalı) ve vücuda etkiyen kuvvet yaralanma sınırının altında kalmalı (süre uzun olmalı). Bu iki istek birbirine ters çalışır; itme-momentum ilişkisi ikisini aynı denklemde birleştirir.</li>
+<li><b>Formül nereden geliyor?</b>Önce serbest düşüş: enerji korunumundan <i>v</i><sub>0</sub> = √(2<i>gh</i>). Sonra yavaşlama evresi. Sabit kuvvet altında hız doğrusal olarak sıfıra iner; ortalama hız <i>v</i><sub>0</sub>/2 olduğundan süre Δ<i>t</i> = <i>d</i>/(<i>v</i><sub>0</sub>/2) = 2<i>d</i>/<i>v</i><sub>0</sub>. Bu evrede çalışana iki kuvvet etkir: yukarı kemer <i>F</i>, aşağı ağırlık <i>mg</i>. Yukarıyı pozitif alıp itme-momentum yaz:
+<div class="eq">(<i>F</i> − <i>mg</i>) Δ<i>t</i> = 0 − (−<i>mv</i><sub>0</sub>)</div>
+<div class="eq"><i>F</i> = <i>mg</i> + <span class="fr"><span><i>mv</i><sub>0</sub></span><span>Δ<i>t</i></span></span></div>
+Ağırlık terimini unutmak çok yapılan bir hatadır: kemer hem momentumu sıfırlamalı hem de bu süre boyunca vücudu taşımalıdır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Kemer devreye girerken hız: <i>v</i><sub>0</sub> = √(2 × 9,81 m/s² × 1,8 m) = √35,32 m²/s² = 5,943 m/s<br>
+Momentum: <i>mv</i><sub>0</sub> = 100 kg × 5,943 m/s = 594,3 kg·m/s<br>
+Durdurma süresi: Δ<i>t</i> = 2 × 1,07 m ÷ 5,943 m/s = 0,3601 s<br>
+Net kuvvet: 594,3 kg·m/s ÷ 0,3601 s = 1650 N<br>
+Ağırlık: <i>mg</i> = 100 × 9,81 = 981 N<br>
+Kemer kuvveti: <i>F</i> = 981 + 1650 = <b>2631 N ≈ 2,63 kN</b></div>
+Enerjiyle kontrol: kemerin yaptığı iş, toplam düşüşteki potansiyel enerji kaybına eşit olmalı: <i>F</i>·<i>d</i> = <i>mg</i>(<i>h</i> + <i>d</i>) ⇒ <i>F</i> = 981 × (1,8 + 1,07)/1,07 = 2631 N. Aynı sonuç.<br>
+2,63 kN &lt; 8 kN: sınırın üçte birinin altında. Sınıra (sabit 8 kN) ulaşılsaydı süre: Δ<i>t</i> = 594,3 ÷ (8000 − 981) = 0,0847 s ≈ 85 ms ve yavaşlama yolu ½ × 5,943 × 0,0847 = 0,25 m. Yani halat yalnızca 25 cm esneseydi kuvvet sınıra dayanırdı. Gerçekte kuvvet sabit değil, tepe yapan bir eğridir; tepe değeri ortalamanın üstündedir (yukarıdaki etkileşimli grafikte yarım sinüs için 0,36 s'de tepe 3,6 kN).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>İtme sabittir (594 N·s, düşüş yüksekliğiyle belirlenir). Mühendisin kontrol edebildiği tek şey bu itmeyi ne kadar zamana yaydığıdır. Şok emici halat, yırtılan dikişlerle bu süreyi uzatan bir “itme yayıcı”dır.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>v</i><sub>0</sub> = 5,94 m/s, Δ<i>t</i> = 2<i>d</i>/<i>v</i><sub>0</sub> = 0,36 s, <i>F</i> = <i>mg</i> + <i>mv</i><sub>0</sub>/Δ<i>t</i> ≈ 2,63 kN &lt; 8 kN. 8 kN'a 85 ms'lik bir durdurmada ulaşılırdı.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 4 =================== -->
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> Tek boyutlu çarpışmalar</h2>
+<p>Her çarpışmada (dış kuvvet ihmal edilebiliyorsa) momentum korunur. Kinetik enerjinin ne olduğuna göre çarpışmalar ayrılır:</p>
+<div class="scroll"><table class="dt">
+<tr><th>Tür</th><th>Momentum</th><th>Kinetik enerji</th><th>Örnek</th></tr>
+<tr><td>Esnek</td><td>korunur</td><td>korunur</td><td>bilardo topları (yaklaşık), atom çekirdekleri</td></tr>
+<tr><td>Esnek olmayan</td><td>korunur</td><td>azalır</td><td>otomobil çarpışmaları, top sekmesi</td></tr>
+<tr><td>Tam esnek olmayan</td><td>korunur</td><td>en çok azalır</td><td>cisimler yapışır, ortak hızla gider</td></tr>
+</table></div>
+<h3>Tam esnek olmayan: yapışma</h3>
+<p>Ortak son hız <i>v</i><sub>s</sub>:</p>
+<div class="eq"><i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) <i>v</i><sub>s</sub></div>
+<p>Bu, kinetik enerjinin <b>en çok</b> kaybolduğu durumdur. Neden “en çok”? Sistemin kütle merkezi hareketine ait enerji (½<i>Mv</i><sub>KM</sub>²) momentum korunduğu için hiç kaybedilemez; kaybedilebilecek olan yalnızca kütle merkezine göre hareketin enerjisidir. Yapışmada bunun hepsi gider.</p>
+<p><b>Balistik sarkaç.</b> Bir mermi bir bloğa saplanıp onu sarkaç gibi <i>h</i> kadar yükseltirse iki aşama vardır. Çarpışma: momentum korunur, enerji korunmaz ⇒ <i>mv</i> = (<i>m</i> + <i>M</i>)<i>V</i>. Salınım: enerji korunur ⇒ <i>V</i> = √(2<i>gh</i>). İkisini birleştirince <i>v</i> = (<i>m</i> + <i>M</i>)/<i>m</i> · √(2<i>gh</i>). Hocanın notlarındaki Örnek 23 (kum torbası) ve Örnek 18 (bloğa alttan çarpan mermi) bu yapıdadır. Sık yapılan hata, çarpışma aşamasında enerji korunumu yazmaktır.</p>
+<h3>Esnek: hızlar nasıl dağılır?</h3>
+<p>Momentum ve kinetik enerji denklemlerini yeniden düzenleyelim:</p>
+<div class="eq l"><i>m</i><sub>1</sub>(<i>v</i><sub>1</sub> − <i>v</i><sub>1</sub>′) = <i>m</i><sub>2</sub>(<i>v</i><sub>2</sub>′ − <i>v</i><sub>2</sub>)</div>
+<div class="eq l"><i>m</i><sub>1</sub>(<i>v</i><sub>1</sub>² − <i>v</i><sub>1</sub>′²) = <i>m</i><sub>2</sub>(<i>v</i><sub>2</sub>′² − <i>v</i><sub>2</sub>²)</div>
+<p>İkincide farkları çarpanlara ayır (<i>a</i>² − <i>b</i>² = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)) ve birinciye böl:</p>
+<div class="eq"><i>v</i><sub>1</sub> + <i>v</i><sub>1</sub>′ = <i>v</i><sub>2</sub>′ + <i>v</i><sub>2</sub> &nbsp;⇒&nbsp; <i>v</i><sub>1</sub> − <i>v</i><sub>2</sub> = −(<i>v</i><sub>1</sub>′ − <i>v</i><sub>2</sub>′)</div>
+<p>Çok güzel bir sonuç: <b>esnek çarpışmada yaklaşma hızı, uzaklaşma hızına eşittir</b>. Kareli enerji denklemiyle uğraşmak yerine bu doğrusal denklemi momentumla birlikte çözebilirsin. Notlardaki Örnek 14 tam olarak bu yolu izler. Durgun hedef (<i>v</i><sub>2</sub> = 0) için:</p>
+<div class="eq"><i>v</i><sub>1</sub>′ = <span class="fr"><span><i>m</i><sub>1</sub> − <i>m</i><sub>2</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>, &nbsp; <i>v</i><sub>2</sub>′ = <span class="fr"><span>2<i>m</i><sub>1</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub></div>
+<p>Uç durumları sağdaki grafikte gör: eşit kütleler hızlarını takas eder; çok ağır hedef (duvar) gelen cismi aynı süratle geri gönderir; çok hafif hedef, gelen hızın iki katıyla fırlar. Hedefe aktarılan kinetik enerji kesri</p>
+<div class="eq"><i>f</i> = <span class="fr"><span>4<i>m</i><sub>1</sub><i>m</i><sub>2</sub></span><span>(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<sup>2</sup></span></span></div>
+<p>ve yalnızca kütleler eşitken 1'e ulaşır.</p>
+<h3>Ara durum: esneklik (geri sekme) katsayısı</h3>
+<p>Gerçek çarpışmaların çoğu ikisinin arasındadır. Uzaklaşma hızının yaklaşma hızına oranı <b>esneklik katsayısı</b> <i>e</i>'dir:</p>
+<div class="eq"><i>v</i><sub>2</sub>′ − <i>v</i><sub>1</sub>′ = <i>e</i>(<i>v</i><sub>1</sub> − <i>v</i><sub>2</sub>), &nbsp; 0 ≤ <i>e</i> ≤ 1</div>
+<p><i>e</i> = 1 esnek, <i>e</i> = 0 yapışma. Yukarıdaki rayda <i>e</i>'yi değiştirerek kaybın nasıl büyüdüğünü görebilirsin. Bir top <i>H</i> yüksekliğinden sabit bir zemine bırakılıp <i>h</i>'ye sekerse <i>e</i> = √(<i>h</i>/<i>H</i>) olur; <i>e</i>'yi ölçmenin en basit yolu budur.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Robins'in balistik sarkacı (1742)</h4>
+<p>18. yüzyıla kadar bir merminin namludan çıkış hızını ölçmenin yolu yoktu; saatler bu kadar kısa bir süreyi ölçemiyordu. Benjamin Robins 1742'de <i>New Principles of Gunnery</i>'de çözümü yayımladı: mermiyi ağır bir sarkaca saplamak. Huygens'in sarkaç yasası ve Newton'un momentum yasasıyla, sarkacın salınım açısından merminin çarpma hızını çıkardı (St Andrews MacTutor, Robins biyografisi). Zaman ölçmeye gerek yoktu; yalnızca kütle ve uzunluk ölçülüyordu. Bu, balistiği Newton mekaniğine dayalı bir bilime dönüştürdü.</p></div>
+<div class="box hist"><h4>Fikrin kökü: nötronu çarpışma kinematiğiyle tartmak (1932)</h4>
+<p>Chadwick, berilyumdan çıkan yüksüz ışınımın bir foton değil, kütleli bir parçacık olduğunu çarpışma kinematiğiyle gösterdi. Aynı ışınımı hidrojen ve azot çekirdeklerine çarptırdı ve geri tepen çekirdeklerin en büyük hızlarını ölçtü: hidrojen için 3,3×10⁹ cm/s, azot için 4,7×10⁸ cm/s. En büyük geri tepme kafa kafaya esnek çarpışmada olur: <i>v</i><sub>hedef</sub> = 2<i>m</i><i>u</i>/(<i>m</i> + <i>M</i><sub>hedef</sub>). İki hedef için yazıp oranlayınca gelen parçacığın hızı <i>u</i> sadeleşir ve kütle kalır. Chadwick (<i>M</i> + 14)/(<i>M</i> + 1) = 3,3×10⁹ / 4,7×10⁸ oranından nötron kütlesini proton kütlesi biriminde 1,15 buldu (Chadwick, <i>Proc. R. Soc. A</i> 136, 692, 1932). Alıştırma 5'te bu hesabı yapacaksın.</p></div>
+<div class="box eng"><h4>Mühendislikte: nükleer reaktörde moderatör</h4>
+<p>Fisyondan çıkan nötronlar birkaç MeV enerjilidir; termal reaktörler bunları çekirdeklerle esnek çarpıştırarak yavaşlatır. MIT'nin reaktör fiziği ders notu, fisyon nötronlarını yavaşlatmanın reaktör tasarımının ana güçlüklerinden biri olduğunu ve hafif çekirdeklerin çarpışma başına daha büyük enerji kesri aldırdığı için en iyi seçim olduğunu belirtir (MIT OCW 22.05, Part Fourteen). Yukarıdaki <i>f</i> formülü moderatör seçiminin özüdür: nötronla kütlesi yakın çekirdekler (hidrojen, döteryum, karbon) her çarpışmada çok enerji alır. Su, ağır su ve grafit bu yüzden moderatör olarak kullanılır; uranyum-238 ise neredeyse hiç enerji almaz (grafikte <i>A</i> = 238'de <i>f</i> ≈ 0,017).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>(Notlardaki Örnek 12) 0,45 kg'lık bir hokey topu 4,8 m/s ile durgun 0,90 kg'lık bir topa kafa kafaya esnek çarpıyor. Son hızlar nedir?
+<details class="ans"><summary>Cevap</summary><div><i>v</i><sub>1</sub>′ = (0,45 − 0,90)/(1,35) × 4,8 = −1,6 m/s (geri döner). <i>v</i><sub>2</sub>′ = 2(0,45)/1,35 × 4,8 = 3,2 m/s. Kontrol: yaklaşma hızı 4,8; uzaklaşma hızı 3,2 − (−1,6) = 4,8 m/s. ✓</div></details></li>
+<li>15 m/s ile giden 1200 kg'lık bir otomobil, durgun 1800 kg'lık bir otomobile çarpıp kenetleniyor. Ortak hız ve kinetik enerjinin kaybolan kesri nedir?
+<details class="ans"><summary>Cevap</summary><div><i>v</i><sub>s</sub> = 1200 × 15 / 3000 = 6,0 m/s. <i>K</i><sub>i</sub> = ½ × 1200 × 15² = 135 kJ; <i>K</i><sub>s</sub> = ½ × 3000 × 6² = 54 kJ. Kayıp 81 kJ, yani %60. Genel formül: durgun hedefle yapışmada kayıp kesri <i>m</i><sub>2</sub>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) = 1800/3000 = 0,60. ✓</div></details></li>
+<li>50 g'lık bir hamur topu, iple asılı 1,95 kg'lık bir bloğa saplanıyor ve blok 5,0 cm yükseliyor. Hamurun çarpma hızı nedir?
+<details class="ans"><summary>Cevap</summary><div>Salınım: <i>V</i> = √(2 × 9,81 × 0,050) = 0,990 m/s. Çarpışma: <i>v</i> = (0,050 + 1,95)/0,050 × 0,990 = 40 × 0,990 = 39,6 m/s. Hamurun enerjisinin yalnızca 1/40'ı salınıma gidiyor.</div></details></li>
+<li>1,00 m'den bırakılan bir top sert zeminden 0,64 m'ye sekiyor. Esneklik katsayısı nedir?
+<details class="ans"><summary>Cevap</summary><div>Çarpma hızı √(2<i>gH</i>), sekme hızı √(2<i>gh</i>); zemin hareketsiz. <i>e</i> = √(<i>h</i>/<i>H</i>) = √0,64 = 0,80.</div></details></li>
+<li>Chadwick'in verileriyle (<i>u</i><sub>H</sub> = 3,3×10⁹ cm/s, <i>u</i><sub>N</sub> = 4,7×10⁸ cm/s; hidrojenin kütlesi 1, azotunki 14 birim) nötron kütlesini hesapla.
+<details class="ans"><summary>Cevap</summary><div>Kafa kafaya esnek çarpışmada hedef hızı 2<i>Mu</i>/(<i>M</i> + <i>m</i><sub>hedef</sub>). Oran: <i>u</i><sub>H</sub>/<i>u</i><sub>N</sub> = (<i>M</i> + 14)/(<i>M</i> + 1) = 7,021. <i>M</i> + 14 = 7,021<i>M</i> + 7,021 ⇒ <i>M</i> = 6,979/6,021 = 1,16. Chadwick sonucu 1,15 olarak verdi ve azot hızındaki belirsizliğin %10 civarında olabileceğini belirtti.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f4" role="img" aria-label="Kütle oranına göre esnek çarpışma sonuçları"></svg></div>
+<div class="ctl">
+<label for="s4r">Kütle oranı <i class="v">m</i><sub>2</sub>/<i class="v">m</i><sub>1</sub></label><input type="range" id="s4r" min="-1" max="2.45" step="0.01" value="0"><output id="o4r"></output>
+</div></div><p class="cap">Durgun hedefle tek boyutlu esnek çarpışma. Yatay eksen logaritmik. Pembe: gelen cismin son hızı, mavi: hedefin hızı (ikisi de <i>v</i><sub>1</sub> biriminde), turuncu: hedefe geçen enerji kesri. Üstteki etiketler nötron (<i>m</i><sub>1</sub> = 1) için moderatör çekirdekleri.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="55" data-tol="0.01"><span class="tag">Zor problem 4 · Esnek çarpışma, enerji aktarımı</span>
+<h3>Grafit moderatörde bir nötronu kaç çarpışmada yavaşlatırsın?</h3>
+<p>Fisyonda doğan bir nötron yaklaşık 2 MeV kinetik enerjiyle çıkıyor. Bir grafit moderatörde termal enerjiye, yani yaklaşık 0,025 eV'a inmesi gerekiyor. Her çarpışmanın durgun bir ¹²C çekirdeğiyle <b>kafa kafaya ve esnek</b> olduğunu varsay (kütleler oranı <i>A</i> = <i>m</i><sub>C</sub>/<i>m</i><sub>n</sub> = 12).</p>
+<p><b>Nötronun enerjisini 2 MeV'tan 0,025 eV'un altına indirmek için en az kaç çarpışma gerekir?</b> Ardından gerçek, rastgele açılı çarpışmalarda bu sayının neden daha büyük olduğunu yorumla.</p>
+<div class="panel hfig"><div class="fig"><svg id="hf4" role="img" aria-label="Çarpışma sayısına göre nötron enerjisi"></svg></div></div>
+<div class="try"><label for="i4">Çarpışma sayısı:</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Termal reaktörde zincirleme tepkime, nötronlar yavaşlatıldıktan sonra sürer. Moderatörün ne kadar kalın olması gerektiği, nötronun termal enerjiye inene kadar kaç çarpışma yapacağına ve her çarpışma arasında ne kadar yol aldığına bağlıdır. Reaktör tasarımcısı bu sayıyı bilmek zorundadır.</li>
+<li><b>Formül nereden geliyor?</b>Durgun hedefle kafa kafaya esnek çarpışmada <i>v</i><sub>1</sub>′ = (<i>m</i><sub>1</sub> − <i>m</i><sub>2</sub>)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)·<i>v</i><sub>1</sub>. Nötron için <i>m</i><sub>1</sub> = 1, <i>m</i><sub>2</sub> = <i>A</i>: <i>v</i>′ = −(<i>A</i> − 1)/(<i>A</i> + 1)·<i>v</i>. Enerji hızın karesiyle orantılı olduğundan
+<div class="eq"><span class="fr"><span><i>E</i>′</span><span><i>E</i></span></span> = <i>α</i> = <span class="fr"><span>(<i>A</i> − 1)<sup>2</sup></span><span>(<i>A</i> + 1)<sup>2</sup></span></span></div>
+Kafa kafaya çarpışma nötronun alabileceği en büyük kayıptır, dolayısıyla en az çarpışma sayısını verir. <i>n</i> çarpışma sonra <i>E<sub>n</sub></i> = <i>E</i><sub>0</sub><i>α<sup>n</sup></i>. Logaritma alınca
+<div class="eq"><i>n</i> = <span class="fr"><span>ln(<i>E</i><sub>0</sub>/<i>E<sub>n</sub></i>)</span><span>ln(1/<i>α</i>)</span></span></div></li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><i>α</i> = (11/13)² = 0,7160 (her çarpışmada enerjinin en az %28,4'ü gider)<br>
+ln(1/<i>α</i>) = ln(1,3967) = 0,3341<br>
+<i>E</i><sub>0</sub>/<i>E<sub>n</sub></i> = 2×10⁶ eV ÷ 0,025 eV = 8×10⁷ ⇒ ln(8×10⁷) = 18,198<br>
+<i>n</i> = 18,198 ÷ 0,3341 = 54,47 ⇒ tam sayı olmalı: <b>55 çarpışma</b><br>
+Kontrol: 54 çarpışma sonra 2×10⁶ × 0,7160⁵⁴ = 0,0292 eV (henüz değil), 55 sonra 0,0209 eV ✓</div>
+Gerçekte çarpışmalar rastgele açılıdır; ortalama logaritmik enerji kaybı <i>ξ</i> = 1 + <i>α</i> ln <i>α</i>/(1 − <i>α</i>) ile verilir (standart reaktör fiziği sonucu; saçılmanın kütle merkezi çerçevesinde izotropik olduğu varsayılarak türetilir). Karbon için <i>ξ</i> = 1 + 0,7160 × (−0,3341)/0,2840 = 0,158, ortalama çarpışma sayısı 18,198/0,158 ≈ 115. Yani gerçek sayı en iyi durumun iki katından fazla. Hidrojen için (<i>A</i> = 1) <i>ξ</i> = 1 ve ≈ 18 çarpışma yeter. Sudaki hidrojenin moderatör olarak bu kadar etkili olmasının nedeni budur.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Tek boyutlu esnek çarpışmada hız dağılımı tamamen kütle oranına bağlıdır. Gelen cisim, kendi kütlesine yakın bir hedefe çarptığında en çok enerji verir (eşit kütlelerde tamamını). Ağır hedef “duvar” gibi davranır: nötron neredeyse aynı süratle seker, enerji kaybetmez. Moderatör seçimi bu tek formülden okunur.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>α</i> = ((<i>A</i>−1)/(<i>A</i>+1))², <i>n</i> = ln(<i>E</i><sub>0</sub>/<i>E</i>)/ln(1/<i>α</i>). Karbonla kafa kafaya: 55 çarpışma (en iyi durum); rastgele açılarla ortalama ≈ 115; hidrojenle ≈ 18.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 5 =================== -->
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> İki boyutlu çarpışmalar</h2>
+<p>Momentum bir vektör olduğundan korunum her bileşen için ayrı ayrı geçerlidir. Gelen cismin doğrultusunu <i>x</i> seçelim, hedef durgun olsun:</p>
+<div class="eq l"><i>x</i>: <i>m</i><sub>1</sub><i>v</i><sub>1</sub> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ cos <i>θ</i> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ cos <i>φ</i></div>
+<div class="eq l"><i>y</i>: 0 = <i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ sin <i>θ</i> − <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ sin <i>φ</i></div>
+<p>Bilinmeyen sayısı dörttür (<i>v</i><sub>1</sub>′, <i>v</i><sub>2</sub>′, <i>θ</i>, <i>φ</i>) ama denklem iki tanedir (esnekse üç). Bu yüzden iki boyutlu problemlerde bir son durum bilgisi (bir açı ya da bir hız) her zaman verilir. Hocanın notlarındaki Örnek 21 (eşit kütleli bilardo topları, 45°) ve Örnek 22 (biri 60°'yle giden iki top) böyledir.</p>
+<h3>Eşit kütleler, esnek: her zaman 90°</h3>
+<p>Kütleler eşitse momentum <b class="v">v</b><sub>1</sub> = <b class="v">v</b><sub>1</sub>′ + <b class="v">v</b><sub>2</sub>′, enerji <i>v</i><sub>1</sub>² = <i>v</i><sub>1</sub>′² + <i>v</i><sub>2</sub>′² der. İlkinin her iki tarafının kendisiyle skaler çarpımını alalım:</p>
+<div class="eq"><i>v</i><sub>1</sub>² = <i>v</i><sub>1</sub>′² + <i>v</i><sub>2</sub>′² + 2 <b class="v">v</b><sub>1</sub>′·<b class="v">v</b><sub>2</sub>′</div>
+<p>İkinci denklemle karşılaştırınca <b class="v">v</b><sub>1</sub>′·<b class="v">v</b><sub>2</sub>′ = 0. İki top birbirine dik gider (biri durmadıkça). Bu, Pisagor teoreminin momentum diliyle söylenişidir: hız vektörleri bir dik üçgen kurar. Sağdaki şekilde kütle oranını 1'e getirip bu dik açıyı gör.</p>
+<h3>Hedefin aldığı hız: genel formül</h3>
+<p>Momentum denklemini <b class="v">v</b><sub>1</sub>′ = <b class="v">v</b><sub>1</sub> − (<i>m</i><sub>2</sub>/<i>m</i><sub>1</sub>)<b class="v">v</b><sub>2</sub>′ olarak yazıp enerji denklemine koyarsak, hedef <i>φ</i> açısıyla fırladığında</p>
+<div class="eq"><i>v</i><sub>2</sub>′ = <span class="fr"><span>2<i>m</i><sub>1</sub><i>v</i><sub>1</sub> cos <i>φ</i></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span></div>
+<p>bulunur. <i>φ</i> = 0 kafa kafaya çarpışmadır ve Bölüm 4'teki sonucu verir. Eşit kütlelerde <i>v</i><sub>2</sub>′ = <i>v</i><sub>1</sub> cos <i>φ</i>, yani hedefin aldığı enerji <i>E</i> cos²<i>φ</i>'dir.</p>
+
+<div class="box hist"><h4>Fikrin kökü: paralelkenar kuralı</h4>
+<p>Bileşenlere ayırmanın kökü Newton'un <i>Principia</i>'sındaki I. Sonuçtur: iki kuvvetin birlikte etkidiği bir cisim, kuvvetlerin ayrı ayrı oluşturacağı hareketlerin kenar olduğu paralelkenarın köşegenini, aynı sürede çizer. Hareketin değişimleri vektör gibi toplanır; momentum korunumunun bileşen bileşen yazılabilmesi buna dayanır.</p></div>
+<div class="box eng"><h4>Mühendislikte: nötronla kayaç gözenekliliği ölçmek</h4>
+<p>Döteryum-döteryum füzyonu 2,45 MeV enerjili nötronlar üretir. Bu nötronları kullanan sondaj kuyusu jeneratörleri, kayaçtaki hidrojen miktarını (dolayısıyla gözeneklerdeki su veya petrolü) ölçmek için kullanılır; daha düşük kaynak enerjisi gözeneklilik ölçümünü daha hassas yapar (US Patent 10,182,491, “Deuterium-deuterium neutron generators”). Ölçüm, nötronun hidrojen çekirdeğiyle (protonla) iki boyutlu esnek çarpışmasına dayanır: kütleler neredeyse eşit olduğundan proton tek çarpışmada nötrondan çok enerji alabilir.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Eşit kütleli iki bilardo topundan biri 3,0 m/s ile durgun olana çarpıyor; ikisi de gelen doğrultuyla 45° açı yapacak şekilde (biri yukarı, biri aşağı) gidiyor. Son süratleri nedir?
+<details class="ans"><summary>Cevap</summary><div><i>y</i> bileşeni: <i>v</i><sub>1</sub>′ sin 45° = <i>v</i><sub>2</sub>′ sin 45° ⇒ eşit süratler. <i>x</i>: 3,0 = 2<i>v</i>′ cos 45° ⇒ <i>v</i>′ = 3,0/(2 × 0,7071) = 2,12 m/s. Açılar toplamı 90°: esnek çarpışmayla tutarlı.</div></details></li>
+<li>Doğuya 20 m/s giden 1000 kg'lık bir otomobil, kuzeye 15 m/s giden 1500 kg'lık bir otomobille kavşakta çarpışıp kenetleniyor. Enkazın hızı ve yönü nedir?
+<details class="ans"><summary>Cevap</summary><div><i>p<sub>x</sub></i> = 20 000, <i>p<sub>y</sub></i> = 22 500 kg·m/s. |<b class="v">p</b>| = 30 104 kg·m/s; <i>V</i> = 30 104/2500 = 12,0 m/s; yön tan⁻¹(22 500/20 000) = 48,4° (doğudan kuzeye). Kaza bilirkişileri savrulma izlerinden bu hesabı tersten yapar.</div></details></li>
+<li>Eşit kütleli iki topun esnek çarpışmasında, durgun top gelen doğrultuyla 30° yapacak şekilde fırlıyor. Gelen top 4,0 m/s ile geldiyse son hızlar ve gelen topun sapma açısı nedir?
+<details class="ans"><summary>Cevap</summary><div><i>v</i><sub>2</sub>′ = <i>v</i><sub>1</sub> cos 30° = 3,46 m/s. Dik açı kuralıyla gelen top 60° sapar ve <i>v</i><sub>1</sub>′ = <i>v</i><sub>1</sub> sin 30° = 2,0 m/s. Kontrol: 3,46² + 2,0² = 12 + 4 = 16 = 4,0². ✓</div></details></li>
+<li>Durgun bir hedefle esnek çarpışmada gelen cisim geriye (θ &gt; 90°) saçılabilir mi? Sağdaki şekilde hangi kütle oranlarında bunun olduğunu bul.
+<details class="ans"><summary>Cevap</summary><div>Yalnızca hedef gelen cisimden ağırsa (<i>m</i><sub>2</sub> &gt; <i>m</i><sub>1</sub>). Eşit kütlelerde <i>θ</i> + <i>φ</i> = 90° olduğundan <i>θ</i> en fazla 90°'ye yaklaşır; daha hafif hedefte gelen cisim ancak küçük bir açıyla sapabilir. Rutherford'un altın folyodan geri saçılan alfa parçacıkları, hedefin alfadan çok ağır olduğunu böyle ele verdi.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f5" role="img" aria-label="İki boyutlu esnek çarpışmada momentum üçgeni"></svg></div>
+<div class="ctl">
+<label for="s5p">Hedefin açısı <i class="v">φ</i></label><input type="range" id="s5p" min="0" max="85" step="1" value="35"><output id="o5p"></output>
+<label for="s5r">Kütle oranı <i class="v">m</i><sub>2</sub>/<i class="v">m</i><sub>1</sub></label><input type="range" id="s5r" min="0.2" max="5" step="0.05" value="1"><output id="o5r"></output>
+</div></div><p class="cap">Esnek çarpışma, hedef durgun. Pembe: gelen momentum <b class="v">p</b><sub>1</sub>. Turuncu ve mavi: son momentumlar; uç uca eklendiklerinde tam olarak <b class="v">p</b><sub>1</sub>'i verirler. Kütle oranı 1 iken son hızlar arasındaki açı 90°.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="45.6" data-tol="0.015"><span class="tag">Zor problem 5 · İki boyutlu esnek çarpışma</span>
+<h3>Proton geri tepme dedektörü hangi açıda?</h3>
+<p>Bir D-D nötron jeneratörü 2,45 MeV enerjili nötronlar üretiyor. Bu nötronlar hidrojence zengin bir hedefte durgun protonlara esnek olarak çarpıyor. Nötron ve proton kütlelerini eşit al (gerçek oran 1,0014). Hedeften uzakta, nötron demetiyle <i>φ</i> açısı yapan bir doğrultuya yerleştirilen dedektör yalnızca bu doğrultuda geri tepen protonları sayıyor ve bu protonların 1,20 MeV enerjili olduğunu ölçüyor.</p>
+<p><b>Dedektör demetle kaç derece açı yapıyor?</b> Aynı çarpışmalarda saçılan nötronlar hangi açıda ve hangi enerjiyle gider?</p>
+<div class="panel hfig"><div class="fig"><svg id="hf5" role="img" aria-label="Nötron-proton saçılması geometrisi"></svg></div></div>
+<div class="try"><label for="i5">Açı (°):</label><input id="i5" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Nötronlar yüksüzdür ve dedektörde doğrudan iz bırakmaz. Enerjilerini ölçmenin bir yolu, onlara yüklü bir parçacığı (protonu) çarptırıp onun enerjisini ve doğrultusunu ölçmektir. Dedektörü yerleştiren mühendisin, hangi açıda hangi proton enerjisinin geleceğini bilmesi gerekir; bu bir çarpışma kinematiği hesabıdır.</li>
+<li><b>Formül nereden geliyor?</b>Yukarıda türettiğimiz genel sonuç: <i>v</i><sub>2</sub>′ = 2<i>m</i><sub>1</sub><i>v</i><sub>1</sub> cos <i>φ</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>). Eşit kütlede <i>v</i><sub>2</sub>′ = <i>v</i><sub>1</sub> cos <i>φ</i>. Kinetik enerji hızın karesiyle orantılı ve kütleler eşit olduğundan
+<div class="eq"><i>E</i><sub>p</sub> = <i>E</i><sub>n</sub> cos<sup>2</sup><i>φ</i>, &nbsp; <i>E</i><sub>n</sub>′ = <i>E</i><sub>n</sub> sin<sup>2</sup><i>φ</i></div>
+İkinci ifade enerji korunumundan gelir (<i>E</i><sub>p</sub> + <i>E</i><sub>n</sub>′ = <i>E</i><sub>n</sub>), saçılan nötronun açısı da dik açı kuralından: <i>θ</i><sub>n</sub> = 90° − <i>φ</i>, demetin öbür tarafında.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">cos²<i>φ</i> = 1,20 MeV ÷ 2,45 MeV = 0,4898<br>
+cos <i>φ</i> = √0,4898 = 0,6999<br>
+<i>φ</i> = cos⁻¹(0,6999) = <b>45,6°</b><br>
+Saçılan nötron: <i>E</i><sub>n</sub>′ = 2,45 − 1,20 = 1,25 MeV, açısı 90° − 45,6° = 44,4° (demetin diğer tarafında)<br>
+Kontrol: 2,45 × sin²45,6° = 2,45 × 0,5102 = 1,25 MeV ✓</div>
+Birim kontrolü: oran boyutsuz (MeV/MeV), açı derece. Makullük: 45°'ye yakın açıda enerji neredeyse eşit paylaşılır; 30°'de proton 2,45 × cos²30° = 1,84 MeV alırdı, 0°'de hepsini.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Momentumun iki bileşeni ve kinetik enerji korunumu birlikte, eşit kütleler için hız vektörlerinin dik üçgen kurmasını zorunlu kılar. Bu geometri sayesinde tek bir açı ölçümü hem protonun hem nötronun son durumunu belirler.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Eşit kütleli esnek çarpışmada <i>E</i><sub>p</sub> = <i>E</i> cos²<i>φ</i>. 1,20 MeV için <i>φ</i> = 45,6°; nötron 44,4°'de 1,25 MeV ile saçılır.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 6 =================== -->
+<section class="band" id="s6"><div class="wrap sec"><div>
+<h2><span class="n">6</span> Kütle merkezi ve parçacık sisteminin hareketi</h2>
+<p>Havaya fırlatılan bir çekiç döne döne gider; her noktası karmaşık bir yol çizer. Ama bir nokta düzgün bir parabol çizer. O nokta <b>kütle merkezi</b>dir: konumların kütleyle ağırlıklı ortalaması.</p>
+<div class="eq"><b class="v">r</b><sub>KM</sub> = <span class="fr"><span>Σ <i>m<sub>i</sub></i><b class="v">r</b><sub><i>i</i></sub></span><span><i>M</i></span></span>, &nbsp; <i>M</i> = Σ<i>m<sub>i</sub></i></div>
+<p>Sürekli bir cisim için toplam integrale döner: <b class="v">r</b><sub>KM</sub> = (1/<i>M</i>) ∫ <b class="v">r</b> d<i>m</i>. Hocanın notlarındaki son örnek (kenarı 140 cm olan eşkenar üçgenin köşelerindeki 1,2 kg, 2,5 kg ve 3,4 kg) sağdaki şekilde canlı: kütleleri değiştirince kütle merkezinin ağır köşeye nasıl kaydığını gör.</p>
+<h3>Neden bu nokta özel?</h3>
+<p>Tanımın zamana göre türevini al:</p>
+<div class="eq"><i>M</i><b class="v">v</b><sub>KM</sub> = Σ <i>m<sub>i</sub></i><b class="v">v</b><sub><i>i</i></sub> = <b class="v">P</b><sub>toplam</sub></div>
+<p>Sistemin toplam momentumu, bütün kütle kütle merkezinde toplanmış gibi hesaplanır. Bir kez daha türev alıp iç kuvvetlerin ikişer ikişer birbirini götürdüğünü (üçüncü yasa) kullanırsak</p>
+<div class="eq">Σ<b class="v">F</b><sub>dış</sub> = <i>M</i><b class="v">a</b><sub>KM</sub></div>
+<p>Sonuçlar: (1) Dış kuvvet yoksa kütle merkezi sabit hızla gider; bu, momentum korunumunun başka bir söylenişidir. Sayfa başındaki rayda ▲ işaretinin çarpışma anında hiç sarsılmamasının nedeni budur. (2) Havada patlayan bir fişeğin parçaları her yöne dağılır ama (hava direnci yoksa) kütle merkezleri patlamadan önceki parabolü sürdürür. (3) Kayıkta yürüyen kişi kayığı ters yöne iter; dış yatay kuvvet olmadığından sistemin kütle merkezi kıyıya göre yerinde kalır.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Newton'un IV. Sonucu</h4>
+<p>Newton <i>Principia</i>'da hareket yasalarından hemen sonra şunu kanıtlar: birbirine etki eden cisimlerin ortak ağırlık merkezi, bu karşılıklı etkilerle hareket durumunu değiştirmez; ya durur ya da düz bir çizgide düzgün hareket eder (I. Kitap öncesi, IV. Sonuç). Newton bunu Güneş sistemine uyguladı: Güneş bile sistemin ortak merkezi etrafında hareket eder. Zor problem 6 bu hareketin ne kadar küçük ve yine de ölçülebilir olduğunu gösteriyor.</p></div>
+<div class="box eng"><h4>Mühendislikte: ötegezegen avcılığı</h4>
+<p>Bir gezegen yıldızını kendi kütle merkezleri etrafında küçük bir yörüngede döndürür. Yıldızın bize doğru yaklaşıp uzaklaşması, ışığının tayfında periyodik bir Doppler kaymasıyla görünür (dikine hız yöntemi). Queloz Nobel konferansında, yıldızından birkaç astronomik birim uzakta dönen bir gezegenin yıldızın dikine hızında yaklaşık 10 m/s'lik bir değişime yol açacağını ve bunun o yılların teknolojisiyle ölçülmesinin hayal gibi göründüğünü anlatır (Queloz, Nobel konferansı, 2019). Mayor ve Queloz 1995'te Güneş benzeri bir yıldızın etrafındaki ilk ötegezegeni bu yöntemle buldu ve 2019 Nobel Fizik Ödülü'nün yarısını paylaştılar (Nobel basın bülteni, 2019).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Dünya-Ay sisteminin kütle merkezi Dünya'nın merkezinden ne kadar uzaktadır? Dünya'nın içinde mi? (<i>M</i><sub>D</sub> = 5,9724×10²⁴ kg, <i>M</i><sub>A</sub> = 0,07346×10²⁴ kg, uzaklık 384 400 km, Dünya yarıçapı 6371 km; NASA Ay bilgi sayfası)
+<details class="ans"><summary>Cevap</summary><div><i>d</i> = 384 400 km × 0,07346/(5,9724 + 0,07346) = 384 400 × 0,012151 = 4671 km. 6371 km'den küçük: kütle merkezi Dünya'nın içinde, yüzeyin yaklaşık 1700 km altında.</div></details></li>
+<li>(Notlardaki son örnek) Eşkenar üçgenin köşeleri: 1,2 kg (0, 0), 2,5 kg (140 cm, 0), 3,4 kg (70 cm, 121,2 cm). Kütle merkezi nerededir?
+<details class="ans"><summary>Cevap</summary><div><i>M</i> = 7,1 kg. <i>x</i> = (2,5 × 140 + 3,4 × 70)/7,1 = 588/7,1 = 82,8 cm. <i>y</i> = 3,4 × 121,2/7,1 = 58,0 cm. Yükseklik 140 × √3/2 = 121,2 cm.</div></details></li>
+<li>Uzunluğu <i>L</i> olan bir çubuğun doğrusal yoğunluğu bir ucundan uzaklıkla doğru orantılı artıyor: <i>λ</i> = <i>kx</i>. Kütle merkezi nerededir?
+<details class="ans"><summary>Cevap</summary><div><i>M</i> = ∫₀ᴸ <i>kx</i> d<i>x</i> = <i>kL</i>²/2. ∫ <i>x</i> d<i>m</i> = ∫₀ᴸ <i>kx</i>² d<i>x</i> = <i>kL</i>³/3. <i>x</i><sub>KM</sub> = (<i>kL</i>³/3)/(<i>kL</i>²/2) = 2<i>L</i>/3, ağır uca yakın.</div></details></li>
+<li>Durgun suda durgun 140 kg'lık bir kayığın bir ucundan öbür ucuna 70 kg'lık biri 3,0 m yürüyor. Kayık kıyıya göre ne kadar kayar? (Su direncini ihmal et.)
+<details class="ans"><summary>Cevap</summary><div>Kütle merkezi yerinde kalır: 70 × Δ<i>x</i><sub>kişi</sub> + 140 × Δ<i>x</i><sub>kayık</sub> = 0 ve Δ<i>x</i><sub>kişi</sub> − Δ<i>x</i><sub>kayık</sub> = 3,0 m. Çözüm: kayık 1,0 m geri, kişi kıyıya göre 2,0 m ileri gider.</div></details></li>
+<li>Bir havai fişek tepe noktasında iki eşit parçaya ayrılıyor; parçalardan biri hemen düşey olarak düşüp fırlatma noktasından 100 m ötede yere iniyor. Öbür parça nereye düşer? (Hava direnci yok, zemin yatay.)
+<details class="ans"><summary>Cevap</summary><div>Tepe noktası menzilin yarısında, 100 m'dedir; patlama olmasaydı fişek 200 m'ye düşerdi. Kütle merkezi yine 200 m'ye iner. Parçalar aynı anda yere iner (ikisinin de düşey hızı patlamadan hemen sonra sıfır). Eşit kütlelerin ortalaması 200 m olmalı: (100 + <i>x</i>)/2 = 200 ⇒ <i>x</i> = 300 m.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f6" role="img" aria-label="Üç parçacığın kütle merkezi"></svg></div>
+<div class="ctl">
+<label for="s6a">Kütle <i class="v">m</i><sub>1</sub> (sol alt)</label><input type="range" id="s6a" min="0.2" max="6" step="0.1" value="1.2"><output id="o6a"></output>
+<label for="s6c">Kütle <i class="v">m</i><sub>3</sub> (tepe)</label><input type="range" id="s6c" min="0.2" max="6" step="0.1" value="3.4"><output id="o6c"></output>
+</div></div><p class="cap">Hocanın örneğindeki eşkenar üçgen (kenar 140 cm, <i>m</i><sub>2</sub> = 2,5 kg sabit). Turuncu ok kütle merkezinin konum vektörü. Daire alanları kütleyle orantılı.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="12.47" data-tol="0.03"><span class="tag">Zor problem 6 · Kütle merkezi ve toplam momentum</span>
+<h3>Jüpiter Güneş'i ne hızla “sallıyor”?</h3>
+<p>Güneş sistemini yalnızca Güneş ve Jüpiter'den oluşan, dairesel yörüngeli bir iki cisim sistemi olarak modelle. NASA bilgi sayfalarından: <i>M</i><sub>G</sub> = 1 988 400×10²⁴ kg, Güneş yarıçapı 695 700 km; <i>M</i><sub>J</sub> = 1898,13×10²⁴ kg, yörünge yarı büyük ekseni 778,479×10⁶ km, ortalama yörünge hızı 13,06 km/s, yörünge periyodu 4332,589 gün.</p>
+<p>(a) Sistemin kütle merkezi Güneş'in merkezinden ne kadar uzakta? Güneş'in içinde mi dışında mı? (b) <b>Güneş bu kütle merkezi etrafında hangi süratle döner (m/s)?</b> Uzaktaki bir gözlemci bunu ışıkta nasıl fark eder?</p>
+<div class="two hfig"><div class="panel"><div class="fig short"><svg id="hf6a" role="img" aria-label="Güneş ve kütle merkezi ölçekli"></svg></div></div><div class="panel"><div class="fig short"><svg id="hf6b" role="img" aria-label="Güneşin dikine hız eğrisi"></svg></div></div></div>
+<div class="try"><label for="i6">Sürat (m/s):</label><input id="i6" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Başka yıldızların gezegenlerini doğrudan görmek çok zordur; yıldız milyarlarca kat parlaktır. Ama gezegen yıldızı kütle merkezi etrafında döndürür. Dikine hız spektrografı tasarlayan bir mühendis, Jüpiter benzeri bir gezegeni yakalamak için cihazın kaç m/s hassasiyet istediğini bu hesapla bulur.</li>
+<li><b>Formül nereden geliyor?</b>Kütle merkezini orijin seç. Tanımdan <i>M</i><sub>G</sub><i>r</i><sub>G</sub> = <i>M</i><sub>J</sub><i>r</i><sub>J</sub> ve <i>r</i><sub>G</sub> + <i>r</i><sub>J</sub> = <i>a</i>:
+<div class="eq"><i>r</i><sub>G</sub> = <i>a</i> <span class="fr"><span><i>M</i><sub>J</sub></span><span><i>M</i><sub>G</sub> + <i>M</i><sub>J</sub></span></span></div>
+Dış kuvvet yok; kütle merkezi durgun olduğundan toplam momentum sıfır: <i>M</i><sub>G</sub><i>v</i><sub>G</sub> = <i>M</i><sub>J</sub><i>v</i><sub>J</sub>. İkisi aynı periyotla döndüğünden <i>v</i>'ler de <i>r</i>'ler gibi oranlanır:
+<div class="eq"><i>v</i><sub>G</sub> = <i>v</i><sub>J</sub> <span class="fr"><span><i>M</i><sub>J</sub></span><span><i>M</i><sub>G</sub></span></span></div>
+(NASA'nın 13,06 km/s'si Jüpiter'in Güneş'e göre hızıdır; kütle merkezine göre hızı bunun <i>M</i><sub>G</sub>/(<i>M</i><sub>G</sub> + <i>M</i><sub>J</sub>) katıdır, fark binde birdir ve sonucu değiştirmez.)</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Kütle oranı: <i>M</i><sub>J</sub>/(<i>M</i><sub>G</sub> + <i>M</i><sub>J</sub>) = 1898,13 / 1 990 298 = 9,537×10⁻⁴<br>
+<i>r</i><sub>G</sub> = 778,479×10⁶ km × 9,537×10⁻⁴ = 742 400 km<br>
+Güneş yarıçapına oranı: 742 400 / 695 700 = 1,067 ⇒ kütle merkezi Güneş yüzeyinin <b>dışında</b><br>
+<i>v</i><sub>G</sub> = 13,06×10³ m/s × 1898,13 / 1 988 400 = <b>12,47 m/s</b><br>
+Periyotla kontrol: 2π × 7,424×10⁸ m ÷ (4332,589 × 86 400 s) = 12,46 m/s ✓</div>
+Gözlemci için: dikine hız ±12,5 m/s arasında 11,86 yıllık periyotla salınır. Doppler kayması Δ<i>λ</i>/<i>λ</i> = <i>v</i>/<i>c</i> = 12,47/(3,00×10⁸) = 4,2×10⁻⁸; yani 500 nm'lik bir çizgi yalnızca 2×10⁻⁵ nm kayar. Queloz'un “birkaç AU'daki gezegen ≈ 10 m/s” tahminiyle aynı büyüklük mertebesi.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Kütle merkezi çerçevesinde toplam momentum sıfırdır; büyük kütle küçük hızla, küçük kütle büyük hızla döner ve momentumları eşit büyüklüktedir. “Güneş sabit, gezegenler döner” resmi yalnızca bir yaklaşımdır: Güneş de kendi kütle merkezinin etrafında, Jüpiter'in momentumunu dengeleyecek hızla döner.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>r</i><sub>G</sub> = <i>aM</i><sub>J</sub>/(<i>M</i><sub>G</sub> + <i>M</i><sub>J</sub>) ≈ 742 000 km ≈ 1,07 Güneş yarıçapı. <i>v</i><sub>G</sub> = <i>v</i><sub>J</sub><i>M</i><sub>J</sub>/<i>M</i><sub>G</sub> ≈ 12,5 m/s. Ötegezegen spektrografları bu mertebede hassasiyet ister.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 7 =================== -->
+<section class="band" id="s7"><div class="wrap sec"><div>
+<h2><span class="n">7</span> Roket itkisi: kütlesi değişen sistem</h2>
+<p>Uzayda itecek bir şey yoktur. Roket nasıl hızlanır? Kendi kütlesinin bir parçasını geriye fırlatarak. Momentum korunumu yeter. <i>t</i> anında roketin kütlesi <i>M</i>, hızı <i>v</i> olsun. d<i>t</i> sürede roket, kendisine göre <i>v</i><sub>e</sub> hızıyla geriye d<i>m</i> kütlesinde gaz atıyor. Yerdeki gözlemciye göre:</p>
+<div class="eq l">Önce: <i>Mv</i></div>
+<div class="eq l">Sonra: (<i>M</i> − d<i>m</i>)(<i>v</i> + d<i>v</i>) + d<i>m</i>(<i>v</i> − <i>v</i><sub>e</sub>)</div>
+<p>Eşitleyip ikinci dereceden küçük d<i>m</i>·d<i>v</i> terimini atınca <i>M</i> d<i>v</i> = <i>v</i><sub>e</sub> d<i>m</i>. Roketin kütlesindeki değişim d<i>M</i> = −d<i>m</i> olduğundan d<i>v</i> = −<i>v</i><sub>e</sub> d<i>M</i>/<i>M</i>. İntegral alınca <b>Tsiolkovsky roket denklemi</b>:</p>
+<div class="eq"><i>Δv</i> = <i>v</i><sub>e</sub> ln <span class="fr"><span><i>M</i><sub>i</sub></span><span><i>M</i><sub>s</sub></span></span></div>
+<p>Logaritma acımasızdır: Δ<i>v</i>'yi iki katına çıkarmak için kütle oranının <b>karesini</b> almak gerekir. Sağdaki grafikte bunu gör. Bu yüzden roketler kademelidir: hafif yapı malzemesinin yanında, boşalan tankı atmak <i>M</i><sub>s</sub>'yi küçültmenin en etkili yoludur.</p>
+<h3>İtki kuvveti</h3>
+<p>Roketin üzerindeki kuvvet, momentum atma hızıdır: <i>F</i> = <i>v</i><sub>e</sub>|d<i>M</i>/d<i>t</i>| = <i>ṁv</i><sub>e</sub> (Bölüm 1'deki lansla aynı fikir). Lüle çıkışındaki gaz basıncı <i>p</i><sub>e</sub> dış basınçtan (<i>p</i><sub>a</sub>) farklıysa, çıkış alanı <i>A</i><sub>e</sub> üzerinde ek bir basınç kuvveti doğar:</p>
+<div class="eq"><i>F</i> = <i>ṁv</i><sub>e</sub> + (<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)<i>A</i><sub>e</sub></div>
+<p>Motor üreticileri performansı <b>özgül itme</b> <i>I</i><sub>sp</sub> = <i>F</i>/(<i>ṁg</i><sub>0</sub>) ile verir (<i>g</i><sub>0</sub> = 9,80665 m/s²); birimi saniyedir. <b>Etkin egzoz hızı</b> <i>c</i> = <i>I</i><sub>sp</sub><i>g</i><sub>0</sub> = <i>F</i>/<i>ṁ</i> = <i>v</i><sub>e</sub> + (<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)<i>A</i><sub>e</sub>/<i>ṁ</i>'dir; basınç terimini de içerir. Roket denkleminde gerçek hesaplarda <i>v</i><sub>e</sub> yerine <i>c</i> kullanılır.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Tsiolkovsky (1903)</h4>
+<p>Kaluga'da bir okul öğretmeni olan Konstantin Tsiolkovsky, roket denklemini 1903'te bir Rus dergisinde (<i>Nauchnoye Obozreniye</i>) yayımladı. Denklem roketin hız değişimini, egzoz hızını ve başlangıç-son kütle oranını bağlıyordu (NASA, Tsiolkovsky biyografisi; History of Information). 1903 tasarımında yakıt olarak sıvı oksijen ve sıvı hidrojen önerdi; çok kademeli “roket treni” fikrini sonraki çalışmalarında geliştirdi. Pratik roketler ondan onlarca yıl sonra uçtu; ama tasarım hâlâ onun denklemine dayanır.</p></div>
+<div class="box eng"><h4>Mühendislikte: RS-25 motoru</h4>
+<p>Uzay mekiğinin ana motorundan geliştirilen RS-25, NASA'nın SLS roketinin ana kademesinde kullanılıyor; sıvı hidrojen ve sıvı oksijen yakıyor. Üreticinin veri sayfasına göre %109 güç seviyesinde itki boşlukta 512 300 lbf, deniz seviyesinde 418 000 lbf; boşluktaki özgül itme 452,3 s; lüle alan oranı 69:1; motor 168 inç uzunluğunda, 96 inç genişliğinde (L3Harris RS-25 veri sayfası). İki itki arasındaki fark, yukarıdaki denklemdeki basınç teriminden gelir. Zor problem 7 bu farktan lülenin çıkış çapını buluyor.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Egzoz hızı 3,0 km/s olan bir roket, kütlesinin 2/3'ünü yakıt olarak yakıyor (<i>M</i><sub>i</sub>/<i>M</i><sub>s</sub> = 3). Yerçekimi ve sürüklenmeyi ihmal ederek Δ<i>v</i> nedir?
+<details class="ans"><summary>Cevap</summary><div>Δ<i>v</i> = 3,0 km/s × ln 3 = 3,0 × 1,0986 = 3,30 km/s.</div></details></li>
+<li>Bir motor saniyede 200 kg yakıtı 2,5 km/s egzoz hızıyla atıyor (basınç terimi yok). İtki nedir?
+<details class="ans"><summary>Cevap</summary><div><i>F</i> = 200 kg/s × 2500 m/s = 5,0×10⁵ N = 500 kN.</div></details></li>
+<li>RS-25'in boşluktaki <i>I</i><sub>sp</sub> = 452,3 s. Etkin egzoz hızı <i>c</i> nedir? Tek kademeli, kayıpsız bir roketin 7,8 km/s'ye ulaşması için kütle oranı ve yakıt kütle kesri ne olmalı?
+<details class="ans"><summary>Cevap</summary><div><i>c</i> = 452,3 × 9,80665 = 4436 m/s. <i>M</i><sub>i</sub>/<i>M</i><sub>s</sub> = e^(7800/4436) = e^1,7585 = 5,80. Yakıt kesri 1 − 1/5,80 = 0,828: kalkış kütlesinin %83'ü yakıt olmalı. Yerçekimi ve hava sürüklenmesi kayıpları gerçekte bu oranı daha da büyütür; kademeleme bu yüzden gerekir.</div></details></li>
+<li>Roket kendi egzozundan daha hızlı gidebilir mi? (<i>Δv</i> &gt; <i>v</i><sub>e</sub>)
+<details class="ans"><summary>Cevap</summary><div>Evet: <i>M</i><sub>i</sub>/<i>M</i><sub>s</sub> &gt; e ≈ 2,718 olduğunda. Egzoz hızı rokete göredir; roket yeterince hızlandığında yere göre atılan gaz bile ileri doğru gidiyor olabilir. Momentum korunumu buna engel değildir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig tall"><svg id="f7" role="img" aria-label="Roket denklemi grafiği"></svg></div>
+<div class="ctl">
+<label for="s7i">Özgül itme <i class="v">I</i><sub>sp</sub></label><input type="range" id="s7i" min="200" max="470" step="1" value="452"><output id="o7i"></output>
+<label for="s7r">Kütle oranı <i class="v">M</i><sub>i</sub>/<i class="v">M</i><sub>s</sub></label><input type="range" id="s7r" min="1" max="12" step="0.05" value="5.8"><output id="o7r"></output>
+</div></div><p class="cap">Δ<i>v</i> = <i>c</i> ln(<i>M</i><sub>i</sub>/<i>M</i><sub>s</sub>) = <i>I</i><sub>sp</sub><i>g</i><sub>0</sub> ln(<i>M</i><sub>i</sub>/<i>M</i><sub>s</sub>), yerçekimi ve sürüklenme kayıpları yok. Kesikli çizgi 7,8 km/s. Gri eğri 300 s'lik bir motor için karşılaştırma.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="2.30" data-tol="0.02"><span class="tag">Zor problem 7 · Roket itkisi ve basınç terimi</span>
+<h3>Veri sayfasından RS-25'in lüle çapını çıkar</h3>
+<p>RS-25 veri sayfası (L3Harris): itki boşlukta 512 300 lbf, deniz seviyesinde 418 000 lbf; boşlukta <i>I</i><sub>sp</sub> = 452,3 s; motorun en geniş yeri 96 inç. Motor iki durumda da aynı yanma odası koşullarında çalışıyor, yani kütle debisi, egzoz hızı ve çıkış basıncı aynı. Deniz seviyesinde atmosfer basıncı 101 325 Pa. (1 lbf = 4,44822 N, <i>g</i><sub>0</sub> = 9,80665 m/s².)</p>
+<p>(a) Motorun kütle debisi nedir? (b) <b>Lüle çıkış ağzının çapı kaç metredir?</b> Sonucu 96 inçlik genişlikle karşılaştır.</p>
+<div class="panel hfig"><div class="fig"><svg id="hf7" role="img" aria-label="Roket lülesi ve kontrol hacmi"></svg></div></div>
+<div class="try"><label for="i7">Çap (m):</label><input id="i7" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Bir roket motoru yerde, test standında ve uzayda farklı itki verir. Fırlatma aracını tasarlayan mühendis, kalkışta itkinin aracın ağırlığını yeterince aşıp aşmadığını deniz seviyesi değeriyle, yörüngedeki performansı ise boşluk değeriyle hesaplar. İki sayının neden farklı olduğunu anlamak, lüle tasarımının özünü anlamaktır.</li>
+<li><b>Formül nereden geliyor?</b>Motorun çevresine kontrol hacmi çiz. Momentum akışı: her saniye <i>ṁ</i> kg gaz <i>v</i><sub>e</sub> hızıyla çıkıyor, <i>ṁv</i><sub>e</sub>. Basınç kuvvetleri: dış yüzeyin her yerine <i>p</i><sub>a</sub> etki eder, yalnızca çıkış ağzında <i>p</i><sub>a</sub> yerine <i>p</i><sub>e</sub> vardır. Kapalı bir yüzeye her yerden etkiyen düzgün basınç sıfır net kuvvet verir. Geriye çıkış ağzındaki fark kalır: (<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)<i>A</i><sub>e</sub>. Toplam:
+<div class="eq"><i>F</i> = <i>ṁv</i><sub>e</sub> + (<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)<i>A</i><sub>e</sub></div>
+Boşlukta <i>p</i><sub>a</sub> = 0. İki durumu çıkarınca <i>ṁ</i>, <i>v</i><sub>e</sub>, <i>p</i><sub>e</sub> sadeleşir:
+<div class="eq"><i>F</i><sub>boşluk</sub> − <i>F</i><sub>deniz</sub> = <i>p</i><sub>a</sub><i>A</i><sub>e</sub></div>
+Kütle debisi ise özgül itmenin tanımından: <i>ṁ</i> = <i>F</i><sub>boşluk</sub>/(<i>I</i><sub>sp</sub><i>g</i><sub>0</sub>).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">(a) <i>F</i><sub>boşluk</sub> = 512 300 lbf × 4,44822 N/lbf = 2,2788×10⁶ N<br>
+<i>ṁ</i> = 2,2788×10⁶ N ÷ (452,3 s × 9,80665 m/s²) = 2,2788×10⁶ ÷ 4435,5 m/s = 513,8 kg/s<br>
+(b) <i>F</i><sub>deniz</sub> = 418 000 × 4,44822 = 1,8594×10⁶ N<br>
+Fark: 2,2788×10⁶ − 1,8594×10⁶ = 4,195×10⁵ N<br>
+<i>A</i><sub>e</sub> = 4,195×10⁵ N ÷ 101 325 N/m² = 4,140 m²<br>
+<i>D</i><sub>e</sub> = √(4 × 4,140 m² / π) = √5,271 m² = <b>2,30 m</b><br>
+Motor genişliği: 96 × 0,0254 = 2,44 m</div>
+Çıkış ağzı motorun en geniş yerinden biraz küçük; lüle çeperi ve dış donanım aradaki farkı açıklar. Bir kontrol daha: deniz seviyesi özgül itmesi <i>F</i><sub>deniz</sub>/(<i>ṁg</i><sub>0</sub>) = 1,8594×10⁶/(513,8 × 9,80665) = 369 s. Üreticinin web sayfası 366 s verir; %1 fark, yuvarlamalardan ve basınç teriminin basit modelinden gelir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Roket itkisi, kütlesi değişen bir sistemde momentum korunumudur: atılan gazın momentum akışı roketi iter. Basınç terimi, aynı kontrol hacmi yaklaşımının kuvvet tarafıdır. 69:1'lik büyük lüle, gazı boşlukta çok genişletip <i>v</i><sub>e</sub>'yi büyütmek için tasarlanmıştır. Deniz seviyesinde ise dış hava bu geniş ağza bastırıp itkiyi yaklaşık 420 kN azaltır.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>F</i> = <i>ṁv</i><sub>e</sub> + (<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)<i>A</i><sub>e</sub>. <i>ṁ</i> ≈ 514 kg/s. <i>F</i><sub>boşluk</sub> − <i>F</i><sub>deniz</sub> = <i>p</i><sub>a</sub><i>A</i><sub>e</sub> ⇒ <i>A</i><sub>e</sub> ≈ 4,14 m², <i>D</i><sub>e</sub> ≈ 2,30 m.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Serway, R. A., Jewett, J. W. <i>Physics for Scientists and Engineers</i>, Bölüm 9 “Linear Momentum and Collisions”. Dersin ana kitabı.</li>
+<li>Hocanın ders notları, 8. bölüm (Örnek 11–25 ve kütle merkezi), 10. bölüm (§10.9). Proje dosyaları.</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, Bölüm 9 (§9.1–9.7). <a href="https://openstax.org/books/university-physics-volume-1/pages/9-introduction">openstax.org</a></li>
+<li>Cambridge Descartes Lexicon, “Conservation of Motion, Principle of”. <a href="https://cambridge.org/core/books/cambridge-descartes-lexicon/conservation-of-motion-principle-of/D22AE869A50822C84050300FEF144B3C">cambridge.org</a></li>
+<li>Descartes'ın hareket miktarı ve vis viva tartışması (UC Berkeley ESPM, çevre tarihi makalesi). <a href="https://nature.berkeley.edu/departments/espm/env-hist/articles/2.pdf">nature.berkeley.edu</a></li>
+<li>Jenkins, A. “The mechanical career of Councillor Orffyreus, confidence man”, arXiv:1301.3097, §III Vis viva. <a href="https://arxiv.org/pdf/1301.3097">arxiv.org</a></li>
+<li>Huygens'in 1661 Londra ziyareti ve Wren-Rooke çarpışma deneyleri, Cambridge University Press kitap bölümü. <a href="https://www.cambridge.org/core/product/identifier/CBO9780511524042A012/type/BOOK_PART">cambridge.org</a></li>
+<li>Sicking, L. “How to Calculate Nozzle Reaction and Secure Hose When Service-Testing Fire Pump Systems”, USDA Forest Service, San Dimas T&amp;D Center. <a href="https://www.fs.usda.gov/t-d/pubs/pdf/02511318.pdf">fs.usda.gov</a></li>
+<li>Chin, S. K., Jomaas, G., Sunderland, P. B. “Firefighter Nozzle Reaction”, <i>Fire Technology</i> (DTU Orbit kopyası). <a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/137621163/Firefighter_Nozzle_Reaction_Chin_Jomaas_Sunderland_Fire_Technology_.pdf">orbit.dtu.dk</a></li>
+<li>Daly, R. T. vd. “Successful kinetic impact into an asteroid for planetary defence”, <i>Nature</i> 616, 443–447 (2023), Tablo 1. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10115643">PMC10115643</a></li>
+<li>Cheng, A. F. vd. “Momentum transfer from the DART mission kinetic impact on asteroid Dimorphos”, <i>Nature</i> 616, 457–460 (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10115652">PMC10115652</a></li>
+<li>Thomas, C. A. vd. “Orbital period change of Dimorphos due to the DART kinetic impact”, <i>Nature</i> 616, 448–451 (2023).</li>
+<li>OSHA, 29 CFR 1926.502 “Fall protection systems criteria and practices”, (d)(16). <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502">osha.gov</a></li>
+<li>Steele, B. D. “Robins, Benjamin” (Oxford DNB), MacTutor, University of St Andrews. <a href="https://mathshistory.st-andrews.ac.uk/DNB/Robins.html">st-andrews.ac.uk</a></li>
+<li>Chadwick, J. “The Existence of a Neutron”, <i>Proc. R. Soc. A</i> 136, 692–708 (1932). <a href="https://chemteam.info/Chem-History/Chadwick-1932/Chadwick-neutron.html">yeniden basım</a></li>
+<li>MIT OpenCourseWare 22.05 Reactor Physics, Part Fourteen: Kinematics of Elastic Neutron Scattering (2006). <a href="https://dspace.mit.edu/bitstream/handle/1721.1/74136/22-05-fall-2006/contents/lecture-notes/lecture14.pdf">mit.edu</a></li>
+<li>US Patent 10,182,491, “Deuterium-deuterium neutron generators” (D-D tepkimesi, 2,45 MeV nötron, gözeneklilik ölçümü). <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10182491">uspto.gov</a></li>
+<li>NASA NSSDCA bilgi sayfaları: Ay, Jüpiter, Güneş. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">Ay</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html">Jüpiter</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html">Güneş</a></li>
+<li>Queloz, D. “51 Pegasi b, and the Exoplanet Revolution”, Nobel konferansı (2019). <a href="https://www.nobelprize.org/uploads/2019/10/queloz-lecture.pdf">nobelprize.org</a></li>
+<li>Nobel Fizik Ödülü 2019, basın bülteni. <a href="https://www.nobelprize.org/prizes/physics/2019/press-release/">nobelprize.org</a></li>
+<li>“Tsiolkovsky Begins Modern Spaceflight Theory”, History of Information (1903 makalesi, <i>Nauchnoye Obozreniye</i>). <a href="https://www.historyofinformation.com/detail.php?id=2622">historyofinformation.com</a></li>
+<li>NASA, Konstantin Tsiolkovsky biyografisi (Genesis görevi). <a href="https://solarsystem.nasa.gov/genesismission/people/biographies/tsiolkovsky.pdf">nasa.gov</a></li>
+<li>L3Harris (Aerojet Rocketdyne), RS-25 Propulsion System veri sayfası ve ürün sayfası. <a href="https://l3harris.com/sites/default/files/2024-07/l3harris-ar-rs-25-spec-sheet.pdf">veri sayfası</a> · <a href="https://www.l3harris.com/all-capabilities/rs-25-engine">ürün sayfası</a></li>
+<li>Newton, I. <i>Philosophiæ Naturalis Principia Mathematica</i> (1687): II. Tanım, II. Yasa, I. ve IV. Sonuçlar.</li>
+</ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Fizik 111 · Doğrusal momentum ve çarpışmalar · Tüm sayısal sonuçlar kodla yeniden hesaplanmıştır. Zor problemlerin çözümü, bir cevap denendikten sonra açılır.</div></footer>
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const rc=(x,y,w,h,c,op=.22,st)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="4" style="fill:${c};fill-opacity:${op};stroke:${st||c}" stroke-width="1.5"/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?1:0,dpy=dy<1?1:0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,o.fx?o.fx(v):F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,o.fy?o.fy(v):F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const pow10=v=>'10'+String(Math.round(v)).split('').map(c=>SUP[c]).join('');
+const G0=9.80665;
+
+/* ================= KAHRAMAN: çarpışma rayı ================= */
+const HS={t:0,run:false,last:0};
+function hp(){const m1=val('hm1'),m2=val('hm2'),v1=val('hv1'),v2=val('hv2'),e=val('he'),M=m1+m2,col=v1>v2+1e-9;
+const u1=col?(m1*v1+m2*v2-m2*e*(v1-v2))/M:v1,u2=col?(m1*v1+m2*v2+m1*e*(v1-v2))/M:v2;
+const w=1.2,x1=3,x2=7.5,tc=col?(x2-x1-w)/(v1-v2):Infinity;return {m1,m2,v1,v2,e,M,u1,u2,w,x1,x2,tc,col}}
+function hpos(P,t){if(t<P.tc)return [P.x1+P.v1*t,P.x2+P.v2*t,P.v1,P.v2];const a=P.x1+P.v1*P.tc,b=P.x2+P.v2*P.tc,d=t-P.tc;return [a+P.u1*d,b+P.u2*d,P.u1,P.u2]}
+const dH=mount('fH',(W,H)=>{const P=hp();const [p1,p2,c1,c2]=hpos(P,HS.t);let s='';
+const x0=-1.5,x1=13.5,X=x=>16+(x-x0)/(x1-x0)*(W-32),sc=(W-32)/(x1-x0);
+const yT=Math.round(H*0.44);
+s+=ln(8,yT+9,W-8,yT+9,C.m,2);
+for(let x=0;x<=12;x+=2)s+=ln(X(x),yT+9,X(x),yT+14,C.m,1)+tx(X(x),yT+40,x+' m',{a:'middle',cl:'s'});
+const cart=(xc,m,col,lab,v)=>{const h=16+13*Math.sqrt(m),L=X(xc-P.w/2),Rr=X(xc+P.w/2);let q=rc(L,yT-h,Rr-L,h,col,.25)+dot(L+9,yT+3,C.k,4)+dot(Rr-9,yT+3,C.k,4)+tx((L+Rr)/2,yT-h/2+5,lab,{a:'middle',cl:'bold'});
+const yv=yT-h-16,len=v*sc*0.45;q+=Math.abs(len)>3?ar((L+Rr)/2,yv,(L+Rr)/2+len,yv,col,3):'';q+=tx((L+Rr)/2,yv-9,F(v,2)+' m/s',{a:'middle',cl:'s'});return q};
+s+=cart(p1,P.m1,C.a,F(P.m1,1)+' kg',c1)+cart(p2,P.m2,C.b,F(P.m2,1)+' kg',c2);
+const xc=(P.m1*p1+P.m2*p2)/P.M;s+=`<polygon points="${X(xc)},${yT+11} ${X(xc)-7},${yT+23} ${X(xc)+7},${yT+23}" style="fill:${C.c}"/>`+tx(X(xc)+10,yT+23,'KM',{cl:'bold',c:C.c});
+s+=tx(14,20,'t = '+F(HS.t,2)+' s',{cl:'s'});
+if(!P.col)s+=tx(W-14,20,'Arabalar yaklaşmıyor: çarpışma yok',{a:'end',cl:'s'});
+/* momentum çubukları */
+const top=yT+62,bot=H-26,yz=(top+bot)/2,hh=(bot-top)/2-6;
+const pv=[P.m1*P.v1,P.m2*P.v2,P.m1*P.u1,P.m2*P.u2,P.m1*P.v1+P.m2*P.v2];const mx=Math.max(1,...pv.map(Math.abs));const k=hh/mx;
+s+=ln(10,yz,W-10,yz,C.m,1);s+=tx(10,top-4,'Momentum (kg·m/s)',{cl:'s'});
+const bw=Math.max(12,Math.min(30,W*0.045));
+const grp=(cx,a,b,name,on)=>{let q='';[[a,C.a],[b,C.b],[a+b,C.c]].forEach(([v,c],i)=>{const x=cx+(i-1)*(bw+8)-bw/2,h=v*k;q+=rc(x,h>0?yz-h:yz,bw,Math.abs(h),c,on?.55:.2)});
+q+=tx(cx,bot+16,name,{a:'middle',cl:'s'})+tx(cx+(bw+8)+bw/2+4,yz-(a+b)*k+((a+b)>=0?-4:14),F(a+b,2),{cl:'bold',c:C.c});return q};
+s+=grp(W*0.27,pv[0],pv[1],'Önce',HS.t<P.tc)+grp(W*0.70,pv[2],pv[3],'Sonra',HS.t>=P.tc);
+return s});
+function hRead(){const P=hp();const K0=.5*P.m1*P.v1**2+.5*P.m2*P.v2**2,K1=.5*P.m1*P.u1**2+.5*P.m2*P.u2**2;
+$('rv1').textContent=F(P.u1,2)+' m/s';$('rv2').textContent=F(P.u2,2)+' m/s';
+$('rp0').textContent=F(P.m1*P.v1+P.m2*P.v2,2)+' kg·m/s';$('rp1').textContent=F(P.m1*P.u1+P.m2*P.u2,2)+' kg·m/s';
+$('rk0').textContent=F(K0,2)+' J';$('rk1').textContent=F(K1,2)+' J';
+$('rkl').textContent=F(K0-K1,2)+' J ('+(K0>0?F(100*(K0-K1)/K0,0):'0')+' %)';
+$('rvc').textContent=F((P.m1*P.v1+P.m2*P.v2)/P.M,2)+' m/s';
+$('rmsg').textContent=P.col?'Pozitif yön sağa doğrudur.':'v₁ ≤ v₂: arabalar birbirine yaklaşmıyor, çarpışma olmaz.'}
+function hStop(){HS.run=false;$('hplay').textContent='Oynat'}
+function hLoop(ts){if(!HS.run)return;const P=hp();const dt=Math.min(.05,(ts-HS.last)/1000);HS.last=ts;HS.t+=dt;
+const Tm=Math.min(12,isFinite(P.tc)?P.tc+4:6);const [a,b]=hpos(P,HS.t);
+if(HS.t>=Tm||(HS.t>P.tc&&(a<-1.4||a>13.4)&&(b<-1.4||b>13.4))){hStop()}dH();if(HS.run)requestAnimationFrame(hLoop)}
+$('hplay').addEventListener('click',()=>{if(HS.run){hStop();return}const P=hp();const Tm=Math.min(12,isFinite(P.tc)?P.tc+4:6);if(HS.t>=Tm-0.01)HS.t=0;HS.run=true;$('hplay').textContent='Duraklat';HS.last=performance.now();requestAnimationFrame(hLoop)});
+$('hreset').addEventListener('click',()=>{hStop();HS.t=0;dH()});
+$('hin').addEventListener('click',()=>{$('he').value=0;$('he').dispatchEvent(new Event('input'))});
+$('hel').addEventListener('click',()=>{$('he').value=1;$('he').dispatchEvent(new Event('input'))});
+bindRange(['hm1','hm2','hv1','hv2','he'],()=>{hStop();HS.t=0;hRead();dH()},[v=>F(v,1)+' kg',v=>F(v,1)+' kg',v=>F(v,1)+' m/s',v=>F(v,1)+' m/s',v=>F(v,2)]);
+hRead();
+
+/* ================= 1: lans ================= */
+const d1=mount('f1',(W,H)=>{const P=val('s1p')*1e3,D=val('s1d')/1e3,A=Math.PI*D*D/4,v=Math.sqrt(2*P/1000),Q=A*v,md=1000*Q,Fo=md*v;let s='';
+const yc=Math.round(H*0.30),xn=W*0.34,hose=26,tip=6+val('s1d')*0.45;
+s+=rc(8,yc-hose/2,xn-8,hose,C.m,.18);
+s+=`<polygon points="${xn},${yc-hose/2-3} ${xn+46},${yc-tip/2} ${xn+46},${yc+tip/2} ${xn},${yc+hose/2+3}" style="fill:${C.k};fill-opacity:.55"/>`;
+s+=`<rect x="${xn+46}" y="${yc-tip/2}" width="${W-14-(xn+46)}" height="${tip}" style="fill:${C.b};fill-opacity:.35"/>`;
+s+=ar(xn+60,yc-tip/2-12,W-16,yc-tip/2-12,C.b,2.5)+tx(W-16,yc-tip/2-20,'su jeti, momentum akışı ṁv',{a:'end',cl:'s'});
+const L=18+Fo/2300*(W*0.28);s+=ar(xn+20,yc+hose/2+22,xn+20-L,yc+hose/2+22,C.a,4)+tx(xn+20-L/2,yc+hose/2+42,'tepki F',{a:'middle',cl:'bold',c:C.a});
+s+=tx(12,yc-hose/2-8,'hortum',{cl:'s'});
+const rows=[['Jet hızı v = √(2P/ρ)',F(v,1)+' m/s'],['Debi Q = Av',F(Q*1000,1)+' L/s  ('+F(Q*1000*60/3.785,0)+' gpm)'],['Kütle debisi ṁ = ρQ',F(md,1)+' kg/s'],['Kuvvet F = ṁv = 2PA',F(Fo,0)+' N'],['',F(Fo/4.448,0)+' lbf  ≈ '+F(Fo/9.81,0)+' kg ağırlık']];
+let y=H*0.62;rows.forEach(([a,b],i)=>{s+=tx(14,y,a,{cl:i==3?'bold':''})+tx(W-14,y,b,{a:'end',cl:i==3?'bold':'',c:i==3?C.c:''});y+=Math.min(24,(H*0.36)/5)});
+return s});
+bindRange(['s1p','s1d'],d1,[v=>F(v,0)+' kPa',v=>F(v,1)+' mm']);
+
+/* ================= 2: geri tepme ================= */
+const d2=mount('f2',(W,H)=>{const m1=val('s2a'),m2=val('s2b'),M=m1+m2,E=12;const v1=-Math.sqrt(2*E*m2/(m1*M)),v2=Math.sqrt(2*E*m1/(m2*M)),p=m1*Math.abs(v1);let s='';
+const yg=Math.round(H*0.50),sep=W*0.46,cx=W/2,x1=cx-sep*m2/M,x2=cx+sep*m1/M;
+s+=ln(8,yg,W-8,yg,C.m,2);
+const blk=(x,m,c,lab)=>{const a=18+12*Math.cbrt(m);return rc(x-a/2,yg-a,a,a,c,.3)+tx(x,yg-a/2+5,lab,{a:'middle',cl:'bold'})};
+const a1=18+12*Math.cbrt(m1),a2=18+12*Math.cbrt(m2);
+let zz='';const xa=x1+a1/2,xb=x2-a2/2,n=10,yy=yg-12;for(let i=0;i<=n;i++){const x=xa+(xb-xa)*i/n,y=yy+(i%2?-6:6)*(i>0&&i<n?1:0);zz+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}s+=pa(zz,C.m,1.5);
+s+=blk(x1,m1,C.a,F(m1,1)+' kg')+blk(x2,m2,C.b,F(m2,1)+' kg');
+const kv=(W*0.2)/4.7;const yv1=yg-a1-22,yv2=yg-a2-22;
+const cl=v=>Math.max(62,Math.min(W-62,v));s+=ar(x1,yv1,x1+v1*kv,yv1,C.a,3)+tx(cl(x1+v1*kv/2),yv1-10,'v₁ = '+F(v1,2)+' m/s',{a:'middle',cl:'s'});
+s+=ar(x2,yv2,x2+v2*kv,yv2,C.b,3)+tx(cl(x2+v2*kv/2),yv2-10,'v₂ = '+F(v2,2)+' m/s',{a:'middle',cl:'s'});
+s+=`<polygon points="${cx},${yg+3} ${cx-7},${yg+15} ${cx+7},${yg+15}" style="fill:${C.c}"/>`+tx(cx,yg+31,'KM',{a:'middle',cl:'s',c:C.c});
+const kp=(W*0.22)/11,yp=yg+58;
+s+=tx(14,yp-14,'Momentum okları',{cl:'s'});
+s+=ar(cx,yp,cx-p*kp,yp,C.a,4)+ar(cx,yp+20,cx+p*kp,yp+20,C.b,4);
+s+=tx(cx-p*kp/2,yp+38,'p₁ = '+F(-p,2),{a:'middle',cl:'s'})+tx(cx+p*kp/2,yp+56,'p₂ = +'+F(p,2)+' kg·m/s',{a:'middle',cl:'s'});
+s+=tx(14,22,'Toplam p = 0 (önce de, sonra da)',{cl:'bold',c:C.c});
+s+=tx(14,40,'K₁/K₂ = m₂/m₁ = '+F(m2/m1,2),{cl:'s'});
+return s});
+bindRange(['s2a','s2b'],d2,[v=>F(v,1)+' kg',v=>F(v,1)+' kg']);
+
+/* ================= 3: kuvvet-zaman ================= */
+const d3=mount('f3',(W,H)=>{const m=100,g=9.81,J=m*Math.sqrt(2*g*1.8),dt=val('s3t')/1000,A=Math.PI*J/(2*dt);
+const g3=axes(W,H,{x:[0,0.7],y:[0,22],xl:'t (s)',yl:'kemer kuvveti (kN)',m:{l:40}});let s=g3.s;const {X,Y}=g3;
+const f=t=>t<=dt?(m*g+A*Math.sin(Math.PI*t/dt))/1000:0;
+let poly=[];for(let i=0;i<=80;i++){const t=dt*i/80;poly.push([X(t),Y(f(t))])}for(let i=80;i>=0;i--){const t=dt*i/80;poly.push([X(t),Y(m*g/1000)])}
+s+=pg(poly,C.b,.22);
+s+=ln(X(0),Y(8),X(0.7),Y(8),C.a,2,'7 5')+tx(X(0.69),Y(8)-6,'OSHA sınırı 8 kN',{a:'end',cl:'s',c:C.a});
+s+=ln(X(0),Y(m*g/1000),X(dt),Y(m*g/1000),C.m,1.4,'3 4')+tx(X(dt)+4,Y(m*g/1000)+4,'mg',{cl:'s'});
+s+=pa(fp(f,X,Y,0,dt,120),C.b,2.6)+ln(X(dt),Y(f(dt)),X(dt),Y(0),C.b,2.6)+pa(fp(f,X,Y,dt,0.7,4),C.b,2.6);
+const pk=(m*g+A)/1000;s+=dot(X(dt/2),Y(pk),pk>8?C.a:C.ok,5)+tx(X(dt/2)+8,Y(pk)-6,'tepe '+F(pk,2)+' kN',{cl:'bold',c:pk>8?C.a:C.ok});
+s+=tx(X(0.69),Y(20.5),'net itme = 594 N·s (sabit)',{a:'end',cl:'s'});
+s+=tx(X(0.69),Y(18.7),'ortalama net kuvvet = '+F(J/dt/1000,2)+' kN',{a:'end',cl:'s'});
+return s});
+bindRange(['s3t'],d3,[v=>F(v,0)+' ms']);
+
+/* ================= 4: kütle oranı ================= */
+const d4=mount('f4',(W,H)=>{const lr=val('s4r'),r=10**lr;const g4=axes(W,H,{x:[-1,2.5],y:[-1.05,2.05],noxt:true,dy:0.5,m:{l:40,t:34,b:36}});let s=g4.s;const {X,Y}=g4;
+[0.1,0.3,1,3,10,30,100,300].forEach(v=>{s+=tx(X(Math.log10(v)),H-g4.m.b+15,F(v,v<1?1:0),{a:'middle',cl:'s'})});
+s+=tx(W-g4.m.r,H-3,'m₂/m₁ (log)',{a:'end',cl:'s'});
+[[1,'H'],[2,'D'],[12,'C'],[238,'U-238']].forEach(([A,n])=>{const x=X(Math.log10(A));s+=ln(x,g4.m.t,x,g4.m.t+8,C.m,1.2)+tx(x,g4.m.t-6,n,{a:'middle',cl:'s'})});
+const v1=t=>{const q=10**t;return (1-q)/(1+q)},v2=t=>2/(1+10**t),fe=t=>{const q=10**t;return 4*q/(1+q)**2};
+s+=pa(fp(fe,X,Y,-1,2.5),C.c,2.6)+pa(fp(v1,X,Y,-1,2.5),C.a,2.6)+pa(fp(v2,X,Y,-1,2.5),C.b,2.6);
+const x=X(lr);s+=ln(x,g4.m.t,x,H-g4.m.b,C.k,1.2,'4 4');
+s+=dot(x,Y(v1(lr)),C.a)+dot(x,Y(v2(lr)),C.b)+dot(x,Y(fe(lr)),C.c);
+const xr=W-g4.m.r-8;let y=Y(1.75);
+s+=tx(xr,y,'v₁′/v₁ = '+F(v1(lr),3),{a:'end',cl:'bold',c:C.a});y+=19;
+s+=tx(xr,y,'v₂′/v₁ = '+F(v2(lr),3),{a:'end',cl:'bold',c:C.b});y+=19;
+s+=tx(xr,y,'enerji kesri f = '+F(fe(lr),3),{a:'end',cl:'bold',c:C.c});
+return s});
+bindRange(['s4r'],d4,[v=>F(10**v,v<0?2:1)]);
+
+/* ================= 5: 2B momentum üçgeni ================= */
+const d5=mount('f5',(W,H)=>{const ph=val('s5p')*R,r=val('s5r');const v2=2*Math.cos(ph)/(1+r);const p2=[r*v2*Math.cos(ph),-r*v2*Math.sin(ph)],p1=[1-p2[0],-p2[1]];
+const v1n=Math.hypot(...p1),th=Math.atan2(p1[1],p1[0])/R;let s='';
+const k=Math.min(W*0.62,H*0.55),ox=W*0.16,oy=H*0.42,P=(v)=>[ox+v[0]*k,oy-v[1]*k];
+s+=ln(8,oy,W-8,oy,C.m,1,'4 5');
+const A=P([0,0]),B=P([1,0]),Cc=P(p1);
+s+=ar(A[0],A[1],B[0],B[1],C.a,4)+tx(B[0]-4,B[1]+20,'p₁ (önce)',{a:'end',cl:'bold',c:C.a});
+s+=ar(A[0],A[1],Cc[0],Cc[1],C.c,3.5)+tx((A[0]+Cc[0])/2-6,(A[1]+Cc[1])/2-8,'p₁′',{a:'end',cl:'bold',c:C.c});
+s+=ar(Cc[0],Cc[1],B[0],B[1],C.b,3.5)+tx((Cc[0]+B[0])/2+8,(Cc[1]+B[1])/2,'p₂′',{cl:'bold',c:C.b});
+if(Math.abs(r-1)<0.03&&v1n>0.05){const u=[(A[0]-Cc[0]),(A[1]-Cc[1])],w=[(B[0]-Cc[0]),(B[1]-Cc[1])];const nu=Math.hypot(...u),nw=Math.hypot(...w),q=12;
+const a1=[Cc[0]+u[0]/nu*q,Cc[1]+u[1]/nu*q],a2=[Cc[0]+w[0]/nw*q,Cc[1]+w[1]/nw*q];s+=pa(`M${a1[0]},${a1[1]}L${a1[0]+w[0]/nw*q},${a1[1]+w[1]/nw*q}L${a2[0]},${a2[1]}`,C.k,1.5)}
+let y=H*0.68;const rows=[['Hedefin açısı φ',F(val('s5p'),0)+'°'],['Gelenin sapma açısı θ',F(th,1)+'°'],['θ + φ',F(th+val('s5p'),1)+'°'],['v₁′ / v₁',F(v1n,3)],['v₂′ / v₁',F(v2,3)],['K kontrolü: (v₁′² + (m₂/m₁)v₂′²)/v₁²',F(v1n**2+r*v2*v2,3)]];
+const dy=Math.min(22,(H*0.31)/rows.length);rows.forEach(([a,b])=>{s+=tx(14,y,a,{cl:'s'})+tx(W-14,y,b,{a:'end',cl:'bold'});y+=dy});
+return s});
+bindRange(['s5p','s5r'],d5,[v=>F(v,0)+'°',v=>F(v,2)]);
+
+/* ================= 6: kütle merkezi ================= */
+const d6=mount('f6',(W,H)=>{const ms=[val('s6a'),2.5,val('s6c')],h=140*Math.sqrt(3)/2,xs=[0,140,70],ys=[0,0,h],M=ms[0]+ms[1]+ms[2];
+const xc=(ms[0]*xs[0]+ms[1]*xs[1]+ms[2]*xs[2])/M,yc=(ms[2]*h)/M;
+const sc=Math.min((W-80)/160,(H-110)/140),ox=Math.max(46,(W-140*sc)/2),oy=H-70,X=x=>ox+x*sc,Y=y=>oy-y*sc;let s='';
+s+=ar(X(-12),Y(0),X(156),Y(0),C.m,1.4)+ar(X(0),Y(-8),X(0),Y(135),C.m,1.4)+tx(X(156),Y(0)+16,'x (cm)',{a:'end',cl:'s'})+tx(X(0)+6,Y(135)+4,'y (cm)',{cl:'s'});
+s+=`<polygon points="${X(0)},${Y(0)} ${X(140)},${Y(0)} ${X(70)},${Y(h)}" style="fill:none;stroke:${C.m}" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+const cols=[C.a,C.b,C.a];const labs=['m₁','m₂','m₃'];
+ms.forEach((m,i)=>{const rr=5+7*Math.sqrt(m);s+=`<circle cx="${X(xs[i])}" cy="${Y(ys[i])}" r="${rr}" style="fill:${cols[i]};fill-opacity:.35;stroke:${cols[i]}" stroke-width="1.5"/>`;
+s+=i==2?tx(X(xs[i])+rr+6,Y(ys[i])+4,labs[i]+' = '+F(m,1)+' kg',{cl:'s'}):tx(X(xs[i])+(i==0?-rr:rr),Y(0)+rr+16,labs[i]+' = '+F(m,1)+' kg',{a:i==0?'start':'end',cl:'s'})});
+s+=ar(X(0),Y(0),X(xc),Y(yc),C.c,3)+`<g>${dot(X(xc),Y(yc),C.c,6)}</g>`;
+s+=tx(X(xc)+10,Y(yc)-8,'KM ('+F(xc,1)+'; '+F(yc,1)+') cm',{cl:'bold',c:C.c});
+s+=tx(14,H-20,'x = Σmx/M = '+F(xc,1)+' cm,  y = Σmy/M = '+F(yc,1)+' cm',{cl:'s'});
+return s});
+bindRange(['s6a','s6c'],d6,[v=>F(v,1)+' kg',v=>F(v,1)+' kg']);
+
+/* ================= 7: roket denklemi ================= */
+const d7=mount('f7',(W,H)=>{const Isp=val('s7i'),Rr=val('s7r'),ve=Isp*G0/1000;const g7=axes(W,H,{x:[1,12],y:[0,12],xl:'Mᵢ/Mₛ',yl:'Δv (km/s)',m:{l:40}});let s=g7.s;const {X,Y}=g7;
+s+=ln(X(1),Y(7.8),X(12),Y(7.8),C.a,1.6,'7 5')+tx(X(11.9),Y(7.8)-6,'7,8 km/s',{a:'end',cl:'s',c:C.a});
+s+=pa(fp(t=>300*G0/1000*Math.log(t),X,Y,1,12),C.m,1.8,'stroke-dasharray="2 4"')+tx(X(11.9),Y(300*G0/1000*Math.log(12))+16,'300 s',{a:'end',cl:'s'});
+s+=pa(fp(t=>ve*Math.log(t),X,Y,1,12),C.b,2.8);
+const dv=ve*Math.log(Rr);s+=ln(X(Rr),Y(0),X(Rr),Y(dv),C.c,1.2,'3 4')+dot(X(Rr),Y(dv),C.c,6);
+s+=tx(X(1)+8,Y(10.8),'c = '+F(ve,2)+' km/s',{cl:'s'});
+s+=tx(X(1)+8,Y(10.0),'Δv = '+F(dv,2)+' km/s',{cl:'bold',c:C.c});
+s+=tx(X(1)+8,Y(9.2),'yakıt kesri = '+F(100*(1-1/Rr),1)+' %',{cl:'s'});
+s+=tx(X(1)+8,Y(8.4)+2,'7,8 km/s için oran: '+F(Math.exp(7.8/ve),2),{cl:'s'});
+return s});
+bindRange(['s7i','s7r'],d7,[v=>F(v,0)+' s',v=>F(v,2)]);
+
+/* ================= ZOR PROBLEM ŞEKİLLERİ ================= */
+mount('hf1',(W,H)=>{let s='';const yc=H*0.45,xn=W*0.36,tip=14;
+s+=rc(8,yc-14,xn-8,28,C.m,.15)+`<polygon points="${xn},${yc-17} ${xn+50},${yc-tip/2} ${xn+50},${yc+tip/2} ${xn},${yc+17}" style="fill:${C.k};fill-opacity:.55"/>`;
+s+=`<rect x="${xn+50}" y="${yc-tip/2}" width="${W-12-xn-50}" height="${tip}" style="fill:${C.b};fill-opacity:.3"/>`;
+s+=`<rect x="${xn-18}" y="${yc-48}" width="${86}" height="96" rx="6" style="fill:none;stroke:${C.c}" stroke-width="2" stroke-dasharray="7 5"/>`;
+s+=tx(xn+25,yc-56,'kontrol hacmi',{a:'middle',cl:'s',c:C.c});
+s+=ar(xn+78,yc+30,Math.min(W-14,xn+78+W*0.28),yc+30,C.b,3)+tx(W-8,yc+52,'çıkan momentum akışı ṁv',{a:'end',cl:'s'});
+s+=ar(xn+10,yc-30,xn+10-Math.min(110,W*0.26),yc-30,C.a,4)+tx(xn+4-Math.min(110,W*0.26)/2,yc-38,'tepki F',{a:'middle',cl:'bold',c:C.a});
+s+=tx(14,yc+40,'hortum',{cl:'s'})+tx(14,H-14,'Q = 400 gal/dk, D = 31,75 mm',{cl:'s'});
+return s});
+mount('hf2',(W,H)=>{let s='';const yc=H*0.27,ax=W*0.72,rA=Math.min(40,H*0.15);
+s+=`<ellipse cx="${ax}" cy="${yc}" rx="${rA*1.1}" ry="${rA*0.75}" style="fill:${C.m};fill-opacity:.3;stroke:${C.m}"/>`+tx(ax,yc+rA*0.75+16,'Dimorphos',{a:'middle',cl:'s'});
+s+=rc(W*0.10,yc-5,14,10,C.k,.6)+ar(W*0.10+18,yc,ax-rA*1.1-6,yc,C.a,3)+tx(W*0.12,yc-12,'DART, mU →',{cl:'s'});
+for(let i=0;i<14;i++){const a=(160+i*3)*R,rr=20+((i*37)%45);s+=dot(ax-rA*1.1+rr*Math.cos(a)*1.2,yc+((i%5)-2)*7+rr*Math.sin(a)*0.4,C.c,2.2)}
+s+=ar(ax+rA*1.1+4,yc,Math.min(W-8,ax+rA*1.1+46),yc,C.b,3);
+const z=W*0.40,k=(W*0.54)/11.61,y0=H*0.56,bh=16,rows=[['gelen mU',3.56,C.a],['asteroide MΔv',11.61,C.b],['ejekta',-8.05,C.c]];
+s+=ln(z,y0-10,z,y0+3*(bh+14),C.m,1.4);
+rows.forEach(([n,v,c],i)=>{const y=y0+i*(bh+14);s+=rc(v>0?z:z+v*k,y,Math.abs(v)*k,bh,c,.45);s+=tx(v>0?z+v*k-5:z+v*k+5,y+bh-3,F(v,2),{a:v>0?'end':'start',cl:'bold'});s+=tx(v>0?z-6:z+6,y+bh-3,n,{a:v>0?'end':'start',cl:'s'})});
+s+=tx(W-10,H-10,'×10⁶ kg·m/s; 11,61 − 8,05 = 3,56',{a:'end',cl:'s'});
+return s});
+mount('hf3a',(W,H)=>{let s='';const top=20,k=(H-50)/3.2,x=W*0.32,bw=30,bh=38;
+s+=ln(x-30,top,x+30,top,C.k,4)+tx(x+36,top+4,'bağlantı noktası',{cl:'s'});
+const yA=top+10,k2=(H-14-bh-yA)/2.87,yB=yA+1.8*k2,yC=yB+1.07*k2;
+s+=ln(x,top,x,yC-bh/2,C.m,1.5,'3 4');
+[[yA,.25],[yB,.4],[yC,.65]].forEach(([y,o])=>{s+=rc(x-bw/2,y-bh/2+bh/2,bw,bh,C.a,o)});
+const xd=x+bw/2+14;s+=ar(xd,yA+bh/2,xd,yB+bh/2,C.b,2)+tx(xd+6,(yA+yB)/2+bh/2+4,'1,8 m serbest',{cl:'s'});
+s+=ar(xd,yB+bh/2,xd,yC+bh/2,C.c,2)+tx(xd+6,(yB+yC)/2+bh/2+4,'1,07 m yavaşlama',{cl:'s'});
+s+=tx(x-bw/2-6,yC+bh/2+4,'durdu',{a:'end',cl:'s'});
+return s});
+mount('hf3b',(W,H)=>{const g=axes(W,H,{x:[0,1],y:[0,7],xl:'t (s)',yl:'v (m/s, aşağı)',m:{l:36}});let s=g.s;const {X,Y}=g;
+s+=pa(ptsPath([[0,0],[0.6058,5.943],[0.9659,0]],X,Y),C.a,2.6)+dot(X(0.6058),Y(5.943),C.a);
+s+=tx(X(0.6058),Y(5.943)-9,'5,94 m/s',{a:'middle',cl:'bold'});
+s+=tx(X(0.3),Y(1.2),'eğim g',{a:'middle',cl:'s'})+tx(X(0.8),Y(1.2),'Δt = 0,36 s',{a:'middle',cl:'s',c:C.c});
+return s});
+mount('hf4',(W,H)=>{const al=(11/13)**2,xi=1+al*Math.log(al)/(1-al),E0=Math.log10(2e6);
+const g=axes(W,H,{x:[0,120],y:[-2,7],dy:1,yl:'E (eV)',fy:pow10,m:{l:44,b:40}});let s=g.s+tx(W-g.m.r,H-4,'çarpışma sayısı n',{a:'end',cl:'s'});const {X,Y}=g;
+s+=ln(X(0),Y(Math.log10(0.025)),X(120),Y(Math.log10(0.025)),C.a,1.6,'7 5')+tx(X(3),Y(Math.log10(0.025))-6,'termal 0,025 eV',{cl:'s',c:C.a});
+let d='';for(let n=0;n<=56;n++){const e=E0+n*Math.log10(al);d+=(n?'L'+X(n).toFixed(1)+','+Y(E0+(n-1)*Math.log10(al)).toFixed(1):'M'+X(0)+','+Y(E0).toFixed(1))+'L'+X(n).toFixed(1)+','+Y(e).toFixed(1)}
+s+=pa(d,C.b,2.2)+pa(fp(n=>E0-xi*n/Math.LN10,X,Y,0,120),C.c,2.4);
+s+=dot(X(55),Y(E0+55*Math.log10(al)),C.b)+tx(X(55),Y(E0+55*Math.log10(al))+18,'55',{a:'middle',cl:'bold',c:C.b});s+=tx(W-g.m.r-6,g.m.t+14,'mavi: hep kafa kafaya (en iyi durum)',{a:'end',cl:'s',c:C.b})+tx(W-g.m.r-6,g.m.t+32,'turuncu: rastgele açılar, ortalama ξ',{a:'end',cl:'s',c:C.c});
+s+=dot(X(115.3),Y(Math.log10(0.025)),C.c)+tx(X(115.3),Y(Math.log10(0.025))-10,'≈115',{a:'end',cl:'bold',c:C.c});
+return s});
+mount('hf5',(W,H)=>{let s='';const ox=W*0.40,oy=H*0.5,L=Math.min(W*0.5,H*0.62),ph=45.6*R,th=44.4*R;
+s+=ar(14,oy,ox-8,oy,C.k,3)+tx(16,oy-10,'n, 2,45 MeV',{cl:'s'});
+s+=ln(ox,oy,W-10,oy,C.m,1.2,'4 5');
+s+=dot(ox,oy,C.a,6);
+const pX=ox+L*Math.cos(ph),pY=oy+L*Math.sin(ph)*0.9,nX=ox+L*Math.cos(th),nY=oy-L*Math.sin(th)*0.9;
+s+=ar(ox,oy,pX,pY,C.a,3)+rc(pX-6,pY-2,22,16,C.c,.5)+tx(pX-10,pY+22,'dedektör',{a:'end',cl:'s'});
+s+=tx(ox+L*0.45*Math.cos(ph)+10,oy+L*0.45*Math.sin(ph)*0.9+6,'p: 1,20 MeV',{cl:'bold',c:C.a});
+s+=ar(ox,oy,nX,nY,C.b,3)+tx(ox+L*0.5*Math.cos(th)+10,oy-L*0.5*Math.sin(th)*0.9,'n′: 1,25 MeV',{cl:'bold',c:C.b});
+const r1=34;s+=pa(`M${ox+r1},${oy}A${r1},${r1} 0 0 1 ${ox+r1*Math.cos(Math.atan2(pY-oy,pX-ox))},${oy+r1*Math.sin(Math.atan2(pY-oy,pX-ox))}`,C.a,1.5)+tx(ox+r1+6,oy+20,'φ',{cl:'m'});
+const r2=46;s+=pa(`M${ox+r2},${oy}A${r2},${r2} 0 0 0 ${ox+r2*Math.cos(Math.atan2(nY-oy,nX-ox))},${oy+r2*Math.sin(Math.atan2(nY-oy,nX-ox))}`,C.b,1.5)+tx(ox+r2+6,oy-12,'θ',{cl:'m'});
+s+=tx(14,H-12,'Eşit kütleler: θ + φ = 90°',{cl:'s'});
+return s});
+mount('hf6a',(W,H)=>{let s='';const Rs=Math.min(H*0.36,W*0.24),cx=W*0.36,cy=H*0.48;
+s+=`<circle cx="${cx}" cy="${cy}" r="${Rs}" style="fill:${C.c};fill-opacity:.25;stroke:${C.c}" stroke-width="1.5"/>`+dot(cx,cy,C.k,3)+tx(cx,cy+16,'Güneş merkezi',{a:'middle',cl:'s'});
+const bx=cx+1.067*Rs;s+=ln(cx,cy,bx,cy,C.k,1.2,'3 3')+dot(bx,cy,C.a,5)+tx(bx+6,cy-10,'KM',{cl:'bold',c:C.a});
+s+=ar(bx+8,cy+24,W-10,cy+24,C.b,2)+tx(W-10,cy+42,'Jüpiter yönü',{a:'end',cl:'s'});
+s+=tx(12,H-12,'ölçekli: KM = 1,07 Güneş yarıçapı',{cl:'s'});
+return s});
+mount('hf6b',(W,H)=>{const g=axes(W,H,{x:[0,24],y:[-15,15],dy:5,xl:'t (yıl)',yl:'dikine hız (m/s)',m:{l:36}});let s=g.s;const {X,Y}=g;
+s+=pa(fp(t=>12.47*Math.sin(2*Math.PI*t/11.86),X,Y,0,24),C.a,2.6)+tx(X(8.9),Y(11),'±12,5 m/s',{a:'middle',cl:'bold'});
+s+=tx(X(14.8),Y(-11),'periyot 11,86 yıl',{a:'middle',cl:'s'});
+return s});
+mount('hf7',(W,H)=>{let s='';const cy=H*0.49,x0=W*0.08,xc=W*0.30,xt=W*0.38,xe=Math.min(W*0.84,W-46),rc0=H*0.11,rt=H*0.045,re=H*0.21;
+const up=`M${x0},${cy-rc0}L${xc},${cy-rc0}Q${xt-6},${cy-rc0} ${xt},${cy-rt}Q${xt+(xe-xt)*0.35},${cy-re*0.75} ${xe},${cy-re}`;
+const dn=`M${x0},${cy+rc0}L${xc},${cy+rc0}Q${xt-6},${cy+rc0} ${xt},${cy+rt}Q${xt+(xe-xt)*0.35},${cy+re*0.75} ${xe},${cy+re}`;
+s+=pa(up,C.k,2.4)+pa(dn,C.k,2.4)+ln(x0,cy-rc0,x0,cy+rc0,C.k,2.4);
+s+=ln(xe,cy-re,xe,cy+re,C.c,2.4)+tx(xe-8,cy+re-10,'Aₑ, pₑ, vₑ',{a:'end',cl:'bold',c:C.c});
+s+=ar(xe+4,cy,Math.min(W-6,xe+40),cy,C.b,3)+tx(Math.min(W-6,xe+40),cy-10,'ṁvₑ',{a:'end',cl:'s'});
+s+=`<rect x="${x0-14}" y="${cy-re-20}" width="${xe-x0+20}" height="${2*re+40}" rx="8" style="fill:none;stroke:${C.m}" stroke-dasharray="7 5" stroke-width="1.5"/>`;
+for(let i=0;i<4;i++){const x=x0+(xe-x0)*(0.15+0.22*i);s+=ar(x,cy-re-38,x,cy-re-22,C.m,1.6)+ar(x,cy+re+38,x,cy+re+22,C.m,1.6)}
+s+=tx(W-8,16,'pₐ her yerden bastırır',{a:'end',cl:'s'});
+s+=ar(x0+40,cy,x0-6+0,cy,C.a,4)+tx(x0+46,cy+5,'F',{cl:'bold',c:C.a});
+s+=tx(xc-10,cy+rc0+18,'yanma odası',{a:'middle',cl:'s'})+tx(xt,cy-rt-10,'boğaz',{a:'middle',cl:'s'});
+s+=tx(12,H-12,'F = ṁvₑ + (pₑ − pₐ)Aₑ',{cl:'bold'});
+return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="05-enerjinin-korunumu.html"><small>Önceki ünite</small><b>Enerjinin korunumu</b></a><span class="f111-pn-bos"></span></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>
