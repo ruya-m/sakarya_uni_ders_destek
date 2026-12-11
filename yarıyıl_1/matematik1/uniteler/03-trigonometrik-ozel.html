@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="trig">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 3/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar</h1>
+<p class="lede">Dönen her şey (motor mili, alternatör, robot eklemi) sinüs ve kosinüs üretir; asılı her kablo hiperbolik kosinüs çizer; her dijital devre mutlak değer, tam değer ve işaret gibi "köşeli" fonksiyonlarla çalışır. Bu ünitede bu ailelerin nereden geldiğini, nasıl ters çevrildiğini ve gerçek sistemlerde nasıl hesaplandığını göreceksin.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §1.6, §7.7–7.8 · Ders öğrenme çıktısı 3</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Birim çember ve sinüs dalgası"></svg></div>
+<div class="read">
+<h4>Birim çemberden dalgaya</h4>
+<p class="cap" style="margin-top:0">Açıyı radyan olarak değiştir. Noktanın yüksekliği \(\sin\theta\), yatay konumu \(\cos\theta\); yükseklik sağa açıldığında sinüs dalgası çıkar.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sT">θ</label><input type="range" id="sT" min="0" max="6.28" step="0.01" value="0.9"><output id="oT"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#t1">1 Radyan ve sinüzoit</a><a class="pa" href="#t2">2 Özdeşlikler</a><a class="pa" href="#t3">3 Ters trigonometrik</a><a class="pa" href="#t4">4 Hiperbolik</a><a class="pa" href="#t5">5 Mutlak, tam değer, işaret</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="t1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Radyan ve sinüzoit: açıyı yay uzunluğuyla ölçmek</h2>
+<p>Derece keyfî bir birimdir (tam tur neden 360?). Analizde açı, birim çember üzerinde katedilen <b>yay uzunluğu</b>yla ölçülür: <b>radyan</b>. Yarıçapı \(r\) olan çemberde \(\theta\) radyanlık açı \(s=r\theta\) uzunluğunda yay keser; tam tur \(2\pi\) radyandır (Thomas §1.6).</p>
+<div class="eq">\[\begin{aligned}\pi\ \text{rad}&=180^\circ\\ 1\ \text{rad}&\approx57{,}30^\circ\end{aligned}\]</div>
+<p>Radyan neden "doğal"dır? Çünkü küçük açılarda yay ile yükseklik neredeyse eşittir: \(\sin\theta\approx\theta\). Limit ünitesindeki \(\lim_{\theta\to0}\sin\theta/\theta=1\) sonucu yalnızca radyanda doğrudur; derecede bu limit \(\pi/180\) çıkar ve bütün türev formülleri bu çarpanla kirlenir.</p>
+<div class="box def"><h4>Tanım: birim çemberde sinüs ve kosinüs</h4>
+<p>Birim çember üzerinde \((1,0)\)'dan saat yönünün tersine \(\theta\) kadar yay boyunca ilerleyince varılan nokta \((\cos\theta,\sin\theta)\)'dır. Diğerleri bunlardan türer:</p>
+<div class="eq">\[\begin{aligned}\tan\theta&=\frac{\sin\theta}{\cos\theta},\quad \cot\theta=\frac{\cos\theta}{\sin\theta}\\ \sec\theta&=\frac1{\cos\theta},\quad \csc\theta=\frac1{\sin\theta}\end{aligned}\]</div></div>
+<p>Bu tanım açıyı dar açılarla sınırlamaz: her reel \(\theta\) çemberde bir noktaya karşılık gelir, böylece sinüs ve kosinüs bütün \(\mathbb R\) üzerinde tanımlı, \(2\pi\) periyotlu fonksiyonlar olur. \(\sin\) tek, \(\cos\) çift fonksiyondur (çember \(x\)-eksenine göre simetrik).</p>
+<h3>Genel sinüzoit</h3>
+<div class="eq">\[\begin{aligned}y(t)&=A\sin(\omega t+\varphi)\\ T&=\frac{2\pi}{\omega},\qquad f=\frac1T=\frac{\omega}{2\pi}\end{aligned}\]</div>
+<p>\(A\) genlik, \(\omega\) açısal frekans (rad/s), \(\varphi\) faz. Bu, Ünite 2'deki \(a\,f(b(x-c))\) dönüşümünün \(f=\sin\) için hâlidir: \(b=\omega\), \(c=-\varphi/\omega\).</p>
+<details class="idea"><summary>İspat fikri: \(\sin^2\theta+\cos^2\theta=1\)</summary><ol>
+<li>\((\cos\theta,\sin\theta)\) birim çember üzerindedir; çemberin denklemi \(x^2+y^2=1\).</li>
+<li>Noktayı denkleme koy: \(\cos^2\theta+\sin^2\theta=1\). Bu, Pisagor teoreminin birim çemberdeki hâlidir.</li>
+<li>\(\cos^2\theta\)'ya bölünce \(1+\tan^2\theta=\sec^2\theta\) çıkar (türevde kullanılacak).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Trigonometri gökbilimden doğdu. Ptolemaios'un 2. yüzyıldaki <i>Almagest</i>'i, bir çemberdeki kirişlerin uzunluk tablosunu verir; yarım kiriş fikri, yani bugünkü sinüs, Hint matematiğinde (Aryabhata, 499) ortaya çıktı ve Arapça çevirilerle Avrupa'ya geçti (MacTutor, <i>Trigonometric functions</i>). Sinüs ve kosinüsü bir üçgenin kenar oranı olarak değil, birim çember üzerinden tanımlanan <i>fonksiyonlar</i> olarak ele alan sistemli anlatım Euler'in 1748 tarihli <i>Introductio</i>'suyla yerleşti (MacTutor, <i>Leonhard Euler</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: şebeke gerilimi</h4>
+<p>Türkiye'de şebeke gerilimi 50 Hz'de 230 V'tur (IEC 60038). 230 V etkin (rms) değerdir; sinüzoitte tepe değer \(\sqrt2\) katıdır: \(V_p=230\sqrt2\approx325{,}3\) V. Böylece \(v(t)=325{,}3\sin(100\pi t)\) V, \(\omega=2\pi\cdot50=100\pi\) rad/s. Bir enerji ölçerin mikrodenetleyicisi bu dalgayı saniyede binlerce kez örnekler.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>150°'yi radyana, \(7\pi/4\) radyanı dereceye çevir.
+<details class="ans"><summary>Cevap</summary><div>\(150\cdot\pi/180=5\pi/6\). \(\tfrac{7\pi}4\cdot\tfrac{180}{\pi}=315^\circ\).</div></details></li>
+<li>\(\sin(5\pi/6)\), \(\cos(5\pi/6)\), \(\tan(5\pi/6)\) değerlerini birim çemberden bul.
+<details class="ans"><summary>Cevap</summary><div>Referans açı \(\pi/6\), ikinci bölge: \(\sin=1/2\), \(\cos=-\sqrt3/2\), \(\tan=-1/\sqrt3\). Sağlama: \(1/4+3/4=1\) ✓.</div></details></li>
+<li>\(y=3\sin(4t-\pi)\)'nin genliği, periyodu ve faz kayması nedir?
+<details class="ans"><summary>Cevap</summary><div>\(A=3\), \(T=2\pi/4=\pi/2\), \(4t-\pi=4(t-\pi/4)\): sağa \(\pi/4\) kayma.</div></details></li>
+<li>Yarıçapı 3 cm olan bir enkoder diski 2,5 rad döndü. Kenardaki bir nokta kaç cm yol aldı?
+<details class="ans"><summary>Cevap</summary><div>\(s=r\theta=3\cdot2{,}5=7{,}5\) cm. (Radyan boyutsuzdur: cm · rad = cm.)</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Genlik, frekans ve faz değiştirilen sinüzoit"></svg></div>
+<div class="ctl"><label for="s1A">A</label><input type="range" id="s1A" min="0.2" max="2" step="0.1" value="1"><output id="o1A"></output>
+<label for="s1w">ω</label><input type="range" id="s1w" min="0.5" max="4" step="0.1" value="1"><output id="o1w"></output>
+<label for="s1p">φ</label><input type="range" id="s1p" min="-3.14" max="3.14" step="0.01" value="0"><output id="o1p"></output></div></div>
+<p class="cap">Kesikli gri: \(\sin t\). Petrol: \(A\sin(\omega t+\varphi)\). Kehribar nokta ilk tepe; dalga \(\varphi/\omega\) kadar sola kayar.</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="263.15" data-tol="0.002">
+<span class="tag">Zor problem · 1</span>
+<h3>Enerji ölçerin 3. örneği</h3>
+<p>Bir akıllı sayaç 230 V / 50 Hz şebeke gerilimini 1 kHz ile örnekliyor; örnekleme, gerilimin yukarı doğru sıfırdan geçtiği anda (\(k=0\)) başlıyor. \(k=3\). örnekte okunan anlık gerilim kaç volttur?</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Örneklenmiş şebeke gerilimi"></svg></div></div>
+<div class="try"><label for="i1">Gerilim (V):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Dijital ölçüm cihazları sürekli dalgayı değil, eşit aralıklı örneklerini görür. Doğru güç ve rms hesabı için her örneğin dalganın hangi fazına düştüğünü bilmek gerekir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Etkin değer tanımı \(V_{rms}=V_p/\sqrt2\) olduğundan \(V_p=230\sqrt2\). Örnekleme periyodu \(T_s=1/f_s\); \(k\). örnek \(t_k=kT_s\) anındadır. Her örnek arasında faz \(\omega T_s\) kadar ilerler: açı = (açısal hız) × (süre).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}V_p&=230\sqrt2\approx325{,}27\ \text{V}\\ \omega T_s&=100\pi\cdot10^{-3}=\frac{\pi}{10}\ \text{rad}=18^\circ\\ v_3&=325{,}27\,\sin\frac{3\pi}{10}\\ &=325{,}27\cdot0{,}80902\\ &\approx263{,}15\ \text{V}\end{aligned}\]</div>
+<b>Sağlama:</b> Bir periyotta \(f_s/f=20\) örnek var, örnek başına \(360^\circ/20=18^\circ\) ✓. \(3\cdot18^\circ=54^\circ\), \(\sin54^\circ=0{,}809\) ✓. Hesap makinesi derece modundayken \(\sin(3\pi/10)\) yazmak \(\sin(0{,}942^\circ)\approx0{,}0164\) verir; 5,3 V gibi saçma bir sonuç birim hatasını hemen ele verir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Radyan: \(\omega t\) çarpımı ancak \(\omega\) rad/s ve \(t\) s iken açıyı radyan olarak verir. Periyodiklik: 20. örnek yeniden 0'dır (\(\sin2\pi=0\)), bu yüzden sayaç 20 örnekte bir tam periyot görür.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(v_k=V_p\sin(k\,\omega T_s)\); \(V_p=325{,}27\) V, adım \(\pi/10\), \(v_3\approx263{,}2\) V. Açısal frekansı radyanla kullan, birimleri taşı.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="t2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> Özdeşlikler: dönmeleri toplamak</h2>
+<p>Bütün trigonometrik özdeşliklerin anası toplam formülleridir. Onları hatırlamak yerine nereden geldiklerini bil: iki dönmeyi art arda yapmak, açıları toplamaktır.</p>
+<div class="box def"><h4>Toplam formülleri (Thomas §1.6)</h4>
+<div class="eq">\[\begin{aligned}\cos(A+B)&=\cos A\cos B-\sin A\sin B\\ \sin(A+B)&=\sin A\cos B+\cos A\sin B\end{aligned}\]</div></div>
+<details class="idea"><summary>İspat fikri: \(\cos(A-B)\) iki uzaklık hesabından</summary><ol>
+<li>Birim çemberde \(P=(\cos A,\sin A)\) ve \(Q=(\cos B,\sin B)\) noktalarını al; aralarındaki açı \(A-B\).</li>
+<li>\(|PQ|^2\)'yi koordinatlardan hesapla: \((\cos A-\cos B)^2+(\sin A-\sin B)^2=2-2(\cos A\cos B+\sin A\sin B)\).</li>
+<li>Aynı uzaklığı kosinüs teoreminden hesapla (yarıçaplar 1, ara açı \(A-B\)): \(|PQ|^2=2-2\cos(A-B)\).</li>
+<li>İki ifadeyi eşitle: \(\cos(A-B)=\cos A\cos B+\sin A\sin B\). \(B\to-B\) koyup çift/tek özelliklerini kullan: \(\cos(A+B)\). \(\sin(A+B)=\cos(\pi/2-A-B)\) ile sinüs formülü gelir.</li>
+</ol></details>
+<p>Bu iki satırdan çıkanlar:</p>
+<div class="eq">\[\begin{aligned}\sin2\theta&=2\sin\theta\cos\theta\\ \cos2\theta&=\cos^2\theta-\sin^2\theta\\ \cos^2\theta&=\frac{1+\cos2\theta}2\\ \sin^2\theta&=\frac{1-\cos2\theta}2\end{aligned}\]</div>
+<p>Son iki satır (yarım açı) integral alırken kuvvet düşürmeye yarar. Toplam ve farkı yazıp taraf tarafa işlem yaparak <b>çarpım–toplam</b> dönüşümleri elde edilir:</p>
+<div class="eq">\[\sin A-\sin B=2\cos\tfrac{A+B}2\,\sin\tfrac{A-B}2\]</div>
+<h3>Aynı frekanslı iki sinüzoidin toplamı yine sinüzoittir</h3>
+<p>\(a\sin x+b\cos x\)'i \(R\sin(x+\varphi)\) biçimine sokmak için toplam formülünü sağdan sola oku: \(R\sin(x+\varphi)=R\cos\varphi\sin x+R\sin\varphi\cos x\). Katsayıları eşitle:</p>
+<div class="eq">\[\begin{aligned}R\cos\varphi&=a,\quad R\sin\varphi=b\\ R&=\sqrt{a^2+b^2}\end{aligned}\]</div>
+<p>Sağdaki çizimde iki dalgayı ve toplamlarını gör. Devre teorisindeki fazör yönteminin özü budur.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Çarpım–toplam formülleri logaritmadan önce çarpma yapmak için kullanıldı: 16. yüzyılın sonunda "prostaferez" adı verilen yöntemle iki büyük sayının çarpımı, kosinüs tablolarından okunan iki değerin toplamına indirgendi; Tycho Brahe'nin gözlemevinde astronomik hesaplarda kullanıldığı bilinir. Napier'in logaritması (1614) aynı işi daha kolay yapınca yöntem terk edildi (MacTutor, <i>Paul Wittich</i>; <i>John Napier</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: üç fazlı sistem 230/400 V</h4>
+<p>Dağıtım şebekesinde üç faz gerilimi aynı genlikte, aralarında \(120^\circ=2\pi/3\) faz farkıyla üretilir. Faz–nötr gerilimi 230 V, iki faz arası gerilim 400 V olarak anılır (IEC 60038: 230/400 V). Bu iki sayı arasındaki \(\sqrt3\) oranı tamamen bir trigonometrik özdeşliktir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\cos75^\circ\)'yi tam olarak hesapla.
+<details class="ans"><summary>Cevap</summary><div>\(\cos(45^\circ+30^\circ)=\tfrac{\sqrt2}2\tfrac{\sqrt3}2-\tfrac{\sqrt2}2\tfrac12=\tfrac{\sqrt6-\sqrt2}4\approx0{,}2588\) ✓</div></details></li>
+<li>\(3\sin x+4\cos x\)'in en büyük değeri nedir?
+<details class="ans"><summary>Cevap</summary><div>\(R=\sqrt{9+16}=5\); \(5\sin(x+\varphi)\le5\). En büyük değer 5.</div></details></li>
+<li>\(\sin^2 x\)'i birinci kuvvetten terimlerle yaz; ortalama değeri nedir?
+<details class="ans"><summary>Cevap</summary><div>\(\sin^2x=\tfrac12-\tfrac12\cos2x\). \(\cos2x\)'in bir periyottaki ortalaması 0, dolayısıyla ortalama \(1/2\). rms tanımındaki \(\sqrt2\) buradan gelir: \(V_{rms}=\sqrt{V_p^2/2}\).</div></details></li>
+<li>İki kenarı 5 ve 8 cm, aralarındaki açı 60° olan üçgende üçüncü kenar?
+<details class="ans"><summary>Cevap</summary><div>Kosinüs teoremi: \(c^2=25+64-80\cos60^\circ=49\), \(c=7\) cm.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="a sin x + b cos x toplamı"></svg></div>
+<div class="ctl"><label for="s2a">a</label><input type="range" id="s2a" min="-2" max="2" step="0.1" value="1.2"><output id="o2a"></output>
+<label for="s2b">b</label><input type="range" id="s2b" min="-2" max="2" step="0.1" value="0.9"><output id="o2b"></output></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="398.37" data-tol="0.002">
+<span class="tag">Zor problem · 2</span>
+<h3>230 V'tan 400 V'a: üç fazın gizli kökü</h3>
+<p>Faz–nötr gerilimleri \(v_1=V_p\sin\omega t\) ve \(v_2=V_p\sin(\omega t-2\pi/3)\), etkin değerleri 230 V. İki faz arasındaki gerilim \(v_{12}=v_1-v_2\)'dir. \(v_{12}\)'nin etkin (rms) değeri kaç volttur?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="İki faz gerilimi ve farkları"></svg></div></div>
+<div class="try"><label for="i2">\(V_{12,rms}\) (V):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Üç fazlı motorlar, sanayi tipi prizler ve trafo sargıları iki faz arasına bağlanır. Yalıtım ve kablo seçimi için iki faz arasındaki gerilimin büyüklüğü bilinmelidir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> İki sinüsün farkı, çarpım–toplam formülüyle tek bir sinüzoide dönüşür: \(\sin A-\sin B=2\cos\tfrac{A+B}2\sin\tfrac{A-B}2\). Sabit çarpan genliği verir. Sinüzoitte rms = genlik/\(\sqrt2\), yani genlikler oranı rms'ler oranına eşittir.</li>
+<li><b>Adım adım çözüm.</b> \(A=\omega t\), \(B=\omega t-\tfrac{2\pi}3\):
+<div class="eq">\[\begin{aligned}\tfrac{A-B}2&=\tfrac{\pi}3,\quad \tfrac{A+B}2=\omega t-\tfrac{\pi}3\\ v_{12}&=2V_p\sin\tfrac{\pi}3\cos\!\left(\omega t-\tfrac{\pi}3\right)\\ &=\sqrt3\,V_p\cos\!\left(\omega t-\tfrac{\pi}3\right)\\ V_{12,rms}&=\sqrt3\cdot230\\ &\approx398{,}4\ \text{V}\end{aligned}\]</div>
+<b>Sağlama:</b> Sayısal olarak \(v_1-v_2\)'yi bir periyotta 10 000 noktada hesaplayıp karelerinin ortalamasının kökünü alan kod 398,37 V verir ✓. Standarttaki "400 V" bu değerin yuvarlanmış adıdır.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Çarpım–toplam özdeşliği farkı tek sinüzoide çevirdi; \(\sin(\pi/3)=\sqrt3/2\) değeri \(\sqrt3\) çarpanını doğurdu. Faz farkı \(\pi/3\) olsaydı oran 1, \(\pi\) olsaydı 2 olurdu: oran \(2\sin(\Delta\varphi/2)\).</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Aynı frekanslı sinüzoitlerin farkı da sinüzoittir; genliği \(2V_p\sin(\Delta\varphi/2)\). 120° için \(\sqrt3\cdot230\approx398\) V ≈ "400 V".</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="t3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Ters trigonometrik fonksiyonlar: ölçümden açıya</h2>
+<p>Bir ivmeölçer sana iki bileşen verir; senin istediğin açıdır. Bir robot kolunun ucunun nereye gideceğini bilirsin; istediğin eklem açılarıdır. Bu "tersine" sorular ters trigonometrik fonksiyonların işidir. Ama sinüs bire bir değildir (\(\sin0=\sin\pi=0\)); Ünite 2 §5'teki gibi tanım kümesi kısıtlanır.</p>
+<div class="box def"><h4>Tanımlar (Thomas §7.7)</h4>
+<div class="eq l">\[\begin{aligned}y=\arcsin x&\iff \sin y=x\\ &\quad y\in[-\tfrac\pi2,\tfrac\pi2]\\ y=\arccos x&\iff \cos y=x\\ &\quad y\in[0,\pi]\\ y=\arctan x&\iff \tan y=x\\ &\quad y\in(-\tfrac\pi2,\tfrac\pi2)\end{aligned}\]</div>
+<p>\(\arcsin\) ve \(\arccos\)'un tanım kümesi \([-1,1]\), \(\arctan\)'ınki bütün \(\mathbb R\).</p></div>
+<p>Aralıklar neden böyle seçildi? Her biri, fonksiyonun bire bir olduğu ve bütün değerlerini bir kez aldığı, 0'ı içeren en "doğal" parçadır: sinüs \([-\pi/2,\pi/2]\)'de artar ve \(-1\)'den \(1\)'e çıkar; kosinüs \([0,\pi]\)'de azalır. Sonuç: \(\arcsin(\sin x)=x\) <b>yalnızca</b> \(x\in[-\pi/2,\pi/2]\) iken doğrudur. \(\arcsin(\sin\pi)=\arcsin0=0\ne\pi\).</p>
+<h3>Dört bölgeli açı: atan2</h3>
+<p>\(\arctan(y/x)\) bir noktanın açısını yalnızca sağ yarı düzlemde doğru verir: \((1,1)\) ve \((-1,-1)\) için \(y/x\) aynı (1) ama açılar \(\pi/4\) ve \(-3\pi/4\)'tür. Programlama dillerindeki <code>atan2(y, x)</code>, \(x\)'in işaretine bakarak doğru bölgeyi seçer ve \((-\pi,\pi]\)'de değer döndürür (ISO C standardı, <code>atan2</code>).</p>
+<details class="idea"><summary>İspat fikri: \(\arcsin x+\arccos x=\pi/2\)</summary><ol>
+<li>\(\theta=\arcsin x\) olsun: \(\sin\theta=x\), \(\theta\in[-\pi/2,\pi/2]\).</li>
+<li>\(\cos(\pi/2-\theta)=\sin\theta=x\) ve \(\pi/2-\theta\in[0,\pi]\): tam da \(\arccos\)'un aralığı.</li>
+<li>\(\arccos\) bu aralıkta tek değer verdiğinden \(\arccos x=\pi/2-\theta\). Topla: \(\pi/2\).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>\(\sin^{-1}x\) gösterimi John Herschel'in 1813'te <i>Philosophical Transactions</i>'ta yayımlanan bir makalesine dayanır; Herschel bunun \(1/\sin x\) ile karıştırılmaması gerektiğini özellikle not etti (Cajori, <i>A History of Mathematical Notations</i>, cilt II). Karışıklık bugün de sürer: \(\sin^2x=(\sin x)^2\) ama \(\sin^{-1}x\ne(\sin x)^{-1}\). Bu yüzden Thomas ve bu site "arc" ön ekini tercih eder: \(\arcsin x\) "sinüsü \(x\) olan yay" demektir.</p></div>
+<div class="box eng"><h4>Mühendislikte: ivmeölçerle eğim ve robot kolu</h4>
+<p>Durgun bir ivmeölçer yalnızca yer çekimini ölçer. Analog Devices'ın uygulama notu, eğim açısının tek eksenden \(\arcsin(a_x/g)\) ile, iki eksenden ise \(\arctan(a_x/a_z)\) ile bulunabileceğini ve iki eksenli yöntemin bütün açılarda duyarlılığı daha düzgün dağıttığını anlatır (Analog Devices, <i>AN-1057</i>). İki eklemli bir düzlemsel robot kolunun ters kinematiği de kosinüs teoremi + \(\arccos\) + atan2 ile çözülür (Lynch ve Park, <i>Modern Robotics</i>, §6.1).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\arcsin(-\tfrac12)\), \(\arccos(-\tfrac12)\), \(\arctan(-1)\) değerlerini bul.
+<details class="ans"><summary>Cevap</summary><div>\(-\pi/6\) (aralık \([-\pi/2,\pi/2]\)), \(2\pi/3\) (aralık \([0,\pi]\)), \(-\pi/4\).</div></details></li>
+<li>\(\arcsin(\sin\tfrac{5\pi}6)\) nedir?
+<details class="ans"><summary>Cevap</summary><div>\(\sin(5\pi/6)=1/2\); \(\arcsin(1/2)=\pi/6\). Sonuç \(5\pi/6\) değil, \(\pi/6\).</div></details></li>
+<li>\(\cos(\arcsin x)\)'i cebirsel olarak yaz.
+<details class="ans"><summary>Cevap</summary><div>\(\theta=\arcsin x\), \(\cos\theta\ge0\) (aralık \([-\pi/2,\pi/2]\)): \(\cos\theta=\sqrt{1-x^2}\).</div></details></li>
+<li>İvmeölçer \(a_x=0{,}50g\), \(a_z=0{,}866g\) okuyor. Eğim açısı kaç derece?
+<details class="ans"><summary>Cevap</summary><div>\(\arctan(0{,}50/0{,}866)\approx30{,}0^\circ\). Sağlama: \(\arcsin(0{,}50)=30^\circ\) ✓ (iki yöntem aynı sonucu verir).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Kısıtlanmış trigonometrik fonksiyon ve tersi"></svg></div>
+<div class="ctl"><label for="s3x">x</label><input type="range" id="s3x" min="-1" max="1" step="0.01" value="0.6"><output id="o3x"></output>
+<div class="full btns" id="f3b" style="margin:0"><button type="button" data-k="0" class="pri">arcsin</button><button type="button" data-k="1">arccos</button><button type="button" data-k="2">arctan</button></div></div></div>
+<p class="cap" id="c3"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="77.49" data-tol="0.002">
+<span class="tag">Zor problem · 3</span>
+<h3>Robot kolunun dirsek açısı</h3>
+<p>Düzlemsel iki eklemli bir robot kolunda omuz orijinde, kol boyları \(L_1=0{,}30\) m ve \(L_2=0{,}25\) m. Uç işlevcinin \((x,y)=(0{,}35;\ 0{,}25)\) m noktasına gitmesi isteniyor. Dirsek açısı \(\theta_2\) (ikinci kolun birinci kolun uzantısıyla yaptığı açı, "dirsek aşağı" çözüm, \(\theta_2\gt0\)) kaç derecedir?</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="İki eklemli robot kolu"></svg></div></div>
+<div class="try"><label for="i3">\(\theta_2\) (°):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Motorlara "uç şu noktaya gitsin" diyemezsin; her motora bir açı vermelisin. İleri kinematik (açı → konum) kolaydır; ters kinematik (konum → açı) ters trigonometrik fonksiyon ister.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Omuz, dirsek ve uç bir üçgen oluşturur: kenarlar \(L_1\), \(L_2\) ve \(d=\sqrt{x^2+y^2}\). Dirsekteki iç açı \(\pi-\theta_2\)'dir. Kosinüs teoremi: \(d^2=L_1^2+L_2^2-2L_1L_2\cos(\pi-\theta_2)=L_1^2+L_2^2+2L_1L_2\cos\theta_2\). \(\cos\theta_2\)'yi yalnız bırakıp \(\arccos\) uygula; \(\arccos\)'un \([0,\pi]\) aralığı tam da tek bir dirsek konumunu seçer.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}d^2&=0{,}35^2+0{,}25^2=0{,}185\\ \cos\theta_2&=\frac{d^2-L_1^2-L_2^2}{2L_1L_2}\\ &=\frac{0{,}185-0{,}09-0{,}0625}{0{,}15}\\ &=0{,}21667\\ \theta_2&=\arccos0{,}21667\\ &\approx1{,}3524\ \text{rad}\approx77{,}49^\circ\end{aligned}\]</div>
+Omuz açısı: \(\theta_1=\text{atan2}(y,x)-\text{atan2}(L_2\sin\theta_2,\ L_1+L_2\cos\theta_2)\approx35{,}54^\circ-34{,}57^\circ\approx0{,}97^\circ\).<br>
+<b>Sağlama (ileri kinematik):</b> \(x=L_1\cos\theta_1+L_2\cos(\theta_1+\theta_2)=0{,}3500\), \(y=L_1\sin\theta_1+L_2\sin(\theta_1+\theta_2)=0{,}2500\) ✓. Ulaşılabilirlik: \(|L_1-L_2|=0{,}05\le d=0{,}430\le L_1+L_2=0{,}55\), yani \(\cos\theta_2\in[-1,1]\) ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> \(\arccos\)'un tanım kümesi \([-1,1]\), ulaşılabilir çalışma alanını belirler: hedef çok uzaktaysa \(\cos\theta_2\gt1\) çıkar ve çözüm yoktur. Değer kümesi \([0,\pi]\) ise iki olası dirsek konumundan birini seçer; diğeri \(-\theta_2\)'dir. atan2 omuz açısını doğru bölgeye yerleştirir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Kosinüs teoremi + \(\arccos\): \(\theta_2\approx77{,}49^\circ\); \(\theta_1\approx0{,}97^\circ\). Ters fonksiyonun tanım kümesi = fiziksel olarak mümkün olanlar; değer kümesi = seçilen çözüm dalı.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="t4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Hiperbolik fonksiyonlar: hiperbolün sinüs ve kosinüsü</h2>
+<p>\(e^x\)'in çift ve tek parçalarını (Ünite 2 §3) adlandırınca yeni bir aile doğar. Adlarının trigonometriye benzemesi tesadüf değildir: \((\cos t,\sin t)\) birim çemberi dolaşırken, \((\cosh t,\sinh t)\) birim hiperbolü \(x^2-y^2=1\) dolaşır.</p>
+<div class="box def"><h4>Tanımlar (Thomas §7.8)</h4>
+<div class="eq">\[\begin{aligned}\cosh x&=\frac{e^x+e^{-x}}2\\ \sinh x&=\frac{e^x-e^{-x}}2\\ \tanh x&=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}\end{aligned}\]</div></div>
+<div class="eq">\[\begin{aligned}\cosh^2x-\sinh^2x&=1\\ \sinh2x&=2\sinh x\cosh x\\ \cosh2x&=\cosh^2x+\sinh^2x\end{aligned}\]</div>
+<p>Trigonometrik özdeşliklere çok benzer, yalnızca bazı işaretler farklı. Grafik davranışları ise çok farklıdır: \(\cosh\) periyodik değil, en küçük değeri \(\cosh0=1\) olan bir "U"; \(\sinh\) her yerde artan; \(\tanh\) ise \(-1\) ile \(1\) arasında sıkışmış bir "S" eğrisi.</p>
+<details class="idea"><summary>İspat fikri: \(\cosh^2x-\sinh^2x=1\)</summary><ol>
+<li>Tanımları yerine koy: \(\left(\tfrac{e^x+e^{-x}}2\right)^2-\left(\tfrac{e^x-e^{-x}}2\right)^2\).</li>
+<li>\(a^2-b^2=(a+b)(a-b)\): \((a+b)=e^x\), \((a-b)=e^{-x}\).</li>
+<li>Çarpım \(e^x e^{-x}=1\). Yani \((\cosh t,\sinh t)\) noktası her \(t\) için \(x^2-y^2=1\) hiperbolü üzerindedir.</li>
+</ol></details>
+<h3>Ters hiperbolik fonksiyonlar</h3>
+<p>\(\sinh\) bire birdir; tersini üstel denklem çözerek açıkça yazabiliriz. \(y=\sinh x\Rightarrow e^{2x}-2ye^x-1=0\), \(e^x\)'e göre ikinci derece; pozitif kökü al:</p>
+<div class="eq">\[\begin{aligned}\sinh^{-1}y&=\ln\!\left(y+\sqrt{y^2+1}\right)\\ \cosh^{-1}y&=\ln\!\left(y+\sqrt{y^2-1}\right),\ y\ge1\\ \tanh^{-1}y&=\tfrac12\ln\frac{1+y}{1-y},\ |y|\lt1\end{aligned}\]</div>
+<p>\(\cosh\) için Ünite 2'deki gibi tanım kümesi \([0,\infty)\) ile kısıtlanır.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Asılı bir zincirin biçimi uzun süre parabol sanıldı; Galileo'nun <i>İki Yeni Bilim</i>'inde (1638) zincirin parabole benzediği söylenir. Jakob Bernoulli 1690'da problemi bir yarışma olarak sordu; 1691'de Leibniz, Huygens ve Johann Bernoulli bağımsız çözümler yayımladı: eğri parabol değil, bugün \(y=a\cosh(x/a)\) diye yazdığımız <i>katener</i>dir (MacTutor, <i>Catenary</i>). Hiperbolik fonksiyonları sistemli olarak tanıtanlar Vincenzo Riccati (1750'ler) ve Johann Lambert'tir (1768) (MacTutor, <i>Vincenzo Riccati</i>; <i>Johann Lambert</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: enerji hattı sehimi ve yapay sinir ağları</h4>
+<p>İki direk arasında kendi ağırlığıyla asılı bir iletken katener eğrisi çizer; \(a=H/w\), yatay çekme kuvvetinin birim uzunluk ağırlığına oranıdır (Thomas §7.8, asılı kablo uygulaması). Sehim (en derin noktanın direk tepelerine göre düşüklüğü) emniyet mesafesini belirler. \(\tanh\) ise çıkışı \((-1,1)\)'e sıkıştırdığı için sinir ağlarında aktivasyon fonksiyonu olarak kullanılır (Goodfellow, Bengio, Courville, <i>Deep Learning</i>, §6.3).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\cosh(\ln2)\) ve \(\sinh(\ln2)\)'yi hesapla, özdeşliği sağla.
+<details class="ans"><summary>Cevap</summary><div>\(e^{\ln2}=2\), \(e^{-\ln2}=1/2\): \(\cosh=\tfrac{2+0{,}5}2=1{,}25\), \(\sinh=\tfrac{2-0{,}5}2=0{,}75\). \(1{,}5625-0{,}5625=1\) ✓</div></details></li>
+<li>\(\tanh x\)'in \(x\to\infty\) ve \(x\to-\infty\) limitleri nedir?
+<details class="ans"><summary>Cevap</summary><div>Pay ve paydayı \(e^x\)'e böl: \(\tfrac{1-e^{-2x}}{1+e^{-2x}}\to1\). Benzer biçimde \(-\infty\)'da \(-1\). Yatay asimptotlar \(y=\pm1\).</div></details></li>
+<li>\(\sinh^{-1}(3/4)\)'ü hesapla.
+<details class="ans"><summary>Cevap</summary><div>\(\ln(0{,}75+\sqrt{1{,}5625})=\ln(0{,}75+1{,}25)=\ln2\approx0{,}693\). Alıştırma 1 ile tutarlı ✓.</div></details></li>
+<li>\(\cosh x\) tek mi, çift mi? \(\sinh(-x)\) nedir?
+<details class="ans"><summary>Cevap</summary><div>\(\cosh\) çift (tanımda \(x\leftrightarrow-x\) simetrik), \(\sinh(-x)=-\sinh x\) (tek).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Birim hiperbol ve cosh t, sinh t noktası"></svg></div>
+<div class="ctl"><label for="s4t">t</label><input type="range" id="s4t" min="-1.6" max="1.6" step="0.01" value="0.8"><output id="o4t"></output></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="11.27" data-tol="0.003">
+<span class="tag">Zor problem · 4</span>
+<h3>300 m açıklıkta iletken sehimi</h3>
+<p>Aynı yükseklikte iki direk arasındaki açıklık 300 m. İletken, katener parametresi \(a=H/w=1000\) m olacak gerginlikte çekilmiş; en alt noktası orijinde olacak biçimde eğri \(y=a\left(\cosh\tfrac xa-1\right)\). Sehim (direk tepesindeki askı noktası ile en alt nokta arasındaki düşey fark) kaç metredir? (Çözümde iletken uzunluğunu da bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="İki direk arasında katener"></svg></div></div>
+<div class="try"><label for="i4">Sehim (m):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Sehim çok büyükse iletken altındaki yola, ağaca ya da binaya güvenli mesafeyi koruyamaz; çok küçükse çekme kuvveti büyür ve iletken ya da direk zorlanır. Sıcakta iletken uzar ve sehim artar; bu yüzden hesap, gerginlik ile sehim arasındaki ilişkiyi kurmalıdır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Kablonun küçük bir parçasında yatay kuvvet \(H\) sabittir; düşey kuvvet, o noktaya kadar asılı kablonun ağırlığına eşittir. Bu denge, eğiminin \(\sinh(x/a)\) olduğu bir eğri verir; o eğri \(a\cosh(x/a)\)'dır (türetimi türev ünitesinden sonra Thomas §7.8 alıştırmalarında). Biz eğriyi kullanıyoruz: sehim \(y(L/2)\).</li>
+<li><b>Adım adım çözüm.</b> Askı noktası \(x=150\) m:
+<div class="eq">\[\begin{aligned}\frac xa&=\frac{150}{1000}=0{,}15\\ \cosh0{,}15&=\frac{e^{0{,}15}+e^{-0{,}15}}2\\ &=\frac{1{,}161834+0{,}860708}2\\ &=1{,}011271\\ s&=1000\,(1{,}011271-1)\\ &\approx11{,}27\ \text{m}\end{aligned}\]</div>
+İletken uzunluğu (katenerin yay uzunluğu \(2a\sinh(L/2a)\); yay uzunluğu formülüyle, Thomas §6.3): \(2000\sinh0{,}15\approx301{,}13\) m; açıklıktan yalnızca 1,13 m fazla.<br>
+<b>Sağlama:</b> Parabol yaklaşımı \(s\approx L^2/(8a)=90\,000/8000=11{,}25\) m; katenerle fark 2 cm, beklendiği gibi küçük ve pozitif ✓ (\(\cosh u\approx1+u^2/2\) yaklaşımı).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> \(\cosh\)'un çift olması eğrinin simetrik olmasını, en küçük değerinin \(x=0\)'da 1 olması en alt noktayı verir. Hiperbolik fonksiyonun üstel tanımı, hesap makinesinde \(\cosh\) tuşu olmasa bile hesabı mümkün kılar.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Sehim \(=a(\cosh(L/2a)-1)\approx11{,}27\) m; kablo boyu \(\approx301{,}13\) m. Küçük sehimde katener ≈ parabol, ama tam cevap hiperboliktir.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 5 ================= -->
+<section class="band" id="t5"><div class="wrap sec">
+<div>
+<h2><span class="n">5</span> Özel fonksiyonlar: mutlak değer, tam değer, işaret</h2>
+<p>Dijital dünya düzgün eğrilerden değil, köşelerden ve basamaklardan oluşur. Ders öğrenme çıktısının saydığı bu üç fonksiyon tam olarak böyledir; limit ve süreklilik kavramlarının sınandığı ilk örneklerdir.</p>
+<div class="box def"><h4>Tanımlar</h4>
+<div class="eq">\[\begin{aligned}|x|&=\begin{cases}x,&x\ge0\\-x,&x\lt0\end{cases}\\ \lfloor x\rfloor&=\max\{n\in\mathbb Z:\ n\le x\}\\ \operatorname{sgn}x&=\begin{cases}1,&x\gt0\\0,&x=0\\-1,&x\lt0\end{cases}\end{aligned}\]</div>
+<p>\(\lfloor x\rfloor\) tam değer (taban) fonksiyonu: \(x\)'ten büyük olmayan en büyük tam sayı (Thomas §1.3). \(\lceil x\rceil\) tavan: \(x\)'ten küçük olmayan en küçük tam sayı.</p></div>
+<p>Dikkat: \(\lfloor-2{,}3\rfloor=-3\), \(-2\) değil. Taban fonksiyonu her zaman sayı doğrusunda <b>sola</b> yuvarlar; bilgisayardaki "kesme" (truncation) ise 0'a doğru yuvarlar ve negatif sayılarda farklı sonuç verir.</p>
+<h3>Aralarındaki ilişkiler</h3>
+<div class="eq">\[\begin{aligned}|x|&=x\operatorname{sgn}x\\ \operatorname{sgn}x&=\frac{x}{|x|}\ \ (x\ne0)\\ x\bmod n&=x-n\left\lfloor\tfrac xn\right\rfloor\end{aligned}\]</div>
+<p>Son satır, kalan işleminin tanımıdır: bir sayacın taşması, bir şifrenin mod 26'sı ya da bir açının \([0,2\pi)\)'ye indirgenmesi bu formülle yapılır.</p>
+<details class="idea"><summary>İspat fikri: \(x-1\lt\lfloor x\rfloor\le x\)</summary><ol>
+<li>Sağ eşitsizlik tanımdan: \(\lfloor x\rfloor\), \(x\)'i aşmayan tam sayılardan biridir.</li>
+<li>Sol: tersine \(\lfloor x\rfloor\le x-1\) olsaydı \(\lfloor x\rfloor+1\le x\) olurdu; bu da \(x\)'i aşmayan daha büyük bir tam sayı demek, "en büyük" olmasıyla çelişir.</li>
+<li>Sonuç: \(0\le x-\lfloor x\rfloor\lt1\). ADC'de niceleme hatası tam olarak bu kesirli kısımdır ve bir basamaktan küçüktür.</li>
+</ol></details>
+<p>Grafiklerde süreksizliklere bak: \(\lfloor x\rfloor\) her tam sayıda sıçrar (sol uç dolu, sağ uç boş), \(\operatorname{sgn}\) 0'da sıçrar, \(|x|\) sürekli ama 0'da köşelidir. Limit ünitesi bu farkları kesinleştirir; türev ünitesi köşenin neden türevsizlik olduğunu gösterecek.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>"Tam kısım" kavramı Gauss'tan beri sayılar kuramında köşeli parantezle \([x]\) yazılıyordu. Bugünkü \(\lfloor x\rfloor\) ve \(\lceil x\rceil\) gösterimlerini Kenneth Iverson 1962'de <i>A Programming Language</i> kitabında tanıttı; programlamada yuvarlama yönünü açıkça ayırt etme ihtiyacından doğdu (Graham, Knuth, Patashnik, <i>Concrete Mathematics</i>, §3.1). Birim basamak fonksiyonu \(u(t)\) ise Oliver Heaviside'ın 1890'larda devre analizi için geliştirdiği "işlemsel hesap" ile mühendisliğe girdi (MacTutor, <i>Oliver Heaviside</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: zamanlayıcı, karşılaştırıcı, doğrultucu</h4>
+<p>ATmega328P'nin 16 bitlik Timer1'i, ön bölücüden (prescaler) geçen saat darbelerini sayar ve 65 535'ten sonra 0'a döner (Microchip, <i>ATmega328P veri sayfası</i>, 16-bit Timer/Counter1). Sayaç değeri \(\lfloor t f_{tick}\rfloor\bmod65\,536\)'dır. Bir karşılaştırıcının (comparator) çıkışı \(\operatorname{sgn}(v_+-v_-)\) gibi davranır; tam dalga doğrultucunun çıkışı ise \(|v(t)|\)'dir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\lfloor3{,}7\rfloor\), \(\lfloor-3{,}7\rfloor\), \(\lceil-3{,}7\rceil\), \(\operatorname{sgn}(-3{,}7)\).
+<details class="ans"><summary>Cevap</summary><div>\(3\), \(-4\), \(-3\), \(-1\).</div></details></li>
+<li>\(\lfloor x\rfloor=2\) denkleminin çözüm kümesi nedir?
+<details class="ans"><summary>Cevap</summary><div>\([2,3)\). (Ünite 2'deki ADC kodunun ön görüntüsüyle aynı fikir.)</div></details></li>
+<li>\(-17\bmod5\)'i \(x-n\lfloor x/n\rfloor\) ile hesapla.
+<details class="ans"><summary>Cevap</summary><div>\(\lfloor-17/5\rfloor=\lfloor-3{,}4\rfloor=-4\); \(-17-5(-4)=3\). (C dilindeki <code>-17 % 5</code> ise kesme kullandığı için \(-2\) verir.)</div></details></li>
+<li>\(f(x)=x-\lfloor x\rfloor\)'in periyodu nedir, değer kümesi nedir?
+<details class="ans"><summary>Cevap</summary><div>\(f(x+1)=x+1-(\lfloor x\rfloor+1)=f(x)\): periyot 1. Değer kümesi \([0,1)\) (testere dişi dalga).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f5" role="img" aria-label="Özel fonksiyonların grafikleri"></svg></div>
+<div class="ctl" style="grid-template-columns:1fr"><div class="btns" id="f5b" style="margin:0"><button type="button" data-k="0" class="pri">|x|</button><button type="button" data-k="1">⌊x⌋</button><button type="button" data-k="2">sgn x</button><button type="button" data-k="3">x − ⌊x⌋</button><button type="button" data-k="4">|sin x|</button></div></div></div>
+<p class="cap" id="c5"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="59464" data-tol="0.00001">
+<span class="tag">Zor problem · 5</span>
+<h3>Timer1 yarım saniyede nerede?</h3>
+<p>Arduino Uno'da 16 MHz saatle Timer1, ön bölücü 64 ile normal modda (0'dan sayar, 65 535'ten sonra 0'a döner) sayıyor. Sayaç \(t=0\)'da 0'dan başladı. \(t=0{,}500\) s anında TCNT1 yazmacında hangi değer okunur? (Çözümde kaç kez taştığını da bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Sayaç değerinin zamana göre testere dişi grafiği"></svg></div></div>
+<div class="try"><label for="i5">TCNT1:</label><input id="i5" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Gömülü yazılımda süre ölçümü, PWM ve olay zamanlaması donanım sayaçlarıyla yapılır. Sayaç sınırlı bitle taştığı için okunan değer gerçek darbe sayısı değil, onun kalanıdır; taşma sayısını ayrıca tutmazsan süreyi yanlış hesaplarsın.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Darbe frekansı \(f_{tick}=16\,\text{MHz}/64\). \(t\) anına kadar tam olarak gelen darbe sayısı \(N=\lfloor tf_{tick}\rfloor\) (yarım darbe sayılmaz: taban). 16 bit yazmaç \(2^{16}=65\,536\) durum tutar; değer \(N\bmod65\,536=N-65\,536\lfloor N/65\,536\rfloor\), taşma sayısı \(\lfloor N/65\,536\rfloor\).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}f_{tick}&=\frac{16\cdot10^6}{64}=250\,000\ \text{Hz}\\ N&=\lfloor0{,}5\cdot250\,000\rfloor=125\,000\\ \left\lfloor\tfrac{125\,000}{65\,536}\right\rfloor&=\lfloor1{,}907\rfloor=1\\ \text{TCNT1}&=125\,000-65\,536\\ &=59\,464\end{aligned}\]</div>
+<b>Sağlama:</b> Bir taşma süresi \(65\,536/250\,000=0{,}262\) s; 0,5 s'de bir kez taşar ve ikinci tur \(0{,}5-0{,}262=0{,}238\) s sürer: \(0{,}238\cdot250\,000\approx59\,464\) ✓. Python'da <code>125000 % 65536</code> = 59464 ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Tam değer, sayılabilir darbe sayısını; \(\bmod\) (tam değerle tanımlı) yazmacın taşmasını modeller. Grafik bir testere dişidir: \(x-\lfloor x\rfloor\)'in ölçeklenmiş hâli. Her dişin sonundaki sıçrama, tam değer fonksiyonunun süreksizliğidir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(N=\lfloor tf\rfloor=125\,000\); 1 taşma; TCNT1 \(=N\bmod2^{16}=59\,464\). Sonlu bitli her sayaç bir "mod" makinesidir.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §1.3, §1.6 Trigonometrik Fonksiyonlar, §7.7 Ters Trigonometrik Fonksiyonlar, §7.8 Hiperbolik Fonksiyonlar. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §1.3 Trigonometric Functions, §1.4 Inverse Functions, §1.5 Exponential and Logarithmic Functions (hiperbolik fonksiyonlar). openstax.org</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Trigonometric functions; Leonhard Euler; Paul Wittich; John Napier; Catenary; Vincenzo Riccati; Johann Lambert; Oliver Heaviside</i>.</li>
+<li>F. Cajori, <i>A History of Mathematical Notations</i>, cilt II, Open Court, 1929.</li>
+<li>R. L. Graham, D. E. Knuth, O. Patashnik, <i>Concrete Mathematics</i>, 2. baskı, Addison-Wesley, 1994, §3.1.</li>
+<li>IEC 60038, <i>IEC standard voltages</i> (230/400 V).</li>
+<li>Analog Devices, <i>AN-1057: Using an Accelerometer for Inclination Sensing</i>.</li>
+<li>K. M. Lynch, F. C. Park, <i>Modern Robotics: Mechanics, Planning, and Control</i>, Cambridge University Press, 2017, §6.1.</li>
+<li>I. Goodfellow, Y. Bengio, A. Courville, <i>Deep Learning</i>, MIT Press, 2016, §6.3.</li>
+<li>ISO/IEC 9899 (C programlama dili standardı), <code>atan2</code> ve <code>%</code> işleci.</li>
+<li>Microchip, <i>ATmega328P veri sayfası</i>, 16-bit Timer/Counter1.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: birim çember → dalga ---------- */
+const dHero=mount('hero',(W,H)=>{const t=val('sT');const R=Math.min(H*0.32,W*0.16),cx=R+30,cy=H/2;const x0=cx+R+30,x1=W-16;const X=v=>x0+v/(2*Math.PI)*(x1-x0);
+let s=`<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:none;stroke:var(--mute)" stroke-width="1.5"/>`;
+s+=ln(cx-R-12,cy,cx+R+12,cy,C.m,1)+ln(cx,cy-R-12,cx,cy+R+12,C.m,1)+ln(x0,cy,x1,cy,C.m,1.2);
+const px=cx+R*Math.cos(t),py=cy-R*Math.sin(t);
+let arc='';for(let i=0;i<=60;i++){const a=t*i/60;arc+=(i?'L':'M')+(cx+R*Math.cos(a)).toFixed(1)+','+(cy-R*Math.sin(a)).toFixed(1)}
+s+=pa(arc,C.c,4)+ln(cx,cy,px,py,C.k,1.5)+ln(px,py,px,cy,C.a,3)+ln(cx,cy,px,cy,C.b,3);
+let d='';for(let i=0;i<=200;i++){const a=2*Math.PI*i/200;d+=(i?'L':'M')+X(a).toFixed(1)+','+(cy-R*Math.sin(a)).toFixed(1)}s+=pa(d,C.m,1.5,'stroke-dasharray="5 5"');
+let d2='';for(let i=0;i<=200;i++){const a=t*i/200;d2+=(i?'L':'M')+X(a).toFixed(1)+','+(cy-R*Math.sin(a)).toFixed(1)}s+=pa(d2,C.a,3);
+s+=ln(px,py,X(t),py,C.a,1,'3 4')+dot(px,py,C.a,6)+dot(X(t),py,C.a,6);
+[[Math.PI/2,'π/2'],[Math.PI,'π'],[3*Math.PI/2,'3π/2'],[2*Math.PI,'2π']].forEach(q=>{s+=ln(X(q[0]),cy-4,X(q[0]),cy+4,C.m,1)+tx(X(q[0]),cy+18,q[1],{a:'middle',cl:'s'})});
+s+=tx(cx,cy+R+26,'yay = θ',{a:'middle',cl:'s',c:C.c});
+$('heroT').innerHTML=[['θ (rad)',F(t,2)],['θ (derece)',F(t*180/Math.PI,1)+'°'],['sin θ',F(Math.sin(t),3)],['cos θ',F(Math.cos(t),3)],['tan θ',Math.abs(Math.cos(t))<1e-3?'tanımsız':F(Math.tan(t),3)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+return s});
+bindRange(['sT'],dHero,[v=>F(v,2)]);
+
+/* ---------- 1 sinüzoit ---------- */
+const d1=mount('f1',(W,H)=>{const A=val('s1A'),w=val('s1w'),p=val('s1p');const g=axes(W,H,{x:[-1,7],y:[-2.3,2.3],xl:'t',yl:'y'});let s=g.s;
+s+=pa(fp(Math.sin,g.X,g.Y,-1,7,300),C.m,1.6,'stroke-dasharray="6 5"')+pa(fp(t=>A*Math.sin(w*t+p),g.X,g.Y,-1,7,500),C.a,3);
+let tp=(Math.PI/2-p)/w;const T=2*Math.PI/w;while(tp<-1)tp+=T;while(tp-T>=-1)tp-=T;if(tp<=7)s+=dot(g.X(tp),g.Y(A),C.c,6);
+s+=tx(W-16,g.m.t+14,`T = 2π/ω = ${F(T,2)}`,{a:'end',cl:'s'});return s});
+bindRange(['s1A','s1w','s1p'],d1,[v=>F(v,1),v=>F(v,1),v=>F(v,2)]);
+
+mount('f1h',(W,H)=>{const g=axes(W,H,{x:[0,20],y:[-360,360],xl:'t (ms)',yl:'v (V)',m:{l:46},dx:2,dy:180});let s=g.s;const Vp=230*Math.SQRT2;
+s+=pa(fp(t=>Vp*Math.sin(100*Math.PI*t/1000),g.X,g.Y,0,20,300),C.m,1.5);
+for(let k=0;k<=20;k++){const v=Vp*Math.sin(Math.PI*k/10);s+=ln(g.X(k),g.Y(0),g.X(k),g.Y(v),k===3?C.c:C.a,k===3?3:1.5)+dot(g.X(k),g.Y(v),k===3?C.c:C.a,k===3?6:3)}
+s+=tx(g.X(3)+8,g.Y(263)-8,'k = 3: 263,1 V',{cl:'bold'});return s});
+
+/* ---------- 2 a sin + b cos ---------- */
+const d2=mount('f2',(W,H)=>{const a=val('s2a'),b=val('s2b');const R=Math.hypot(a,b),ph=Math.atan2(b,a);const g=axes(W,H,{x:[0,2*Math.PI],y:[-3,3],xl:'x',yl:'y',dx:Math.PI/2,noxt:true});let s=g.s;
+[[Math.PI/2,'π/2'],[Math.PI,'π'],[3*Math.PI/2,'3π/2'],[2*Math.PI,'2π']].forEach(q=>s+=tx(g.X(q[0]),H-g.m.b+15,q[1],{a:'middle',cl:'s'}));
+s+=pa(fp(x=>a*Math.sin(x),g.X,g.Y,0,2*Math.PI,200),C.b,1.8,'stroke-dasharray="6 5"')+pa(fp(x=>b*Math.cos(x),g.X,g.Y,0,2*Math.PI,200),C.c,1.8,'stroke-dasharray="2 4"');
+s+=pa(fp(x=>a*Math.sin(x)+b*Math.cos(x),g.X,g.Y,0,2*Math.PI,300),C.a,3);
+$('c2').innerHTML=`Çivit: a·sin x, kehribar: b·cos x, petrol: toplam = R·sin(x + φ), R = √(a² + b²) = ${F(R,3)}, φ = atan2(b, a) = ${F(ph,3)} rad.`;return s});
+bindRange(['s2a','s2b'],d2,[v=>F(v,1),v=>F(v,1)]);
+
+mount('f2h',(W,H)=>{const g=axes(W,H,{x:[0,20],y:[-600,600],xl:'t (ms)',yl:'V',m:{l:46},dx:4,dy:300});let s=g.s;const Vp=230*Math.SQRT2,w=100*Math.PI/1000;
+s+=pa(fp(t=>Vp*Math.sin(w*t),g.X,g.Y,0,20,300),C.b,2)+pa(fp(t=>Vp*Math.sin(w*t-2*Math.PI/3),g.X,g.Y,0,20,300),C.c,2)+pa(fp(t=>Vp*Math.sin(w*t)-Vp*Math.sin(w*t-2*Math.PI/3),g.X,g.Y,0,20,300),C.a,3);
+s+=tx(g.X(19.5),g.Y(565),'v₁ − v₂: tepe √3·325 = 563 V',{a:'end',cl:'s',c:C.a});return s});
+
+/* ---------- 3 ters trig ---------- */
+let k3=0;
+const T3=[{f:Math.sin,fi:Math.asin,d:[-Math.PI/2,Math.PI/2],full:[-4,4],n:'sin',ni:'arcsin',r:'[−π/2, π/2]',dom:[-1,1]},{f:Math.cos,fi:Math.acos,d:[0,Math.PI],full:[-1.5,4],n:'cos',ni:'arccos',r:'[0, π]',dom:[-1,1]},{f:Math.tan,fi:Math.atan,d:[-1.45,1.45],full:[-4,4],n:'tan',ni:'arctan',r:'(−π/2, π/2)',dom:[-3.5,3.5]}];
+const d3=mount('f3',(W,H)=>{const o=T3[k3];const g=axes(W,H,{x:[-3.6,3.6],y:[-3.6,3.6],xl:'x',yl:'y'});let s=g.s;
+s+=ln(g.X(-3.6),g.Y(-3.6),g.X(3.6),g.Y(3.6),C.m,1.2,'6 5');
+s+=pa(fpSafe(o.f,g.X,g.Y,-3.6,3.6,600,[-3.8,3.8]),C.m,1.2,'stroke-opacity=".5"');
+s+=pa(fpSafe(o.f,g.X,g.Y,o.d[0],o.d[1],300,[-3.8,3.8]),C.a,3);
+s+=pa(fpSafe(o.fi,g.X,g.Y,Math.max(-3.6,o.dom[0]),Math.min(3.6,o.dom[1]),300,[-3.8,3.8]),C.b,3);
+let x=val('s3x');if(k3===2)x*=3.4;const y=o.fi(x);s+=dot(g.X(x),g.Y(y),C.b,6)+dot(g.X(y),g.Y(x),C.a,6)+ln(g.X(x),g.Y(y),g.X(y),g.Y(x),C.c,1.4,'3 4');
+$('c3').textContent=`Petrol: ${o.n}, ${o.r} aralığına kısıtlı (gri: kısıtlanmamış). Çivit: ${o.ni}. ${o.ni}(${F(x,2)}) = ${F(y,3)} rad = ${F(y*180/Math.PI,1)}°.`;return s});
+bindRange(['s3x'],d3,[v=>F(v,2)]);
+document.querySelectorAll('#f3b button').forEach(b=>b.addEventListener('click',()=>{k3=+b.dataset.k;document.querySelectorAll('#f3b button').forEach(x=>x.classList.toggle('pri',x===b));d3()}));
+
+mount('f3h',(W,H)=>{const L1=.30,L2=.25,X0=.35,Y0=.25;const c2=(X0*X0+Y0*Y0-L1*L1-L2*L2)/(2*L1*L2),t2=Math.acos(c2),t1=Math.atan2(Y0,X0)-Math.atan2(L2*Math.sin(t2),L1+L2*Math.cos(t2));
+const g=axes(W,H,{x:[-0.05,0.6],y:[-0.08,0.32],xl:'x (m)',yl:'y (m)',m:{l:44},dx:0.1,dy:0.1});let s=g.s;
+const ex=L1*Math.cos(t1),ey=L1*Math.sin(t1);
+s+=ln(g.X(0),g.Y(0),g.X(ex),g.Y(ey),C.a,7)+ln(g.X(ex),g.Y(ey),g.X(X0),g.Y(Y0),C.b,7);
+s+=ln(g.X(ex),g.Y(ey),g.X(ex+0.12*Math.cos(t1)),g.Y(ey+0.12*Math.sin(t1)),C.m,1.5,'4 4');
+s+=dot(g.X(0),g.Y(0),C.k,7)+dot(g.X(ex),g.Y(ey),C.k,7)+dot(g.X(X0),g.Y(Y0),C.c,8);
+s+=tx(g.X(ex)+8,g.Y(ey)+22,'θ₂ ≈ 77,5°',{cl:'bold'})+tx(g.X(X0)+10,g.Y(Y0)-6,'hedef (0,35; 0,25)',{cl:'s'})+tx(g.X(0.15),g.Y(0)+20,'L₁',{cl:'m',c:C.a})+tx(g.X(0.34),g.Y(0.13),'L₂',{cl:'m',c:C.b});return s});
+
+/* ---------- 4 hiperbol ---------- */
+const d4=mount('f4',(W,H)=>{const t=val('s4t');const g=axes(W,H,{x:[-0.5,3.2],y:[-2.6,2.6],xl:'x',yl:'y'});let s='';
+const P=[];for(let i=0;i<=60;i++){const u=t*i/60;P.push([Math.cosh(u),Math.sinh(u)])}
+s+=pg([[0,0],...P].map(p=>[g.X(p[0]),g.Y(p[1])]),C.c,.25)+g.s;
+s+=pa(fp(u=>Math.sinh(u),u=>g.X(Math.cosh(u)),g.Y,-1.7,1.7,200),C.k,2.5);
+s+=ln(g.X(-0.5),g.Y(-0.5),g.X(2.6),g.Y(2.6),C.m,1,'4 5')+ln(g.X(-0.5),g.Y(0.5),g.X(2.6),g.Y(-2.6),C.m,1,'4 5');
+const cx=Math.cosh(t),sy=Math.sinh(t);s+=ln(g.X(0),g.Y(0),g.X(cx),g.Y(sy),C.k,1.3)+ln(g.X(cx),g.Y(0),g.X(cx),g.Y(sy),C.a,3)+ln(g.X(0),g.Y(0),g.X(cx),g.Y(0),C.b,3)+dot(g.X(cx),g.Y(sy),C.a,6);
+s+=tx(g.X(cx)+8,g.Y(sy/2),'sinh t',{cl:'s',c:C.a})+tx(g.X(cx/2),g.Y(0)+18,'cosh t',{a:'middle',cl:'s',c:C.b})+tx(g.X(2.9),g.Y(2.3),'x² − y² = 1',{a:'end',cl:'s'});
+$('c4').textContent=`(cosh t, sinh t) = (${F(cx,3)}; ${F(sy,3)}); x² − y² = ${F(cx*cx-sy*sy,3)}. Kehribar alan = t/2 = ${F(t/2,3)} (birim çemberde sektör alanı θ/2 idi).`;return s});
+bindRange(['s4t'],d4,[v=>F(v,2)]);
+
+mount('f4h',(W,H)=>{const a=1000;const g=axes(W,H,{x:[-170,170],y:[-3,16],xl:'x (m)',yl:'y (m)',m:{l:40},dx:50,dy:5});let s=g.s;
+s+=pa(fp(x=>a*(Math.cosh(x/a)-1),g.X,g.Y,-150,150,200),C.a,3)+pa(fp(x=>x*x/(2*a),g.X,g.Y,-150,150,200),C.b,1.5,'stroke-dasharray="5 5"');
+s+=ln(g.X(-150),g.Y(-3),g.X(-150),g.Y(11.27),C.k,4)+ln(g.X(150),g.Y(-3),g.X(150),g.Y(11.27),C.k,4);
+s+=ln(g.X(150)-14,g.Y(11.27),g.X(150)-14,g.Y(0),C.c,2)+ln(g.X(-150),g.Y(0),g.X(150),g.Y(0),C.c,1,'3 4')+tx(g.X(150)-20,g.Y(5.6),'s ≈ 11,27 m',{a:'end',cl:'bold',c:C.c});
+s+=tx(g.X(0),g.Y(14),'petrol: katener · kesikli: parabol x²/2a',{a:'middle',cl:'s'});return s});
+
+/* ---------- 5 özel ---------- */
+let k5=0;
+const d5=mount('f5',(W,H)=>{const g=axes(W,H,{x:[-3.5,3.5],y:[-2.5,3.5],xl:'x',yl:'y'});let s=g.s;const capt=['|x|: sürekli, 0’da köşe (türevsiz).','⌊x⌋: her tam sayıda sıçrar; sol uç dolu, sağ uç boş.','sgn x: 0’da sıçrar; sgn 0 = 0.','x − ⌊x⌋: periyot 1, değerler [0, 1): testere dişi.','|sin x|: tam dalga doğrultucu; periyot π.'];
+if(k5===0)s+=pa(fp(Math.abs,g.X,g.Y,-3.5,0,2)+fp(Math.abs,g.X,g.Y,0,3.5,2).replace('M','L'),C.a,3);
+if(k5===1){for(let n=-4;n<=3;n++){const a=Math.max(n,-3.5),b=Math.min(n+1,3.5);if(b<=a)continue;if(n<-2.5||n>3.5)continue;s+=ln(g.X(a),g.Y(n),g.X(b),g.Y(n),C.a,3);if(n>=-3.5)s+=dot(g.X(n),g.Y(n),C.a,5);if(n+1<=3.5)s+=hole(g.X(n+1),g.Y(n),C.a,5)}}
+if(k5===2){s+=ln(g.X(-3.5),g.Y(-1),g.X(0),g.Y(-1),C.a,3)+ln(g.X(0),g.Y(1),g.X(3.5),g.Y(1),C.a,3)+hole(g.X(0),g.Y(-1),C.a)+hole(g.X(0),g.Y(1),C.a)+dot(g.X(0),g.Y(0),C.a,5)}
+if(k5===3){for(let n=-4;n<=3;n++){const a=Math.max(n,-3.5),b=Math.min(n+1,3.5);if(b<=a)continue;s+=ln(g.X(a),g.Y(a-n),g.X(b),g.Y(b-n),C.a,3);if(n>=-3.5)s+=dot(g.X(n),g.Y(0),C.a,5);if(n+1<=3.5)s+=hole(g.X(n+1),g.Y(1),C.a,5)}}
+if(k5===4)s+=pa(fp(x=>Math.sin(x),g.X,g.Y,-3.5,3.5,300),C.m,1.5,'stroke-dasharray="5 5"')+pa(fp(x=>Math.abs(Math.sin(x)),g.X,g.Y,-3.5,3.5,300),C.a,3);
+$('c5').textContent=capt[k5];return s});
+document.querySelectorAll('#f5b button').forEach(b=>b.addEventListener('click',()=>{k5=+b.dataset.k;document.querySelectorAll('#f5b button').forEach(x=>x.classList.toggle('pri',x===b));d5()}));
+
+mount('f5h',(W,H)=>{const g=axes(W,H,{x:[0,0.6],y:[0,70000],xl:'t (s)',yl:'TCNT1',m:{l:54},dx:0.1,dy:20000});let s=g.s;const T=65536/250000;
+s+=pa(`M${g.X(0)},${g.Y(0)}L${g.X(T)},${g.Y(65535)}`,C.a,2.5)+ln(g.X(T),g.Y(65535),g.X(T),g.Y(0),C.m,1,'3 4')+pa(`M${g.X(T)},${g.Y(0)}L${g.X(0.6)},${g.Y((0.6-T)*250000)}`,C.a,2.5);
+s+=ln(g.m.l,g.Y(65535),W-g.m.r,g.Y(65535),C.no,1.2,'6 5')+tx(g.m.l+6,g.Y(65535)-6,'65 535',{cl:'s',c:C.no});
+s+=dot(g.X(0.5),g.Y(59464),C.c,6)+tx(g.X(0.5)-8,g.Y(59464)+22,'0,5 s → 59 464',{a:'end',cl:'bold'});return s});
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="02-fonksiyonlar.html"><small>Önceki ünite</small><b>Fonksiyonlar ve özellikleri</b></a><a class="m1-pn-r" href="04-limit-sureklilik.html"><small>Sonraki ünite</small><b>Limit ve süreklilik</b></a></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>

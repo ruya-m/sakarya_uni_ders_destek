@@ -30,11 +30,13 @@ UNITELER = [
     dict(dosya="02-fonksiyonlar.html", id="fonksiyon", harita="Fonksiyon", kisa="Fonksiyonlar ve özellikleri",
          bolum="Thomas §1.3–1.5, §7.1",
          ozet="Tanım ve değer kümesi, fonksiyon aileleri ve modeller, kaydırma–ölçekleme, tek/çift/periyodik, bileşke, bire bir fonksiyon ve ters fonksiyon."),
+    dict(dosya="03-trigonometrik-ozel.html", id="trig", harita="Özel fonk.", kisa="Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar",
+         bolum="Thomas §1.6, §7.7–7.8",
+         ozet="Radyan ve sinüzoit, toplam ve çarpım–toplam özdeşlikleri, arcsin/arccos/arctan ve atan2, cosh–sinh–tanh ve katener, mutlak değer, tam değer, işaret fonksiyonu."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=3, harita="Özel fonk.", kisa="Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar", bolum="Thomas §1.6, §7.7–7.8"),
     dict(no=5, harita="Türev", kisa="Türev kavramı ve türev alma kuralları", bolum="Thomas §2.7, §3.1–3.4"),
     dict(no=6, harita="Kapalı türev", kisa="Yüksek mertebe ve kapalı türev; teğet ve normal", bolum="Thomas §3.2, §3.5–3.6"),
     dict(no=7, harita="Diferansiyel", kisa="Parametrik türev, diferansiyel ve yaklaşık hesap", bolum="Thomas §3.5, §3.8"),

@@ -70,6 +70,40 @@ window.M1={
    "alistirma": 20
   },
   {
+   "no": 3,
+   "dosya": "03-trigonometrik-ozel.html",
+   "id": "trig",
+   "harita": "Özel fonk.",
+   "kisa": "Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar",
+   "bolum": "Thomas §1.6, §7.7–7.8",
+   "ozet": "Radyan ve sinüzoit, toplam ve çarpım–toplam özdeşlikleri, arcsin/arccos/arctan ve atan2, cosh–sinh–tanh ve katener, mutlak değer, tam değer, işaret fonksiyonu.",
+   "baslik": "Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar",
+   "bolumler": [
+    {
+     "id": "t1",
+     "t": "1 Radyan ve sinüzoit: açıyı yay uzunluğuyla ölçmek"
+    },
+    {
+     "id": "t2",
+     "t": "2 Özdeşlikler: dönmeleri toplamak"
+    },
+    {
+     "id": "t3",
+     "t": "3 Ters trigonometrik fonksiyonlar: ölçümden açıya"
+    },
+    {
+     "id": "t4",
+     "t": "4 Hiperbolik fonksiyonlar: hiperbolün sinüs ve kosinüsü"
+    },
+    {
+     "id": "t5",
+     "t": "5 Özel fonksiyonlar: mutlak değer, tam değer, işaret"
+    }
+   ],
+   "zor": 5,
+   "alistirma": 20
+  },
+  {
    "no": 4,
    "dosya": "04-limit-sureklilik.html",
    "id": "limit",
@@ -137,12 +171,6 @@ window.M1={
   }
  ],
  "yakinda": [
-  {
-   "no": 3,
-   "harita": "Özel fonk.",
-   "kisa": "Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar",
-   "bolum": "Thomas §1.6, §7.7–7.8"
-  },
   {
    "no": 5,
    "harita": "Türev",
