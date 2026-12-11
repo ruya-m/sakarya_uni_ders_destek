@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ŞABLON · Matematik 1 ünite sayfası</title>
+<!--
+  MATEMATİK 1 ÜNİTE ŞABLONU (sablon.html)
+  Yeni ünite: bu dosyayı uniteler/NN-kisa-ad.html olarak kopyala, içeriği doldur, build.py'ye ekle.
+  Kurallar (ana sayfa ve build.py bunlara güvenir):
+   - Her alt başlık:  <section class="band" id="xN"> ... <h2><span class="n">N</span> Başlık</h2>
+     (id "kaynak" olan Kaynakça bölümü listeye girmez)
+   - Alıştırma:       <details class="ans"><summary>Cevap</summary><div>...</div></details>
+   - Zor problem:     <div class="hard" data-ans="SAYI" data-tol="GÖRELİ_TOLERANS">
+                        .try içinde input + button.chk + span.fb
+                        details.sol.locked (çözüm, bir cevap denenince açılır)
+                        çözüm adımları: 1 Problem neden var? 2 Formül nereden geliyor?
+                        3 Adım adım çözüm 4 Kavram nerede devreye giriyor? + .ozet kutusu
+   - m1:head, m1:bar, m1:pn işaretçi yorum blokları build.py tarafından yazılır; elle ekleme.
+  Formüller: KaTeX 0.16.11 (sabit sürüm, jsdelivr). Satır içi \( ... \), blok \[ ... \].
+  390 px'te taşmasın: uzun ifadeyi \begin{aligned} ... \\ ... \end{aligned} ile satırlara böl.
+  KaTeX istemeyen küçük kesirler için: <span class="fr"><span>pay</span><span>payda</span></span>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap">
+<h1>Ünite başlığı</h1>
+<p class="lede">Bir iki cümle: bu ünite hangi soruyla başlıyor, sonunda ne yapabileceksin.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §x.y</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Kesenin teğete dönüşümü"></svg></div>
+<div class="read">
+<h4>Örnek çizim: kesen → teğet</h4>
+<p class="cap" style="margin-top:0">\(h\) küçüldükçe çivit kesen, petrol teğete yaklaşır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sH">h</label><input type="range" id="sH" min="0.02" max="2" step="0.01" value="1.2"><output id="oH"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#b1">1 Örnek alt başlık</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<section class="band" id="b1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Örnek alt başlık</h2>
+<p>Sezgi önce: hangi sorudan doğdu? Satır içi formül \(\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\), HTML kesir <span class="fr"><span>Δ<i class="v">y</i></span><span>Δ<i class="v">x</i></span></span>.</p>
+<div class="eq">\[\begin{aligned} f'(a)&=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\\ &=\lim_{h\to0}(2a+h)=2a \end{aligned}\]</div>
+<div class="box def"><h4>Tanım</h4><p>Tanım metni (Thomas §x.y).</p></div>
+<details class="idea"><summary>İspat fikri</summary><ol><li>Adım 1</li><li>Adım 2</li></ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4><p>Kim, neyi merak ederek; neyi yanlış anladı, nasıl düzeltildi (kaynak).</p></div>
+<div class="box eng"><h4>Mühendislikte</h4><p>Gerçek cihaz, gerçek sayı (veri sayfası).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Soru metni.
+<details class="ans"><summary>Cevap</summary><div>Cevap ve kısa sağlama.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="ε–δ bandı"></svg></div>
+<div class="ctl"><label for="s1e">ε</label><input type="range" id="s1e" min="0.05" max="1" step="0.01" value="0.4"><output id="o1e"></output></div></div>
+<p class="cap">Kehribar bant ε, çivit bant δ.</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="4" data-tol="0.01">
+<span class="tag">Zor problem · 1</span>
+<h3>Problem başlığı</h3>
+<p>Gerçek bağlamlı, kaynaklı problem metni.</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Problem çizimi"></svg></div></div>
+<div class="try"><label for="i1">Cevap (birim):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> …</li>
+<li><b>Formül/yöntem nereden geliyor?</b> …</li>
+<li><b>Adım adım çözüm.</b> … sağlama …</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> …</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>…</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs"><li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §x.y. Proje dosyası.</li><li>OpenStax, <i>Calculus Volume 1</i>, §x.y.</li></ol>
+<footer><p>Sayısal sonuçların tümü kodla (sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- örnek: kesen → teğet ---------- */
+const fH=x=>0.5*x*x+0.2,aH=1;
+const dH=mount('hero',(W,H)=>{const g=axes(W,H,{x:[-0.5,3.5],y:[-0.5,5],xl:'x',yl:'y'});const h=val('sH');
+let s=g.s+pa(fp(fH,g.X,g.Y,-0.5,3.1),C.k,2.5);
+const m=(fH(aH+h)-fH(aH))/h,y=x=>fH(aH)+m*(x-aH);
+s+=ln(g.X(-0.5),g.Y(y(-0.5)),g.X(3.5),g.Y(y(3.5)),C.b,2)+tanline(fH,g,aH,-0.5,3.5,C.a,2.5);
+s+=dot(g.X(aH),g.Y(fH(aH)),C.a,6)+dot(g.X(aH+h),g.Y(fH(aH+h)),C.b,6);
+$('heroT').innerHTML=[['kesen eğimi',F(m,3)],['teğet eğimi',F(slope(fH,aH),3)],['fark',F(m-slope(fH,aH),3)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+return s});
+bindRange(['sH'],dH,[v=>F(v,2)]);
+
+/* ---------- örnek: ε–δ bandı ---------- */
+const f1=x=>2*x+1;
+const d1=mount('f1',(W,H)=>{const g=axes(W,H,{x:[0,3],y:[0,7],xl:'x',yl:'y'});const e=val('s1e'),dl=e/2;
+let s=hband(g,W,5-e,5+e,C.c)+vband(g,H,2-dl,2+dl,C.b)+g.s+pa(fp(f1,g.X,g.Y,0,3),C.k,2.5)+hole(g.X(2),g.Y(5),C.a,6);
+s+=tx(g.X(2)+10,g.Y(5)-10,`δ = ε/2 = ${F(dl,2)}`,{c:C.b,cl:'bold'});return s});
+bindRange(['s1e'],d1,[v=>F(v,2)]);
+mount('f1h',(W,H)=>{const g=axes(W,H,{x:[0,4],y:[0,10],xl:'x',yl:'y'});return g.s+pa(fpSafe(x=>1/(x-2)+5,g.X,g.Y,0,4,600,[0,10]),C.a,2.5)});
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+</body>
+</html>

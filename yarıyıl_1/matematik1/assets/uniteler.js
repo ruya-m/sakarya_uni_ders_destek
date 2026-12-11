@@ -1,0 +1,128 @@
+/* araclar/build.py tarafından üretilir; elle düzenleme. */
+window.M1={
+ "uniteler": [
+  {
+   "no": 4,
+   "dosya": "04-limit-sureklilik.html",
+   "id": "limit",
+   "harita": "Limit",
+   "kisa": "Limit ve süreklilik",
+   "bolum": "Thomas §2.1–2.6",
+   "ozet": "Bir fonksiyon bir noktaya varmadan nereye gidiyor? Limit kuralları, ε–δ tanımı, tek taraflı ve sonsuz limitler, 0/0 ve diğer belirsizlikler, süreklilik, ara değer teoremi.",
+   "baslik": "Limit: Varmadan Nereye Gidiyor?",
+   "bolumler": [
+    {
+     "id": "s1",
+     "t": "1 Limit, bir fonksiyonun bir noktaya varmadan nereye gittiğidir"
+    },
+    {
+     "id": "s2",
+     "t": "2 Limit kuralları: hata payları toplanır, çarpılır ve ilk adım hep \"yerine koy\"dur"
+    },
+    {
+     "id": "s3",
+     "t": "3 Kesin tanım (ε–δ): limit bir tolerans sözleşmesidir"
+    },
+    {
+     "id": "s4",
+     "t": "4 Tek taraflı limit: önce hangi taraftan geldiğine karar ver"
+    },
+    {
+     "id": "s5",
+     "t": "5 0/0 bir cevap değil, bir sorudur: gizli ortak çarpanı bul"
+    },
+    {
+     "id": "s6",
+     "t": "6 Sandviç Teoremi: kontrol edemediğin şeyi iki sınır arasına hapset"
+    },
+    {
+     "id": "s7",
+     "t": "7 Trigonometrik limitler: her şey sinθ/θ→1 kalıbına bağlanır"
+    },
+    {
+     "id": "s8",
+     "t": "8 Sonsuzda limit: büyük ölçekte yalnızca baskın terim konuşur"
+    },
+    {
+     "id": "s9",
+     "t": "9 Sonsuz limit: k/0'ın büyüklüğü belli, işaretini sen bulursun"
+    },
+    {
+     "id": "s10",
+     "t": "10 Diğer belirsizlikler: ∞/∞, ∞-∞, 0·∞, 1^∞ ve e sayısı"
+    },
+    {
+     "id": "s11",
+     "t": "11 Süreklilik: limit ile değerin buluşması, kalemi kaldırmadan çizmek"
+    },
+    {
+     "id": "s12",
+     "t": "12 Sürekli fonksiyonun iki garantisi: ara değerleri atlamaz, kapalı aralıkta en büyüğe ve en küçüğe ulaşır"
+    },
+    {
+     "id": "s13",
+     "t": "13 Sınav rehberi: her limit sorusunu üç soruyla sınıflandır"
+    }
+   ],
+   "zor": 12,
+   "alistirma": 64
+  }
+ ],
+ "yakinda": [
+  {
+   "no": 1,
+   "harita": "Sayılar",
+   "kisa": "Kümeler, sayı kümeleri, denklem ve eşitsizlikler",
+   "bolum": "Thomas §1.1"
+  },
+  {
+   "no": 2,
+   "harita": "Fonksiyon",
+   "kisa": "Fonksiyonlar ve özellikleri",
+   "bolum": "Thomas §1.3–1.5, §7.1"
+  },
+  {
+   "no": 3,
+   "harita": "Özel fonk.",
+   "kisa": "Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar",
+   "bolum": "Thomas §1.6, §7.7–7.8"
+  },
+  {
+   "no": 5,
+   "harita": "Türev",
+   "kisa": "Türev kavramı ve türev alma kuralları",
+   "bolum": "Thomas §2.7, §3.1–3.4"
+  },
+  {
+   "no": 6,
+   "harita": "Kapalı türev",
+   "kisa": "Yüksek mertebe ve kapalı türev; teğet ve normal",
+   "bolum": "Thomas §3.2, §3.5–3.6"
+  },
+  {
+   "no": 7,
+   "harita": "Diferansiyel",
+   "kisa": "Parametrik türev, diferansiyel ve yaklaşık hesap",
+   "bolum": "Thomas §3.5, §3.8"
+  },
+  {
+   "no": 8,
+   "harita": "L'Hôpital",
+   "kisa": "Belirsiz şekiller ve L'Hôpital kuralı",
+   "bolum": "Thomas §4.6"
+  },
+  {
+   "no": 9,
+   "harita": "Ekstremum",
+   "kisa": "Ekstremum problemleri ve ortalama değer teoremi",
+   "bolum": "Thomas §4.1–4.3, §4.5"
+  },
+  {
+   "no": 10,
+   "harita": "Grafik",
+   "kisa": "Konkavlık, asimptotlar ve eğri çizimi",
+   "bolum": "Thomas §4.4, §2.4–2.5"
+  }
+ ],
+ "toplam": 10
+};
