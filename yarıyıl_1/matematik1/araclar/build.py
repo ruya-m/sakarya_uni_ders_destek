@@ -36,11 +36,13 @@ UNITELER = [
     dict(dosya="05-turev-kurallar.html", id="turev", harita="Türev", kisa="Türev kavramı ve türev alma kuralları",
          bolum="Thomas §2.7, §3.1–3.5, §7.2–7.3",
          ozet="Teğet ve anlık hız, türevin limit tanımı ve türevlenebilirlik, kuralların tanımdan ispatı, değişim oranı (hız, ivme, akım), trigonometrik türevler, zincir kuralı, eˣ ve ln x."),
+    dict(dosya="06-kapali-turev.html", id="kapali", harita="Kapalı türev", kisa="Yüksek mertebe ve kapalı türev; teğet ve normal",
+         bolum="Thomas §3.2, §3.5–3.6, §7.1, §7.7–7.8",
+         ozet="f″ ile bükülme, kapalı türev, ters ve hiperbolik fonksiyon türevleri, teğet–normal; LC devresi, diyot, termistör, çanak anten."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=6, harita="Kapalı türev", kisa="Yüksek mertebe ve kapalı türev; teğet ve normal", bolum="Thomas §3.2, §3.5–3.6"),
     dict(no=7, harita="Diferansiyel", kisa="Parametrik türev, diferansiyel ve yaklaşık hesap", bolum="Thomas §3.5, §3.8"),
     dict(no=8, harita="L'Hôpital", kisa="Belirsiz şekiller ve L'Hôpital kuralı", bolum="Thomas §4.6"),
     dict(no=9, harita="Ekstremum", kisa="Ekstremum problemleri ve ortalama değer teoremi", bolum="Thomas §4.1–4.3, §4.5"),

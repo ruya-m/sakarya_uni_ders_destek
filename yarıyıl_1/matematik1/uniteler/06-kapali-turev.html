@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yüksek mertebe ve kapalı türev; teğet ve normal · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="kapali">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 6/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Yüksek mertebe ve kapalı türev; teğet ve normal doğrular</h1>
+<p class="lede">Bazı eğriler \(y=f(x)\) biçiminde yazılamaz: bir çember, bir diyotun akım–gerilim bağıntısı, Descartes'ın yaprağı. Yine de her noktada bir teğetleri vardır. Bu ünitede türevi türevleyerek ivmeye ve salınıma ulaşacak, denklemi çözmeden türev almayı (kapalı türev) öğrenecek, ters fonksiyonların türevlerini çıkaracak ve teğet ile normal doğruları gerçek bir anten tasarımında kullanacaksın.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §3.2, §3.5–3.6, §7.1, §7.7–7.8 · Ders öğrenme çıktısı 7</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Descartes yaprağı üzerinde teğet ve normal"></svg></div>
+<div class="read">
+<h4>\(x^3+y^3=6xy\): teğet ve normal</h4>
+<p class="cap" style="margin-top:0">Bu eğri bir fonksiyon grafiği değildir (dikey doğru testinden kalır), ama kapalı türevle her noktadaki eğim bulunur: \(y'=\dfrac{x^2-2y}{2x-y^2}\). Noktayı eğri boyunca kaydır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sP">konum</label><input type="range" id="sP" min="0.03" max="1.54" step="0.01" value="0.6"><output id="oP"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#k1">1 Yüksek mertebe türev</a><a class="pa" href="#k2">2 Kapalı türev</a><a class="pa" href="#k3">3 Ters fonksiyonların türevi</a><a class="pa" href="#k4">4 Teğet ve normal</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="k1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Yüksek mertebeden türevler: değişimin değişimi</h2>
+<p>\(f'\) de bir fonksiyon olduğuna göre onun da türevi alınabilir. Konumun türevi hız, hızın türevi ivme, ivmenin türevi <b>sarsıntı</b> (jerk). Asansörde mideni bulandıran şey ivmenin kendisi değil, ivmenin aniden değişmesidir.</p>
+<div class="box def"><h4>Gösterim (Thomas §3.2)</h4>
+<div class="eq">\[\begin{aligned}f''(x)&=\frac{d}{dx}\big(f'(x)\big)=\frac{d^2y}{dx^2}\\ f^{(n)}(x)&=\frac{d^ny}{dx^n}\end{aligned}\]</div>
+<p>\(d^2y/dx^2\) bir kesir değildir: "\(d/dx\) işlemini iki kez uygula" demektir.</p></div>
+<h3>Örüntüler</h3>
+<p>Bazı fonksiyonlarda \(n\). türev bir kurala bağlanır; bunu görmek için ilk birkaç türevi yazıp örüntüyü tümevarımla doğrularsın:</p>
+<div class="eq">\[\begin{aligned}(x^n)^{(n)}&=n!\,,\qquad (x^n)^{(n+1)}=0\\ (e^{ax})^{(n)}&=a^ne^{ax}\\ \left(\tfrac1x\right)^{(n)}&=\frac{(-1)^n\,n!}{x^{n+1}}\\ \sin^{(4)}x&=\sin x\end{aligned}\]</div>
+<p>Sinüsün türevleri 4 adımda bir başa döner: \(\sin\to\cos\to-\sin\to-\cos\to\sin\). Özellikle \(\sin''=-\sin\): "ikinci türevi kendisinin eksisi olan fonksiyon". Doğada bunu sağlayan her şey salınır.</p>
+<details class="idea"><summary>İspat fikri: \(\left(1/x\right)^{(n)}=(-1)^nn!/x^{n+1}\) (tümevarım)</summary><ol>
+<li>\(n=1\): \((x^{-1})'=-x^{-2}=(-1)^1\,1!/x^2\) ✓.</li>
+<li>\(n\) için doğru olsun. Bir türev daha: \(\dfrac{d}{dx}\big[(-1)^nn!\,x^{-(n+1)}\big]=(-1)^nn!\cdot\big(-(n+1)\big)x^{-(n+2)}\).</li>
+<li>Bu \((-1)^{n+1}(n+1)!/x^{n+2}\)'dir: \(n+1\) için formül. Tümevarımla her \(n\) için doğru.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Leibniz'in \(d^2y/dx^2\) yazımı, \(d\) işlemini tekrarlamaktan doğdu. Bugün \(f',f''\) diye yazdığımız üs işaretli gösterim ise Joseph-Louis Lagrange'ın 1797 tarihli <i>Théorie des fonctions analytiques</i>'inden gelir. Lagrange türevi sonsuz küçükler olmadan, fonksiyonun kuvvet serisindeki katsayılardan tanımlamaya çalıştı; bu girişim tam başarılı olmasa da "türetilmiş fonksiyon" (fonction dérivée) adı oradan kaldı (MacTutor, <i>Joseph-Louis Lagrange</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: LC salınımı ve sarsıntı sınırı</h4>
+<p>Bir LC devresinde kondansatör yükü \(q\) için Kirchhoff yasası \(L\,\ddot q+q/C=0\), yani \(\ddot q=-\dfrac1{LC}q\) verir (OpenStax, <i>University Physics Vol. 2</i>, §14.5). İkinci türevi kendisinin negatif katı olan fonksiyon: \(q=Q\cos(\omega t)\), \(\omega=1/\sqrt{LC}\). Radyo alıcılarının ayar devreleri ve osilatörler bu ilkeyle çalışır. Hareket kontrolünde ise (CNC, asansör) sarsıntıyı \(\dddot s\) sınırlayan "S-eğrisi" hız profilleri kullanılır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(y=x^4-3x^2+x\) için \(y''\) ve \(y'''\).
+<details class="ans"><summary>Cevap</summary><div>\(y'=4x^3-6x+1\), \(y''=12x^2-6\), \(y'''=24x\).</div></details></li>
+<li>\(y=\sin2x\) için \(y^{(10)}\).
+<details class="ans"><summary>Cevap</summary><div>Her türev 2 çarpanı ve 4'lük döngü: \(10\equiv2\pmod4\), \(y^{(10)}=2^{10}(-\sin2x)=-1024\sin2x\).</div></details></li>
+<li>\(y=xe^x\) için \(y^{(n)}\)'i tahmin et ve \(n=3\) için doğrula.
+<details class="ans"><summary>Cevap</summary><div>\(y'=(x+1)e^x\), \(y''=(x+2)e^x\): \(y^{(n)}=(x+n)e^x\). \(y'''=(x+3)e^x\) ✓.</div></details></li>
+<li>\(s(t)=2t^3-t^4\) hareketinde sarsıntı (jerk) \(t=1\)'de nedir?
+<details class="ans"><summary>Cevap</summary><div>\(s'=6t^2-4t^3\), \(s''=12t-12t^2\), \(s'''=12-24t\); \(s'''(1)=-12\) m/s³.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig tall"><svg id="f1" role="img" aria-label="f, f' ve f'' grafikleri"></svg></div>
+<div class="ctl"><label for="s1x">x</label><input type="range" id="s1x" min="-3" max="3" step="0.02" value="0.7"><output id="o1x"></output>
+<div class="full btns" id="f1b" style="margin:0"><button type="button" data-k="0" class="pri">sin x</button><button type="button" data-k="1">x³ − 3x</button><button type="button" data-k="2">e^(−x²)</button></div></div></div>
+<p class="cap" id="c1"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="5033" data-tol="0.002">
+<span class="tag">Zor problem · 1</span>
+<h3>LC tank devresi hangi frekansta salınır?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Bobin</b>, tel sarılarak yapılan bir devre elemanıdır: içinden geçen akımın değişmesine direnir, tıpkı ağır bir tekerleğin hızlanmaya ve yavaşlamaya direnmesi gibi; bu "atalet" \(L\) (henry) ile ölçülür. <b>Kondansatör</b>, yükü bir yay gibi depolayıp geri veren bir elemandır; kapasitesi \(C\) (farad) ile ölçülür. İkisi birbirine bağlanınca enerji bir kondansatörde (elektrik alanı olarak), bir bobinde (manyetik alan olarak) gidip gelir; yaya bağlı bir kütlenin ileri geri sallanmasına benzer. Bu devreye LC devresi ya da <b>tank devresi</b> denir. Devrenin kendi kendine salındığı frekansa <b>rezonans frekansı</b> denir; eski radyolarda istasyon düğmesi aslında \(C\)'yi değiştirip bu frekansı ayarlar. Frekans saniyedeki salınım sayısıdır (Hz); \(\omega\) aynı şeyin radyan cinsinden hâlidir: \(\omega=2\pi f\). mH milihenry (\(10^{-3}\) H), nF nanofarad (\(10^{-9}\) F) demektir. Çizimde \(L\) ve \(C\)'yi değiştirip salınımın nasıl hızlanıp yavaşladığını izle.</p></div>
+<p>Bir ses frekansı (audio) osilatörünün tank devresinde \(L=10{,}0\) mH ve \(C=100\) nF var; direnç ihmal edilebilir. Kondansatör yükü \(L\,q''(t)+q(t)/C=0\) denklemini sağlıyor. \(q(t)=Q\cos(\omega t)\) biçiminde bir çözüm deneyerek salınım frekansını \(f=\omega/2\pi\) (Hz) bul.</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Yük ve ikinci türevi"></svg></div>
+<div class="ctl"><label for="hz1l">L (mH)</label><input type="range" id="hz1l" min="1.5" max="49.5" step="1" value="20.5"><output id="oz1l"></output>
+<label for="hz1c">C (nF)</label><input type="range" id="hz1c" min="15" max="465" step="10" value="225"><output id="oz1c"></output>
+<div class="rd" id="hz1r"></div></div></div>
+<div class="try"><label for="i1">f (Hz):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Radyo alıcısı, metal dedektörü ya da kablosuz şarj bobini belirli bir frekansta rezonansa girmelidir. Tasarımcı \(L\) ve \(C\)'yi bu frekansa göre seçer; bunun için devrenin hangi frekansta "kendiliğinden" salındığını bilmelidir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Bobin gerilimi \(L\,di/dt\), \(i=dq/dt\) olduğundan \(L\,d^2q/dt^2\); kondansatör gerilimi \(q/C\). Kapalı döngüde toplam 0. Bu bir <b>ikinci türev</b> denklemidir. Deneme çözümün ikinci türevini al (zincir kuralı, iç fonksiyon \(\omega t\)) ve denkleme koy.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}q&=Q\cos\omega t\\ q'&=-Q\omega\sin\omega t\\ q''&=-Q\omega^2\cos\omega t\\ &=-\omega^2q\\ L(-\omega^2q)+\frac qC&=0\\ \Rightarrow\omega^2&=\frac1{LC}\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}\omega&=\frac1{\sqrt{10^{-2}\cdot10^{-7}}}=\frac1{\sqrt{10^{-9}}}\\ &\approx31\,623\ \text{rad/s}\\ f&=\frac{\omega}{2\pi}\approx5033\ \text{Hz}\end{aligned}\]</div>
+<b>Sağlama:</b> Birim: \(\sqrt{\text{H}\cdot\text{F}}=\sqrt{(\text{V·s/A})(\text{A·s/V})}=\text{s}\), dolayısıyla \(1/\sqrt{LC}\) 1/s ✓. sympy ile \(L\,q''+q/C\) ifadesi \(\omega=1/\sqrt{LC}\) için özdeş olarak 0 ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İkinci türevin kendisinin \(-\omega^2\) katı olması kosinüsün türev döngüsünden gelir. Fizik denklemi ikinci türev cinsinden yazıldığı için çözüm ancak \(f''\) kavramıyla bulunabildi.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(q''=-\omega^2q\), \(\omega=1/\sqrt{LC}\approx31\,623\) rad/s, \(f\approx5{,}03\) kHz. İkinci türevi kendisiyle orantılı (negatif) olan sistem salınır.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="k2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> Kapalı türev: denklemi çözmeden türev almak</h2>
+<p>\(x^2+y^2=25\) çemberinde \(y=\pm\sqrt{25-x^2}\) diye iki fonksiyon çıkarabilirsin, ama \(x^3+y^3=6xy\)'de \(y\)'yi yalnız bırakmak pratik değildir; bir diyot devresinde ise \(I\)'yı \(V\) cinsinden bilinen fonksiyonlarla açıkça yazmak mümkün değildir (ancak Lambert W adlı özel bir fonksiyonla yazılabilir). Kapalı türevin fikri: \(y\)'nin \(x\)'in bir fonksiyonu olduğunu <i>varsay</i>, denklemin iki tarafının \(x\)'e göre türevini al; \(y\) içeren her terimde zincir kuralı bir \(y'\) çarpanı doğurur.</p>
+<div class="box def"><h4>Yöntem (Thomas §3.6)</h4>
+<ol><li>Denklemin iki tarafının \(x\)'e göre türevini al; \(y\)'yi \(x\)'in fonksiyonu say: \(\frac{d}{dx}y^2=2y\,y'\).</li>
+<li>\(y'\) içeren terimleri bir tarafa topla.</li>
+<li>\(y'\)'yü yalnız bırak.</li></ol></div>
+<p><b>Örnek:</b> \(x^3+y^3=6xy\).</p>
+<div class="eq">\[\begin{aligned}3x^2+3y^2y'&=6y+6xy'\\ y'(3y^2-6x)&=6y-3x^2\\ y'&=\frac{2y-x^2}{y^2-2x}\end{aligned}\]</div>
+<p><b>Sağlama:</b> \((3,3)\) eğrinin üzerinde (\(27+27=54\)). \(y'=\dfrac{6-9}{9-6}=-1\). Simetri (\(x\leftrightarrow y\)) nedeniyle \(y=x\) doğrusunu dik kesmesi beklenir ✓.</p>
+<p>Formül \(y'\)'yü hem \(x\) hem \(y\) cinsinden verir: aynı \(x\) için eğrinin birden çok noktası olabilir ve eğim hangisinde olduğuna bağlıdır. Payda 0, pay 0'dan farklı olan noktalarda (\(y^2=2x\), orijin hariç) teğet dikeydir; orijinde pay da payda da 0 olur ve formül karar veremez.</p>
+<h3>Kapalı türevle ikinci türev</h3>
+<p>\(x^2+y^2=25\): \(2x+2yy'=0\Rightarrow y'=-x/y\). Bir kez daha türevle (bölüm kuralı, \(y\)'nin türevi \(y'\)):</p>
+<div class="eq">\[\begin{aligned}y''&=-\frac{y-xy'}{y^2}=-\frac{y+x^2/y}{y^2}\\ &=-\frac{x^2+y^2}{y^3}=-\frac{25}{y^3}\end{aligned}\]</div>
+<p>Üst yarıda (\(y\gt0\)) \(y''\lt0\): eğri aşağı bükülür ✓.</p>
+<details class="idea"><summary>İspat fikri: kuvvet kuralı rasyonel üslere genişler</summary><ol>
+<li>\(y=x^{p/q}\Rightarrow y^q=x^p\) \((x\gt0)\).</li>
+<li>Kapalı türev: \(qy^{q-1}y'=px^{p-1}\Rightarrow y'=\dfrac{p}{q}\dfrac{x^{p-1}}{y^{q-1}}\).</li>
+<li>\(y^{q-1}=x^{p(q-1)/q}\) yerine konunca \(y'=\dfrac pq x^{p/q-1}\). Ünite 5'teki kural rasyonel \(r\) için de geçerli.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>\(x^3+y^3=3axy\) eğrisini Descartes 1638'de, Fermat'nın teğet bulma yöntemini sınamak için ona bir meydan okuma olarak gönderdi; MacTutor'a göre Descartes kendi yönteminin üstün olduğuna inanıyordu. Fermat teğetleri doğru buldu (MacTutor, <i>Folium of Descartes</i>). Eğrinin döngü kısmının yaprağa benzemesinden "Descartes yaprağı" adı yerleşti. Bugün bu soru, kapalı türevle birkaç satırda çözülür.</p></div>
+<div class="box eng"><h4>Mühendislikte: seri dirençli diyot</h4>
+<p>İdeal bir diyotun akımı \(I=I_S\big(e^{V_D/V_T}-1\big)\), \(V_T=kT/q\approx25{,}85\) mV (300 K). Diyota seri bir \(R\) bağlandığında toplam gerilim \(V=IR+V_T\ln(1+I/I_S)\): \(I\), \(V\) cinsinden bilinen (elemanter) fonksiyonlarla açıkça çözülemez. Ama küçük işaret davranışı (\(dI/dV\)), denklemi çözmeden kapalı türevle bulunur. Bu, transistör ve diyot devrelerinin küçük işaret modelinin temelidir (Sedra ve Smith, <i>Microelectronic Circuits</i>, diyot küçük işaret modeli).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(x^2y+y^3=10\) için \(dy/dx\).
+<details class="ans"><summary>Cevap</summary><div>\(2xy+x^2y'+3y^2y'=0\Rightarrow y'=\dfrac{-2xy}{x^2+3y^2}\).</div></details></li>
+<li>\(\sin(xy)=x\) için \(y'\).
+<details class="ans"><summary>Cevap</summary><div>\(\cos(xy)(y+xy')=1\Rightarrow y'=\dfrac{1-y\cos(xy)}{x\cos(xy)}\).</div></details></li>
+<li>\(x^2-xy+y^2=7\) elipsinin \((3,2)\)'deki eğimi?
+<details class="ans"><summary>Cevap</summary><div>\(9-6+4=7\) ✓ üzerinde. \(2x-y-xy'+2yy'=0\Rightarrow y'=\dfrac{y-2x}{2y-x}=\dfrac{2-6}{4-3}=-4\).</div></details></li>
+<li>\(x^3+y^3=6xy\)'nin teğetinin yatay olduğu (orijin dışı) noktayı bul.
+<details class="ans"><summary>Cevap</summary><div>\(y'=0\Rightarrow y=x^2/2\). Yerine koy: \(x^3+x^6/8=3x^3\Rightarrow x^3=16\), \(x=2^{4/3}\approx2{,}520\), \(y\approx3{,}175\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Elips üzerinde kapalı türev ile teğet"></svg></div>
+<div class="ctl"><label for="s2t">nokta açısı</label><input type="range" id="s2t" min="0" max="6.28" step="0.01" value="0.9"><output id="o2t"></output></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="27.89" data-tol="0.004">
+<span class="tag">Zor problem · 2</span>
+<h3>Seri dirençli diyotun küçük işaret iletkenliği</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Diyot</b>, akımı neredeyse yalnızca bir yönde geçiren bir elemandır; sudaki tek yönlü vana gibi. Akım ile gerilim arasındaki ilişkisi doğrusal değildir: gerilim biraz artınca akım üstel olarak artar. \(V_T\approx25{,}85\) mV, oda sıcaklığına bağlı <b>ısıl gerilim</b> denen bir sabittir; \(I_S\) ise diyotun yapısından gelen çok küçük bir akım sabitidir. Devrede diyota seri bir direnç \(R\) bağlı; bu yüzden akım, gerilim cinsinden açıkça yazılamıyor. Elektronikte devre önce sabit bir <b>çalışma noktası</b>na getirilir; sinyal bunun üstüne binen küçük bir dalgalanmadır, buna <b>küçük işaret</b> denir. Gerilimdeki küçük bir değişimin akımı ne kadar değiştirdiği \(dI/dV\)'dir: <b>iletkenlik</b>. Direncin tersidir; birimi mA/V, yani milisiemens (mS). Grafikte bu, I–V eğrisinin çalışma noktasındaki eğimidir. Çizimde \(R\)'yi ve çalışma akımını değiştirip teğeti izle.</p></div>
+<p>İdeal bir diyota (\(n=1\), \(V_T=25{,}85\) mV, \(I_S=10^{-14}\) A) seri \(R=10{,}0\ \Omega\) bağlı; devre \(V=IR+V_T\ln\!\left(1+\frac{I}{I_S}\right)\) bağıntısını sağlıyor. Çalışma noktasında \(I=1{,}00\) mA. Bu noktada \(dI/dV\) kaç mA/V'dir?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Diyot devresinin I–V eğrisi ve çalışma noktasındaki teğet"></svg></div>
+<div class="ctl"><label for="hz2r">R (Ω)</label><input type="range" id="hz2r" min="0.5" max="49.5" step="1" value="30.5"><output id="oz2r"></output>
+<label for="hz2i">çalışma akımı (mA)</label><input type="range" id="hz2i" min="0.25" max="2.95" step="0.1" value="2.05"><output id="oz2i"></output>
+<div class="rd" id="hz2t"></div></div></div>
+<div class="try"><label for="i2">dI/dV (mA/V):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir sinyal, sabit bir çalışma noktasının üzerine bindirilmiş küçük bir dalgalanmadır. Devrenin bu küçük dalgalanmaya tepkisi, I–V eğrisinin çalışma noktasındaki eğimidir. Ama \(I(V)\) açıkça yazılamıyor.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(I\)'yı \(V\)'nin (bilinmeyen) bir fonksiyonu say ve bağıntının iki tarafının \(V\)'ye göre türevini al. \(\ln(1+I/I_S)\)'nin türevi zincir kuralıyla \(\dfrac{I'/I_S}{1+I/I_S}=\dfrac{I'}{I_S+I}\).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}1&=R\,I'+V_T\frac{I'}{I+I_S}\\ \frac{dI}{dV}&=\frac{1}{R+\dfrac{V_T}{I+I_S}}\\ \frac{V_T}{I+I_S}&\approx\frac{0{,}02585}{10^{-3}}=25{,}85\ \Omega\\ \frac{dI}{dV}&=\frac1{35{,}85\ \Omega}\\ &\approx27{,}89\ \text{mA/V}\end{aligned}\]</div>
+<b>Sağlama:</b> Sayısal: \(I=0{,}999\) mA ve \(1{,}001\) mA için \(V\)'yi bağıntıdan hesaplayıp \(\Delta I/\Delta V\) alan kod 27,89 mA/V verir ✓. Birim: 1/Ω = A/V ✓. \(R\) büyüdükçe iletkenlik \(1/R\)'ye yaklaşır: direnç baskın ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Kapalı türev, \(I(V)\)'yi bilmeden onun türevini verdi. Ters yönden okursan \(dV/dI\approx R+V_T/I\) (tam ifade \(R+V_T/(I+I_S)\)): diyotun "dinamik direnci" \(r_d=V_T/I=25{,}85\ \Omega\) seri dirençle toplanır. Bu, \(dV/dI\) ile \(dI/dV\)'nin birbirinin tersi olduğunu da gösterir (§3).</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(dI/dV=1/(R+V_T/I)\approx27{,}9\) mA/V (\(r_d\approx25{,}9\ \Omega\)). Kapalı türev: türevi al, \(I'\)'yü topla, yalnız bırak.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="k3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Ters fonksiyonların türevleri</h2>
+<p>\(f^{-1}\)'in grafiği, \(f\)'ninkinin \(y=x\)'e göre yansımasıdır (Ünite 2). Yansımada yatay ve dikey yer değiştirir; bir doğrunun eğimi \(m\) ise yansımasının eğimi \(1/m\) olur. Türev de böyle davranır.</p>
+<div class="box def"><h4>Teorem (Thomas §7.1)</h4>
+<p>\(f\) bir aralıkta türevlenebilir ve bire bir, \(f(a)=b\), \(f'(a)\ne0\) ise</p>
+<div class="eq">\[\left(f^{-1}\right)'(b)=\frac1{f'(a)}=\frac1{f'\big(f^{-1}(b)\big)}\]</div></div>
+<details class="idea"><summary>İspat fikri (kapalı türevle)</summary><ol>
+<li>\(y=f^{-1}(x)\iff f(y)=x\).</li>
+<li>\(x\)'e göre türev al (zincir): \(f'(y)\,y'=1\).</li>
+<li>\(y'=1/f'(y)=1/f'\big(f^{-1}(x)\big)\). \(f'(y)=0\) olan noktada ters fonksiyonun teğeti dikeydir (yatay teğet yansıyınca dikey olur).</li>
+</ol></details>
+<h3>Ters trigonometrik ve hiperbolik türevler</h3>
+<p>Aynı yöntem: \(y=\arcsin x\Rightarrow\sin y=x\Rightarrow\cos y\,y'=1\). \(y\in[-\pi/2,\pi/2]\) olduğundan \(\cos y\ge0\) ve \(\cos y=\sqrt{1-x^2}\).</p>
+<div class="eq">\[\begin{aligned}(\arcsin x)'&=\frac1{\sqrt{1-x^2}}\\ (\arccos x)'&=-\frac1{\sqrt{1-x^2}}\\ (\arctan x)'&=\frac1{1+x^2}\end{aligned}\]</div>
+<p>Hiperbolik fonksiyonların türevleri tanımdan (\(e^x\)'in türeviyle) gelir, tersleri yine kapalı türevle (Thomas §7.8):</p>
+<div class="eq">\[\begin{aligned}(\sinh x)'&=\cosh x,\quad (\cosh x)'=\sinh x\\ (\tanh x)'&=\operatorname{sech}^2x=1-\tanh^2x\\ (\sinh^{-1}x)'&=\frac1{\sqrt{1+x^2}}\end{aligned}\]</div>
+<p>Dikkat: \((\cosh x)'=+\sinh x\); trigonometrideki eksi işareti burada yoktur: \(\cosh x=\tfrac{e^x+e^{-x}}2\)'nin türevi doğrudan \(\tfrac{e^x-e^{-x}}2=\sinh x\)'tir. Aynı fark özdeşlikte de görünür: \(\cos^2+\sin^2=1\) yerine \(\cosh^2-\sinh^2=1\).</p>
+<p><b>Sağlama:</b> \(\arctan\)'ın türevi \(x=1\)'de \(1/2\). Sayısal: \((\arctan1{,}001-\arctan0{,}999)/0{,}002=0{,}500000\) ✓.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>\((\arctan x)'=1/(1+x^2)\) eşitliği, \(1/(1+x^2)=1-x^2+x^4-\dots\) serisinin terim terim "geri türevlenmesiyle" \(\arctan x=x-\tfrac{x^3}3+\tfrac{x^5}5-\dots\) serisini verir; \(x=1\)'de \(\pi/4=1-\tfrac13+\tfrac15-\dots\). Bu seri Kerala okulundan Madhava'ya (14.–15. yüzyıl) atfedilir; Avrupa'da James Gregory (1671) ve Leibniz (1674) tarafından bağımsız olarak bulundu (MacTutor, <i>Madhava of Sangamagrama</i>; <i>James Gregory</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: eğim sensörünün duyarlılığı ve termistör</h4>
+<p>Tek eksenli ivmeölçer eğimi \(\theta=\arcsin(a/g)\) ile verir. Hata büyütme katsayısı \(d\theta/da=1/\sqrt{g^2-a^2}\): ivme ölçümündeki küçük bir hata açıya bu katsayıyla çarpılarak geçer. Sensör yataydayken (\(a\approx0\)) katsayı en küçüktür (\(1/g\)); dikeye yaklaşırken (\(a\to g\)) sonsuza gider, yani ölçüm gürültüsü açıya kat kat yansır. Analog Devices bu yüzden iki eksenli \(\arctan\) yöntemini önerir (AN-1057). Termistör için yazılımın kullandığı ters fonksiyon \(T(R)\)'nin duyarlılığı da, ters fonksiyon türeviyle \(R(T)\)'ninkinin tersi olarak bulunur.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=x^3+x\), \(f^{-1}\)'in 2'deki türevini \(f^{-1}\)'i bulmadan hesapla.
+<details class="ans"><summary>Cevap</summary><div>\(f(1)=2\), \(f'(x)=3x^2+1\), \(f'(1)=4\). \((f^{-1})'(2)=1/4\).</div></details></li>
+<li>\(y=\arctan(2x)\) ve \(y=\arcsin(x^2)\) türevleri.
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{2}{1+4x^2}\); \(\dfrac{2x}{\sqrt{1-x^4}}\).</div></details></li>
+<li>\(y=\cosh(3x)\) için \(y''\) ve \(y''=9y\) olduğunu göster.
+<details class="ans"><summary>Cevap</summary><div>\(y'=3\sinh3x\), \(y''=9\cosh3x=9y\). (Salınım değil, büyüme: işaret \(+\).)</div></details></li>
+<li>\(\theta=\arcsin(a/g)\) sensöründe \(a=0{,}5g\)'de hata büyütme katsayısı \(a=0\)'dakinin kaç katı?
+<details class="ans"><summary>Cevap</summary><div>\(1/\sqrt{1-0{,}25}=1{,}155\) kat (\(1/g\) birimiyle). \(a=0{,}95g\)'de 3,2 kat.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Fonksiyon ve tersinde karşılıklı teğetler"></svg></div>
+<div class="ctl"><label for="s3a">a</label><input type="range" id="s3a" min="-1.4" max="1.4" step="0.01" value="0.6"><output id="o3a"></output></div></div>
+<p class="cap" id="c3"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="-4.974" data-tol="0.003">
+<span class="tag">Zor problem · 3</span>
+<h3>Termistör yazılımı 5 kΩ okuyunca ne kadar hassas?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Termistör</b>, direnci sıcaklıkla değişen küçük bir sensördür; <b>NTC</b> (negatif sıcaklık katsayılı) türünde ısındıkça direnç düşer. Kombilerde, şarj devrelerinde ve 3D yazıcılarda sıcaklık böyle ölçülür. Bilgisayar sıcaklığı doğrudan ölçemez: termistör bir gerilim bölücüye bağlanır, <b>ADC</b> (analog-dijital çevirici) gerilimi sayıya çevirir, yazılım bu sayıdan direnci, dirençten de sıcaklığı hesaplar. Üretici direnci sıcaklık cinsinden \(R(T)\) olarak verir; yazılımın ihtiyacı ise tersidir, \(T(R)\). Bu, bir sözlüğü ters yönde okumaya benzer. \(B\) üreticinin verdiği bir malzeme sabitidir; \(T\) kelvin cinsindendir (°C + 273,15). Soru şu: okunan direnç biraz değişirse, hesaplanan sıcaklık ne kadar değişir? Bu, ölçümün ne kadar ince ayrım yapabildiğini gösterir. Çizimde okunan direnci değiştirip teğetin eğimini izle.</p></div>
+<p>NTCLE100E3103'ün B modeli \(R(T)=R_0e^{B(1/T-1/T_0)}\), \(R_0=10\) kΩ, \(T_0=298{,}15\) K, \(B=3977\) K. Yazılım ters fonksiyon \(T(R)\)'yi kullanıyor. \(R=5{,}00\) kΩ okunduğunda \(dT/dR\) kaç K/kΩ'dur? (Yani okunan direnç 1 kΩ değişse sıcaklık yaklaşık kaç kelvin değişir.)</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="T(R) ters fonksiyonu ve teğeti"></svg></div>
+<div class="ctl"><label for="hz3r">okunan R (kΩ)</label><input type="range" id="hz3r" min="2.1" max="19.9" step="0.2" value="8.1"><output id="oz3r"></output>
+<div class="rd" id="hz3t"></div></div></div>
+<div class="try"><label for="i3">dT/dR (K/kΩ):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Termistör bir gerilim bölücüye bağlanır; ADC gerilimi ölçer, yazılım bundan direnci, dirençten de sıcaklığı hesaplar. Bu yüzden direnç okumasındaki küçük bir adımın kaç dereceye denk geldiği \(dT/dR\) ile bulunur (B modeli yaklaşıktır; Vishay \(B\)'yi 25–85 °C aralığından tanımlar). Sıcak bölgede (düşük \(R\)) ve soğuk bölgede çözünürlük farklıdır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(T(R)\) ters fonksiyon. Teorem: \(T'(R)=1/R'(T)\). Ünite 5'te zincir kuralıyla \(R'(T)=-\dfrac{B}{T^2}R\) bulmuştuk. Önce \(R=5\) kΩ'a karşılık gelen \(T\) gerekir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\frac1T&=\frac1{298{,}15}+\frac{\ln0{,}5}{3977}\\ &=0{,}0033540-0{,}0001743\\ &=0{,}0031797\ \Rightarrow T\approx314{,}49\ \text{K}\\ \frac{dT}{dR}&=\frac1{R'(T)}=-\frac{T^2}{B\,R}\\ &=-\frac{314{,}49^2}{3977\cdot5000}\\ &\approx-4{,}974\cdot10^{-3}\ \text{K}/\Omega\end{aligned}\]</div>
+yani \(-4{,}97\) K/kΩ (≈ 41,3 °C civarında).<br>
+<b>Sağlama:</b> \(T(R)=\big(1/T_0+\ln(R/R_0)/B\big)^{-1}\)'i doğrudan türevleyen sympy aynı sonucu verir ✓. Sayısal: \(T(5{,}01\,\text{k})-T(4{,}99\,\text{k})\) / 0,02 kΩ = \(-4{,}974\) ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Ters fonksiyonun türevi, ileri fonksiyonun türevinin tersidir. Burada bunu iki yoldan hesaplayıp karşılaştırabildik: biri zincir + ters türev, diğeri açık formülün türevi.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(T'(R)=1/R'(T)=-T^2/(BR)\approx-4{,}97\) K/kΩ (5 kΩ'da). Ters fonksiyonun eğimi, yansıyan noktadaki eğimin tersidir.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="k4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Teğet ve normal doğrular</h2>
+<p>Teğet, eğrinin bir noktadaki yönüdür; <b>normal</b>, o noktada teğete dik olan doğrudur. Optikte yansıma ve kırılma normale göre ölçülür; makinede bir yüzeye dik kuvvet normal boyuncadır; robotikte bir cisme dik yaklaşmak normali izlemektir.</p>
+<div class="box def"><h4>Tanım (Thomas §2.7, §3.6)</h4>
+<p>\(P(x_0,y_0)\)'da eğim \(m=y'(x_0)\) ise</p>
+<div class="eq">\[\begin{aligned}\text{teğet: }y-y_0&=m(x-x_0)\\ \text{normal: }y-y_0&=-\tfrac1m(x-x_0)\\ &(m\ne0)\end{aligned}\]</div>
+<p>\(m=0\) ise normal düşey doğru \(x=x_0\); teğet düşey ise normal yatay \(y=y_0\).</p></div>
+<p>Neden \(-1/m\)? Eğimi \(m\) olan bir doğrunun yön vektörü \((1,m)\); ona dik vektör \((-m,1)\), eğimi \(-1/m\). İki doğru dik ⇔ eğimlerin çarpımı \(-1\).</p>
+<p><b>Örnek:</b> \(y=x^2\)'nin \((1,1)\)'deki teğeti ve normali: \(m=2\).</p>
+<div class="eq">\[\begin{aligned}\text{teğet: }y&=2x-1\\ \text{normal: }y&=-\tfrac12x+\tfrac32\end{aligned}\]</div>
+<p><b>Sağlama:</b> \(2\cdot(-\tfrac12)=-1\) ✓; ikisi de \((1,1)\)'den geçer ✓.</p>
+<h3>İki eğri arasındaki açı</h3>
+<p>Kesiştikleri noktada iki eğrinin arasındaki açı, teğetlerinin arasındaki açıdır: \(\tan\phi=\left|\dfrac{m_1-m_2}{1+m_1m_2}\right|\). \(m_1m_2=-1\) ise eğriler <b>dik</b> kesişir. Örneğin \(xy=c\) ve \(x^2-y^2=k\) hiperbol aileleri her yerde dik kesişir; elektrostatikte eş-potansiyel eğriler ile alan çizgileri böyle bir dik ailedir.</p>
+<details class="idea"><summary>İspat fikri: parabolün yansıma özelliği</summary><ol>
+<li>Parabol \(y=\dfrac{x^2}{4p}\), odak \(F=(0,p)\). Eksene paralel gelen bir ışın \(P(x_0,y_0)\)'a çarpsın.</li>
+<li>Teğet eğimi \(m=x_0/(2p)\). Teğetin \(y\)-eksenini kestiği nokta \(T=(0,-y_0)\).</li>
+<li>\(|FP|^2=x_0^2+(y_0-p)^2=4py_0+(y_0-p)^2=(y_0+p)^2\), ve \(|FT|=y_0+p\). Üçgen \(FPT\) ikizkenar: \(T\) ve \(P\)'deki açılar eşit.</li>
+<li>\(P\)'deki açı, teğetin \(FP\) ile yaptığı açıdır; \(T\)'deki açı da (paralellik nedeniyle) teğetin gelen ışınla yaptığı açıya eşittir. Gelme açısı = yansıma açısı ve yansıyan ışın \(F\)'den geçer.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Parabolün odak özelliğini ispatlayan bilinen en eski eser Diocles'in MÖ yaklaşık 200 yılında yazdığı <i>Yakıcı Aynalar Üzerine</i>'dir; güneş ışığını bir noktada toplayan aynalar tasarlamak istiyordu (MacTutor, <i>Diocles</i>). Bir eğriye çizilen normaller ve en kısa uzaklık problemleri ise Apollonius'un <i>Konikler</i>'inin beşinci kitabında incelenir (MacTutor, <i>Apollonius of Perga</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: çanak anten ve radar</h4>
+<p>Uydu çanağı bir paraboloittir: uzak uydudan paralel gelen sinyal yüzeyden yansıyıp odaktaki alıcıya toplanır. Odaktaki besleme hornu sinyali toplar; LNB (düşük gürültülü blok dönüştürücü) onu yükseltip kabloyla taşınabilecek daha düşük bir frekansa çevirir. Evlerdeki çanakların çoğu ofset tiptir: aynı paraboloidin kenar parçasıdır; LNB bu yüzden çanağın önünde değil, alt tarafında durur. LNB'nin nereye monte edileceği, çanağın çapı \(D\) ve derinliği \(d\)'den hesaplanan odak uzaklığına bağlıdır. Aynı geometri radar antenlerinde, araç farlarında ve güneş yoğunlaştırıcılarda kullanılır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(y=\sqrt x\)'in \(x=4\)'teki normali.
+<details class="ans"><summary>Cevap</summary><div>\(m=1/(2\sqrt4)=1/4\), normal eğimi \(-4\): \(y-2=-4(x-4)\), yani \(y=-4x+18\).</div></details></li>
+<li>\(x^2+y^2=25\) çemberinin \((3,4)\)'teki normalinin merkezden geçtiğini göster.
+<details class="ans"><summary>Cevap</summary><div>\(y'=-x/y=-3/4\), normal eğimi \(4/3\): \(y-4=\tfrac43(x-3)\Rightarrow y=\tfrac43x\). Orijinden geçer ✓. Çemberde normaller yarıçap doğrultusudur.</div></details></li>
+<li>\(y=x^2\) ile \(y=\sqrt x\) \((1,1)\)'de hangi açıyla kesişir?
+<details class="ans"><summary>Cevap</summary><div>\(m_1=2\), \(m_2=1/2\): \(\tan\phi=\dfrac{2-0{,}5}{1+1}=0{,}75\), \(\phi\approx36{,}87^\circ\).</div></details></li>
+<li>\(y=x^3-3x\)'in teğetinin yatay olduğu noktalardaki normal doğrular nedir?
+<details class="ans"><summary>Cevap</summary><div>\(y'=3x^2-3=0\Rightarrow x=\pm1\); normaller düşey: \(x=1\) ve \(x=-1\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Parabolde gelen ışın, normal ve yansıyan ışın"></svg></div>
+<div class="ctl"><label for="s4x">ışın x</label><input type="range" id="s4x" min="-2.8" max="2.8" step="0.02" value="1.6"><output id="o4x"></output></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="37.5" data-tol="0.003">
+<span class="tag">Zor problem · 4</span>
+<h3>Çanak antende LNB nereye takılır?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Yayın uyduları Dünya'dan yaklaşık 36 000 km yukarıda durur. Bu kadar uzaktan gelen radyo dalgaları çanağa birbirine paralel ışınlar gibi ulaşır. Çanağın kesiti bir <b>parabol</b>dür. Parabolün özel bir noktası vardır: <b>odak</b>. Eksene paralel gelen her ışın parabol yüzeyinden yansıdıktan sonra bu tek noktadan geçer; büyüteçle güneş ışığını bir noktada toplamaya benzer. Yansıma her noktada <b>normal</b>e (o noktada yüzeye dik olan doğruya) göre simetriktir. Odağa <b>LNB</b> takılır: odakta toplanan zayıf sinyali alan, gürültüsünü az tutarak yükselten ve kabloyla taşınabilecek daha düşük bir frekansa çeviren kutucuk. LNB odakta değilse sinyal zayıflar. Çanağın ağız çapı \(D\) ve ortasındaki derinliği \(d\) bir cetvelle ölçülebilir; odak uzaklığı \(p\) ise çanağın en derin noktasından odağa olan mesafedir. Çizimde çapı ve derinliği değiştirip yansıyan ışınların nerede toplandığını izle.</p></div>
+<p>Ön beslemeli bir uydu çanağının ağız çapı \(D=60\) cm, merkezdeki derinliği \(d=6{,}0\) cm. Kesiti \(y=x^2/(4p)\) parabolü. Eksene paralel gelen sinyalin her noktada normale göre simetrik yansıdığını kullanarak odak uzaklığı \(p\)'yi (LNB'nin çanak tabanına uzaklığı) cm cinsinden bul.</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Çanak kesiti ve odak"></svg></div>
+<div class="ctl"><label for="hz4d">ağız çapı D (cm)</label><input type="range" id="hz4d" min="41" max="119" step="2" value="81"><output id="oz4d"></output>
+<label for="hz4h">derinlik d (cm)</label><input type="range" id="hz4h" min="2.25" max="14.75" step="0.5" value="9.75"><output id="oz4h"></output>
+<div class="rd" id="hz4r"></div></div></div>
+<div class="try"><label for="i4">p (cm):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> LNB odakta değilse yansıyan ışınlar ona toplanmaz, sinyal gücü düşer. Çanağın üzerinde odak uzaklığı yazmıyorsa iki kolay ölçümden (çap ve derinlik) hesaplanır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Normale göre simetrik yansıma = gelme açısı yansıma açısına eşit. İspat fikri kutusunda gösterildiği gibi \(y=x^2/(4p)\)'de bu özellik her ışını \((0,p)\) noktasına götürür; o halde odak \(p\)'dir. \(p\)'yi bulmak için kenar noktası \((D/2,\ d)\)'nin parabol üzerinde olduğunu kullan.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}d&=\frac{(D/2)^2}{4p}\\ p&=\frac{D^2}{16\,d}=\frac{60^2}{16\cdot6}\\ &=\frac{3600}{96}=37{,}5\ \text{cm}\end{aligned}\]</div>
+<b>Sağlama (normal ile):</b> Kenar noktası \(P=(30;\ 6)\). Eğim \(y'=x/(2p)=30/75=0{,}4\); normal eğimi \(-2{,}5\). Gelen ışın düşey (aşağı), normalin yönü \((-0{,}4;\ 1)/\sqrt{1{,}16}\). Yansıyan yön \(\vec r=\vec d-2(\vec d\cdot\vec n)\vec n\) hesaplanınca \((-0{,}6897;\ 0{,}7241)\) çıkar; \(P\)'den bu yönde giden ışın \(x=0\)'a \(30/0{,}6897\cdot0{,}7241=31{,}5\) birim yukarıda, yani \(y=6+31{,}5=37{,}5\) cm'de ulaşır ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Yansıma yasası normale göre tanımlıdır; normalin eğimi \(-1/y'\). Parabolün türevi \(x/(2p)\) her noktada farklı bir normal verir, ama hepsi aynı odağa yansıtır: parabolü anten için seçmenin nedeni tam olarak budur.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(p=D^2/(16d)=37{,}5\) cm. Teğet eğimi \(y'\), normal eğimi \(-1/y'\); yansıma normale göre simetriktir ve parabolde her ışın odaktan geçer.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §2.7, §3.2 Türev Alma Kuralları (yüksek mertebe türevler), §3.5 Zincir Kuralı, §3.6 Kapalı Türetme, §7.1, §7.7, §7.8. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §3.2 (yüksek mertebe), §3.7 Derivatives of Inverse Functions, §3.8 Implicit Differentiation, §6.9 Hyperbolic Functions. openstax.org</li>
+<li>OpenStax, <i>University Physics Volume 2</i>, §14.5 Oscillations in an LC Circuit. openstax.org</li>
+<li>A. S. Sedra, K. C. Smith, <i>Microelectronic Circuits</i>, Oxford University Press, diyot küçük işaret modeli.</li>
+<li>Analog Devices, <i>AN-1057: Using an Accelerometer for Inclination Sensing</i>.</li>
+<li>Vishay, <i>NTCLE100E3 NTC Thermistors</i> veri sayfası.</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Joseph-Louis Lagrange; Folium of Descartes; Madhava of Sangamagrama; James Gregory; Diocles; Apollonius of Perga</i>.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: Descartes yaprağı ---------- */
+const fol=t=>[6*t/(1+t*t*t),6*t*t/(1+t*t*t)];
+const dHero=mount('hero',(W,H)=>{const g=axes(W,H,{x:[-3.5,4.5],y:[-3.5,4.5],xl:'x',yl:'y'});let s=g.s;
+let d='';for(let i=0;i<=400;i++){const t=-0.6+i*(60.6)/400;const p=fol(t);if(Math.abs(p[0])>6||Math.abs(p[1])>6)continue;d+=(d?'L':'M')+g.X(p[0]).toFixed(1)+','+g.Y(p[1]).toFixed(1)}
+let d2='';for(let i=0;i<=200;i++){const t=-40+i*(40-1.45)/200;const p=fol(t);if(Math.abs(p[0])>6||Math.abs(p[1])>6){continue}d2+=(d2?'L':'M')+g.X(p[0]).toFixed(1)+','+g.Y(p[1]).toFixed(1)}
+s+=pa(d,C.k,2.5)+pa(d2,C.k,2.5)+ln(g.X(-3.5),g.Y(1.5),g.X(1.5),g.Y(-3.5),C.m,1,'5 5');
+const u=val('sP');const t=Math.tan(u);const p=fol(t);const x=p[0],y=p[1];
+const mm=(2*y-x*x)/(y*y-2*x);const L=1.6;let tg='',nm='';
+if(isFinite(mm)&&Math.abs(mm)<60){const c=1/Math.sqrt(1+mm*mm);tg=ln(g.X(x-L*c),g.Y(y-L*c*mm),g.X(x+L*c),g.Y(y+L*c*mm),C.a,2.5);
+if(Math.abs(mm)>1e-6){const n=-1/mm,cn=1/Math.sqrt(1+n*n);nm=ln(g.X(x-L*cn),g.Y(y-L*cn*n),g.X(x+L*cn),g.Y(y+L*cn*n),C.b,2,'7 5')}else nm=ln(g.X(x),g.Y(y-L),g.X(x),g.Y(y+L),C.b,2,'7 5')}
+else{tg=ln(g.X(x),g.Y(y-L),g.X(x),g.Y(y+L),C.a,2.5);nm=ln(g.X(x-L),g.Y(y),g.X(x+L),g.Y(y),C.b,2,'7 5')}
+s+=tg+nm+dot(g.X(x),g.Y(y),C.c,6);
+$('heroT').innerHTML=[['nokta',`(${F(x,2)}; ${F(y,2)})`],['x³ + y³ − 6xy',F(x*x*x+y*y*y-6*x*y,3)],['teğet eğimi y′',isFinite(mm)&&Math.abs(mm)<1e4?F(mm,3):'dikey'],['normal eğimi −1/y′',isFinite(mm)&&Math.abs(mm)>1e-6&&Math.abs(mm)<1e4?F(-1/mm,3):(Math.abs(mm)<=1e-6?'dikey':'0')]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+return s});
+bindRange(['sP'],dHero,[v=>F(v*180/Math.PI,0)+'°']);
+
+/* ---------- 1 f f' f'' ---------- */
+let k1=0;const F1=[[Math.sin,Math.cos,x=>-Math.sin(x),'sin: f″ = −f, grafik her yerde kendi ekseni (y=0) yönüne bükülür.',[-1.3,1.3]],[x=>x*x*x-3*x,x=>3*x*x-3,x=>6*x,'x³ − 3x: f″ = 6x işaret değiştirince bükülme yönü değişir (x = 0).',[-10,20]],[x=>Math.exp(-x*x),x=>-2*x*Math.exp(-x*x),x=>(4*x*x-2)*Math.exp(-x*x),'e^(−x²) (Gauss eğrisi): f″ = 0 noktaları x = ±1/√2.',[-2.2,1.2]]];
+const d1=mount('f1',(W,H)=>{const [f,f1,f2,cap,yr]=F1[k1];const x=val('s1x');const h3=H/3;let s='';
+[[f,'f',C.k],[f1,'f′',C.a],[f2,'f″',C.b]].forEach((q,i)=>{const vals=[];for(let k=0;k<=60;k++)vals.push(q[0](-3+k*0.1));const lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.12||1;
+const g=axes(W,h3,{x:[-3,3],y:[lo-pad,hi+pad],yl:q[1],ny:2,noxt:i<2,xl:i===2?'x':''});s+=`<g transform="translate(0,${i*h3})">`+g.s+pa(fp(q[0],g.X,g.Y,-3,3,300),q[2],2.5)+ln(g.X(x),g.m.t,g.X(x),h3-g.m.b,C.c,1.2,'4 4')+dot(g.X(x),g.Y(q[0](x)),C.c,5)+'</g>'});
+$('c1').textContent=cap+` x = ${F(x,2)}: f = ${F(f(x),3)}, f′ = ${F(f1(x),3)}, f″ = ${F(f2(x),3)}.`;return s});
+bindRange(['s1x'],d1,[v=>F(v,2)]);
+document.querySelectorAll('#f1b button').forEach(b=>b.addEventListener('click',()=>{k1=+b.dataset.k;document.querySelectorAll('#f1b button').forEach(x=>x.classList.toggle('pri',x===b));d1()}));
+
+const dW1=mount('f1h',(W,H)=>{const L=val('hz1l')*1e-3,Cc=val('hz1c')*1e-9;const w=1/Math.sqrt(L*Cc);const g=axes(W,H,{x:[0,1],y:[-1.4,1.4],xl:'t (ms)',yl:'q/Q',m:{l:40},dx:0.2,dy:1});let s=g.s;
+s+=pa(fp(t=>Math.cos(w*t/1000),g.X,g.Y,0,1,600),C.a,2.5)+pa(fp(t=>-Math.cos(w*t/1000),g.X,g.Y,0,1,600),C.b,1.8,'stroke-dasharray="6 5"');
+s+=tx(W-16,g.m.t+12,'petrol: q · çivit: q″/ω² = −q',{a:'end',cl:'s'});
+$('hz1r').innerHTML=`LC = ${(L*Cc).toExponential(2).replace('.',',')} s² → ω = ${F(w,0)} rad/s, f = <b>${F(w/2/Math.PI,0)} Hz</b>`;return s});
+bindRange(['hz1l','hz1c'],dW1,[v=>F(v,1),v=>F(v,0)]);
+
+/* ---------- 2 elips ---------- */
+const d2=mount('f2',(W,H)=>{const g=axes(W,H,{x:[-4,4],y:[-4,4],xl:'x',yl:'y'});let s=g.s;const th=val('s2t');
+/* x² − xy + y² = 7 : parametrize via rotation */
+const P=t=>{const u=Math.sqrt(14)*Math.cos(t),v=Math.sqrt(14/3)*Math.sin(t);return [(u-v)/Math.SQRT2,(u+v)/Math.SQRT2]};
+let d='';for(let i=0;i<=200;i++){const p=P(2*Math.PI*i/200);d+=(i?'L':'M')+g.X(p[0]).toFixed(1)+','+g.Y(p[1]).toFixed(1)}s+=pa(d,C.k,2.5);
+const [x,y]=P(th);const den=2*y-x;const m=(y-2*x)/den;const L=1.8;
+if(Math.abs(den)>1e-3){const c=1/Math.sqrt(1+m*m);s+=ln(g.X(x-L*c),g.Y(y-L*c*m),g.X(x+L*c),g.Y(y+L*c*m),C.a,2.5)}else s+=ln(g.X(x),g.Y(y-L),g.X(x),g.Y(y+L),C.a,2.5);
+s+=dot(g.X(x),g.Y(y),C.c,6)+dot(g.X(3),g.Y(2),C.b,4);
+$('c2').textContent=`x² − xy + y² = 7. Kapalı türev: y′ = (y − 2x)/(2y − x). Nokta (${F(x,2)}; ${F(y,2)}), eğim ${Math.abs(den)>1e-3?F(m,3):'dikey'}. Çivit nokta (3; 2): eğim −4.`;return s});
+bindRange(['s2t'],d2,[v=>F(v,2)]);
+
+const VT=0.025852,IS=1e-14,Rr=10;const Vof=I=>I*Rr+VT*Math.log(1+I/IS);
+const dW2=mount('f2h',(W,H)=>{const R=val('hz2r'),I0=val('hz2i')*1e-3;const Vf=I=>I*R+VT*Math.log(1+I/IS);const vmax=Vf(3e-3)+0.02,vmin=0.55;
+const g=axes(W,H,{x:[vmin,vmax],y:[0,3],xl:'V (V)',yl:'I (mA)',m:{l:40},dy:1,nx:4});let s=g.s;const P=[];for(let i=1;i<=300;i++){const I=i/100*1e-3;P.push([Vf(I),I*1000])}
+s+=pa(ptsPath(P.filter(p=>p[0]>=vmin),g.X,g.Y),C.k,2.5);const V0=Vf(I0),m=1/(R+VT/(I0+IS))*1000;const dv=0.04;
+s+=ln(g.X(V0-dv),g.Y(I0*1000-dv*m),g.X(V0+dv),g.Y(I0*1000+dv*m),C.a,2.2)+dot(g.X(V0),g.Y(I0*1000),C.c,6);
+$('hz2t').innerHTML=`çalışma noktası ${F(I0*1000,2)} mA, ${F(V0,3)} V; teğet eğimi dI/dV ≈ <b>${F(m,2)} mA/V</b>`;return s});
+bindRange(['hz2r','hz2i'],dW2,[v=>F(v,1),v=>F(v,2)]);
+
+/* ---------- 3 ters türev ---------- */
+const d3=mount('f3',(W,H)=>{const g=axes(W,H,{x:[-2,2],y:[-2,2],xl:'x',yl:'y'});let s=g.s;const f=Math.sinh,fi=Math.asinh;const a=val('s3a'),b=f(a),m=Math.cosh(a);
+s+=ln(g.X(-2),g.Y(-2),g.X(2),g.Y(2),C.m,1.2,'6 5')+pa(fpSafe(f,g.X,g.Y,-1.5,1.5,200,[-2.3,2.3]),C.a,3)+pa(fp(fi,g.X,g.Y,-2,2,200),C.b,3);
+const L=0.7;const c=1/Math.sqrt(1+m*m);s+=ln(g.X(a-L*c),g.Y(b-L*c*m),g.X(a+L*c),g.Y(b+L*c*m),C.a,2);const c2=1/Math.sqrt(1+1/(m*m));s+=ln(g.X(b-L*c2),g.Y(a-L*c2/m),g.X(b+L*c2),g.Y(a+L*c2/m),C.b,2);
+s+=dot(g.X(a),g.Y(b),C.a,5)+dot(g.X(b),g.Y(a),C.b,5);
+$('c3').textContent=`Petrol: sinh x, çivit: sinh⁻¹ x. (${F(a,2)}; ${F(b,2)})'de eğim cosh a = ${F(m,3)}; yansıyan (${F(b,2)}; ${F(a,2)})'de eğim 1/${F(m,3)} = ${F(1/m,3)} = 1/√(1+x²).`;return s});
+bindRange(['s3a'],d3,[v=>F(v,2)]);
+
+const dW3=mount('f3h',(W,H)=>{const R0=val('hz3r');const T=Rk=>1/(1/298.15+Math.log(Rk/10)/3977)-273.15;const g=axes(W,H,{x:[2,20],y:[0,70],xl:'R (kΩ)',yl:'T (°C)',m:{l:40},dx:2,dy:20});let s=g.s;
+s+=pa(fp(T,g.X,g.Y,2,20),C.k,2.5)+tanline(T,g,R0,Math.max(2,R0-3),Math.min(20,R0+4),C.a,2.2)+dot(g.X(R0),g.Y(T(R0)),C.c,6);
+$('hz3t').innerHTML=`${F(R0,1)} kΩ → T ≈ ${F(T(R0),2)} °C; teğet eğimi dT/dR ≈ <b>${F(slope(T,R0),3)} K/kΩ</b>`;return s});
+bindRange(['hz3r'],dW3,[v=>F(v,1)]);
+
+/* ---------- 4 parabol yansıma ---------- */
+const d4=mount('f4',(W,H)=>{const p=1;const g=axes(W,H,{x:[-3,3],y:[-0.3,3.6],xl:'x',yl:'y'});let s=g.s;const f=x=>x*x/(4*p);
+s+=pa(fp(f,g.X,g.Y,-3,3),C.k,2.8)+dot(g.X(0),g.Y(p),C.c,6)+tx(g.X(0)+8,g.Y(p)-8,'F',{cl:'m bold',c:C.c});
+const x0=val('s4x'),y0=f(x0),m=x0/(2*p);
+s+=ar(g.X(x0),g.Y(3.5),g.X(x0),g.Y(y0)-4,C.b,2.2);
+const L=0.9,c=1/Math.sqrt(1+m*m);s+=ln(g.X(x0-L*c),g.Y(y0-L*c*m),g.X(x0+L*c),g.Y(y0+L*c*m),C.a,2.2);
+const nx=-m/Math.sqrt(1+m*m),ny=1/Math.sqrt(1+m*m);s+=ln(g.X(x0),g.Y(y0),g.X(x0+1.2*nx),g.Y(y0+1.2*ny),C.m,1.5,'5 4');
+const dx=0,dy=-1,dt=dx*nx+dy*ny,rx=dx-2*dt*nx,ry=dy-2*dt*ny;const k=Math.abs(rx)>1e-6?-x0/rx:0;
+s+=ar(g.X(x0),g.Y(y0),g.X(x0+rx*k*0.96),g.Y(y0+ry*k*0.96),C.c,2.2);
+$('c4').textContent=`Teğet eğimi y′ = ${F(m,3)}, normal eğimi ${Math.abs(m)>1e-6?F(-1/m,3):'dikey'}. Yansıyan ışın x = 0'ı y = ${Math.abs(rx)>1e-6?F(y0+ry*k,3):'–'}'te keser: odak (p = 1).`;return s});
+bindRange(['s4x'],d4,[v=>F(v,2)]);
+
+const dW4=mount('f4h',(W,H)=>{const D=val('hz4d'),dd=val('hz4h'),a=D/2,p=a*a/(4*dd);const ym=Math.max(45,Math.min(150,p*1.25));
+const g=axes(W,H,{x:[-65,65],y:[-3,ym],xl:'x (cm)',yl:'y (cm)',m:{l:40},dx:20});let s=g.s;
+s+=pa(fp(x=>x*x/(4*p),g.X,g.Y,-a,a),C.k,3);
+[-0.8,-0.4,0.4,0.8,1].forEach(k=>{const x0=k*a,y0=x0*x0/(4*p);s+=ln(g.X(x0),g.Y(ym),g.X(x0),g.Y(y0),C.b,1.3)+ln(g.X(x0),g.Y(y0),g.X(0),g.Y(p),C.a,1.3)});
+s+=dot(g.X(0),g.Y(p),C.c,7);
+s+=ln(g.X(a),g.Y(0),g.X(a),g.Y(dd),C.c,2)+tx(g.X(a)+4,g.Y(dd/2),'d',{cl:'s'});
+$('hz4r').innerHTML=`D = ${F(D,0)} cm, d = ${F(dd,2)} cm: yansıyan ışınlar eksen üzerindeki tek noktada (kehribar) toplanıyor`;return s});
+bindRange(['hz4d','hz4h'],dW4,[v=>F(v,0),v=>F(v,2)]);
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="05-turev-kurallar.html"><small>Önceki ünite</small><b>Türev kavramı ve türev alma kuralları</b></a><span class="m1-pn-bos"></span></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>

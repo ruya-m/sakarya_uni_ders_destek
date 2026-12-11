@@ -206,15 +206,39 @@ window.M1={
    ],
    "zor": 6,
    "alistirma": 24
+  },
+  {
+   "no": 6,
+   "dosya": "06-kapali-turev.html",
+   "id": "kapali",
+   "harita": "Kapalı türev",
+   "kisa": "Yüksek mertebe ve kapalı türev; teğet ve normal",
+   "bolum": "Thomas §3.2, §3.5–3.6, §7.1, §7.7–7.8",
+   "ozet": "f″ ile bükülme, kapalı türev, ters ve hiperbolik fonksiyon türevleri, teğet–normal; LC devresi, diyot, termistör, çanak anten.",
+   "baslik": "Yüksek mertebe ve kapalı türev; teğet ve normal doğrular",
+   "bolumler": [
+    {
+     "id": "k1",
+     "t": "1 Yüksek mertebeden türevler: değişimin değişimi"
+    },
+    {
+     "id": "k2",
+     "t": "2 Kapalı türev: denklemi çözmeden türev almak"
+    },
+    {
+     "id": "k3",
+     "t": "3 Ters fonksiyonların türevleri"
+    },
+    {
+     "id": "k4",
+     "t": "4 Teğet ve normal doğrular"
+    }
+   ],
+   "zor": 4,
+   "alistirma": 16
   }
  ],
  "yakinda": [
-  {
-   "no": 6,
-   "harita": "Kapalı türev",
-   "kisa": "Yüksek mertebe ve kapalı türev; teğet ve normal",
-   "bolum": "Thomas §3.2, §3.5–3.6"
-  },
   {
    "no": 7,
    "harita": "Diferansiyel",
