@@ -123,6 +123,12 @@ details.sol ol.steps>li{margin:.9em 0}
 details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
 .ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
 .ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
 .scroll{overflow-x:auto}
 table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
 table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -214,8 +220,11 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="5.425" data-tol="0.003">
 <span class="tag">Zor problem · 1</span>
 <h3>1,5 m'den düşen telefon yere kaç m/s ile çarpar?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bırakılan bir cisim aşağı düşerken her saniye biraz daha hızlanır. Hızın böyle düzenli artmasına <b>ivme</b> denir. Dünya'da yer çekiminin verdiği ivme yaklaşık \(g=9{,}81\) m/s²'dir: cisim her saniye 9,81 m/s daha hızlanır. Gerçekte hava cismi frenler (<b>hava direnci</b>); ama telefon gibi ağır ve kısa yoldan düşen bir cisimde bu etki çok küçüktür, o yüzden yok sayıyoruz. Düşülen yol \(s(t)=\tfrac12gt^2\) formülüyle verilir; \(t\) bırakıldıktan sonra geçen süredir. İki "hız" karıştırılmamalı: <b>ortalama hız</b> toplam yolu toplam süreye bölmektir; <b>anlık hız</b> ise arabanın hız göstergesinin o an gösterdiği sayıdır. Telefonun kırılıp kırılmayacağını yere değdiği andaki anlık hız belirler. Önce telefonun yere ne zaman değdiğini bul, sonra o andaki anlık hızı türevle hesapla. Çizimde düşme yüksekliğini değiştirip kesen ile teğeti karşılaştır.</p></div>
 <p>Bir telefon 1,50 m yükseklikten ilk hızsız bırakılıyor; hava direncini ihmal et (\(g=9{,}81\) m/s²). Konum \(s(t)=\tfrac12gt^2\). Yere çarptığı andaki hızı türevin tanımını kullanarak bul (m/s).</p>
-<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Düşüş konum–zaman grafiği ve çarpma anındaki teğet"></svg></div></div>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Düşüş konum–zaman grafiği ve çarpma anındaki teğet"></svg></div>
+<div class="ctl"><label for="hz1h">yükseklik (m)</label><input type="range" id="hz1h" min="0.55" max="2.95" step="0.1" value="0.95"><output id="oz1h"></output>
+<div class="rd" id="hz1r"></div></div></div>
 <div class="try"><label for="i1">Hız (m/s):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -223,7 +232,7 @@ footer{font-size:14px;color:var(--mute)}
 <li><b>Formül/yöntem nereden geliyor?</b> Anlık hız \(v(t_c)=\lim_{h\to0}\dfrac{s(t_c+h)-s(t_c)}h\). Önce çarpma anı \(t_c\): \(s(t_c)=1{,}5\). Sonra genel \(t\) için limit alınır ve \(t_c\) yerine konur.</li>
 <li><b>Adım adım çözüm.</b>
 <div class="eq">\[\begin{aligned}\tfrac12gt_c^2&=1{,}5\Rightarrow t_c=\sqrt{\tfrac{3}{9{,}81}}\\ &\approx0{,}5530\ \text{s}\\ \frac{s(t+h)-s(t)}h&=\frac g2\cdot\frac{2th+h^2}h\\ &=\frac g2(2t+h)\to gt\\ v(t_c)&=9{,}81\cdot0{,}5530\\ &\approx5{,}425\ \text{m/s}\end{aligned}\]</div>
-<b>Sağlama:</b> Enerji korunumu \(\tfrac12mv^2=mgh\Rightarrow v=\sqrt{2gh}=\sqrt{29{,}43}=5{,}425\) m/s ✓ (iki bağımsız yol). Sayısal: \(h=10^{-6}\) s ile kesen eğimi 5,42500 m/s ✓. Ortalama hız \(1{,}5/0{,}553=2{,}71\) m/s, anlık hızın tam yarısı (sabit ivmede beklenen).</li>
+<b>Sağlama:</b> Enerji korunumu \(\tfrac12mv^2=mgh\Rightarrow v=\sqrt{2gh}=\sqrt{29{,}43}=5{,}425\) m/s ✓ (iki bağımsız yol). Sayısal: \(h=10^{-6}\) s ile kesen eğimi 5,42495 m/s ✓. Ortalama hız \(1{,}5/0{,}553=2{,}71\) m/s, anlık hızın tam yarısı (durgun başlayan, sabit ivmeli harekette beklenen).</li>
 <li><b>Konunun kavramı nerede devreye giriyor?</b> Doğrudan ölçemediğimiz anlık hız, ortalama hızların \(h\to0\) limiti olarak tanımlandı. Kesen eğiminin formülü \(\tfrac g2(2t+h)\), \(h\) sıfıra giderken teğet eğimine sürekli olarak yaklaşır.</li>
 </ol>
 <div class="ozet"><h4>Özet</h4>\(v=s'(t_c)=gt_c=\sqrt{2gh}\approx5{,}43\) m/s. Anlık değişim = kesen eğimlerinin limiti; ortalama hız bunun yerine geçmez.</div>
@@ -285,8 +294,11 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="0.585" data-tol="0.004">
 <span class="tag">Zor problem · 2</span>
 <h3>Ultrasonik sensör 20 °C'de ne kadar duyarlı?</h3>
-<p>\(v(T)=331\sqrt{T/273}\) m/s (\(T\) kelvin). Türevi tanımdan hesaplayarak 20 °C'de (\(T=293{,}15\) K) ses hızının sıcaklıkla değişim oranını bul: \(dv/dT\) kaç (m/s)/K? (Çözümde 2 m'lik ölçümdeki hatayı da yorumla.)</p>
-<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Ses hızının sıcaklıkla değişimi ve teğeti"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p>Ses havada sabit bir hızla değil, havanın sıcaklığına bağlı bir hızla ilerler: hava ısındıkça moleküller daha hızlı titreşir ve sesi daha çabuk iletir. Formülde sıcaklık <b>kelvin</b> (K) ile yazılır: kelvin = santigrat + 273,15; yani 20 °C, 293,15 K'dir. <b>Ultrasonik mesafe sensörü</b> yarasa gibi çalışır: kulağın duyamayacağı tiz bir ses gönderir, ses engele çarpıp geri döner, sensör gidiş-dönüş süresini \(t\) ölçer. Ses yolu iki kez gittiği için mesafe \(d=v\,t/2\) olur. Sensörün yazılımı sabit bir ses hızı varsayarsa, hava ısındığında hesapladığı mesafe yanlış çıkar. "Sıcaklık 1 K artınca ses hızı kaç m/s değişir?" sorusunun cevabına <b>duyarlılık</b> denir; bu da tam olarak \(dv/dT\) türevidir. Çizimde sıcaklığı değiştirip teğetin eğimini izle.</p></div>
+<p>\(v(T)=331\sqrt{T/273}\) m/s (\(T\) kelvin). Türevi tanımdan hesaplayarak 20 °C'de (\(T=293{,}15\) K) ses hızının sıcaklıkla değişim oranını bul: \(dv/dT\) kaç (m/s)/K? (Çözümde, sensör 10 °C daha sıcak bir ortamda kullanılırsa 2 m'lik ölçümün ne kadar kayacağını da yorumla. Kutuya yalnızca \(dv/dT\) değerini gir.)</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Ses hızının sıcaklıkla değişimi ve teğeti"></svg></div>
+<div class="ctl"><label for="hz2t">sıcaklık (°C)</label><input type="range" id="hz2t" min="-19" max="49" step="2" value="1"><output id="oz2t"></output>
+<div class="rd" id="hz2r"></div></div></div>
 <div class="try"><label for="i2">dv/dT:</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -324,20 +336,20 @@ footer{font-size:14px;color:var(--mute)}
 <li>Yani türev <b>doğrusal</b> bir işlemdir; bu, polinomların türevini terim terim almayı meşrulaştırır.</li>
 </ol></details>
 <details class="idea"><summary>İspat fikri: çarpım kuralı \((uv)'=u'v+uv'\)</summary><ol>
-<li>Payda sıfırı ekle-çıkar: \(u(x+h)v(x+h)-u(x)v(x)=u(x+h)\big[v(x+h)-v(x)\big]+v(x)\big[u(x+h)-u(x)\big]\).</li>
+<li>Paya \(u(x+h)v(x)\) terimini ekleyip çıkar (toplam değişmez, çünkü eklenen ile çıkarılan birbirini götürür): \(u(x+h)v(x+h)-u(x)v(x)=u(x+h)\big[v(x+h)-v(x)\big]+v(x)\big[u(x+h)-u(x)\big]\).</li>
 <li>\(h\)'ye böl ve limit al: \(u(x+h)\to u(x)\) (çünkü \(u\) türevlenebilir, dolayısıyla sürekli; §2 teoremi), köşeli parantezler \(v'\) ve \(u'\) verir.</li>
 <li>Geometrik anlam (sağdaki çizim): kenarları \(u,v\) olan dikdörtgenin alanı, kenarlar \(\Delta u,\Delta v\) büyüyünce iki şerit (\(v\Delta u\), \(u\Delta v\)) ve bir küçük köşe (\(\Delta u\Delta v\)) kadar artar. Köşe ikinci derece küçüktür; limitte kaybolur.</li>
 </ol></details>
 <details class="idea"><summary>İspat fikri: bölüm kuralı</summary><ol>
 <li>\(\dfrac{u(x+h)}{v(x+h)}-\dfrac{u(x)}{v(x)}=\dfrac{u(x+h)v(x)-u(x)v(x+h)}{v(x+h)v(x)}\).</li>
-<li>Payda \(u(x)v(x)\) ekle-çıkar: pay \(=v(x)[u(x+h)-u(x)]-u(x)[v(x+h)-v(x)]\).</li>
+<li>Paya \(u(x)v(x)\) ekleyip çıkar: pay \(=v(x)[u(x+h)-u(x)]-u(x)[v(x+h)-v(x)]\).</li>
 <li>\(h\)'ye böl, limit al; payda \(v(x+h)v(x)\to v(x)^2\) (\(v\) sürekli, \(v(x)\ne0\)). Sonuç \(\dfrac{u'v-uv'}{v^2}\).</li>
 <li>Özel durum \(u=1\), \(v=x^m\): \((x^{-m})'=\dfrac{-mx^{m-1}}{x^{2m}}=-mx^{-m-1}\). Kuvvet kuralı negatif tam sayılara genişledi.</li>
 </ol></details>
 <div class="box hist"><h4>Fikrin kökü</h4>
 <p>Leibniz'in 1684 tarihli <i>Nova Methodus</i>'u toplam, çarpım ve bölüm kurallarını diferansiyellerle verir: çarpım için \(d(xv)=x\,dv+v\,dx\). Ispat yerine kuralların kendisini sunar; kesin ispatlar ancak limit kavramı netleşince, 19. yüzyılda yazılabildi (MacTutor, <i>Gottfried Wilhelm von Leibniz</i>). Leibniz'in yazımı bugün hâlâ kullanılır, çünkü kuralları neredeyse kendiliğinden hatırlatır.</p></div>
 <div class="box eng"><h4>Mühendislikte: ısınan bobinin gücü</h4>
-<p>Bakırın direnci sıcaklıkla yaklaşık doğrusal artar: \(R(T)=R_0\big(1+\alpha(T-T_0)\big)\), bakır için \(\alpha\approx3{,}9\cdot10^{-3}\ /^\circ\text{C}\) (OpenStax, <i>University Physics Vol. 2</i>, Tablo 9.1). Sabit gerilimde güç \(P=V^2/R\), yani bobin ısındıkça çektiği güç düşer. Ne kadar hızlı düştüğünü bölüm kuralı söyler.</p></div>
+<p>Bakırın direnci sıcaklıkla yaklaşık doğrusal artar: \(R(T)=R_0\big(1+\alpha(T-T_0)\big)\), bakır için \(\alpha\approx3{,}9\cdot10^{-3}\ /^\circ\text{C}\) (OpenStax, <i>University Physics Vol. 2</i>, Tablo 9.1). Sabit gerilimde güç \(P=V^2/R\), yani bobin ısındıkça çektiği güç düşer. Sıcaklık her 1 °C arttığında gücün ne kadar düştüğünü (yani \(dP/dT\)'yi) bölüm kuralı söyler.</p></div>
 <h3>Alıştırmalar</h3>
 <ol class="ex">
 <li>\(y=3x^4-5x^2+7x-2\) için \(y'\).
@@ -359,9 +371,12 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap">
 <div class="hard" data-ans="-0.0420" data-tol="0.005">
 <span class="tag">Zor problem · 3</span>
-<h3>Isınan bakır bobinin gücü ne hızla düşer?</h3>
+<h3>Bakır bobin 1 °C daha ısınınca gücü ne kadar düşer?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Direnç</b> (\(R\), ohm) bir telin elektrik akımını ne kadar zorladığını gösterir; dar bir hortumun suyu zorlaması gibi. <b>Gerilim</b> (\(V\), volt) akımı iten "basınç"tır. Bobin, uzun bir bakır telin sarılmış hâlidir. Bakır ısındıkça atomları daha çok titreşir, elektronların yolunu daha sık keser ve direnç artar. Bu artışı <b>sıcaklık katsayısı</b> \(\alpha\) ölçer: \(\alpha=3{,}9\cdot10^{-3}\ /^\circ\text{C}\), her 1 °C'de direncin yaklaşık binde 3,9 arttığı demektir. <b>Güç</b> (\(P\), watt), bobinin saniyede harcadığı enerjidir. Gerilim sabitse \(P=V^2/R\) olur: direnç büyüdükçe bobin daha az güç çeker. Bu soruda "hız" zamana göre değil, sıcaklığa göre değişimdir: sıcaklık 1 °C artınca güç kaç watt değişir? Çizimde sıcaklığı değiştirip teğetin eğimini izle.</p></div>
 <p>20 °C'de direnci \(R_0=10{,}0\ \Omega\) olan bir bakır bobine sabit 12,0 V uygulanıyor; \(\alpha=3{,}9\cdot10^{-3}\ /^\circ\text{C}\). \(P(T)=\dfrac{V^2}{R_0(1+\alpha(T-20))}\). Bobin 60 °C'deyken \(dP/dT\) kaç W/°C'dir?</p>
-<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Gücün sıcaklıkla değişimi"></svg></div></div>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Gücün sıcaklıkla değişimi"></svg></div>
+<div class="ctl"><label for="hz3t">sıcaklık (°C)</label><input type="range" id="hz3t" min="21" max="119" step="2" value="91"><output id="oz3t"></output>
+<div class="rd" id="hz3r"></div></div></div>
 <div class="try"><label for="i3">dP/dT (W/°C):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -383,7 +398,7 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="d4"><div class="wrap sec">
 <div>
 <h2><span class="n">4</span> Değişim oranı olarak türev: hız, ivme, akım</h2>
-<p>Türev yalnızca bir eğim değildir; "bir büyüklük diğerine göre ne hızla değişiyor?" sorusunun genel cevabıdır (Thomas §3.3). Zamana göre konumun türevi hız, hızın türevi ivme; yüke göre zamanın türevi akım.</p>
+<p>Türev yalnızca bir eğim değildir; "bir büyüklük diğerine göre ne hızla değişiyor?" sorusunun genel cevabıdır (Thomas §3.3). Zamana göre konumun türevi hız, hızın türevi ivme; yükün zamana göre türevi akımdır.</p>
 <div class="eq">\[\begin{aligned}v(t)&=\frac{ds}{dt},\qquad a(t)=\frac{dv}{dt}=\frac{d^2s}{dt^2}\\ i(t)&=\frac{dq}{dt}\end{aligned}\]</div>
 <p>Devre elemanlarının tanım denklemleri türevle yazılır, çünkü kondansatör yük, bobin manyetik akı biriktirir:</p>
 <div class="eq">\[\begin{aligned}q&=Cv\ \Rightarrow\ i_C=C\frac{dv}{dt}\\ v_L&=L\frac{di}{dt}\end{aligned}\]</div>
@@ -396,7 +411,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="box hist"><h4>Fikrin kökü</h4>
 <p>Newton türevi bir "akış hızı" olarak düşündü: zamanla akan (fluent) niceliğin değişim hızı onun "fluxion"udur ve \(\dot x\) diye noktayla yazılır. Bu gösterim bugün de fizikte ve kontrol mühendisliğinde zamana göre türev için kullanılır (\(\dot x,\ \ddot x\)). <i>Principia</i>'daki (1687) ikinci yasa, kuvveti hareket miktarının değişimine bağlar; modern biçimiyle \(F=m\ddot x\) (MacTutor, <i>Isaac Newton</i>).</p></div>
 <div class="box eng"><h4>Mühendislikte: kondansatör akımı ve yumuşak başlatma</h4>
-<p>Güç kaynaklarında büyük kondansatörler aniden şarj edilirse büyük bir ani akım (inrush) çekilir. "Yumuşak başlatma" devreleri gerilimi bir eğri boyunca yavaşça yükseltir; akım tepe değeri \(C\cdot\max|dv/dt|\)'dir (OpenStax, <i>University Physics Vol. 2</i>, §8.1 ve §10.5). Hareket kontrolünde de yumuşak profiller kullanılır; aşağıdaki problemdeki kübik "smoothstep" profili hem başta hem sonda eğimi sıfır olduğu için ani akım ve sarsıntı üretmez.</p></div>
+<p>Güç kaynaklarında büyük kondansatörler aniden şarj edilirse büyük bir ani akım (inrush) çekilir. "Yumuşak başlatma" devreleri gerilimi bir eğri boyunca yavaşça yükseltir; akım tepe değeri \(C\cdot\max|dv/dt|\)'dir (OpenStax, <i>University Physics Vol. 2</i>, §8.1 ve §10.5). Hareket kontrolünde de yumuşak profiller kullanılır; aşağıdaki problemdeki kübik "smoothstep" profili hem başta hem sonda eğimi sıfır olduğu için akım 0'dan yumuşakça başlar ve 0'da biter; ani akım sıçraması olmaz. (Hareket kontrolünde ivmenin de uçlarda sıfır olması istenirse 5. dereceden "smootherstep" profili kullanılır.)</p></div>
 <h3>Alıştırmalar</h3>
 <ol class="ex">
 <li>\(s(t)=t^3-6t^2+9t\) (m). Ne zaman durur, ne zaman geri gider?
@@ -419,8 +434,12 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="1.8" data-tol="0.005">
 <span class="tag">Zor problem · 4</span>
 <h3>Yumuşak başlatmada kondansatörün tepe akımı</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Kondansatör</b>, elektrik yükünü kısa süreliğine depolayan bir devre elemanıdır; küçük bir su deposuna benzer. Depodaki su miktarı <b>yük</b> (\(q\), coulomb), suyun yüksekliği <b>gerilim</b>dir (\(v\), volt); ikisi \(q=Cv\) ile bağlıdır. \(C\) <b>kapasite</b>dir (farad; 1 µF = \(10^{-6}\) F) ve deponun "genişliğini" gösterir. <b>Akım</b> (\(i\), amper), depoya saniyede akan su miktarıdır, yani yükün zamana göre türevi. Önemli nokta: akım gerilimin kendisine değil, gerilimin ne kadar hızlı değiştiğine bağlıdır. Gerilim birden yükseltilirse çok büyük bir ani akım çekilir ve sigorta atabilir. <b>Yumuşak başlatma</b> bu yüzden gerilimi yavaş yavaş yükseltir. Sigorta ve anahtar seçilirken akımın ulaştığı en büyük değer bilinmelidir. Çizimde son gerilimi ve yükselme süresini değiştirip akım eğrisini izle (\(C=100\ \mu\)F).</p></div>
 <p>100 µF'lık bir kondansatörün gerilimi 1 s içinde "smoothstep" profiliyle 0'dan 12 V'a çıkarılıyor: \(v(t)=12\,t^2(3-2t)\) V, \(0\le t\le1\) s. Kondansatörün çektiği akımın en büyük değeri kaç mA'dir?</p>
-<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Gerilim profili ve akım"></svg></div></div>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Gerilim profili ve akım"></svg></div>
+<div class="ctl"><label for="hz4v">son gerilim (V)</label><input type="range" id="hz4v" min="5.5" max="23.5" step="1" value="8.5"><output id="oz4v"></output>
+<label for="hz4s">yükselme süresi (s)</label><input type="range" id="hz4s" min="0.25" max="2" step="0.05" value="0.5"><output id="oz4s"></output>
+<div class="rd" id="hz4r"></div></div></div>
 <div class="try"><label for="i4">\(i_{\max}\) (mA):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -444,7 +463,7 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="d5"><div class="wrap sec">
 <div>
 <h2><span class="n">5</span> Trigonometrik fonksiyonların türevleri</h2>
-<p>Hero çizimindeki birim çemberi hatırla: nokta sabit hızla dönerken yüksekliği \(\sin t\). Yüksekliğin değişim hızı en büyük, nokta \(x\)-ekseninden geçerken (\(\cos t=1\)); tepede ise sıfır (\(\cos t=0\)). Sezgi: \((\sin t)'=\cos t\).</p>
+<p>Hero çizimindeki birim çemberi hatırla: nokta sabit hızla dönerken yüksekliği \(\sin t\). Yüksekliğin değişim hızının büyüklüğü, nokta \(x\)-ekseninden geçerken en büyüktür (\(|\cos t|=1\)); tepede ise sıfır (\(\cos t=0\)). Sezgi: \((\sin t)'=\cos t\).</p>
 <div class="box def"><h4>Türevler (Thomas §3.4)</h4>
 <div class="eq">\[\begin{aligned}(\sin x)'&=\cos x\\ (\cos x)'&=-\sin x\\ (\tan x)'&=\sec^2x\\ (\cot x)'&=-\csc^2x\\ (\sec x)'&=\sec x\tan x\\ (\csc x)'&=-\csc x\cot x\end{aligned}\]</div>
 <p>\(x\) radyan cinsinden olmalıdır.</p></div>
@@ -457,9 +476,9 @@ footer{font-size:14px;color:var(--mute)}
 <p>Neden radyan? Derece kullansaydın \(\sin(x^\circ)=\sin(\pi x/180)\) ve türev \(\tfrac{\pi}{180}\cos(x^\circ)\) olurdu: her türevde fazladan bir çarpan. Radyan, bu çarpanı 1 yapan birimdir.</p>
 <p><b>Sağlama:</b> \((\sin x)''=-\sin x\). Bir yaydaki kütle (\(m\ddot x=-kx\)) ve LC devresi bu denklemi sağlar; çözümleri sinüzoittir (Ünite 6).</p>
 <div class="box hist"><h4>Fikrin kökü</h4>
-<p>Newton 1669 tarihli <i>De analysi</i> elyazmasında sinüs ve kosinüs için sonsuz seriler verdi; bu seriler terim terim türevlendiğinde \(\sin\)'den \(\cos\)'a geçiş doğrudan görülür (MacTutor, <i>Isaac Newton</i>). Bugün hesap makineleri ve kütüphaneler sinüsü bu tür polinom yaklaşımlarıyla ya da CORDIC gibi döndürme algoritmalarıyla hesaplar.</p></div>
+<p>Newton 1669 tarihli <i>De analysi</i> elyazmasında sinüs (ve ters sinüs) için sonsuz seriler verdi; bu seriler terim terim türevlendiğinde \(\sin\)'den \(\cos\)'a geçiş doğrudan görülür (MacTutor, <i>Isaac Newton</i>). Bugün hesap makineleri ve kütüphaneler sinüsü bu tür polinom yaklaşımlarıyla ya da CORDIC gibi döndürme algoritmalarıyla hesaplar.</p></div>
 <div class="box eng"><h4>Mühendislikte: op-amp dönüş hızı (slew rate)</h4>
-<p>Bir op-amp'in çıkışı en fazla belli bir hızla değişebilir: <b>dönüş hızı</b> (SR). LM741 için tipik değer 0,5 V/µs'dir (Texas Instruments, <i>LM741 veri sayfası</i>). Çıkış \(V_p\sin(2\pi ft)\) ise türevi \(2\pi fV_p\cos(2\pi ft)\), en büyük değeri sıfır geçişinde \(2\pi fV_p\). Bu, SR'yi aşarsa dalga üçgene döner (bozulma).</p></div>
+<p>Bir op-amp'in çıkışı en fazla belli bir hızla değişebilir: <b>dönüş hızı</b> (SR). LM741 için tipik değer 0,5 V/µs'dir (Texas Instruments, <i>LM741 veri sayfası</i>). Çıkış \(V_p\sin(2\pi ft)\) ise türevi \(2\pi fV_p\cos(2\pi ft)\), en büyük değeri sıfır geçişinde \(2\pi fV_p\). Bu, SR'yi aşarsa dalga üçgene benzer bir biçime bozulur (bozulma).</p></div>
 <h3>Alıştırmalar</h3>
 <ol class="ex">
 <li>\(y=x^2\sin x\) için \(y'\).
@@ -482,8 +501,12 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="7958" data-tol="0.003">
 <span class="tag">Zor problem · 5</span>
 <h3>LM741 hangi frekansa kadar 10 V tepe sinüs verebilir?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Op-amp</b> (işlemsel yükselteç), küçük elektrik sinyallerini büyüten küçük bir yongadır; ses sistemlerinde ve ölçüm devrelerinde çok kullanılır. Bir <b>sinüs</b> sinyali dalga gibi düzenli inip çıkan bir gerilimdir; <b>tepe değeri</b> \(V_p\) en yüksek noktası, <b>frekansı</b> \(f\) (hertz) saniyede kaç tam dalga yaptığıdır. Op-amp'in çıkışı ne kadar hızlı değişebilir? Bunun bir sınırı vardır: <b>dönüş hızı</b> (slew rate, SR). Bir asansörün en yüksek hızı gibi: kat ne kadar hızlı değişirse değişsin, asansör o hızı geçemez. Birimi V/µs'dir, yani milyonda bir saniyede kaç volt değişebildiği. Sinyalin istediği değişim hızı bu sınırı aşarsa çıkış sinyali takip edemez ve dalga bozulur. Sinüsün en hızlı değiştiği an türevle bulunur. Çizimde frekansı ve genliği değiştirip bozulmanın ne zaman başladığını izle.</p></div>
 <p>Bir LM741 (SR = 0,5 V/µs) ile tepe değeri 10 V olan bozulmasız bir sinüs üretilmek isteniyor. Çıkışın en büyük değişim hızı SR'yi aşmamalı. Bu şartla izin verilen en yüksek frekans kaç Hz'dir? ("Tam güç bant genişliği")</p>
-<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Sinüs ve dönüş hızı sınırlı çıkış"></svg></div></div>
+<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Sinüs ve dönüş hızı sınırlı çıkış"></svg></div>
+<div class="ctl"><label for="hz5f">frekans (kHz)</label><input type="range" id="hz5f" min="1" max="30" step="0.5" value="16"><output id="oz5f"></output>
+<label for="hz5v">tepe değer (V)</label><input type="range" id="hz5v" min="1" max="12" step="0.5" value="4"><output id="oz5v"></output>
+<div class="rd" id="hz5r"></div></div></div>
 <div class="try"><label for="i5">\(f_{\max}\) (Hz):</label><input id="i5" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -491,7 +514,7 @@ footer{font-size:14px;color:var(--mute)}
 <li><b>Formül/yöntem nereden geliyor?</b> \(v(t)=V_p\sin(\omega t)\), \(\omega=2\pi f\). Zincir kuralının basit hâli (iç fonksiyon \(\omega t\), türevi \(\omega\); §6) ile \(v'(t)=V_p\omega\cos(\omega t)\). \(|\cos|\le1\), en büyük değişim hızı \(V_p\omega\), sıfır geçişlerinde. Şart \(2\pi fV_p\le SR\).</li>
 <li><b>Adım adım çözüm.</b>
 <div class="eq">\[\begin{aligned}SR&=0{,}5\ \tfrac{\text{V}}{\mu\text{s}}=5\cdot10^{5}\ \tfrac{\text{V}}{\text{s}}\\ f_{\max}&=\frac{SR}{2\pi V_p}=\frac{5\cdot10^5}{2\pi\cdot10}\\ &\approx7958\ \text{Hz}\end{aligned}\]</div>
-<b>Sağlama:</b> \(f=7958\) Hz'de \(2\pi\cdot7958\cdot10=5{,}000\cdot10^5\) V/s ✓. Birim: (V/s)/V = 1/s = Hz ✓. Sinyal 1 V tepe olsaydı sınır 10 kat büyük (79,6 kHz) olurdu: küçük sinyalde dönüş hızı daha az sorun.</li>
+<b>Sağlama:</b> \(f=7958\) Hz'de \(2\pi\cdot7958\cdot10=5{,}000\cdot10^5\) V/s ✓. Birim: (V/s)/V = 1/s = Hz ✓. Sinyal 1 V tepe olsaydı sınır 10 kat büyük (79,6 kHz) olurdu: küçük sinyalde dönüş hızı daha az sorun (ama o frekansta LM741'in yaklaşık 1 MHz'lik kazanç-bant genişliği çarpımı bu kez sınır olabilir).</li>
 <li><b>Konunun kavramı nerede devreye giriyor?</b> \((\sin)'=\cos\) ve kosinüsün en büyük değerinin 1 olması. Değişim hızı genlikle ve frekansla <i>çarpımsal</i> büyür; bu çarpım türevin zincir kuralından gelir.</li>
 </ol>
 <div class="ozet"><h4>Özet</h4>\(\max|v'|=2\pi fV_p\le SR\Rightarrow f_{\max}=SR/(2\pi V_p)\approx7{,}96\) kHz. Türevin en büyük değeri, bir sistemin hız sınırıyla karşılaştırılır.</div>
@@ -548,8 +571,11 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="-447.4" data-tol="0.003">
 <span class="tag">Zor problem · 6</span>
 <h3>NTC termistörün 25 °C'deki duyarlılığı</h3>
-<p>NTCLE100E3103: \(R_0=10{,}0\) kΩ, \(T_0=298{,}15\) K, \(B=3977\) K, \(R(T)=R_0\,e^{B(1/T-1/T_0)}\). 25 °C'de \(dR/dT\) kaç Ω/K'dir? (Çözümde %/K cinsinden sıcaklık katsayısını da bul.)</p>
-<div class="panel"><div class="fig short"><svg id="f6h" role="img" aria-label="Termistör direnci ve 25 °C teğeti"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Termistör</b>, direnci sıcaklıkla belirgin biçimde değişen ucuz bir sıcaklık sensörüdür. <b>NTC</b> türünde ("negatif sıcaklık katsayılı") sıcaklık artınca direnç azalır; kombi, şarj cihazı ve 3D yazıcılarda yaygın kullanılır. Mikrodenetleyici direnci doğrudan okuyamaz: termistörü bir gerilim bölücüye koyar ve gerilimi okur, <b>ADC</b> (analog-dijital çevirici) bu gerilimi küçük basamaklarla sayıya çevirir. Üretici direncin sıcaklıkla nasıl değiştiğini bir formülle verir: \(R_0\) 25 °C'deki direnç, \(B\) ise eğrinin ne kadar dik olduğunu belirleyen bir sabittir (birimi kelvin). Formüldeki sıcaklıklar da kelvin ile yazılır. "Sıcaklık 1 K değişince direnç kaç ohm değişir?" sorusunun cevabı <b>duyarlılık</b>tır; büyükse sensör küçük sıcaklık farklarını da ayırt edebilir. Formül iç içe iki fonksiyondan oluşur, o yüzden zincir kuralı gerekir. Çizimde sıcaklığı değiştirip teğetin eğimini izle.</p></div>
+<p>NTCLE100E3103: \(R_0=10{,}0\) kΩ, \(T_0=298{,}15\) K, \(B=3977\) K, \(R(T)=R_0\,e^{B(1/T-1/T_0)}\). 25 °C'de \(dR/dT\) kaç Ω/K'dir? (Kutuya Ω/K cinsinden \(dR/dT\)'yi gir; %/K cinsinden sıcaklık katsayısını çözümde yorumla.)</p>
+<div class="panel"><div class="fig short"><svg id="f6h" role="img" aria-label="Termistör direnci ve 25 °C teğeti"></svg></div>
+<div class="ctl"><label for="hz6t">sıcaklık (°C)</label><input type="range" id="hz6t" min="1" max="49" step="2" value="11"><output id="oz6t"></output>
+<div class="rd" id="hz6r"></div></div></div>
 <div class="try"><label for="i6">dR/dT (Ω/K):</label><input id="i6" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -572,7 +598,7 @@ footer{font-size:14px;color:var(--mute)}
 <ol class="refs">
 <li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §2.7 Teğetler ve Türevler, §3.1 Bir Fonksiyon Olarak Türev, §3.2 Türev Alma Kuralları, §3.3 Bir Değişim Oranı Olarak Türev, §3.4 Trigonometrik Fonksiyonların Türevleri, §3.5 Zincir Kuralı, §7.2–7.3. Proje dosyası.</li>
 <li>OpenStax, <i>Calculus Volume 1</i>, §3.1–3.6, §3.9. openstax.org</li>
-<li>OpenStax, <i>University Physics Volume 1</i>, §17.2 Speed of Sound; <i>Volume 2</i>, §8.1 Capacitors, §9.4 Resistivity (Tablo 9.1), §10.5 RC Circuits. openstax.org</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, §17.2 Speed of Sound; <i>Volume 2</i>, §8.1 Capacitors, §9.3 Resistivity and Resistance (Tablo 9.1), §10.5 RC Circuits. openstax.org</li>
 <li>MacTutor History of Mathematics (University of St Andrews): <i>Pierre de Fermat; Isaac Newton; Gottfried Wilhelm von Leibniz; The rise of calculus; George Berkeley; Augustin-Louis Cauchy; Karl Weierstrass; The number e</i>.</li>
 <li>Texas Instruments, <i>LM741 Operational Amplifier</i> veri sayfası (SNOSC25D): dönüş hızı 0,5 V/µs (tipik).</li>
 <li>Vishay, <i>NTCLE100E3 NTC Thermistors</i> veri sayfası.</li>
@@ -645,10 +671,11 @@ const m=(sF(1+h)-sF(1))/h;s+=ln(g.X(0.8),g.Y(sF(1)-0.2*m),g.X(2.1),g.Y(sF(1)+1.1
 $('t1').innerHTML='<tr><th>h (s)</th><th>ortalama hız</th><th>fark</th></tr>'+[1,0.1,0.01,0.001].map(q=>{const mm=(sF(1+q)-sF(1))/q;return `<tr><td>${F(q,3)}</td><td>${F(mm,5)}</td><td>${F(mm-gH,5)}</td></tr>`}).join('')+`<tr><td><b>${F(h,4)}</b></td><td><b>${F(m,5)}</b></td><td><b>${F(m-gH,5)}</b></td></tr>`;return s});
 bindRange(['s1h'],d1,[v=>F(Math.pow(10,v),3)]);
 
-mount('f1h',(W,H)=>{const tc=Math.sqrt(3/9.81);const g=axes(W,H,{x:[0,0.7],y:[0,1.8],xl:'t (s)',yl:'düşülen yol (m)',m:{l:44},dx:0.1});let s=g.s;
-s+=pa(fp(sF,g.X,g.Y,0,0.66),C.k,2.5)+ln(g.m.l,g.Y(1.5),W-g.m.r,g.Y(1.5),C.no,1.2,'6 5')+tx(W-g.m.r-4,g.Y(1.5)-6,'zemin: 1,5 m',{a:'end',cl:'s',c:C.no});
-s+=tanline(sF,g,tc,0.4,0.7,C.a,2.5)+ln(g.X(0),g.Y(0),g.X(tc),g.Y(1.5),C.b,1.8,'5 5')+dot(g.X(tc),g.Y(1.5),C.c,6);
-s+=tx(g.X(0.4),g.Y(1.62),'teğet: 5,43 m/s',{a:'end',cl:'s',c:C.a})+tx(g.X(0.32),g.Y(0.5),'kesen: 2,71 m/s',{cl:'s',c:C.b});return s});
+const dX1=mount('f1h',(W,H)=>{const h=val('hz1h'),tc=Math.sqrt(2*h/9.81);const g=axes(W,H,{x:[0,0.8],y:[0,3.2],xl:'t (s)',yl:'düşülen yol (m)',m:{l:44},dx:0.2});let s=g.s;
+s+=pa(fp(sF,g.X,g.Y,0,0.8),C.k,2.5)+ln(g.m.l,g.Y(h),W-g.m.r,g.Y(h),C.no,1.2,'6 5')+tx(W-g.m.r-4,g.Y(h)-6,'zemin',{a:'end',cl:'s',c:C.no});
+s+=tanline(sF,g,tc,Math.max(0,tc-0.25),Math.min(0.8,tc+0.15),C.a,2.5)+ln(g.X(0),g.Y(0),g.X(tc),g.Y(h),C.b,1.8,'5 5')+dot(g.X(tc),g.Y(h),C.c,6);
+$('hz1r').innerHTML=`çarpma anı t = ${F(tc,3)} s; ortalama hız (kesen) ${F(h/tc,2)} m/s; anlık hız (teğet) <b>${F(9.81*tc,2)} m/s</b>`;return s});
+bindRange(['hz1h'],dX1,[v=>F(v,2)]);
 
 /* ---------- 2 f ve f' ---------- */
 let k2=0;const F2=[[x=>x*x*x-3*x,x=>3*x*x-3,'f(x) = x³ − 3x, f′(x) = 3x² − 3: f′ = 0 olan yerler yatay teğetler.'],[Math.abs,x=>x>0?1:x<0?-1:NaN,'|x|: x = 0’da köşe; f′ solda −1, sağda +1, 0’da tanımsız.'],[Math.cbrt,x=>x===0?NaN:1/(3*Math.cbrt(x*x)),'∛x: x = 0’da dikey teğet; f′ sonsuza gider.']];
@@ -661,9 +688,10 @@ $('c2').textContent=cap+(isFinite(sl)?` x = ${F(x,2)}: eğim ${F(sl,3)}`:` x = $
 bindRange(['s2x'],d2,[v=>F(v,2)]);
 document.querySelectorAll('#f2b button').forEach(b=>b.addEventListener('click',()=>{k2=+b.dataset.k;document.querySelectorAll('#f2b button').forEach(x=>x.classList.toggle('pri',x===b));d2()}));
 
-mount('f2h',(W,H)=>{const v=T=>331*Math.sqrt((T+273.15)/273);const g=axes(W,H,{x:[-20,50],y:[318,362],xl:'T (°C)',yl:'v (m/s)',m:{l:46},dx:10,dy:10});let s=g.s;
-s+=pa(fp(v,g.X,g.Y,-20,50),C.k,2.5)+tanline(v,g,20,-20,50,C.a,2)+dot(g.X(20),g.Y(v(20)),C.c,6);
-s+=tx(g.X(20)-8,g.Y(v(20))+20,'20 °C: eğim 0,585',{a:'end',cl:'bold'});return s});
+const dX2=mount('f2h',(W,H)=>{const T0=val('hz2t');const v=T=>331*Math.sqrt((T+273.15)/273);const g=axes(W,H,{x:[-20,50],y:[318,362],xl:'T (°C)',yl:'v (m/s)',m:{l:46},dx:10,dy:10});let s=g.s;
+s+=pa(fp(v,g.X,g.Y,-20,50),C.k,2.5)+tanline(v,g,T0,-20,50,C.a,2)+dot(g.X(T0),g.Y(v(T0)),C.c,6);
+$('hz2r').innerHTML=`${T0} °C: v = ${F(v(T0),2)} m/s, teğet eğimi dv/dT ≈ <b>${F(slope(v,T0),4)} (m/s)/K</b>`;return s});
+bindRange(['hz2t'],dX2,[v=>F(v,0)]);
 
 /* ---------- 3 çarpım kuralı ---------- */
 const d3=mount('f3',(W,H)=>{const k=val('s3h');const u=2,v=1.4,du=0.9*k,dv=0.7*k;const sc=Math.min((W-40)/(u+0.95),(H-40)/(v+0.75));const x0=24,y0=H-24;
@@ -673,8 +701,10 @@ s+=tx(x0+u*sc/2,y0-v*sc/2,'u·v',{a:'middle',cl:'m'})+tx(x0+(u+du/2)*sc,y0-v*sc/
 $('c3').textContent=`Alan artışı Δ(uv) = vΔu + uΔv + ΔuΔv. Kehribar köşe ΔuΔv = ${F(du*dv,4)}, iki şeridin toplamı ${F(v*du+u*dv,4)}: oran ${F(du*dv/(v*du+u*dv),3)}. Δ küçüldükçe köşe şeritlere göre yok olur.`;return s});
 bindRange(['s3h'],d3,[v=>F(v,2)]);
 
-mount('f3h',(W,H)=>{const P=T=>144/(10*(1+0.0039*(T-20)));const g=axes(W,H,{x:[20,120],y:[10,15],xl:'T (°C)',yl:'P (W)',m:{l:40},dx:20,dy:1});let s=g.s;
-s+=pa(fp(P,g.X,g.Y,20,120),C.k,2.5)+tanline(P,g,60,30,95,C.a,2)+dot(g.X(60),g.Y(P(60)),C.c,6)+tx(g.X(60)+8,g.Y(P(60))-10,'60 °C: eğim −0,042 W/°C',{cl:'bold'});return s});
+const dX3=mount('f3h',(W,H)=>{const T0=val('hz3t');const P=T=>144/(10*(1+0.0039*(T-20)));const g=axes(W,H,{x:[20,120],y:[10,15],xl:'T (°C)',yl:'P (W)',m:{l:40},dx:20,dy:1});let s=g.s;
+s+=pa(fp(P,g.X,g.Y,20,120),C.k,2.5)+tanline(P,g,T0,Math.max(20,T0-30),Math.min(120,T0+30),C.a,2)+dot(g.X(T0),g.Y(P(T0)),C.c,6);
+$('hz3r').innerHTML=`${T0} °C: R = ${F(10*(1+0.0039*(T0-20)),3)} Ω, P = ${F(P(T0),3)} W, eğim dP/dT ≈ <b>${F(slope(P,T0),4)} W/°C</b>`;return s});
+bindRange(['hz3t'],dX3,[v=>F(v,0)]);
 
 /* ---------- 4 konum hız ivme ---------- */
 const s4=t=>t*t*t-6*t*t+9*t,v4=t=>3*t*t-12*t+9,a4=t=>6*t-12;
@@ -683,11 +713,14 @@ fs.forEach((q,i)=>{const g=axes(W,h3,{x:[0,4],y:q[1],yl:q[2],ny:2,noxt:i<2,xl:i=
 const vv=v4(t);$('c4').textContent=`s(t) = t³ − 6t² + 9t. t = ${F(t,2)} s: s = ${F(s4(t),2)} m, v = ${F(vv,2)} m/s (${Math.abs(vv)<0.05?'duruyor':vv>0?'ileri':'geri'}), a = ${F(a4(t),2)} m/s².`;return s});
 bindRange(['s4t'],d4,[v=>F(v,2)]);
 
-mount('f4h',(W,H)=>{const g=axes(W,H,{x:[0,1],y:[0,13],xl:'t (s)',yl:'v (V)',m:{l:40,r:46},dx:0.2,dy:4});let s=g.s;
-s+=pa(fp(t=>12*t*t*(3-2*t),g.X,g.Y,0,1),C.b,2.5);const Y2=i=>g.Y(i/1.8*12*0.9);
-s+=pa(fp(t=>7.2*t*(1-t),g.X,i=>Y2(i),0,1),C.a,3);s+=dot(g.X(0.5),Y2(1.8),C.c,6)+tx(g.X(0.5),Y2(1.8)-12,'i_max = 1,8 mA',{a:'middle',cl:'bold'});
-s+=tx(g.X(0.97),g.Y(12)+16,'v(t)',{a:'end',cl:'s',c:C.b})+tx(g.X(0.2),Y2(7.2*0.16)-10,'i(t) (sağ ölçek)',{cl:'s',c:C.a});
-[0,0.9,1.8].forEach(i=>s+=tx(W-g.m.r+6,Y2(i)+4,F(i,1),{cl:'s',c:C.a}));return s});
+const dX4=mount('f4h',(W,H)=>{const Vf=val('hz4v'),Ts=val('hz4s'),Cc=100e-6;const im=1.5*Cc*Vf/Ts*1000;const tm=2;
+const g=axes(W,H,{x:[0,tm],y:[0,25],xl:'t (s)',yl:'v (V)',m:{l:40,r:46},dx:0.5,dy:5});let s=g.s;const imax=12;const Y2=i=>g.Y(i/imax*25);
+s+=pa(fp(t=>{const u=Math.min(1,t/Ts);return Vf*u*u*(3-2*u)},g.X,g.Y,0,tm,300),C.b,2.5);
+s+=pa(fp(t=>{if(t>Ts)return 0;const u=t/Ts;return Cc*Vf*6*u*(1-u)/Ts*1000},g.X,Y2,0,tm,300),C.a,3);
+s+=tx(g.X(tm)-4,g.Y(Vf)-8,'v(t)',{a:'end',cl:'s',c:C.b})+tx(g.X(Math.min(tm-0.4,Ts*0.5))+6,Y2(im)-10,'i(t), sağ ölçek (mA)',{cl:'s',c:C.a});
+[0,4,8,12].forEach(i=>s+=tx(W-g.m.r+6,Y2(i)+4,F(i,0),{cl:'s',c:C.a}));
+$('hz4r').innerHTML=`v(t) = ${F(Vf,1)}·u²(3 − 2u), u = t/${F(Ts,2)}; akım eğrisinin tepesi ≈ <b>${F(im,2)} mA</b>`;return s});
+bindRange(['hz4v','hz4s'],dX4,[v=>F(v,1),v=>F(v,2)]);
 
 /* ---------- 5 sin türevi ---------- */
 const d5=mount('f5',(W,H)=>{const x=val('s5x');const g=axes(W,H,{x:[0,6.4],y:[-1.5,1.5],xl:'x',yl:'y',dx:1});let s=g.s;
@@ -697,10 +730,14 @@ const m=Math.cos(x);s+=ln(g.X(x-0.8),g.Y(Math.sin(x)-0.8*m),g.X(x+0.8),g.Y(Math.
 s+=tx(W-16,g.m.t+14,`eğim = ${F(m,3)}`,{a:'end',cl:'bold',c:C.c});return s});
 bindRange(['s5x'],d5,[v=>F(v,2)]);
 
-mount('f5h',(W,H)=>{const g=axes(W,H,{x:[0,0.3],y:[-12,12],xl:'t (ms)',yl:'V',m:{l:40},dx:0.05,dy:5});let s=g.s;const f=16000,Vp=10,SR=0.5e6;
-s+=pa(fp(t=>Vp*Math.sin(2*Math.PI*f*t/1000),g.X,g.Y,0,0.3,300),C.m,1.6,'stroke-dasharray="5 5"');
-let y=0,P=[[0,0]];const N=1200,dt=0.3/N/1000;for(let i=1;i<=N;i++){const tt=i*dt,tgt=Vp*Math.sin(2*Math.PI*f*tt);const d=Math.max(-SR*dt,Math.min(SR*dt,tgt-y));y+=d;P.push([tt*1000,y])}
-s+=pa(ptsPath(P,g.X,g.Y),C.c,2.5);s+=tx(W-16,g.m.t+14,'16 kHz, 10 V: SR sınırı dalgayı üçgene çevirir',{a:'end',cl:'s'});return s});
+const dX5=mount('f5h',(W,H)=>{const f=val('hz5f')*1000,Vp=val('hz5v'),SR=0.5e6;const tm=3/f*1000;
+const g=axes(W,H,{x:[0,tm],y:[-13,13],xl:'t (ms)',yl:'V',m:{l:40},dy:5});let s=g.s;
+s+=pa(fp(t=>Vp*Math.sin(2*Math.PI*f*t/1000),g.X,g.Y,0,tm,300),C.m,1.6,'stroke-dasharray="5 5"');
+let y=0,P=[[0,0]];const N=1500,dt=tm/N/1000;for(let i=1;i<=N;i++){const tt=i*dt,tgt=Vp*Math.sin(2*Math.PI*f*tt);const d=Math.max(-SR*dt,Math.min(SR*dt,tgt-y));y+=d;P.push([tt*1000,y])}
+s+=pa(ptsPath(P,g.X,g.Y),C.c,2.5);const need=2*Math.PI*f*Vp/1e6,bad=need>0.5;
+s+=tx(W-16,g.m.t+14,'kesikli: istenen · kehribar: LM741 çıkışı',{a:'end',cl:'s'});
+$('hz5r').innerHTML=`istenen en büyük eğim 2πfV<sub>p</sub> = ${F(need,3)} V/µs, SR = 0,5 V/µs → <b style="color:${bad?C.no:C.ok}">${bad?'bozulur':'izleyebilir'}</b>`;return s});
+bindRange(['hz5f','hz5v'],dX5,[v=>F(v,1),v=>F(v,1)]);
 
 /* ---------- 6 e tabanı ---------- */
 const d6=mount('f6',(W,H)=>{const a=val('s6a');const g=axes(W,H,{x:[-2,2],y:[-0.5,5],xl:'x',yl:'y'});let s=g.s;const f=x=>Math.pow(a,x);
@@ -709,9 +746,11 @@ const L=Math.log(a);s+=ln(g.X(-2),g.Y(1-2*L),g.X(2),g.Y(1+2*L),C.b,2)+dot(g.X(0)
 $('c6').textContent=`Petrol: y = ${F(a,2)}ˣ, çivit: 0’daki teğeti, eğim (aʰ − 1)/h → ${F(L,4)}. Gri kesikli: eˣ (eğim tam 1). Eğimin 1 olduğu taban e ≈ 2,7183.`;return s});
 bindRange(['s6a'],d6,[v=>F(v,2)]);
 
-mount('f6h',(W,H)=>{const RB=T=>10000*Math.exp(3977*(1/(T+273.15)-1/298.15));const g=axes(W,H,{x:[0,50],y:[0,34],xl:'T (°C)',yl:'R (kΩ)',m:{l:40},dx:10,dy:10});let s=g.s;const Rk=T=>RB(T)/1000;
-s+=pa(fp(Rk,g.X,g.Y,0,50),C.k,2.5)+tanline(Rk,g,25,12,40,C.a,2.2);[[0,32.554],[10,19.872],[20,12.488],[25,10],[30,8.059],[40,5.33],[50,3.605]].forEach(p=>s+=dot(g.X(p[0]),g.Y(p[1]),C.b,3.5));
-s+=dot(g.X(25),g.Y(10),C.c,6)+tx(g.X(25)+8,g.Y(10)-12,'25 °C: eğim −447 Ω/K',{cl:'bold'});return s});
+const dX6=mount('f6h',(W,H)=>{const T0=val('hz6t');const RB=T=>10000*Math.exp(3977*(1/(T+273.15)-1/298.15));const g=axes(W,H,{x:[0,50],y:[0,34],xl:'T (°C)',yl:'R (kΩ)',m:{l:40},dx:10,dy:10});let s=g.s;const Rk=T=>RB(T)/1000;
+s+=pa(fp(Rk,g.X,g.Y,0,50),C.k,2.5)+tanline(Rk,g,T0,Math.max(0,T0-12),Math.min(50,T0+15),C.a,2.2);[[0,32.554],[10,19.872],[20,12.488],[25,10],[30,8.059],[40,5.33],[50,3.605]].forEach(p=>s+=dot(g.X(p[0]),g.Y(p[1]),C.b,3.5));
+s+=dot(g.X(T0),g.Y(Rk(T0)),C.c,6);
+$('hz6r').innerHTML=`${T0} °C: R ≈ ${F(RB(T0),0)} Ω, teğet eğimi dR/dT ≈ <b>${F(slope(RB,T0),1)} Ω/K</b>`;return s});
+bindRange(['hz6t'],dX6,[v=>F(v,0)]);
 
 /* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
 document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
