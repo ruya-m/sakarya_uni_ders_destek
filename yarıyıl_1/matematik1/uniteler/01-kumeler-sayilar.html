@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kümeler, sayılar, denklem ve eşitsizlikler · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="kumeler">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 1/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Kümeler, sayılar, denklem ve eşitsizlikler</h1>
+<p class="lede">Analiz "yakınlık" üzerine kurulu bir dildir: bir sayının başka bir sayıya ne kadar yakın olduğunu söyleyebilmek için önce sayıların nerede yaşadığını (kümeler), sayı doğrusunda delik olmadığını (reel sayılar) ve "yeterince yakın" sözünü nasıl yazacağımızı (mutlak değer, eşitsizlik) bilmemiz gerekir. Bu ünitenin sonunda bir tolerans şartını eşitsizliğe çevirip çözebileceksin.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §1.1 · Ders öğrenme çıktısı 1</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Sayı doğrusunda |x − a| &lt; r aralığı"></svg></div>
+<div class="read">
+<h4>Uzaklık olarak mutlak değer</h4>
+<p class="cap" style="margin-top:0">\(|x-a|\lt r\) "x, a'ya r'den daha yakın" demektir. Merkezi ve yarıçapı kaydır: aynı küme üç farklı dille yazılır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sA">a</label><input type="range" id="sA" min="-3" max="3" step="0.1" value="1"><output id="oA"></output>
+<label for="sR">r</label><input type="range" id="sR" min="0.1" max="3" step="0.1" value="1.5"><output id="oR"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#k1">1 Kümeler</a><a class="pa" href="#k2">2 Sayı kümeleri</a><a class="pa" href="#k3">3 Aralık ve mutlak değer</a><a class="pa" href="#k4">4 Özdeşlik ve denklem</a><a class="pa" href="#k5">5 Eşitsizlikler</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 KÜMELER ================= -->
+<section class="band" id="k1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Kümeler: "hangileri?" sorusunun dili</h2>
+<p>Bir güvenlik duvarı kuralı yazarken aslında şunu söylersin: "Şu adreslerden gelen, şu portlara giden paketler geçsin, şunlar geçmesin." Bu cümlenin her parçası bir <b>küme</b>dir ve "ve", "veya", "değil" bağlaçları kesişim, birleşim ve tümleyendir. Matematik de aynı ihtiyaçtan doğar: "Bu fonksiyon hangi \(x\) değerlerinde tanımlı?", "Bu eşitsizliği hangi sayılar sağlar?" sorularının cevabı bir sayı değil, bir kümedir.</p>
+<div class="box def"><h4>Tanım</h4>
+<p><b>Küme</b>, iyi tanımlanmış nesnelerin topluluğudur: verilen bir nesnenin kümeye ait olup olmadığı (\(x\in A\) ya da \(x\notin A\)) kesin olarak söylenebilmelidir. \(A\)'nın her elemanı \(B\)'de ise \(A\subseteq B\) (alt küme) yazılır; \(A\subseteq B\) ve \(B\subseteq A\) ise \(A=B\)'dir. Elemanı olmayan küme boş kümedir: \(\varnothing\).</p></div>
+<p>"İyi tanımlanmış" şartı süs değildir. "Büyük sayılar kümesi" bir küme değildir, çünkü 1000'in içinde olup olmadığına karar veremezsin; "1000'den büyük tam sayılar" ise kümedir. Kümeleri iki yolla yazarız:</p>
+<div class="eq">\[\begin{aligned}A&=\{1,2,3,4\}\quad\text{(liste)}\\ A&=\{x\in\mathbb Z:\ 1\le x\le 4\}\quad\text{(özellik)}\end{aligned}\]</div>
+<h3>Dört işlem</h3>
+<p>Evrensel küme \(U\) içinde çalışırken:</p>
+<div class="eq">\[\begin{aligned}A\cup B&=\{x:\ x\in A\ \text{veya}\ x\in B\}\\ A\cap B&=\{x:\ x\in A\ \text{ve}\ x\in B\}\\ A\setminus B&=\{x:\ x\in A\ \text{ve}\ x\notin B\}\\ A^{c}&=U\setminus A\end{aligned}\]</div>
+<p>Sağdaki çizimde her işlemin hangi bölgeyi boyadığını gör. Dikkat et: tanımların hepsi mantık bağlaçlarıyla yazıldı. Küme cebiri, mantığın şekle dökülmüş hâlidir.</p>
+<div class="box def"><h4>De Morgan kuralları</h4>
+<div class="eq">\[\begin{aligned}(A\cup B)^{c}&=A^{c}\cap B^{c}\\ (A\cap B)^{c}&=A^{c}\cup B^{c}\end{aligned}\]</div>
+<p>Sözle: "A'da ya da B'de olmayan" = "A'da olmayan ve B'de olmayan".</p></div>
+<details class="idea"><summary>İspat fikri: De Morgan'ın ilk kuralı</summary><ol>
+<li>İki kümenin eşitliğini göstermek için iki yönlü alt küme gösterilir: her eleman bir taraftan diğerine geçmeli.</li>
+<li>\(x\in(A\cup B)^c\) olsun. O hâlde \(x\notin A\cup B\); yani "\(x\in A\) veya \(x\in B\)" yanlış.</li>
+<li>"P veya Q" yanlışsa ikisi de yanlıştır: \(x\notin A\) ve \(x\notin B\), yani \(x\in A^c\cap B^c\).</li>
+<li>Her adım geri de okunabildiği için (\(\Leftrightarrow\)) ters yön de doğrudur; kümeler eşittir.</li>
+</ol></details>
+<h3>Kaç eleman? İçerme–dışarma</h3>
+<p>Sonlu kümelerde \(|A|\) eleman sayısını gösterir. Birleşimi sayarken kesişimi iki kez saydığın için bir kez çıkarırsın:</p>
+<div class="eq">\[|A\cup B|=|A|+|B|-|A\cap B|\]</div>
+<p><b>Sağlama:</b> \(A=\{1,2,3,4\}\), \(B=\{3,4,5\}\): \(4+3-2=5\) ve gerçekten \(A\cup B=\{1,2,3,4,5\}\).</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Kümeyi matematiğin ana nesnesi yapan Georg Cantor'dur: 1874'teki makalesinde reel sayıların doğal sayılarla bire bir eşlenemeyeceğini, yani "sonsuzların" farklı büyüklükte olabildiğini gösterdi (MacTutor, <i>Georg Cantor</i>). Ama "her özellik bir küme belirler" diyen saf yaklaşım bozuldu: Bertrand Russell 1901'de "kendini eleman olarak içermeyen kümelerin kümesi"nin kendini içerip içermediği sorusunun her iki cevabının da çelişki verdiğini fark etti ve bunu 1902'de Frege'ye yazdı (MacTutor, <i>Bertrand Russell</i>). Çözüm, kümelerin hangi kurallarla kurulabileceğini sınırlayan aksiyomlar oldu (Zermelo, 1908). Bugün kullandığımız "\(\{x\in\mathbb Z:\dots\}\)" yazımında \(x\)'i önceden var olan bir kümeden (\(\mathbb Z\)) seçmemiz bu dersin izidir. Çizimdeki daireler John Venn'in 1880 tarihli makalesinden gelir (MacTutor, <i>John Venn</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: güvenlik duvarı kuralları</h4>
+<p>IPv4 adres blokları CIDR gösterimiyle yazılır: <code>192.168.0.0/22</code>, ilk 22 biti sabit olan bütün adreslerdir; geriye \(32-22=10\) serbest bit kalır, yani blokta \(2^{10}=1024\) adres vardır (RFC 4632). İki CIDR bloğu ya ayrıktır ya da biri diğerinin alt kümesidir; çünkü önekler ya uyuşur ya uyuşmaz. "İzin ver A, yasakla D" kuralının geçirdiği adresler \(A\setminus D\) kümesidir. Port numaraları da kümelerle tanımlanır: 0–1023 sistem portları, 1024–49151 kullanıcı portları, 49152–65535 dinamik portlardır (RFC 6335).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(U=\{1,\dots,10\}\), \(A=\{x\in U: x\ \text{çift}\}\), \(B=\{x\in U: x\le 4\}\). \(A\cap B\), \(A\setminus B\), \((A\cup B)^c\) kümelerini yaz.
+<details class="ans"><summary>Cevap</summary><div>\(A=\{2,4,6,8,10\}\), \(B=\{1,2,3,4\}\). \(A\cap B=\{2,4\}\), \(A\setminus B=\{6,8,10\}\), \(A\cup B=\{1,2,3,4,6,8,10\}\) olduğundan \((A\cup B)^c=\{5,7,9\}\). Sağlama (De Morgan): \(A^c=\{1,3,5,7,9\}\), \(B^c=\{5,\dots,10\}\), \(A^c\cap B^c=\{5,7,9\}\). ✓</div></details></li>
+<li>Bir sınıfta 40 öğrencinin 25'i Python, 18'i C biliyor; 9'u ikisini de biliyor. Hiçbirini bilmeyen kaç kişi var?
+<details class="ans"><summary>Cevap</summary><div>\(|P\cup C|=25+18-9=34\), hiçbirini bilmeyen \(40-34=6\) kişi.</div></details></li>
+<li>\(A\setminus B=A\cap B^c\) eşitliğini tanımlardan göster.
+<details class="ans"><summary>Cevap</summary><div>\(x\in A\setminus B\iff x\in A\ \text{ve}\ x\notin B\iff x\in A\ \text{ve}\ x\in B^c\iff x\in A\cap B^c\).</div></details></li>
+<li><code>10.0.0.0/24</code> bloğunda kaç adres vardır? <code>10.0.0.128/25</code> onun alt kümesi midir?
+<details class="ans"><summary>Cevap</summary><div>\(2^{32-24}=256\) adres (10.0.0.0–10.0.0.255). /25 bloğu 10.0.0.128–10.0.0.255 aralığındaki \(2^7=128\) adrestir; ilk 24 biti aynı olduğundan alt kümedir.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="İki kümeli Venn şeması"></svg></div>
+<div class="ctl" style="grid-template-columns:1fr"><div class="btns" id="venB" style="margin:0"></div></div></div>
+<p class="cap">Bir işlem seç: boyalı bölge sonucu gösterir. Dikdörtgen evrensel küme \(U\).</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="896" data-tol="0.001">
+<span class="tag">Zor problem · 1</span>
+<h3>Güvenlik duvarı kaç adresi geçirir?</h3>
+<p>Bir laboratuvar ağının sınır cihazında üç kural var: (i) <code>192.168.0.0/22</code> bloğuna izin ver; (ii) <code>192.168.4.0/24</code> bloğuna izin ver; (iii) <code>192.168.1.0/24</code> ve <code>192.168.3.128/25</code> bloklarını yasakla (yasak kuralı izinlerden önce gelir). Geçişine izin verilen kaynak adres kümesi \((A\cup C)\setminus D\)'dir. Bu kümede kaç adres vardır?</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Adres blokları şeridi"></svg></div></div>
+<div class="try"><label for="i1">Adres sayısı:</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir ağ yöneticisi kural yazdığında "kaç cihaz etkileniyor?" sorusunu cevaplayabilmelidir; yanlış bir maske binlerce adresi açık bırakabilir. Kurallar küme işlemleri olduğu için cevap küme cebiriyle hesaplanır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> /\(k\) bloğunda \(32-k\) bit serbesttir, yani \(2^{32-k}\) adres vardır. \(D\subseteq A\cup C\) ise \(|(A\cup C)\setminus D|=|A\cup C|-|D|\) olur; çünkü \(D\) bütünüyle çıkarılan kümenin içindedir. \(A\) ile \(C\) ayrık ise \(|A\cup C|=|A|+|C|\) (içerme–dışarmada \(|A\cap C|=0\)).</li>
+<li><b>Adım adım çözüm.</b>
+<p>\(A\): 192.168.0.0 – 192.168.3.255, \(C\): 192.168.4.0 – 192.168.4.255.</p>
+<div class="eq">\[\begin{aligned}|A|&=2^{10}=1024\\ |C|&=2^{8}=256\\ A\cap C=\varnothing&\Rightarrow|A\cup C|=1280\\ |D_1|=256,&\ \ |D_2|=128\end{aligned}\]</div>
+\(D_1=192.168.1.0\text{–}1.255\) ve \(D_2=192.168.3.128\text{–}3.255\) ikisi de \(A\)'nın içinde ve birbirinden ayrık: \(|D|=384\).
+<div class="eq">\[|(A\cup C)\setminus D|=1280-384=896\]</div>
+<b>Sağlama:</b> Adresleri tek tek sayan kısa bir döngü (192.168.0.0'dan 192.168.4.255'e, 1280 adres) aynı sonucu, 896'yı verir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Kurallar birleşim (\(\cup\)) ve fark (\(\setminus\)); "ayrık mı, alt küme mi?" sorusu içerme–dışarma formülündeki \(|A\cap C|\) teriminin sıfır olup olmadığına karar verir. Kesişimi unutup \(|D|\)'yi \(A\)'nın dışında sansaydın yanlış sayardın.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Kural kümesi = küme ifadesi. Eleman sayısı için önce ayrıklık ve alt küme ilişkilerini belirle, sonra \(|X\cup Y|=|X|+|Y|-|X\cap Y|\) ve \(|X\setminus Y|=|X|-|X\cap Y|\) kullan. Cevap: 896 adres.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 SAYI KÜMELERİ ================= -->
+<section class="band" id="k2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> Sayı kümeleri: her genişleme bir denklemi çözmek için</h2>
+<p>Sayı kümelerini ezberlemek yerine, her birinin hangi soruyu cevaplayamadığı için bir sonrakine geçildiğini izle:</p>
+<div class="scroll"><table class="dt">
+<tr><th>Küme</th><th>Örnek eleman</th><th>Çözemediği denklem</th></tr>
+<tr><td>\(\mathbb N=\{1,2,3,\dots\}\)</td><td>\(7\)</td><td>\(x+3=1\)</td></tr>
+<tr><td>\(\mathbb Z=\{\dots,-1,0,1,\dots\}\)</td><td>\(-2\)</td><td>\(2x=1\)</td></tr>
+<tr><td>\(\mathbb Q=\{p/q:\ q\ne0\}\)</td><td>\(1/2\)</td><td>\(x^2=2\)</td></tr>
+<tr><td>\(\mathbb R\)</td><td>\(\sqrt2\)</td><td>\(x^2=-1\)</td></tr>
+</table></div>
+<p>Böylece \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\). (Kimi kitaplar 0'ı da \(\mathbb N\)'ye katar; ders kitabını izle.) Son satırdaki engel karmaşık sayılarla aşılır, ama Matematik 1 reel sayılarda kalır.</p>
+<div class="box def"><h4>Rasyonel ve irrasyonel</h4>
+<p>Bir reel sayı iki tam sayının oranı olarak yazılabiliyorsa <b>rasyonel</b>dir. Rasyonel sayıların ondalık açılımı ya biter (\(3/8=0{,}375\)) ya da bir noktadan sonra periyodik tekrar eder (\(1/7=0{,}\overline{142857}\)). Bitmeyen ve tekrarlamayan açılımlı sayılar <b>irrasyonel</b>dir: \(\sqrt2,\ \pi,\ e\) (Thomas §1.1).</p></div>
+<details class="idea"><summary>İspat fikri: \(\sqrt2\) rasyonel değildir</summary><ol>
+<li>Tersini varsay: \(\sqrt2=p/q\), kesir sadeleşmiş (p ve q'nun ortak böleni yok).</li>
+<li>Kare al: \(p^2=2q^2\). Sağ taraf çift, o hâlde \(p^2\) çift, dolayısıyla \(p\) çifttir (tek sayının karesi tektir). \(p=2k\) yaz.</li>
+<li>\(4k^2=2q^2\Rightarrow q^2=2k^2\): aynı gerekçeyle \(q\) de çifttir.</li>
+<li>\(p\) ve \(q\) ikisi de çift, yani 2 ortak bölen; "sadeleşmiş" varsayımıyla çelişki. Varsayım yanlıştır.</li>
+</ol></details>
+<h3>Rasyonellerin yoğunluğu ve delikleri</h3>
+<p>İki rasyonel sayı arasında her zaman bir rasyonel daha vardır: \(a\lt b\) ise \(a\lt\frac{a+b}2\lt b\). Yani rasyoneller sayı doğrusunda "her yerde"dir. Yine de \(\sqrt2\)'nin yeri boştur: \(\mathbb Q\)'da \(x^2\lt2\) olan sayılar kümesinin en küçük üst sınırı yoktur. Reel sayıları rasyonellerden ayıran özellik budur: <b>tamlık</b>. Üstten sınırlı her boş olmayan reel sayı kümesinin bir en küçük üst sınırı vardır (Thomas §1.1). Limit, süreklilik ve ara değer teoremi bu özelliğe yaslanır: delikli bir doğruda "bir sayıya yaklaşan dizi" varacak yer bulamayabilirdi.</p>
+<p>Sağdaki araç tamlığı somutlaştırır: \([1,2]\) aralığını her adımda ikiye bölüp \(x^2=2\)'nin kökünü içeren yarıyı tutar. Aralıklar iç içe geçer ve genişlikleri \(1/2^n\) ile küçülür; tek bir reel sayıya, \(\sqrt2\)'ye sıkışırlar.</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Kenarı 1 olan karenin köşegeninin kenarla "ortak ölçüsü" olmadığı, yani oranının bir tam sayı oranı olmadığı keşfi Pisagorcu okula atfedilir; kimin bulduğu kesin olarak bilinmez (MacTutor, <i>Pythagoras of Samos</i>). Bu keşif, "her uzunluk bir sayı oranıdır" inancını yıktı ve Yunan geometrisini sayılar yerine uzunluklarla çalışmaya yöneltti. Boşluğun kesin cevabı 2000 yıldan fazla sonra geldi: Richard Dedekind 1872'de reel sayıları rasyonelleri ikiye ayıran "kesimler" olarak tanımladı ve doğrunun sürekliliğini ilk kez bir tanıma bağladı (MacTutor, <i>Richard Dedekind</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: bilgisayar reel sayı tutamaz</h4>
+<p>Bilgisayar yalnızca sonlu bit tutar; bu yüzden makinedeki her sayı bir rasyoneldir, hatta paydası 2'nin kuvveti olan bir rasyoneldir. \(0{,}1=1/10\)'un paydasında 5 çarpanı olduğundan ikili açılımı periyodiktir: \(0{,}1=0{,}0\overline{0011}_2\). IEEE 754 tek duyarlıklı (float32) sayıda anlamlı kısım 24 bittir; 1'den büyük ilk sayı \(1+2^{-23}\approx1+1{,}19\cdot10^{-7}\)'dir (IEEE 754-2019). Bu küçük kesme hatası birikirse ölümcül olabilir: aşağıdaki zor problem gerçek bir olaydır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(0{,}\overline{36}\) sayısını \(p/q\) biçiminde yaz.
+<details class="ans"><summary>Cevap</summary><div>\(x=0{,}3636\ldots\Rightarrow100x=36{,}3636\ldots\); çıkarınca \(99x=36\), \(x=36/99=4/11\). Sağlama: \(4\div11=0{,}363636\ldots\) ✓</div></details></li>
+<li>\(\sqrt2+1\) irrasyonel midir? Gerekçelendir.
+<details class="ans"><summary>Cevap</summary><div>Evet. Rasyonel olsaydı (\(r\)), \(\sqrt2=r-1\) de rasyonel olurdu (iki rasyonelin farkı rasyoneldir). Çelişki.</div></details></li>
+<li>İkiye bölme yöntemiyle \(\sqrt2\)'yi \(10^{-3}\) genişliğinde bir aralığa sıkıştırmak için en az kaç adım gerekir?
+<details class="ans"><summary>Cevap</summary><div>\([1,2]\)'nin genişliği 1; \(n\) adımda \(2^{-n}\). \(2^{-n}\le10^{-3}\iff 2^n\ge1000\iff n\ge10\) (\(2^{10}=1024\)). 10 adım.</div></details></li>
+<li>İki irrasyonelin toplamı her zaman irrasyonel midir?
+<details class="ans"><summary>Cevap</summary><div>Hayır: \(\sqrt2+(-\sqrt2)=0\) rasyoneldir.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig short"><svg id="f2" role="img" aria-label="İkiye bölme ile karekök iki"></svg></div>
+<div class="ctl"><label for="s2n">adım</label><input type="range" id="s2n" min="0" max="12" step="1" value="3"><output id="o2n"></output></div></div>
+<table class="dt" id="t2"></table>
+<p class="cap">Her adımda orta noktanın karesi 2'den küçükse sol uç, büyükse sağ uç oraya taşınır.</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="0.3433" data-tol="0.01">
+<span class="tag">Zor problem · 2</span>
+<h3>0,1 saniyenin bedeli: Patriot saat kayması</h3>
+<p>25 Şubat 1991'de Dhahran'da bir Patriot bataryası gelen bir Scud füzesini yakalayamadı; füze bir kışlaya düştü ve 28 asker öldü. ABD Sayıştayı (GAO) raporuna göre sistem, saati 0,1 s'lik tıklarla sayıyor ve süreyi tık sayısını 24 bitlik sabit noktalı bir yazmaçta tutulan 0,1 ile çarparak buluyordu; batarya yaklaşık 100 saattir kesintisiz çalışıyordu (GAO/IMTEC-92-26). 0,1'in ikili açılımı virgülden sonraki 23 bitte <b>kesilerek</b> (yuvarlanmadan) saklandığına göre, 100 saat sonunda hesaplanan süre gerçek süreden kaç saniye geride kalır?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Saat hatasının çalışma süresiyle büyümesi"></svg></div></div>
+<div class="try"><label for="i2">Hata (s):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Gömülü sistemler çoğu zaman kayan noktalı birim yerine sabit noktalı aritmetik kullanır. Paydası 2'nin kuvveti olmayan her rasyonel (0,1 gibi) ikili sistemde sonlu bitle tam yazılamaz. Tek bir tıktaki hata gözle görülmeyecek kadar küçüktür, ama tık sayısıyla çarpılır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(0{,}1\cdot2^{23}=838\,860{,}8\). 23 bitte kesmek, tam kısmı almaktır: saklanan değer \(c=\lfloor838\,860{,}8\rfloor/2^{23}=838\,860/2^{23}\). Tık başına hata \(e=0{,}1-c\); toplam hata = tık sayısı × \(e\).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}e&=\frac{838\,860{,}8-838\,860}{2^{23}}\\ &=\frac{0{,}8}{8\,388\,608}\\ &\approx9{,}537\cdot10^{-8}\ \text{s}\\ N&=\frac{100\cdot3600}{0{,}1}=3{,}6\cdot10^{6}\\ N\,e&\approx0{,}3433\ \text{s}\end{aligned}\]</div>
+<b>Sağlama:</b> GAO raporunun ek tablosunda 100 saat için hata 0,3433 s, 20 saat için 0,0687 s verilir; \(0{,}3433\cdot20/100=0{,}0687\) ✓ (hata çalışma süresiyle doğrusal artar). Python'da <code>Fraction(1,10)-Fraction(838860,2**23)</code> tam olarak \(1/10485760\) verir; \(3{,}6\cdot10^6/10\,485\,760=0{,}34332\ldots\) ✓</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> 0,1 rasyoneldir ama paydası (10) 5 çarpanı taşıdığı için ikili açılımı periyodiktir; makinenin tuttuğu sayı \(0{,}1\)'e "yakın" başka bir rasyoneldir. Sayı kümeleri ayrımı burada gerçek bir mühendislik kısıtıdır: makine \(\mathbb R\)'de değil, sonlu bir alt kümesinde çalışır. Rapora göre 0,34 s'lik kayma, radarın füzeyi aradığı pencereyi yaklaşık 687 m kaydırdı.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Tek tıkta \(\approx9{,}5\cdot10^{-8}\) s'lik kesme hatası, \(3{,}6\) milyon tıkta \(\approx0{,}343\) s olur. Ders: bir hatanın büyüklüğünü değil, kaç kez tekrarlandığını da sor; ondalık sabitleri ikili sistemde tam saklanamayacak şekilde seçme ya da sayacı tam sayı olarak tut.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ARALIK VE MUTLAK DEĞER ================= -->
+<section class="band" id="k3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Aralıklar ve mutlak değer: "ne kadar yakın?" sorusunun cevabı</h2>
+<p>Reel sayıların alt kümeleri arasında en çok kullandıklarımız <b>aralıklar</b>dır: bir sensörün ölçüm aralığı, bir direncin tolerans aralığı, bir fonksiyonun tanım kümesi.</p>
+<div class="scroll"><table class="dt">
+<tr><th>Gösterim</th><th>Küme</th><th>Tür</th></tr>
+<tr><td>\((a,b)\)</td><td>\(\{x: a\lt x\lt b\}\)</td><td>açık</td></tr>
+<tr><td>\([a,b]\)</td><td>\(\{x: a\le x\le b\}\)</td><td>kapalı</td></tr>
+<tr><td>\([a,b)\)</td><td>\(\{x: a\le x\lt b\}\)</td><td>yarı açık</td></tr>
+<tr><td>\((a,\infty)\)</td><td>\(\{x: x\gt a\}\)</td><td>sonsuz</td></tr>
+</table></div>
+<p>\(\infty\) bir sayı değildir; "sınır yok" demektir, bu yüzden hiçbir zaman köşeli parantezle yazılmaz.</p>
+<div class="box def"><h4>Mutlak değer</h4>
+<div class="eq">\[|x|=\begin{cases}x,& x\ge0\\ -x,& x\lt0\end{cases}\qquad |x|=\sqrt{x^2}\]</div>
+<p>Geometrik anlamı: \(|x|\), \(x\)'in 0'a uzaklığıdır; \(|x-a|\) ise \(x\)'in \(a\)'ya uzaklığıdır (Thomas §1.1).</p></div>
+<p>Analizde mutlak değerin asıl görevi bu son cümlededir. "x, a'ya r'den daha yakın" cümlesi üç dille yazılır ve üçü aynı kümedir:</p>
+<div class="eq">\[\begin{aligned}|x-a|\lt r&\iff -r\lt x-a\lt r\\ &\iff a-r\lt x\lt a+r\\ &\iff x\in(a-r,\,a+r)\end{aligned}\]</div>
+<p>\(|x-a|\gt r\) ise "a'dan r'den daha uzak" demektir ve iki parçalı bir kümedir: \(x\lt a-r\) veya \(x\gt a+r\).</p>
+<h3>Özellikler ve üçgen eşitsizliği</h3>
+<div class="eq">\[\begin{aligned}|ab|&=|a|\,|b|,\qquad \left|\tfrac ab\right|=\tfrac{|a|}{|b|}\\ |a+b|&\le|a|+|b|\end{aligned}\]</div>
+<p>Son satır <b>üçgen eşitsizliği</b>dir: iki hatanın toplamının büyüklüğü, büyüklüklerinin toplamını geçemez. Hatalar ters işaretliyse birbirini kısmen götürür ve eşitsizlik kesin olur.</p>
+<details class="idea"><summary>İspat fikri: üçgen eşitsizliği</summary><ol>
+<li>Her \(x\) için \(-|x|\le x\le|x|\) doğrudur (iki durumu dene).</li>
+<li>Bunu \(a\) ve \(b\) için yazıp topla: \(-(|a|+|b|)\le a+b\le|a|+|b|\).</li>
+<li>\(-r\le y\le r\iff|y|\le r\) olduğundan (\(r=|a|+|b|\), \(y=a+b\)): \(|a+b|\le|a|+|b|\).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Mutlak değer, ondokuzuncu yüzyılda limitin titizleştirilmesiyle merkezî bir araç oldu. Cauchy ve ardından Weierstrass, "\(x\), \(a\)'ya yaklaşınca \(f(x)\), \(L\)'ye yaklaşır" gibi hareket içeren ifadeleri "\(|x-a|\lt\delta\) iken \(|f(x)-L|\lt\varepsilon\)" biçiminde, yalnızca eşitsizliklerle yazdı (MacTutor, <i>Karl Weierstrass</i>). Bugünkü \(|x|\) gösterimi Weierstrass'a atfedilir (Cajori, <i>A History of Mathematical Notations</i>). Böylece "yaklaşmak" bir hareket sezgisi olmaktan çıkıp kontrol edilebilir bir uzaklık şartı oldu; bu ünitede öğrendiğin dil, Limit ünitesinin ε–δ tanımının ta kendisidir.</p></div>
+<div class="box eng"><h4>Mühendislikte: tolerans bir mutlak değer eşitsizliğidir</h4>
+<p>Altın renkli dördüncü bant, direncin değerinin nominalin %5'i içinde olduğunu söyler (IEC 60062). 10 kΩ'luk bir direnç için: \(|R-10\,\text{k}\Omega|\le0{,}05\cdot10\,\text{k}\Omega=500\ \Omega\), yani \(R\in[9{,}5;\ 10{,}5]\ \text{k}\Omega\). Seri bağlı iki direncin toplam hatası üçgen eşitsizliğiyle sınırlanır: \(|(R_1+R_2)-(R_{10}+R_{20})|\le|R_1-R_{10}|+|R_2-R_{20}|\).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(|2x-3|\le5\) eşitsizliğini çöz, aralık olarak yaz.
+<details class="ans"><summary>Cevap</summary><div>\(-5\le2x-3\le5\Rightarrow-2\le2x\le8\Rightarrow-1\le x\le4\): \([-1,4]\). Sağlama: uçlarda \(|{-5}|=|5|=5\) ✓, \(x=0\): \(|{-3}|=3\le5\) ✓</div></details></li>
+<li>\(|x+1|\gt2\) eşitsizliğini çöz.
+<details class="ans"><summary>Cevap</summary><div>\(x+1\lt-2\) veya \(x+1\gt2\): \(x\lt-3\) veya \(x\gt1\), yani \((-\infty,-3)\cup(1,\infty)\).</div></details></li>
+<li>\(x\in(2{,}9;\ 3{,}1)\) aralığını \(|x-a|\lt r\) biçiminde yaz.
+<details class="ans"><summary>Cevap</summary><div>Merkez \(a=(2{,}9+3{,}1)/2=3\), yarıçap \(r=0{,}1\): \(|x-3|\lt0{,}1\).</div></details></li>
+<li>\(|a-b|\ge\big||a|-|b|\big|\) eşitsizliğini üçgen eşitsizliğinden çıkar.
+<details class="ans"><summary>Cevap</summary><div>\(|a|=|(a-b)+b|\le|a-b|+|b|\Rightarrow|a|-|b|\le|a-b|\). \(a,b\) yer değiştirince \(|b|-|a|\le|a-b|\). İkisi birlikte: \(\big||a|-|b|\big|\le|a-b|\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="y = |x − a| grafiği ve y = r doğrusu"></svg></div>
+<div class="ctl"><label for="s3a">a</label><input type="range" id="s3a" min="-2" max="2" step="0.1" value="0.5"><output id="o3a"></output>
+<label for="s3r">r</label><input type="range" id="s3r" min="0.2" max="3" step="0.1" value="1.5"><output id="o3r"></output></div></div>
+<p class="cap">\(|x-a|\lt r\) çözümü: V biçimli grafiğin \(y=r\) doğrusunun <i>altında</i> kalan kısmı (petrol). Kehribar kısım \(|x-a|\gt r\).</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="2.625" data-tol="0.002">
+<span class="tag">Zor problem · 3</span>
+<h3>Gerilim bölücünün en kötü durumu</h3>
+<p>Bir mikrodenetleyicinin ADC girişine 5,00 V'luk kaynaktan iki direnç ile bölünmüş gerilim veriliyor: \(V_o=V_s\,\dfrac{R_2}{R_1+R_2}\), \(R_1=R_2=10\ \text{k}\Omega\), ikisi de %5 toleranslı. Tasarımcı \(V_o\)'nun 2,5 V'tan sapmasının üst sınırını bilmek istiyor. Toleranslar içinde \(V_o\)'nun alabileceği <b>en büyük</b> değer kaç volttur?</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Çıkış geriliminin direnç değerlerine göre değişimi"></svg></div></div>
+<div class="try"><label for="i3">\(V_{o,\max}\) (V):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Üretimde her direnç farklı çıkar; devrenin <i>bütün</i> izinli parça değerleri için çalışması gerekir. "En kötü durum analizi" toleransları aralık olarak alır ve çıkışın alabileceği aralığı bulur.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Aynı akım iki dirençten geçer: \(I=V_s/(R_1+R_2)\), \(V_o=IR_2\). Payı ve paydayı \(R_2\)'ye bölünce \(V_o=V_s/(1+R_1/R_2)\) olur. Bu biçim davranışı açığa çıkarır: \(R_1/R_2\) oranı küçüldükçe payda küçülür, \(V_o\) büyür. Demek ki en büyük \(V_o\) için \(R_1\) en küçük, \(R_2\) en büyük seçilmeli.</li>
+<li><b>Adım adım çözüm.</b> Toleranslar: \(|R_i-10|\le0{,}5\) kΩ \(\Rightarrow R_i\in[9{,}5;\ 10{,}5]\) kΩ.
+<div class="eq">\[\begin{aligned}\left(\frac{R_1}{R_2}\right)_{\!\min}&=\frac{9{,}5}{10{,}5}\approx0{,}9048\\ V_{o,\max}&=\frac{5\cdot10{,}5}{9{,}5+10{,}5}\\ &=2{,}625\ \text{V}\\ V_{o,\min}&=\frac{5\cdot9{,}5}{20}=2{,}375\ \text{V}\end{aligned}\]</div>
+Sonuç: \(|V_o-2{,}5|\le0{,}125\) V, yani bağıl sapma %5. <b>Sağlama:</b> Dört köşe birleşimini (\(R_1,R_2\in\{9{,}5;10{,}5\}\)) hesapla: 2,5; 2,5; 2,625; 2,375; uç değerler beklenen köşelerde ✓. Ayrıca birim: V × (kΩ/kΩ) = V ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Tolerans bir mutlak değer eşitsizliği \(|R-R_0|\le0{,}05R_0\), yani bir kapalı aralıktır. Eşitsizliğin kuralları (pozitif sayıyla bölmek yönü korur, \(1/t\) pozitiflerde yönü çevirir) sayesinde aralığın hangi ucunun en kötü olduğuna hesap yapmadan karar verdik.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Toleranslı parçalarda çıktı bir sayı değil bir aralıktır. Formülü monotonluğu görülecek biçimde yaz (\(V_s/(1+R_1/R_2)\)), sonra her değişkenin uygun ucunu seç. \(V_o\in[2{,}375;\ 2{,}625]\) V.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ÖZDEŞLİK VE DENKLEM ================= -->
+<section class="band" id="k4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Özdeşlik ve denklem: "her zaman mı, ne zaman?"</h2>
+<p>Eşittir işareti iki farklı iş görür. \((a+b)^2=a^2+2ab+b^2\) <b>her</b> \(a,b\) için doğrudur: bu bir <b>özdeşlik</b>tir, "bu iki ifade aynı fonksiyonun iki yazılışıdır" der. \(x^2-5x+6=0\) ise yalnızca bazı \(x\)'ler için doğrudur: bu bir <b>denklem</b>dir, "bunu sağlayan \(x\)'leri bul" der. Denklemin cevabı bir kümedir: çözüm kümesi.</p>
+<div class="box def"><h4>Tanımlar</h4>
+<p><b>Özdeşlik:</b> değişkenlerin tanımlı olduğu her değer için doğru olan eşitlik. <b>Denklem:</b> değişkenlerin yalnızca bazı değerleri için doğru olabilen eşitlik; bu değerlerin kümesi <b>çözüm kümesi</b>dir. İki denklem aynı çözüm kümesine sahipse <b>denk</b>tir.</p></div>
+<p>Bir özdeşliği nasıl tanırsın? Her iki tarafı aynı biçime getirebiliyorsan özdeşliktir. Tek bir karşı örnek bulursan değildir: \((a+b)^2=a^2+b^2\), \(a=b=1\)'de \(4\ne2\) verir, özdeşlik değildir.</p>
+<h3>Denklem çözmek = denk adımlar zinciri</h3>
+<p>Çözerken yaptığın her adım çözüm kümesini korumalıdır. Her iki tarafa aynı sayıyı eklemek ya da sıfırdan farklı bir sayıyla çarpmak korur. İki adım ise korumayabilir:</p>
+<ul>
+<li><b>Kare almak</b> yeni kök ekleyebilir: \(a=b\Rightarrow a^2=b^2\), ama tersi doğru değil (\(a=-b\) de olabilir).</li>
+<li><b>Değişken içeren ifadeye bölmek</b> kök kaybettirebilir: \(x^2=x\)'i \(x\)'e bölersen \(x=0\) kaybolur.</li>
+</ul>
+<p>Örnek: \(\sqrt{x+2}=x\).</p>
+<div class="eq">\[\begin{aligned}x+2&=x^2\quad\text{(kare)}\\ x^2-x-2&=0\\ (x-2)(x+1)&=0\Rightarrow x\in\{2,-1\}\end{aligned}\]</div>
+<p><b>Sağlama</b> burada zorunludur: \(x=2\): \(\sqrt4=2\) ✓. \(x=-1\): \(\sqrt1=1\ne-1\) ✗. Kare alma \(-1\)'i ekledi, çünkü \(-1\) aslında \(-\sqrt{x+2}=x\) denkleminin köküdür. Çözüm kümesi \(\{2\}\). Sağdaki çizimde iki eğrinin kesişimini ve karesi alınmış denklemin fazladan kesişimini gör.</p>
+<h3>İkinci derece denklem: tam kareye tamamlama</h3>
+<p>\(ax^2+bx+c=0\) (\(a\ne0\)) için formül ezberlenmez, türetilir:</p>
+<div class="eq">\[\begin{aligned}x^2+\tfrac bax&=-\tfrac ca\\ \left(x+\tfrac b{2a}\right)^2&=\frac{b^2-4ac}{4a^2}\\ x&=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\end{aligned}\]</div>
+<p>Diskriminant \(\Delta=b^2-4ac\) negatifse sağ taraf negatif bir sayının karesine eşit olurdu: reel çözüm yoktur.</p>
+<details class="idea"><summary>İspat fikri: \(ab=0\iff a=0\) veya \(b=0\)</summary><ol>
+<li>Çarpanlara ayırarak çözmenin dayanağı budur.</li>
+<li>\(a\ne0\) ise \(1/a\) vardır; \(ab=0\)'ı \(1/a\) ile çarp: \(b=0\).</li>
+<li>Yani "sıfır çarpımı" ancak bir çarpan sıfırsa mümkündür. (Bölmenin her yerde mümkün olmadığı tam sayı modüler aritmetiğinde bu kural bozulabilir: mod 6'da \(2\cdot3=0\).)</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>"Cebir" sözcüğü, Muhammed bin Musa el-Harezmî'nin 820'ler civarında Bağdat'ta yazdığı <i>el-Kitâbü'l-muhtasar fî hisâbi'l-cebr ve'l-mukâbele</i> kitabının adından gelir. Harezmî ikinci derece denklemleri sembolsüz, sözle ve kareyi geometrik olarak tamamlayarak çözdü; negatif katsayıları kabul etmediği için denklemleri altı ayrı türe ayırdı (MacTutor, <i>al-Khwarizmi</i>). Eşittir işaretini (=) ise Robert Recorde 1557'de <i>The Whetstone of Witte</i>'de "iki paralel çizgi kadar eşit iki şey olamaz" diyerek önerdi (MacTutor, <i>Robert Recorde</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: 555 zamanlayıcı ile osilatör</h4>
+<p>NE555 kararsız (astable) modda bir kare dalga üretir. Veri sayfasındaki denklemler: yüksek süre \(t_H\approx0{,}693(R_A+R_B)C\), düşük süre \(t_L\approx0{,}693R_BC\), frekans \(f\approx\dfrac{1{,}44}{(R_A+2R_B)C}\) (Texas Instruments, <i>NE555 veri sayfası</i>). Tasarım, istenen \(f\) ve doluluk oranından \(R_A,R_B\) bilinmeyenlerini bulmaktır: bir denklem sistemi.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\dfrac{x^2-1}{x-1}=x+1\) bir özdeşlik midir?
+<details class="ans"><summary>Cevap</summary><div>Tanımlı olduğu her yerde (\(x\ne1\)) doğrudur, çünkü \(x^2-1=(x-1)(x+1)\). \(x=1\)'de sol taraf tanımsızdır. "\(x\ne1\) için özdeşlik" demek doğrudur; bu fark Limit ünitesindeki "delik"in kaynağıdır.</div></details></li>
+<li>\(\sqrt{2x+3}=x\) denklemini çöz.
+<details class="ans"><summary>Cevap</summary><div>Kare: \(x^2-2x-3=0\Rightarrow(x-3)(x+1)=0\). \(x=3\): \(\sqrt9=3\) ✓; \(x=-1\): \(\sqrt1=1\ne-1\) ✗. Çözüm \(\{3\}\).</div></details></li>
+<li>\(x^3=4x\) denklemini çöz (bölerek değil).
+<details class="ans"><summary>Cevap</summary><div>\(x^3-4x=x(x-2)(x+2)=0\Rightarrow\{-2,0,2\}\). \(x\)'e bölseydin 0'ı kaybederdin.</div></details></li>
+<li>Paralel iki direncin eşdeğeri \(R=\dfrac{R_1R_2}{R_1+R_2}\). \(R_1=6\ \text{k}\Omega\) iken \(R=4\ \text{k}\Omega\) olması için \(R_2\) ne olmalı?
+<details class="ans"><summary>Cevap</summary><div>\(4(6+R_2)=6R_2\Rightarrow24=2R_2\Rightarrow R_2=12\) kΩ. Sağlama: \(6\cdot12/18=4\) ✓</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Karekök denkleminin grafik çözümü"></svg></div>
+<div class="ctl" style="grid-template-columns:1fr"><div class="btns" style="margin:0"><button type="button" id="b4">Kare al: \(x+2=x^2\)</button></div></div></div>
+<p class="cap">Petrol: \(y=\sqrt{x+2}\), çivit: \(y=x\). Düğmeye bas: kare alınmış denklemin iki tarafı (\(y=x+2\) ve \(y=x^2\)) çizilir; fazladan kesişim \(x=-1\) belirir.</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="5760" data-tol="0.005">
+<span class="tag">Zor problem · 4</span>
+<h3>555 ile 1 kHz, %60 doluluk</h3>
+<p>Bir buzzer sürücüsü için NE555 kararsız modda 1,00 kHz ve %60 doluluk oranında (periyodun %60'ı yüksek) bir kare dalga üretmeli. Kondansatör \(C=100\ \text{nF}\). Veri sayfası yaklaşımlarını (\(f=1{,}44/((R_A+2R_B)C)\), \(t_H=0{,}693(R_A+R_B)C\), \(t_L=0{,}693R_BC\)) kullanarak \(R_B\) kaç ohm olmalı?</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="555 çıkış dalga biçimi"></svg></div></div>
+<div class="try"><label for="i4">\(R_B\) (Ω):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Devre denklemleri "parçalar verildiğinde ne olur?" sorusunu cevaplar; tasarım ise tersini sorar: "istediğim davranış için parçalar ne olmalı?" Bu, denklemleri bilinmeyen dirençlere göre çözmektir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Kondansatör yükselirken \(R_A+R_B\) üzerinden, boşalırken yalnız \(R_B\) üzerinden akım geçer. Eşik gerilimleri \(V_{CC}/3\) ve \(2V_{CC}/3\) olduğundan her yarım periyot \(RC\ln2\approx0{,}693RC\) sürer. Periyot \(T=t_H+t_L=0{,}693(R_A+2R_B)C\), \(f=1/T\approx1{,}44/((R_A+2R_B)C)\). Doluluk \(D=t_H/T=(R_A+R_B)/(R_A+2R_B)\): \(0{,}693\) ve \(C\) sadeleşir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}R_A+2R_B&=\frac{1{,}44}{fC}=\frac{1{,}44}{10^3\cdot10^{-7}}\\ &=14\,400\ \Omega\\ R_A+R_B&=0{,}6\cdot14\,400=8640\ \Omega\\ R_B&=14\,400-8640=5760\ \Omega\\ R_A&=8640-5760=2880\ \Omega\end{aligned}\]</div>
+<b>Sağlama:</b> \(t_H=0{,}693\cdot8640\cdot10^{-7}=0{,}599\) ms, \(t_L=0{,}693\cdot5760\cdot10^{-7}=0{,}399\) ms; \(T=0{,}998\) ms, \(f\approx1{,}002\) kHz (fark, 1,44 ile \(1/0{,}693=1{,}443\) arasındaki yuvarlamadan) ve \(D=0{,}599/0{,}998=0{,}600\) ✓. Pratikte E serisinden 5,6 kΩ ve 2,7 kΩ + trimpot seçilir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İki bilinmeyen, iki denklem: \(R_A+2R_B=14\,400\) ve \(R_A+R_B=8640\). Taraf tarafa çıkarmak denk bir adımdır (çözüm kümesini değiştirmez). Ayrıca 555'in bu bağlantısında \(D=(R_A+R_B)/(R_A+2R_B)\) her zaman %50'den büyüktür; \(D=0{,}4\) isteseydin denklemin pozitif çözümü olmazdı (\(R_A\lt0\)). Denklemi çözmek, çözüm kümesinin boş olup olmadığını da söyler.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Davranış şartlarını (\(f\), \(D\)) denklemlere çevir, sadeleşen sabitleri at, doğrusal sistemi çöz ve sonucu ileri hesapla sına. \(R_B=5760\ \Omega\), \(R_A=2880\ \Omega\).</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 5 EŞİTSİZLİKLER ================= -->
+<section class="band" id="k5"><div class="wrap sec">
+<div>
+<h2><span class="n">5</span> Eşitsizlikler: işaret değiştiren her adımı izle</h2>
+<p>Mühendislik şartnameleri genellikle eşitlik değil eşitsizlik söyler: "akım 20 mA'i geçmesin", "gerilim 3,0 V'un altına düşmesin". Eşitsizliğin çözümü yine bir kümedir, çoğunlukla aralıkların birleşimi.</p>
+<div class="box def"><h4>Eşitsizlik kuralları (Thomas §1.1)</h4>
+<div class="eq l">\[\begin{aligned}&a\lt b\Rightarrow a+c\lt b+c\\ &a\lt b,\ c\gt0\Rightarrow ac\lt bc\\ &a\lt b,\ c\lt0\Rightarrow ac\gt bc\\ &0\lt a\lt b\Rightarrow \tfrac1a\gt\tfrac1b\end{aligned}\]</div>
+<p>Negatif sayıyla çarpmak ve pozitif sayılarda ters almak yönü çevirir.</p></div>
+<p>Neden negatifle çarpınca yön döner? Sayı doğrusunu 0 etrafında aynalarsın: sağdaki sola geçer. \(2\lt5\) iken \(-2\gt-5\).</p>
+<h3>Değişkenli ifadeyle çarpmak: işaret tablosu</h3>
+<p>\(\dfrac{x-1}{x+2}\ge0\) eşitsizliğinde her iki tarafı \(x+2\) ile çarpamazsın, çünkü \(x+2\)'nin işaretini bilmiyorsun. Bunun yerine ifadenin <b>işaretinin değişebileceği</b> noktaları bul: pay ve paydanın sıfırları. Bu noktalar doğruyu aralıklara böler; her aralıkta ifade sürekli ve sıfırsızdır, bu yüzden işareti sabittir (bu, Limit ünitesindeki ara değer teoreminin sonucudur).</p>
+<div class="scroll"><table class="dt">
+<tr><th>aralık</th><th>\(x-1\)</th><th>\(x+2\)</th><th>oran</th></tr>
+<tr><td>\(x\lt-2\)</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><td>\(-2\lt x\lt1\)</td><td>−</td><td>+</td><td>−</td></tr>
+<tr><td>\(x\gt1\)</td><td>+</td><td>+</td><td>+</td></tr>
+</table></div>
+<p>\(x=1\)'de oran 0 (eşitlik var, dahil); \(x=-2\)'de tanımsız (hariç). Çözüm: \((-\infty,-2)\cup[1,\infty)\). <b>Sağlama:</b> \(x=-3\): \(-4/-1=4\ge0\) ✓; \(x=0\): \(-1/2\lt0\), dışarıda ✓.</p>
+<details class="idea"><summary>İspat fikri: \(0\lt a\lt b\Rightarrow\sqrt a\lt\sqrt b\)</summary><ol>
+<li>Tersini varsay: \(\sqrt a\ge\sqrt b\gt0\).</li>
+<li>Pozitif sayılarla çarpma yönü korur: \(\sqrt a\cdot\sqrt a\ge\sqrt b\cdot\sqrt a\ge\sqrt b\cdot\sqrt b\), yani \(a\ge b\). Çelişki.</li>
+<li>Bu yüzden pozitif tarafları olan bir eşitsizliğin karesini almak ya da karekökünü almak güvenlidir; işaretler karışıksa değildir (\(-3\lt2\) ama \(9\gt4\)).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>"\(\lt\)" ve "\(\gt\)" işaretleri Thomas Harriot'nun ölümünden sonra 1631'de yayımlanan <i>Artis Analyticae Praxis</i> kitabında görülür (Cajori, <i>A History of Mathematical Notations</i>; MacTutor, <i>Thomas Harriot</i>). Eşitsizliklerin analizdeki asıl yükselişi ise Cauchy'nin 1821 tarihli <i>Cours d'analyse</i>'i ile başladı: Cauchy limitleri ve yakınsamayı "yeterince küçük" niceliklerle, yani eşitsizliklerle ifade etti (MacTutor, <i>Augustin-Louis Cauchy</i>). Bugün analiz kitaplarındaki ispatların çoğu bir eşitlik zinciri değil, bir eşitsizlik zinciridir.</p></div>
+<div class="box eng"><h4>Mühendislikte: LED akım sınırlama</h4>
+<p>Kingbright WP7113SRD/D kırmızı LED'in veri sayfası: 20 mA'de ileri gerilim tipik 1,85 V, en çok 2,5 V; sürekli ileri akım en çok 30 mA. USB 2.0 VBUS gerilimi 4,75–5,25 V aralığındadır (USB 2.0 Spesifikasyonu). Seri direnç \(R\) ile akım \(I=(V_s-V_F)/R\). Her iki gerilim de bir aralıkta olduğundan \(R\) için bir eşitsizlik sistemi çıkar.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(3-2x\lt7\) eşitsizliğini çöz.
+<details class="ans"><summary>Cevap</summary><div>\(-2x\lt4\); \(-2\)'ye bölünce yön döner: \(x\gt-2\), yani \((-2,\infty)\).</div></details></li>
+<li>\(x^2-x-6\le0\) eşitsizliğini çöz.
+<details class="ans"><summary>Cevap</summary><div>\((x-3)(x+2)\le0\): kökler \(-2,3\); parabol yukarı açık, kökler arasında negatif: \([-2,3]\). Sağlama \(x=0\): \(-6\le0\) ✓</div></details></li>
+<li>\(\dfrac{2x+1}{x-3}\lt1\) eşitsizliğini çöz.
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{2x+1}{x-3}-1=\dfrac{x+4}{x-3}\lt0\). Kritik noktalar \(-4\) ve \(3\); arada negatif: \((-4,3)\). Sağlama \(x=0\): \(1/(-3)\lt1\) ✓; \(x=4\): \(9/1=9\), sağlamaz ✓.</div></details></li>
+<li>Bir 1/4 W'lık 1 kΩ direncin üzerine en fazla kaç volt uygulanabilir?
+<details class="ans"><summary>Cevap</summary><div>\(P=V^2/R\le0{,}25\Rightarrow V^2\le250\Rightarrow|V|\le\sqrt{250}\approx15{,}8\) V (kare almak her iki taraf pozitifken güvenli; \(V\)'nin işareti serbest olduğu için mutlak değer).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f5" role="img" aria-label="Rasyonel ifadenin işaret grafiği"></svg></div>
+<div class="ctl"><label for="s5p">pay kökü p</label><input type="range" id="s5p" min="-3" max="3" step="0.5" value="1"><output id="o5p"></output>
+<label for="s5q">payda kökü q</label><input type="range" id="s5q" min="-3" max="3" step="0.5" value="-2"><output id="o5q"></output></div></div>
+<p class="cap">\(y=\dfrac{x-p}{x-q}\). Petrol bölge \(y\ge0\) olan aralıklar; düşey kesikli çizgi tanımsız nokta \(q\).</p>
+<p class="cap" id="c5"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="170" data-tol="0.005">
+<span class="tag">Zor problem · 5</span>
+<h3>USB'den beslenen LED için güvenli direnç</h3>
+<p>WP7113SRD/D LED'i USB VBUS'tan (4,75–5,25 V) seri bir dirençle sürülecek. LED'in ileri gerilimini 1,85 V (tipik) ile 2,5 V (en çok) arasında kabul et. Şartlar: (a) en kötü durumda bile akım 20 mA'i geçmesin; (b) en kötü durumda bile akım 5 mA'in altına düşmesin (gözle görülür parlaklık). (a) şartının izin verdiği <b>en küçük</b> \(R\) kaç ohm'dur? (Çözümde (b) ile birlikte izinli aralığı da bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Akımın dirence göre en kötü durum eğrileri"></svg></div></div>
+<div class="try"><label for="i5">\(R_{\min}\) (Ω):</label><input id="i5" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> LED bir diyottur: ileri gerilimin biraz üstünde akım çok hızlı artar, dirençsiz bağlanırsa kendini yakar. Kaynak gerilimi ve LED gerilimi parçadan parçaya değiştiği için tek bir sayıya göre değil, en kötü birleşime göre tasarlanır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Kirchhoff gerilim yasası: \(V_s=V_F+IR\Rightarrow I=(V_s-V_F)/R\). \(R\gt0\) iken \(I\), \(V_s\) ile artar, \(V_F\) ile azalır. En büyük akım \(V_s\) en büyük, \(V_F\) en küçük iken; en küçük akım tersi durumda oluşur.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\text{(a)}\ \ &\frac{5{,}25-1{,}85}{R}\le0{,}020\\ &3{,}40\le0{,}020\,R\\ &R\ge170\ \Omega\\ \text{(b)}\ \ &\frac{4{,}75-2{,}5}{R}\ge0{,}005\\ &R\le\frac{2{,}25}{0{,}005}=450\ \Omega\end{aligned}\]</div>
+<p>(a)'da \(R\gt0\) ile çarptık, bu yüzden yön korundu.</p>
+İzinli küme \(R\in[170,\,450]\ \Omega\); \(R_{\min}=170\ \Omega\). Pratikte %5'lik direncin kendisi de değiştiği için E24 serisinden 180 Ω veya 220 Ω seçilir. <b>Sağlama:</b> \(R=220\ \Omega\): en büyük akım \(3{,}40/220=15{,}5\) mA \(\le20\) ✓; en küçük \(2{,}25/220=10{,}2\) mA \(\ge5\) ✓. Birim: V/Ω = A ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Eşitsizliği \(R\) ile çarparken \(R\)'nin pozitif olduğunu bildiğimiz için yön korundu; \(V_s\) ve \(V_F\) aralık olduğu için çözüm, iki eşitsizliğin kesişimi olan bir aralık oldu: küme, aralık, eşitsizlik üçü bir arada.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Şartnameyi eşitsizliğe çevir, en kötü köşeyi monotonlukla seç, işareti bilinen ifadeyle çarp, çözüm kümelerini kesiştir. \(170\ \Omega\le R\le450\ \Omega\).</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas, M. D. Weir, J. Hass, F. R. Giordano, <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §1.1 Reel Sayılar ve Reel Doğru. Proje dosyası.</li>
+<li>OpenStax, <i>Contemporary Mathematics</i>, Bölüm 1 (Sets), 2023. openstax.org</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §1.1 Review of Functions (aralık ve mutlak değer). openstax.org</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Georg Cantor; Bertrand Russell; John Venn; Pythagoras of Samos; Richard Dedekind; Karl Weierstrass; al-Khwarizmi; Robert Recorde; Thomas Harriot; Augustin-Louis Cauchy</i>.</li>
+<li>F. Cajori, <i>A History of Mathematical Notations</i>, Open Court, 1928–1929.</li>
+<li>U.S. General Accounting Office, <i>Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia</i>, GAO/IMTEC-92-26, Şubat 1992.</li>
+<li>IEEE Std 754-2019, <i>Standard for Floating-Point Arithmetic</i>.</li>
+<li>RFC 4632, <i>Classless Inter-domain Routing (CIDR)</i>, IETF, 2006; RFC 6335, <i>IANA Procedures for the Management of the Service Name and Transport Protocol Port Number Registry</i>, IETF, 2011.</li>
+<li>IEC 60062, <i>Marking codes for resistors and capacitors</i>.</li>
+<li>Texas Instruments, <i>xx555 Precision Timers</i> (NE555) veri sayfası.</li>
+<li>Kingbright, <i>WP7113SRD/D</i> veri sayfası; USB Implementers Forum, <i>Universal Serial Bus Specification Revision 2.0</i>.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy ve <code>fractions</code>) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: |x-a|<r ---------- */
+const dHero=mount('hero',(W,H)=>{const a=val('sA'),r=val('sR');const m={l:20,r:20};const x0=-6.5,x1=6.5;const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r);const y=H*0.55;
+let s=ln(X(x0),y,X(x1),y,C.m,1.5);
+for(let k=-6;k<=6;k++){s+=ln(X(k),y-6,X(k),y+6,C.m,1.2)+tx(X(k),y+24,F(k,0),{a:'middle',cl:'s'})}
+s+=`<rect x="${X(a-r).toFixed(1)}" y="${y-14}" width="${(X(a+r)-X(a-r)).toFixed(1)}" height="28" style="fill:${C.a};fill-opacity:.2"/>`;
+s+=ln(X(a-r),y,X(a+r),y,C.a,5)+hole(X(a-r),y,C.a,7)+hole(X(a+r),y,C.a,7)+dot(X(a),y,C.c,6);
+s+=ar(X(a),y-46,X(a+r),y-46,C.b,2)+ar(X(a),y-46,X(a-r),y-46,C.b,2)+tx(X(a+r/2),y-54,'r',{a:'middle',cl:'m',c:C.b})+tx(X(a-r/2),y-54,'r',{a:'middle',cl:'m',c:C.b});
+s+=tx(X(a),y+48,'a',{a:'middle',cl:'m',c:C.c});
+s+=tx(W/2,32,`|x − ${F(a,1)}| < ${F(r,1)}`,{a:'middle',cl:'m bold'});
+$('heroT').innerHTML=[['mutlak değer',`|x − ${F(a,1)}| < ${F(r,1)}`],['çift eşitsizlik',`${F(a-r,1)} < x < ${F(a+r,1)}`],['aralık',`(${F(a-r,1)}; ${F(a+r,1)})`],['uzunluk',F(2*r,1)]].map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+return s});
+bindRange(['sA','sR'],dHero,[v=>F(v,1),v=>F(v,1)]);
+
+/* ---------- 1 Venn ---------- */
+let venOp='AuB';
+const ops=[['AuB','A ∪ B'],['AnB','A ∩ B'],['AmB','A \\ B'],['BmA','B \\ A'],['AxB','A △ B'],['cU','(A ∪ B)ᶜ']];
+const dVen=mount('f1',(W,H)=>{const r=Math.min(W*0.2,H*0.3),cx=W/2,cy=H/2+6,d=r*0.62;const A=[cx-d,cy],B=[cx+d,cy];
+const cA=`<circle cx="${A[0]}" cy="${A[1]}" r="${r}"/>`,cB=`<circle cx="${B[0]}" cy="${B[1]}" r="${r}"/>`;
+const fill=`style="fill:var(--a);fill-opacity:.45"`;let defs=`<defs><clipPath id="clA">${cA}</clipPath><clipPath id="clB">${cB}</clipPath>
+<mask id="mNotB"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${B[0]}" cy="${B[1]}" r="${r}" fill="#000"/></mask>
+<mask id="mNotA"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${A[0]}" cy="${A[1]}" r="${r}" fill="#000"/></mask>
+<mask id="mNotAB"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${A[0]}" cy="${A[1]}" r="${r}" fill="#000"/><circle cx="${B[0]}" cy="${B[1]}" r="${r}" fill="#000"/></mask></defs>`;
+let reg='';const ca=(m)=>`<circle cx="${A[0]}" cy="${A[1]}" r="${r}" ${fill} ${m||''}/>`,cb=(m)=>`<circle cx="${B[0]}" cy="${B[1]}" r="${r}" ${fill} ${m||''}/>`;
+if(venOp==='AuB')reg=`<g style="opacity:1">`+`<circle cx="${A[0]}" cy="${A[1]}" r="${r}" style="fill:var(--a);fill-opacity:.45"/>`+cb('mask="url(#mNotA)"')+'</g>';
+if(venOp==='AnB')reg=cb('clip-path="url(#clA)"');
+if(venOp==='AmB')reg=ca('mask="url(#mNotB)"');
+if(venOp==='BmA')reg=cb('mask="url(#mNotA)"');
+if(venOp==='AxB')reg=ca('mask="url(#mNotB)"')+cb('mask="url(#mNotA)"');
+if(venOp==='cU')reg=`<rect x="12" y="12" width="${W-24}" height="${H-24}" ${fill} mask="url(#mNotAB)"/>`;
+let s=defs+`<rect x="12" y="12" width="${W-24}" height="${H-24}" rx="8" style="fill:none;stroke:var(--ink)" stroke-width="1.5"/>`+reg;
+s+=`<circle cx="${A[0]}" cy="${A[1]}" r="${r}" style="fill:none;stroke:var(--a)" stroke-width="2.5"/><circle cx="${B[0]}" cy="${B[1]}" r="${r}" style="fill:none;stroke:var(--b)" stroke-width="2.5"/>`;
+s+=tx(A[0]-r*0.55,cy-r*0.75,'A',{cl:'m bold',a:'middle',c:C.a})+tx(B[0]+r*0.55,cy-r*0.75,'B',{cl:'m bold',a:'middle',c:C.b})+tx(28,34,'U',{cl:'m'});
+s+=tx(W-24,H-24,ops.find(o=>o[0]===venOp)[1],{a:'end',cl:'m bold'});return s});
+$('venB').innerHTML=ops.map(o=>`<button type="button" data-op="${o[0]}" aria-pressed="${o[0]===venOp}">${o[1]}</button>`).join('');
+$('venB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;venOp=b.dataset.op;$('venB').querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.toggle('pri',x===b)});dVen()});
+$('venB').querySelector('button').classList.add('pri');
+
+mount('f1h',(W,H)=>{const m={l:16,r:16};const X=v=>m.l+v/1280*(W-m.l-m.r);let s='';const y=H*0.4,h=34;
+const blk=(a,b,c,lab,yy,op=.35)=>`<rect x="${X(a).toFixed(1)}" y="${yy}" width="${(X(b)-X(a)).toFixed(1)}" height="${h}" style="fill:${c};fill-opacity:${op};stroke:${c}"/>`;
+s+=blk(0,1024,C.a,'A',y)+blk(1024,1280,C.b,'C',y)+blk(256,512,C.c,'',y,.75)+blk(896,1024,C.c,'',y,.75);
+for(let k=0;k<=5;k++){s+=ln(X(k*256),y+h,X(k*256),y+h+8,C.m,1)+tx(X(k*256),y+h+24,k<5?`.${k}.0`:'',{a:'middle',cl:'s'})}
+s+=tx(X(512),y-10,'A = /22 (1024)',{a:'middle',c:C.a,cl:'bold'})+tx(X(1152),y-10,'C = /24',{a:'middle',c:C.b,cl:'bold'});
+s+=tx(X(384),y+h/2+5,'D₁',{a:'middle',cl:'bold'})+tx(X(960),y+h/2+5,'D₂',{a:'middle',cl:'bold'});
+s+=tx(W/2,H-10,'kehribar = yasak (D), geri kalan boyalı kısım geçer',{a:'middle',cl:'s'});return s});
+
+/* ---------- 2 ikiye bölme ---------- */
+const dBis=mount('f2',(W,H)=>{const n=val('s2n');let a=1,b=2;const rows=[];for(let i=0;i<n;i++){const m=(a+b)/2;if(m*m<2)a=m;else b=m;}
+const m={l:24,r:24};const lo=n<4?0.9:Math.max(0.9,a-(b-a)*3),hi=n<4?2.1:Math.min(2.1,b+(b-a)*3);
+const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r);const y=H*0.5;let s=ln(m.l,y,W-m.r,y,C.m,1.5);
+const ticks=n<4?[1,1.25,1.5,1.75,2]:[];ticks.forEach(t=>{s+=ln(X(t),y-5,X(t),y+5,C.m,1)+tx(X(t),y+22,F(t,2),{a:'middle',cl:'s'})});
+s+=`<rect x="${X(a).toFixed(1)}" y="${y-16}" width="${Math.max(2,X(b)-X(a)).toFixed(1)}" height="32" style="fill:${C.b};fill-opacity:.22;stroke:${C.b}"/>`;
+s+=ln(X(Math.SQRT2),y-34,X(Math.SQRT2),y+34,C.c,2.5)+tx(X(Math.SQRT2),y-42,'√2',{a:'middle',cl:'m bold',c:C.c});
+s+=tx(m.l,H-14,`[${F(a,6)}; ${F(b,6)}]`,{cl:'bold'})+tx(W-m.r,H-14,`genişlik 2^−${n} = ${F(b-a,6)}`,{a:'end',cl:'s'});
+let a2=1,b2=2;const t=[];for(let i=1;i<=Math.min(n,6);i++){const mm=(a2+b2)/2;const ok=mm*mm<2;t.push([i,F(mm,5),F(mm*mm,5),ok?'sol uç → m':'sağ uç → m']);if(ok)a2=mm;else b2=mm}
+$('t2').innerHTML='<tr><th>adım</th><th>m</th><th>m²</th><th>karar</th></tr>'+t.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+return s});
+bindRange(['s2n'],dBis,[v=>F(v,0)]);
+
+mount('f2h',(W,H)=>{const g=axes(W,H,{x:[0,100],y:[0,0.4],xl:'saat',yl:'hata (s)',m:{l:52}});let s=g.s;
+s+=pa(fp(t=>t*36000*9.5367431640625e-8,g.X,g.Y,0,100,10),C.c,2.5);
+[[20,0.0687],[48,0.1648],[72,0.2472],[100,0.3433]].forEach(p=>{s+=dot(g.X(p[0]),g.Y(p[1]),C.a,5)});
+s+=tx(g.X(100)-6,g.Y(0.3433)+20,'100 sa → 0,343 s',{a:'end',cl:'bold'});
+s+=tx(g.X(4),g.Y(0.37),'noktalar: GAO tablosu, çizgi: N·e',{cl:'s'});return s});
+
+/* ---------- 3 |x-a| ---------- */
+const dAbs=mount('f3',(W,H)=>{const a=val('s3a'),r=val('s3r');const g=axes(W,H,{x:[-5,5],y:[-0.5,4.5],xl:'x',yl:'y'});let s='';
+s+=vband(g,H,a-r,a+r,C.a,.14)+g.s;
+s+=ln(g.X(-5),g.Y(r),g.X(5),g.Y(r),C.c,2,'6 5')+tx(g.X(5)-4,g.Y(r)-8,'y = r',{a:'end',c:C.c});
+s+=pa(fp(x=>Math.abs(x-a),g.X,g.Y,-5,a,2)+fp(x=>Math.abs(x-a),g.X,g.Y,a,5,2).replace('M','L'),C.k,2.5);
+s+=pa(fp(x=>Math.abs(x-a),g.X,g.Y,a-r,a+r,2),C.a,4);
+s+=ln(g.X(a-r),g.Y(0),g.X(a+r),g.Y(0),C.a,5)+hole(g.X(a-r),g.Y(0),C.a)+hole(g.X(a+r),g.Y(0),C.a);
+s+=ln(g.X(-5),g.Y(0),g.X(a-r),g.Y(0),C.c,3)+ln(g.X(a+r),g.Y(0),g.X(5),g.Y(0),C.c,3);
+s+=tx(g.X(a),g.Y(0)-12,`(${F(a-r,1)}; ${F(a+r,1)})`,{a:'middle',cl:'bold',c:C.a});return s});
+bindRange(['s3a','s3r'],dAbs,[v=>F(v,1),v=>F(v,1)]);
+
+mount('f3h',(W,H)=>{const g=axes(W,H,{x:[9,11],y:[2.3,2.7],xl:'R₂ (kΩ)',yl:'V₀ (V)',m:{l:52}});let s=vband(g,H,9.5,10.5,C.b,.1)+g.s;
+[[9.5,C.a,'R₁ = 9,5'],[10,C.k,'R₁ = 10'],[10.5,C.b,'R₁ = 10,5']].forEach(q=>{s+=pa(fp(R2=>5*R2/(q[0]+R2),g.X,g.Y,9,11,20),q[1],2.2);s+=tx(g.X(9.05),g.Y(5*9.05/(q[0]+9.05))-6,q[2],{cl:'s',c:q[1]})});
+s+=dot(g.X(10.5),g.Y(2.625),C.c,6)+tx(g.X(10.5)+8,g.Y(2.625)+4,'2,625 V',{cl:'bold'});
+s+=dot(g.X(9.5),g.Y(2.375),C.c,6)+tx(g.X(9.5)+8,g.Y(2.375)+16,'2,375 V',{cl:'bold'});return s});
+
+/* ---------- 4 karekök denklemi ---------- */
+let sq=false;
+const dSq=mount('f4',(W,H)=>{const g=axes(W,H,{x:[-2.5,3.5],y:[-2.5,5],xl:'x',yl:'y'});let s=g.s;
+s+=pa(fp(x=>Math.sqrt(x+2),g.X,g.Y,-2,3.5,200),C.a,3)+pa(fp(x=>x,g.X,g.Y,-2.5,3.5,2),C.b,2.5);
+if(sq){s+=pa(fp(x=>x+2,g.X,g.Y,-2.5,3,2),C.c,2,'stroke-dasharray="6 5"')+pa(fp(x=>x*x,g.X,g.Y,-2.2,2.2,120),C.c,2);
+s+=hole(g.X(-1),g.Y(1),C.no,7)+tx(g.X(-1)-8,g.Y(1)-12,'x = −1 (yabancı kök)',{a:'end',c:C.no,cl:'bold'})}
+s+=dot(g.X(2),g.Y(2),C.ok,7)+tx(g.X(2)+10,g.Y(2)+18,'x = 2 ✓',{c:C.ok,cl:'bold'});
+s+=tx(g.X(-2),g.Y(-1.8),sq?'kehribar: y = x² ve y = x + 2':'√(x+2) = x',{cl:'s'});return s});
+$('b4').addEventListener('click',()=>{sq=!sq;$('b4').classList.toggle('pri',sq);$('b4').setAttribute('aria-pressed',sq);dSq()});
+
+mount('f4h',(W,H)=>{const g=axes(W,H,{x:[0,3],y:[-0.3,6.2],xl:'t (ms)',yl:'V',ny:3,m:{l:40}});let s=g.s;let d='';const T=1,th=0.6;
+for(let k=0;k<3;k++){const t0=k*T;d+=(k?'L':'M')+g.X(t0).toFixed(1)+','+g.Y(5).toFixed(1)+'L'+g.X(t0+th).toFixed(1)+','+g.Y(5).toFixed(1)+'L'+g.X(t0+th).toFixed(1)+','+g.Y(0).toFixed(1)+'L'+g.X(t0+T).toFixed(1)+','+g.Y(0).toFixed(1)+'L'+g.X(t0+T).toFixed(1)+','+g.Y(5).toFixed(1)}
+s+=pa(d,C.a,2.5);s+=ar(g.X(0),g.Y(5.7),g.X(0.6),g.Y(5.7),C.b,2)+ar(g.X(0.6),g.Y(5.7),g.X(0),g.Y(5.7),C.b,2)+tx(g.X(0.3),g.Y(5.7)-6,'t_H = 0,6 ms',{a:'middle',cl:'s'});
+s+=ar(g.X(0.6),g.Y(0.9),g.X(1),g.Y(0.9),C.c,2)+ar(g.X(1),g.Y(0.9),g.X(0.6),g.Y(0.9),C.c,2)+tx(g.X(0.8),g.Y(0.9)-6,'t_L',{a:'middle',cl:'s'});return s});
+
+/* ---------- 5 işaret ---------- */
+const dSg=mount('f5',(W,H)=>{const p=val('s5p'),q=val('s5q');const f=x=>(x-p)/(x-q);const g=axes(W,H,{x:[-5,5],y:[-5,5],xl:'x',yl:'y'});let s='';
+if(p===q){s+=g.s+tx(W/2,H/2,'p = q: ifade 1 (x ≠ q)',{a:'middle',cl:'bold'});$('c5').textContent='p = q iken ifade x ≠ q için 1’dir; çözüm: x ≠ q.';return s}
+const lo=Math.min(p,q),hi=Math.max(p,q);
+s+=vband(g,H,-5,lo,C.a,.13)+vband(g,H,hi,5,C.a,.13)+g.s;
+s+=ln(g.X(q),g.m.t,g.X(q),H-g.m.b,C.no,1.5,'5 5');
+s+=pa(fpSafe(f,g.X,g.Y,-5,5,800,[-6,6]),C.k,2.5);
+s+=dot(g.X(p),g.Y(0),C.a,6);
+s+=tx(g.X(p),g.Y(0)+20,'p',{a:'middle',cl:'m',c:C.a})+tx(g.X(q)+6,g.m.t+14,'q',{cl:'m',c:C.no});
+const sol=p>q?`(−∞; ${F(q,1)}) ∪ [${F(p,1)}; ∞)`:`(−∞; ${F(p,1)}] ∪ (${F(q,1)}; ∞)`;
+$('c5').textContent='(x − p)/(x − q) ≥ 0 çözümü: '+sol;return s});
+bindRange(['s5p','s5q'],dSg,[v=>F(v,1),v=>F(v,1)]);
+
+mount('f5h',(W,H)=>{const g=axes(W,H,{x:[100,600],y:[0,32],xl:'R (Ω)',yl:'I (mA)',m:{l:44}});let s=vband(g,H,170,450,C.ok,.12)+g.s;
+s+=ln(g.X(100),g.Y(20),g.X(600),g.Y(20),C.no,1.5,'6 5')+ln(g.X(100),g.Y(5),g.X(600),g.Y(5),C.no,1.5,'6 5');
+s+=pa(fp(R=>3400/R,g.X,g.Y,110,600),C.c,2.5)+pa(fp(R=>2250/R,g.X,g.Y,100,600),C.b,2.5);
+s+=tx(g.X(118),g.Y(30),'en büyük akım (5,25 V; 1,85 V)',{cl:'s',c:C.c})+tx(g.X(590),g.Y(2250/590)+16,'en küçük (4,75 V; 2,5 V)',{a:'end',cl:'s',c:C.b});
+s+=tx(g.X(310),g.Y(26),'izinli [170; 450] Ω',{a:'middle',cl:'bold',c:C.ok});return s});
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><span class="m1-pn-bos"></span><a class="m1-pn-r" href="04-limit-sureklilik.html"><small>Sonraki ünite</small><b>Limit ve süreklilik</b></a></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>

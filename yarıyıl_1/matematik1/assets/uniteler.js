@@ -2,6 +2,40 @@
 window.M1={
  "uniteler": [
   {
+   "no": 1,
+   "dosya": "01-kumeler-sayilar.html",
+   "id": "kumeler",
+   "harita": "Sayılar",
+   "kisa": "Kümeler, sayı kümeleri, denklem ve eşitsizlikler",
+   "bolum": "Thomas §1.1",
+   "ozet": "Küme işlemleri ve De Morgan, sayı kümelerinin neden genişlediği ve √2'nin irrasyonelliği, aralıklar ve mutlak değer, özdeşlik–denklem farkı, işaret tablosuyla eşitsizlik çözümü.",
+   "baslik": "Kümeler, sayılar, denklem ve eşitsizlikler",
+   "bolumler": [
+    {
+     "id": "k1",
+     "t": "1 Kümeler: \"hangileri?\" sorusunun dili"
+    },
+    {
+     "id": "k2",
+     "t": "2 Sayı kümeleri: her genişleme bir denklemi çözmek için"
+    },
+    {
+     "id": "k3",
+     "t": "3 Aralıklar ve mutlak değer: \"ne kadar yakın?\" sorusunun cevabı"
+    },
+    {
+     "id": "k4",
+     "t": "4 Özdeşlik ve denklem: \"her zaman mı, ne zaman?\""
+    },
+    {
+     "id": "k5",
+     "t": "5 Eşitsizlikler: işaret değiştiren her adımı izle"
+    }
+   ],
+   "zor": 5,
+   "alistirma": 20
+  },
+  {
    "no": 4,
    "dosya": "04-limit-sureklilik.html",
    "id": "limit",
@@ -69,12 +103,6 @@ window.M1={
   }
  ],
  "yakinda": [
-  {
-   "no": 1,
-   "harita": "Sayılar",
-   "kisa": "Kümeler, sayı kümeleri, denklem ve eşitsizlikler",
-   "bolum": "Thomas §1.1"
-  },
   {
    "no": 2,
    "harita": "Fonksiyon",

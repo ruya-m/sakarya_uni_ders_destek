@@ -21,6 +21,9 @@ KOK = Path(__file__).resolve().parent.parent
 UDIR = KOK / "uniteler"
 
 UNITELER = [
+    dict(dosya="01-kumeler-sayilar.html", id="kumeler", harita="Sayılar", kisa="Kümeler, sayı kümeleri, denklem ve eşitsizlikler",
+         bolum="Thomas §1.1",
+         ozet="Küme işlemleri ve De Morgan, sayı kümelerinin neden genişlediği ve √2'nin irrasyonelliği, aralıklar ve mutlak değer, özdeşlik–denklem farkı, işaret tablosuyla eşitsizlik çözümü."),
     dict(dosya="04-limit-sureklilik.html", id="limit", harita="Limit", kisa="Limit ve süreklilik",
          bolum="Thomas §2.1–2.6",
          ozet="Bir fonksiyon bir noktaya varmadan nereye gidiyor? Limit kuralları, ε–δ tanımı, tek taraflı ve sonsuz limitler, 0/0 ve diğer belirsizlikler, süreklilik, ara değer teoremi."),
@@ -28,7 +31,6 @@ UNITELER = [
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=1, harita="Sayılar", kisa="Kümeler, sayı kümeleri, denklem ve eşitsizlikler", bolum="Thomas §1.1"),
     dict(no=2, harita="Fonksiyon", kisa="Fonksiyonlar ve özellikleri", bolum="Thomas §1.3–1.5, §7.1"),
     dict(no=3, harita="Özel fonk.", kisa="Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar", bolum="Thomas §1.6, §7.7–7.8"),
     dict(no=5, harita="Türev", kisa="Türev kavramı ve türev alma kuralları", bolum="Thomas §2.7, §3.1–3.4"),
