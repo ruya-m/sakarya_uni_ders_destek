@@ -123,6 +123,12 @@ details.sol ol.steps>li{margin:.9em 0}
 details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
 .ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
 .ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
 .scroll{overflow-x:auto}
 table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
 table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -188,7 +194,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="box hist"><h4>Fikrin kökü</h4>
 <p>"Fonksiyon" sözcüğünü bir eğriye bağlı nicelikler için ilk kullanan Leibniz'dir (1670'ler–1690'lar). Euler 1748'deki <i>Introductio in analysin infinitorum</i>'da fonksiyonu "değişken ve sabitlerden oluşan analitik ifade" olarak tanımladı, yani bir formül. Bu tanım, titreşen telin biçimi gibi tek bir formülle yazılamayan durumlarda tartışma doğurdu. Dirichlet 1837'de bugünkü görüşü savundu: her \(x\)'e bir \(y\) karşılık gelmesi yeter, kuralın formül olması gerekmez. 1829'da verdiği örnek (rasyonellerde 1, irrasyonellerde 0) hiçbir yerde sürekli olmayan bir fonksiyondu ve "fonksiyon = düzgün eğri" sezgisinin yetersiz olduğunu gösterdi (MacTutor, <i>The function concept</i>).</p></div>
 <div class="box eng"><h4>Mühendislikte: ADC bir fonksiyondur</h4>
-<p>ATmega328P (Arduino Uno) 10 bitlik ADC'si girişteki gerilimi \(\text{ADC}=\left\lfloor V_{in}\cdot1024/V_{ref}\right\rfloor\) kuralıyla 0–1023 arası bir tam sayıya çevirir (Microchip, <i>ATmega328P veri sayfası</i>, ADC bölümü). Tanım kümesi \([0,V_{ref})\), değer kümesi \(\{0,1,\dots,1023\}\). Her gerilim tek bir koda gider; ama bir kod bir gerilim <i>aralığından</i> gelir: bu fonksiyon bire bir değildir.</p></div>
+<p>ATmega328P (Arduino Uno) 10 bitlik ADC'si girişteki gerilimi \(\text{ADC}=\left\lfloor V_{in}\cdot1024/V_{ref}\right\rfloor\) kuralıyla 0–1023 arası bir tam sayıya çevirir (Microchip, <i>ATmega328P veri sayfası</i>, ADC bölümü). Tanım kümesi \([0,V_{ref})\) (\(V_{ref}\) ve üstü 1023'te doyar), değer kümesi \(\{0,1,\dots,1023\}\). Her gerilim tek bir koda gider; ama bir kod bir gerilim <i>aralığından</i> gelir: bu fonksiyon bire bir değildir.</p></div>
 <h3>Alıştırmalar</h3>
 <ol class="ex">
 <li>\(g(x)=\ln(4-x^2)\) fonksiyonunun doğal tanım kümesini bul.
@@ -212,8 +218,11 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="675" data-tol="0.0001">
 <span class="tag">Zor problem · 1</span>
 <h3>3,3 V'luk sensör 5 V'luk ADC'de kaç okunur?</h3>
-<p>3,3 V ile çalışan bir sensör modülünün çıkışı (tam 3,300 V) Arduino Uno'nun analog girişine bağlanıyor; ADC referansı \(V_{ref}=5{,}000\) V. ATmega328P'nin dönüşüm kuralına göre okunan kod kaçtır? (Çözümde bu kodu veren gerilimlerin kümesini de bul.)</p>
-<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="ADC basamak fonksiyonu"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bilgisayar yalnızca sayıyla çalışır, ama bir sensör bize bir gerilim (volt) verir. Bu gerilimi sayıya çeviren devreye <b>ADC</b> (analog-dijital dönüştürücü) denir. ADC bir cetvele benzer: cetvelin boyu <b>referans gerilimi</b> \(V_{ref}\) (ADC'nin ölçebildiği en büyük gerilim), çizgi sayısını ise <b>bit sayısı</b> belirler. 10 bitlik bir ADC cetveli \(2^{10}=1024\) eşit parçaya böler; her parçanın genişliği \(V_{ref}/1024\) volttur (<b>çözünürlük</b>). ADC, gerilimin kaç <i>tam</i> parçayı doldurduğunu sayar ve yarım kalan parçayı atar. Bu, tam değer (taban) fonksiyonudur: \(\lfloor 3{,}7\rfloor=3\). Bu yüzden birbirine çok yakın iki gerilim aynı sayıyı verebilir. "3,3 V'luk sensör" sensörün 3,3 V ile beslendiğini anlatır; Arduino Uno'nun ADC'si ise 5 V'u referans alır. Çizimde gerilimi değiştirip basamakları izle.</p></div>
+<p>3,3 V ile çalışan bir sensör modülünün çıkışı (tam 3,300 V) Arduino Uno'nun analog girişine bağlanıyor; ADC referansı \(V_{ref}=5{,}000\) V. İdeal (hatasız) ADC varsayımıyla, ATmega328P'nin dönüşüm kuralına göre okunan kod kaçtır? (Çözümde bu kodu veren gerilimlerin kümesini de bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="ADC basamak fonksiyonu"></svg></div>
+<div class="ctl"><label for="hz1v">giriş gerilimi (V)</label><input type="range" id="hz1v" min="0.0007" max="4.9987" step="0.002" value="1.2347"><output id="oz1v"></output>
+<div class="rd" id="hz1r"></div></div></div>
 <div class="try"><label for="i1">ADC kodu:</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -285,12 +294,16 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <div class="hard" data-ans="1.204" data-tol="0.005">
 <span class="tag">Zor problem · 2</span>
 <h3>Güç kesilince bir pin ne zaman "0" okur?</h3>
-<p>Bir mikrodenetleyici kartında 10 µF'lık bir kondansatör 5,0 V'a dolu; güç kesildiğinde 100 kΩ'luk bir direnç üzerinden boşalıyor ve bu düğüm aynı zamanda ATmega328P'nin bir dijital girişine bağlı. Veri sayfasına göre 5 V beslemede girişin kesin "0" okunması için gerilim \(V_{IL}=0{,}3V_{CC}=1{,}5\) V'un altına inmeli (ATmega328P veri sayfası, DC karakteristikleri). Kondansatör gerilimi 1,5 V'a kaç saniyede iner?</p>
-<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Kondansatör boşalma eğrisi"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Kondansatör</b>, elektriği kısa süre depolayan küçük bir "su deposu" gibidir; gerilim depodaki suyun yüksekliğidir. Kondansatör bir <b>direnç</b> (dar bir boru) üzerinden boşalırken, depo doluyken su hızlı akar, doluluk azaldıkça akış da yavaşlar. Bu yüzden gerilim düz bir çizgiyle değil, üstel bir eğriyle düşer: \(V(t)=V_0e^{-t/\tau}\). Buradaki \(\tau=RC\) (direnç × kapasite) <b>RC zaman sabiti</b>dir: saniye birimindedir ve her \(\tau\) süresinde gerilim kalanın yaklaşık %37'sine iner. µF mikrofarad (\(10^{-6}\) F), kΩ kiloohm (\(10^{3}\ \Omega\)) demektir. Mikrodenetleyicinin <b>dijital girişi</b> gerilime bakıp yalnızca "1" ya da "0" der. <b>Veri sayfası</b> (üreticinin teknik kılavuzu), kesin "0" denmesi için gerilimin hangi eşiğin altına inmesi gerektiğini verir: \(V_{IL}\). Soru, eğrinin bu eşiğe ne zaman indiğidir; zamanı üstelin içinden çıkarmak için ters fonksiyon \(\ln\) kullanılır. Çizimde \(R\) ve \(C\)'yi değiştirip eğrinin nasıl yavaşlayıp hızlandığını izle.</p></div>
+<p>Bir Arduino Uno kendi 5 V beslemesiyle çalışmaya devam ediyor. Dışarıdaki bir modülün besleme hattı kesildiğinde, o hattaki 10 µF'lık kondansatör (başta 5,0 V'a dolu) 100 kΩ'luk bir direnç üzerinden boşalıyor. Bu düğüm, ATmega328P'nin dahili pull-up direnci kapalı bir dijital girişine bağlı; pin neredeyse hiç akım çekmez, bu yüzden boşalmayı etkilemez. ATmega328P veri sayfasına göre \(V_{CC}=5\) V iken girişin kesin "0" okunması için gerilimin \(V_{IL}=0{,}3V_{CC}=1{,}5\) V'un altına inmesi gerekir (ATmega328P veri sayfası, DC karakteristikleri). Parça toleranslarını yok say. Kondansatör gerilimi 1,5 V'a kaç saniyede iner?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Kondansatör boşalma eğrisi"></svg></div>
+<div class="ctl"><label for="hz2r">R (kΩ)</label><input type="range" id="hz2r" min="10" max="220" step="1" value="47"><output id="oz2r"></output>
+<label for="hz2c">C (µF)</label><input type="range" id="hz2c" min="1" max="47" step="1" value="22"><output id="oz2c"></output>
+<div class="rd" id="hz2t"></div></div></div>
 <div class="try"><label for="i2">Süre (s):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
-<li><b>Problem neden var?</b> Gecikme devreleri, düğme sıçrama süzgeçleri ve güç algılama hep bir RC'nin belli bir eşiğe ne zaman ulaşacağı sorusuna dayanır. Yanlış hesaplanırsa sistem güç kesildikten sonra bir süre "hâlâ açık" sanır.</li>
+<li><b>Problem neden var?</b> Gecikme devreleri, düğme sıçrama süzgeçleri ve güç algılama hep bir RC'nin belli bir eşiğe ne zaman ulaşacağı sorusuna dayanır. Yanlış hesaplanırsa sistem modülün gücü kesildikten sonra bir süre "modül hâlâ açık" sanır.</li>
 <li><b>Formül/yöntem nereden geliyor?</b> Boşalırken akım \(i=V/R\) ve kondansatör yükü \(q=CV\) olduğundan gerilimin azalma hızı gerilimle orantılıdır. "Azalma hızı mevcut miktarla orantılı" olan her büyüklük üstel modeli izler: \(V(t)=V_0e^{-t/RC}\). Süreyi bulmak için üstelin tersini, \(\ln\)'yi kullanırız.</li>
 <li><b>Adım adım çözüm.</b>
 <div class="eq">\[\begin{aligned}\tau&=RC=10^5\cdot10^{-5}=1\ \text{s}\\ 1{,}5&=5\,e^{-t/1}\\ e^{-t}&=0{,}3\\ t&=-\ln0{,}3=\ln\tfrac{10}{3}\\ &\approx1{,}204\ \text{s}\end{aligned}\]</div>
@@ -328,7 +341,7 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <div class="box hist"><h4>Fikrin kökü</h4>
 <p>Periyodik fonksiyonların gücünü gösteren Joseph Fourier'dir: 1822'de yayımlanan <i>Théorie analytique de la chaleur</i>'de ısı iletimini incelerken keyfi bir başlangıç sıcaklık dağılımını sinüs ve kosinüslerin toplamı olarak yazdı. Bu iddia, hangi fonksiyonların böyle yazılabileceği sorusunu açtı ve yukarıda anılan Dirichlet'nin fonksiyon tanımı bu tartışmanın içinden çıktı (MacTutor, <i>Joseph Fourier</i>; <i>The function concept</i>). Bugün her ses kodeği ve her radyo alıcısı Fourier'in fikriyle çalışır.</p></div>
 <div class="box eng"><h4>Mühendislikte: sensör çıkışını ADC aralığına uydurmak</h4>
-<p>TMP36 sıcaklık sensörünün çıkışı 25 °C'de 750 mV ve eğimi 10 mV/°C'dir; yani \(V(T)=0{,}5+0{,}01T\) (V, °C), çalışma aralığı −40 °C … 125 °C (Analog Devices, <i>TMP35/TMP36/TMP37 veri sayfası</i>). Bu aralıktaki çıkış \([0{,}1;\ 1{,}75]\) V'tur; 3,3 V'luk bir ADC'nin büyük kısmı boşa gider. Bir op-amp devresi \(g(v)=av+b\) dönüşümünü uygular: dikey ölçekleme ve kaydırma.</p></div>
+<p>TMP36 sıcaklık sensörünün çıkışı 25 °C'de 750 mV ve eğimi 10 mV/°C'dir; yani \(V(T)=0{,}5+0{,}01T\) (V, °C), çalışma aralığı −40 °C … 125 °C (Analog Devices, <i>TMP35/TMP36/TMP37 veri sayfası</i>). Bu aralıktaki çıkış \([0{,}1;\ 1{,}75]\) V'tur; 3,3 V'luk bir ADC'nin aralığının yaklaşık yarısı kullanılmadan kalır. Bir op-amp devresi \(g(v)=av+b\) dönüşümünü uygular: dikey ölçekleme ve kaydırma.</p></div>
 <h3>Alıştırmalar</h3>
 <ol class="ex">
 <li>\(y=\sqrt x\) grafiğinden \(y=-2\sqrt{x+3}+1\) grafiğini adım adım elde et.
@@ -354,12 +367,16 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <div class="hard" data-ans="1.3" data-tol="0.005">
 <span class="tag">Zor problem · 3</span>
 <h3>TMP36'yı 3,3 V'luk ADC'ye tam yaymak</h3>
-<p>TMP36'nın çıkışı \(V(T)=0{,}5+0{,}01T\) (V). Tasarımcı −40 °C'nin 0 V'a, 125 °C'nin 3,3 V'a gitmesini istiyor; bunu \(g(v)=av+b\) biçiminde bir op-amp katıyla yapacak. Bu durumda 25 °C'de ADC girişindeki gerilim kaç volttur?</p>
-<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Sıcaklıktan ADC gerilimine iki aşamalı dönüşüm"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Sıcaklık sensörü</b> sıcaklığı bir gerilime çevirir. TMP36'da bu ilişki bir doğrudur: her 1 °C artış çıkışa 10 mV (0,01 V) ekler. Sorun şu: sensörün çıkışı yalnızca 0,1 V ile 1,75 V arasında değişir, oysa ADC 0 ile 3,3 V arasını ölçebilir. Bu, uzun bir cetvelin yalnızca ortasını kullanmaya benzer: hassasiyet boşa gider. Çözüm bir <b>op-amp</b> (işlemsel yükselteç) devresidir: gerilimi bir sayıyla çarpar ve sonuca sabit bir sayı ekler ya da çıkarır, \(g(v)=av+b\). \(a\) <b>kazanç</b>tır (dikey germe), \(b\) <b>ofset</b>tir (kaydırma). Amaç, sensörün en düşük çıkışını ADC'nin en altına, en yüksek çıkışını en üstüne oturtmaktır; iki uç noktadan iki denklem çıkar. Sıcaklık önce sensörden, sonra op-amp'tan geçer: bu bir bileşkedir. Çizimde \(a\) ve \(b\)'yi değiştirip doğrunun iki hedef noktaya ne zaman oturduğunu ara.</p></div>
+<p>TMP36'nın çıkışı \(V(T)=0{,}5+0{,}01T\) (V). Tasarımcı −40 °C'nin 0 V'a, 125 °C'nin 3,3 V'a gitmesini istiyor; bunu \(g(v)=av+b\) biçiminde bir op-amp katıyla yapacak (ADC: 3,3 V referanslı 12 bitlik bir ADC, örneğin Raspberry Pi Pico'daki). Bu durumda 25 °C'de ADC girişindeki gerilim kaç volttur?</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Sıcaklıktan ADC gerilimine iki aşamalı dönüşüm"></svg></div>
+<div class="ctl"><label for="hz3a">kazanç a</label><input type="range" id="hz3a" min="0.5" max="3" step="0.05" value="1"><output id="oz3a"></output>
+<label for="hz3b">ofset b (V)</label><input type="range" id="hz3b" min="-1" max="1" step="0.05" value="0"><output id="oz3b"></output>
+<div class="rd" id="hz3t"></div></div></div>
 <div class="try"><label for="i3">Gerilim (V):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
-<li><b>Problem neden var?</b> ADC'nin çözünürlüğü sabittir (3,3 V/4096 ≈ 0,8 mV, 12 bitte). Sinyal aralığın küçük bir kısmını kullanırsa sıcaklık çözünürlüğü boşa gider. Sinyali ölçekleyip kaydırmak, ADC'nin bütün basamaklarını kullanmaktır.</li>
+<li><b>Problem neden var?</b> ADC'nin çözünürlüğü sabittir (3,3 V/4096 ≈ 0,8 mV, 12 bitte). Pratikte tek beslemeli bir op-amp çıkışı tam 0 V'a inemediği için uçlarda birkaç on mV pay bırakılır; burada ideal kabul ediyoruz. Sinyal aralığın küçük bir kısmını kullanırsa sıcaklık çözünürlüğü boşa gider. Sinyali ölçekleyip kaydırmak, ADC'nin bütün basamaklarını kullanmaktır.</li>
 <li><b>Formül/yöntem nereden geliyor?</b> İki noktadan geçen doğrusal dönüşüm iki bilinmeyenle (\(a,b\)) iki denklem verir. \(a\) dikey ölçekleme, \(b\) dikey kaydırmadır (§3 tablosu). Bütün zincir \(T\mapsto V(T)\mapsto g(V(T))\) bir bileşkedir (§4).</li>
 <li><b>Adım adım çözüm.</b> Uç gerilimler: \(V(-40)=0{,}1\) V, \(V(125)=1{,}75\) V.
 <div class="eq">\[\begin{aligned}0{,}1a+b&=0\\ 1{,}75a+b&=3{,}3\\ 1{,}65a&=3{,}3\Rightarrow a=2\\ b&=-0{,}2\ \text{V}\\ g(0{,}75)&=2\cdot0{,}75-0{,}2\\ &=1{,}3\ \text{V}\end{aligned}\]</div>
@@ -415,8 +432,11 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <div class="hard" data-ans="271" data-tol="0.0001">
 <span class="tag">Zor problem · 4</span>
 <h3>50 °C'de termistör zinciri kaç okur?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Termistör</b>, direnci sıcaklıkla değişen bir dirençtir; <b>NTC</b> türünde sıcaklık arttıkça direnç azalır. Direnç (ohm, Ω) akımın ne kadar zor geçtiğini gösterir. Üretici, her sıcaklıktaki direnci veri sayfasında bir tabloyla verir. ADC ise direnci değil gerilimi ölçer. Direnci gerilime çevirmek için <b>gerilim bölücü</b> kullanılır: iki direnç seri bağlanır ve uçlarına sabit bir besleme gerilimi verilir. Ortadaki noktanın gerilimi iki direncin oranına göre paylaşılır; bir pastayı direnç oranında iki kişiye bölmek gibi: <b>alt kol</b>daki (toprağa, 0 V'a bağlı) direncin payı \(R_T/(R_1+R_T)\) olur. Böylece zincirde üç fonksiyon art arda çalışır: sıcaklık → direnç → gerilim → ADC sayısı; her halkanın çıktısı bir sonrakinin girdisidir. Çizimde sıcaklığı değiştirip zincirin her halkasını izle.</p></div>
 <p>NTCLE100E3103 termistörü bir gerilim bölücünün alt kolunda (üst kol 10,0 kΩ, besleme 5,00 V), bölücünün orta noktası Arduino Uno'nun ADC'sine (\(V_{ref}=5{,}00\) V) bağlı. Veri sayfasındaki tabloya göre 50 °C'de \(R_T=3605\ \Omega\). 50 °C'de okunan ADC kodu kaçtır?</p>
-<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Sıcaklığa göre ADC kodu"></svg></div></div>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Sıcaklığa göre ADC kodu"></svg></div>
+<div class="ctl"><label for="hz4t">sıcaklık (°C)</label><input type="range" id="hz4t" min="-19" max="99" step="2" value="1"><output id="oz4t"></output>
+<div class="rd" id="hz4r"></div></div></div>
 <div class="try"><label for="i4">ADC kodu:</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -455,7 +475,7 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <li>Tersi doğru değil: \(1/x\) tanım kümesinde (\(x\ne0\)) bire birdir ama tüm tanım kümesinde artan da azalan da değildir (iki ayrı parça).</li>
 </ol></details>
 <div class="box hist"><h4>Fikrin kökü</h4>
-<p>Şifreleme, ters fonksiyonun en eski uygulamasıdır. Suetonius'un aktardığına göre Julius Caesar mektuplarında her harfi alfabede üç harf ileri kaydırıyordu; çözmek, üç harf geri kaydırmaktır. Kaydırma bire bir olduğu için tersi vardır; ama yalnızca 25 farklı anahtar olduğundan kaba kuvvete dayanıksızdır (Singh, <i>The Code Book</i>, Bölüm 1). Modern simetrik şifreler (AES gibi) de her anahtar için bire bir, tersi alınabilir bir fonksiyondur; fark, tersinin anahtar bilinmeden hesaplanamaz derecede zor olmasıdır (NIST FIPS 197).</p></div>
+<p>Şifreleme, ters fonksiyonun en eski ve en tanıdık uygulamalarından biridir. Suetonius'un aktardığına göre Julius Caesar mektuplarında her harfi alfabede üç harf ileri kaydırıyordu; çözmek, üç harf geri kaydırmaktır. Kaydırma bire bir olduğu için tersi vardır; ama yalnızca 25 farklı anahtar olduğundan kaba kuvvete dayanıksızdır (Singh, <i>The Code Book</i>, Bölüm 1). Modern simetrik şifreler (AES gibi) de her anahtar için bire bir, tersi alınabilir bir fonksiyondur; fark, tersinin anahtar bilinmeden hesaplanamaz derecede zor olmasıdır (NIST FIPS 197).</p></div>
 <div class="box eng"><h4>Mühendislikte: termistörün ters fonksiyonu</h4>
 <p>NTC termistörler için yaygın "B modeli": \(R(T)=R_0\,e^{B(1/T-1/T_0)}\), \(T\) kelvin. NTCLE100E3103 için \(R_0=10\ \text{k}\Omega\), \(T_0=298{,}15\) K, \(B_{25/85}=3977\) K (Vishay veri sayfası). \(R(T)\) kesin azalandır, bu yüzden tersi vardır: \(\ln(R/R_0)=B(1/T-1/T_0)\Rightarrow\)</p>
 <div class="eq">\[T=\left(\frac1{T_0}+\frac1B\ln\frac R{R_0}\right)^{-1}\]</div>
@@ -483,8 +503,11 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <div class="hard" data-ans="6" data-tol="0.0001">
 <span class="tag">Zor problem · 5</span>
 <h3>Afin şifreyi tersine çevir</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Şifreleme</b>, bir mesajı yalnızca alıcının okuyabileceği biçime sokmaktır. Her harf bir sayıya çevrilir (A = 0, B = 1, …, Z = 25) ve bu sayıya bir kural uygulanır. Alıcı mesajı okuyabilmek için kuralı geri almalıdır, yani <b>ters fonksiyonu</b> kullanmalıdır. "mod 26" saat aritmetiğine benzer: 12'li saatte 11'den 3 saat sonra 14 değil 2 deriz. Mod 26'da da 26'ya ulaşınca başa döneriz, yani sayının 26'ya bölümünden kalanı alırız: \(38 \bmod 26=12\). Afin şifrede kural "5 ile çarp, 8 ekle, mod 26 al" biçimindedir. Geri almak için önce 8 çıkarılır, sonra 5'e "bölünür"; ama mod 26'da kesirli sayı yoktur. Bölmenin yerini, 5 ile çarpınca mod 26'da 1 veren sayıyla çarpmak alır: 5'in <b>modüler tersi</b>. Çizimde bir harf seçip okunu izle.</p></div>
 <p>Afin şifrede harfler 0–25 sayılarıyla gösterilir (A=0, B=1, …, Z=25; İngiliz alfabesi) ve şifreleme \(E(x)=(5x+8)\bmod26\)'dır. Şifreli metindeki bir harf M (=12). Bu harfin açık metindeki karşılığının sayısı nedir? (Çözümde \(E\)'nin neden tersinin olduğunu ve \(E^{-1}\)'i bul.)</p>
-<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Afin şifre eşlemesi"></svg></div></div>
+<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Afin şifre eşlemesi"></svg></div>
+<div class="ctl"><label for="hz5x">açık harf x</label><input type="range" id="hz5x" min="0" max="25" step="1" value="0"><output id="oz5x"></output>
+<div class="rd" id="hz5r"></div></div></div>
 <div class="try"><label for="i5">Harf numarası:</label><input id="i5" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -492,7 +515,7 @@ Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
 <li><b>Formül/yöntem nereden geliyor?</b> \(\{0,\dots,25\}\) sonlu bir küme; \(E\) bire bir ise aynı zamanda örtendir ve tersi vardır. \(y=5x+8\) denkleminden \(x\)'i yalnız bırakmak için 5'e "bölmek" gerekir. Mod 26'da bölme, \(5k\equiv1\pmod{26}\) olan \(k\) ile çarpmaktır; böyle bir \(k\) ancak \(\text{ebob}(5,26)=1\) ise vardır (OpenStax, <i>Contemporary Mathematics</i>, modüler aritmetik).</li>
 <li><b>Adım adım çözüm.</b> \(5\cdot21=105=4\cdot26+1\), yani \(5^{-1}\equiv21\).
 <div class="eq">\[\begin{aligned}y&\equiv5x+8\\ y-8&\equiv5x\\ x&\equiv21\,(y-8)\pmod{26}\\ E^{-1}(12)&=21\cdot4=84\\ 84&=3\cdot26+6\Rightarrow6\end{aligned}\]</div>
-6 = G. <b>Sağlama:</b> \(E(6)=5\cdot6+8=38\equiv12\) = M ✓. Ayrıca 26 harfin hepsini şifreleyip farklı 26 çıktı alındığı (bire birlik) kodla doğrulandı.</li>
+6 = G. <b>Sağlama:</b> \(E(6)=5\cdot6+8=38\equiv12\) = M ✓. Ayrıca görseldeki 26 okun hepsi farklı harfe gider: \(E\) bire birdir.</li>
 <li><b>Konunun kavramı nerede devreye giriyor?</b> Tersin varlığı = bire birlik. Çarpan 13 ya da çift bir sayı olsaydı (ebob ≠ 1) iki harf aynı şifreye giderdi: örneğin \(E(x)=(2x)\bmod26\)'da \(E(0)=E(13)=0\). Tersi bulmak, ilk bölümdeki "\(y=f(x)\)'ten \(x\)'i yalnız bırak" yönteminin aynısıdır; yalnızca bölme yerine modüler ters kullanılır.</li>
 </ol>
 <div class="ozet"><h4>Özet</h4>\(E^{-1}(y)=21(y-8)\bmod26\); M (12) → G (6). Ters fonksiyon ancak bire bir fonksiyonda vardır; şifrelemede bu, anahtar çarpanının 26 ile aralarında asal olmasıdır.</div>
@@ -595,9 +618,12 @@ $('c1').textContent=k1===0?'Parabol: her dikey doğru en fazla bir kez keser, fo
 bindRange(['s1x'],d1,[v=>F(v,2)]);
 document.querySelectorAll('#f1b button').forEach(b=>b.addEventListener('click',()=>{k1=+b.dataset.k;document.querySelectorAll('#f1b button').forEach(x=>x.classList.toggle('pri',x===b));d1()}));
 
-mount('f1h',(W,H)=>{const g=axes(W,H,{x:[3.27,3.33],y:[668.5,682.5],xl:'V (V)',yl:'kod',m:{l:48},dx:0.01,dy:2});let s=vband(g,H,675*5/1024,676*5/1024,C.c,.18)+g.s;
-for(let k=669;k<=682;k++){const a=k*5/1024,b=(k+1)*5/1024;if(b<3.27||a>3.33)continue;s+=ln(g.X(Math.max(a,3.27)),g.Y(k),g.X(Math.min(b,3.33)),g.Y(k),C.a,3);if(a>=3.27)s+=dot(g.X(a),g.Y(k),C.a,3.5)}
-s+=ln(g.X(3.3),g.m.t,g.X(3.3),H-g.m.b,C.b,2,'6 5')+tx(g.X(3.3)+6,g.m.t+14,'3,300 V → 675',{cl:'bold',c:C.b});return s});
+const dZ1=mount('f1h',(W,H)=>{const v=val('hz1v'),q=5/1024,k=Math.min(1023,Math.floor(v/q));const x0=Math.max(0,(k-6)*q),x1=x0+13*q;
+const g=axes(W,H,{x:[x0,x1],y:[k-7,k+7],xl:'V (V)',yl:'kod',m:{l:48},nx:3});let s=vband(g,H,k*q,(k+1)*q,C.c,.18)+g.s;
+for(let j=k-7;j<=k+7;j++){const a=j*q,b=(j+1)*q;if(b<x0||a>x1||j<0)continue;s+=ln(g.X(Math.max(a,x0)),g.Y(j),g.X(Math.min(b,x1)),g.Y(j),C.a,3);if(a>=x0)s+=dot(g.X(a),g.Y(j),C.a,3.5)}
+s+=ln(g.X(v),g.m.t,g.X(v),H-g.m.b,C.b,2,'6 5');
+$('hz1r').innerHTML=`V·1024/V<sub>ref</sub> = ${F(v*1024/5,2)} → kod <b>${k}</b>; bu kodu veren gerilimler [${F(k*q,4)}; ${F((k+1)*q,4)}) V`;return s});
+bindRange(['hz1v'],dZ1,[v=>F(v,3)+' V']);
 
 /* ---------- 2 aileler ---------- */
 let k2=0;
@@ -609,10 +635,12 @@ $('c2').textContent=fam[k2][2]+(k2===2?` · oran f(x+1)/f(x) = ${F(p,2)}`:k2===0
 bindRange(['s2a'],d2,[v=>F(v,2)]);
 document.querySelectorAll('#f2b button').forEach(b=>b.addEventListener('click',()=>{k2=+b.dataset.k;document.querySelectorAll('#f2b button').forEach(x=>x.classList.toggle('pri',x===b));d2()}));
 
-mount('f2h',(W,H)=>{const g=axes(W,H,{x:[0,4],y:[0,5.5],xl:'t (s)',yl:'V (V)',m:{l:40}});let s=hband(g,W,0,1.5,C.ok,.1)+g.s;
-s+=pa(fp(t=>5*Math.exp(-t),g.X,g.Y,0,4),C.a,3);s+=ln(g.X(0),g.Y(1.5),g.X(4),g.Y(1.5),C.c,1.8,'6 5')+tx(g.X(4)-4,g.Y(1.5)-8,'V_IL = 1,5 V',{a:'end',cl:'s'});
-s+=dot(g.X(1.204),g.Y(1.5),C.c,6)+ln(g.X(1.204),g.Y(1.5),g.X(1.204),g.Y(0),C.c,1.5,'3 4')+tx(g.X(1.204)+8,g.Y(1.5)-12,'t ≈ 1,20 s',{cl:'bold'});
-s+=dot(g.X(1),g.Y(5*Math.exp(-1)),C.b,4)+tx(g.X(1)+8,g.Y(5*Math.exp(-1))-8,'τ: %36,8',{cl:'s',c:C.b});return s});
+const dZ2=mount('f2h',(W,H)=>{const tau=val('hz2r')*1e3*val('hz2c')*1e-6;const tm=Math.max(0.5,Math.min(12,tau*3));
+const g=axes(W,H,{x:[0,tm],y:[0,5.5],xl:'t (s)',yl:'V (V)',m:{l:40}});let s=hband(g,W,0,1.5,C.ok,.1)+g.s;
+s+=pa(fp(t=>5*Math.exp(-t/tau),g.X,g.Y,0,tm),C.a,3);s+=ln(g.X(0),g.Y(1.5),g.X(tm),g.Y(1.5),C.c,1.8,'6 5')+tx(g.X(tm)-4,g.Y(1.5)-8,'V_IL = 1,5 V',{a:'end',cl:'s'});
+if(tau<=tm)s+=dot(g.X(tau),g.Y(5*Math.exp(-1)),C.b,5)+tx(g.X(tau)+8,g.Y(5*Math.exp(-1))-8,'t = τ',{cl:'s',c:C.b});
+$('hz2t').innerHTML=`τ = R·C = <b>${F(tau,3)} s</b>; t = τ anında V = 5·e<sup>−1</sup> ≈ 1,84 V`;return s});
+bindRange(['hz2r','hz2c'],dZ2,[v=>F(v,0),v=>F(v,0)]);
 
 /* ---------- 3 dönüşümler ---------- */
 const d3=mount('f3',(W,H)=>{const a=val('s3a'),b=val('s3b'),c=val('s3c'),d=val('s3d');const g=axes(W,H,{x:[-5,5],y:[-4,5],xl:'x',yl:'y'});let s=g.s;
@@ -623,10 +651,12 @@ s+=pa(ptsPath(P,g.X,g.Y),C.a,3);s+=dot(g.X(c),g.Y(d),C.c,6);
 s+=tx(W-14,H-g.m.b-10,`y = ${F(a,1)}·(${F(b,1)}(x − ${F(c,1)}))² + ${F(d,1)}`,{a:'end',cl:'s'});return s});
 bindRange(['s3a','s3b','s3c','s3d'],d3,[v=>F(v,1),v=>F(v,1),v=>F(v,1),v=>F(v,1)]);
 
-mount('f3h',(W,H)=>{const g=axes(W,H,{x:[-40,125],y:[0,3.5],xl:'T (°C)',yl:'V',m:{l:40},dx:20});let s=g.s;
-s+=pa(fp(T=>0.5+0.01*T,g.X,g.Y,-40,125,2),C.b,2.5)+pa(fp(T=>2*(0.5+0.01*T)-0.2,g.X,g.Y,-40,125,2),C.a,3);
-s+=tx(g.X(120),g.Y(1.75)+18,'TMP36: 0,5 + 0,01T',{a:'end',cl:'s',c:C.b})+tx(g.X(30),g.Y(2.3)-8,'g: 2v − 0,2',{a:'end',cl:'s',c:C.a});
-s+=dot(g.X(25),g.Y(1.3),C.c,6)+tx(g.X(25)+8,g.Y(1.3)+18,'25 °C → 1,3 V',{cl:'bold'});return s});
+const dZ3=mount('f3h',(W,H)=>{const a=val('hz3a'),b=val('hz3b');const g=axes(W,H,{x:[-40,125],y:[-0.5,4.5],xl:'T (°C)',yl:'V',m:{l:40},dx:20});let s=hband(g,W,0,3.3,C.ok,.08)+g.s;
+s+=pa(fp(T=>0.5+0.01*T,g.X,g.Y,-40,125,2),C.b,2.5)+pa(fp(T=>a*(0.5+0.01*T)+b,g.X,g.Y,-40,125,2),C.a,3);
+s+=hole(g.X(-40),g.Y(0),C.c,7)+hole(g.X(125),g.Y(3.3),C.c,7)+tx(g.X(122),g.Y(3.3)-12,'hedef',{a:'end',cl:'s',c:C.c});
+s+=tx(g.X(120),g.Y(1.75)+18,'TMP36 çıkışı',{a:'end',cl:'s',c:C.b});
+const lo=a*0.1+b,hi=a*1.75+b;$('hz3t').innerHTML=`g(V(−40)) = <b>${F(lo,3)} V</b> (hedef 0), g(V(125)) = <b>${F(hi,3)} V</b> (hedef 3,3)`;return s});
+bindRange(['hz3a','hz3b'],dZ3,[v=>F(v,2),v=>F(v,2)]);
 
 /* ---------- 4 bileşke ---------- */
 let sw=false;const gq=x=>x*x-1,fq=x=>2*x+1;
@@ -643,11 +673,13 @@ $('b4').addEventListener('click',()=>{sw=!sw;$('b4').classList.toggle('pri',sw);
 
 const tab=[[-20,97072],[-10,55326],[0,32554],[10,19872],[20,12488],[25,10000],[30,8059],[40,5330],[50,3605],[60,2490],[70,1753],[80,1256],[90,915.4],[100,677.3]];
 const RB=T=>10000*Math.exp(3977*(1/(T+273.15)-1/298.15));
-mount('f4h',(W,H)=>{const g=axes(W,H,{x:[-20,100],y:[0,1023],xl:'T (°C)',yl:'kod',m:{l:46},dx:20,dy:256});let s=g.s;
+const dZ4=mount('f4h',(W,H)=>{const T=val('hz4t');const g=axes(W,H,{x:[-20,100],y:[0,1023],xl:'T (°C)',yl:'kod',m:{l:46},dx:20,dy:256});let s=g.s;
 s+=pa(fp(T=>Math.floor(1024*RB(T)/(10000+RB(T))),g.X,g.Y,-20,100,240),C.a,2.5);
 tab.forEach(p=>{s+=dot(g.X(p[0]),g.Y(Math.floor(1024*p[1]/(10000+p[1]))),C.b,3.5)});
-s+=dot(g.X(50),g.Y(271),C.c,7)+tx(g.X(50)+10,g.Y(271)-10,'50 °C → 271',{cl:'bold'});
-s+=tx(W-16,g.m.t+14,'çizgi: B modeli · noktalar: tablo',{a:'end',cl:'s'});return s});
+const R=RB(T),V=5*R/(10000+R),k=Math.floor(1024*R/(10000+R));s+=dot(g.X(T),g.Y(k),C.c,7);
+s+=tx(W-16,g.m.t+14,'çizgi: B modeli · noktalar: tablo',{a:'end',cl:'s'});
+$('hz4r').innerHTML=`${T} °C → R<sub>T</sub> ≈ ${F(R,0)} Ω (B modeli) → V ≈ ${F(V,3)} V → kod <b>${k}</b>`;return s});
+bindRange(['hz4t'],dZ4,[v=>F(v,0)]);
 
 /* ---------- 5 ters ---------- */
 let k5=0;
@@ -663,10 +695,12 @@ $('c5').textContent=cap+(fi&&b<4.2?` · (${F(a,2)}; ${F(b,2)}) ↔ (${F(b,2)}; $
 bindRange(['s5a'],d5,[v=>F(v,2)]);
 document.querySelectorAll('#f5b button').forEach(b=>b.addEventListener('click',()=>{k5=+b.dataset.k;document.querySelectorAll('#f5b button').forEach(x=>x.classList.toggle('pri',x===b));d5()}));
 
-mount('f5h',(W,H)=>{const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';const n=26,m=16,step=(W-2*m)/(n-1);const y1=34,y2=H-34;let s='';
-for(let i=0;i<n;i++){const x=m+i*step,j=(5*i+8)%26,x2=m+j*step;const hi=i===6;s+=ln(x,y1+8,x2,y2-14,hi?C.c:C.g,hi?2.5:1)}
-for(let i=0;i<n;i++){const x=m+i*step;s+=tx(x,y1,L[i],{a:'middle',cl:i===6?'bold':'s',c:i===6?C.c:undefined})+tx(x,y2+2,L[i],{a:'middle',cl:i===12?'bold':'s',c:i===12?C.c:undefined})}
-s+=tx(m,14,'açık metin x',{cl:'s'})+tx(m,H-6,'şifreli E(x) = (5x + 8) mod 26',{cl:'s'});return s});
+const dZ5=mount('f5h',(W,H)=>{const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';const n=26,m=16,step=(W-2*m)/(n-1);const y1=34,y2=H-34;let s='';const sel=val('hz5x'),js=(5*sel+8)%26;
+for(let i=0;i<n;i++){const x=m+i*step,j=(5*i+8)%26,x2=m+j*step;const hi=i===sel;s+=ln(x,y1+8,x2,y2-14,hi?C.c:C.g,hi?2.5:1)}
+for(let i=0;i<n;i++){const x=m+i*step;s+=tx(x,y1,L[i],{a:'middle',cl:i===sel?'bold':'s',c:i===sel?C.c:undefined})+tx(x,y2+2,L[i],{a:'middle',cl:i===js?'bold':'s',c:i===js?C.c:undefined})}
+s+=tx(m,14,'açık metin x',{cl:'s'})+tx(m,H-6,'şifreli E(x) = (5x + 8) mod 26',{cl:'s'});
+$('hz5r').innerHTML=`x = ${sel} (${L[sel]}) → 5·${sel} + 8 = ${5*sel+8} → mod 26: <b>${js} (${L[js]})</b>`;return s});
+bindRange(['hz5x'],dZ5,[v=>F(v,0)]);
 
 /* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
 document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
