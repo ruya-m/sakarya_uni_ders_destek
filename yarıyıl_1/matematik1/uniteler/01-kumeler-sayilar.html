@@ -123,6 +123,12 @@ details.sol ol.steps>li{margin:.9em 0}
 details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
 .ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
 .ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
 .scroll{overflow-x:auto}
 table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
 table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -198,7 +204,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="box hist"><h4>Fikrin kökü</h4>
 <p>Kümeyi matematiğin ana nesnesi yapan Georg Cantor'dur: 1874'teki makalesinde reel sayıların doğal sayılarla bire bir eşlenemeyeceğini, yani "sonsuzların" farklı büyüklükte olabildiğini gösterdi (MacTutor, <i>Georg Cantor</i>). Ama "her özellik bir küme belirler" diyen saf yaklaşım bozuldu: Bertrand Russell 1901'de "kendini eleman olarak içermeyen kümelerin kümesi"nin kendini içerip içermediği sorusunun her iki cevabının da çelişki verdiğini fark etti ve bunu 1902'de Frege'ye yazdı (MacTutor, <i>Bertrand Russell</i>). Çözüm, kümelerin hangi kurallarla kurulabileceğini sınırlayan aksiyomlar oldu (Zermelo, 1908). Bugün kullandığımız "\(\{x\in\mathbb Z:\dots\}\)" yazımında \(x\)'i önceden var olan bir kümeden (\(\mathbb Z\)) seçmemiz bu dersin izidir. Çizimdeki daireler John Venn'in 1880 tarihli makalesinden gelir (MacTutor, <i>John Venn</i>).</p></div>
 <div class="box eng"><h4>Mühendislikte: güvenlik duvarı kuralları</h4>
-<p>IPv4 adres blokları CIDR gösterimiyle yazılır: <code>192.168.0.0/22</code>, ilk 22 biti sabit olan bütün adreslerdir; geriye \(32-22=10\) serbest bit kalır, yani blokta \(2^{10}=1024\) adres vardır (RFC 4632). İki CIDR bloğu ya ayrıktır ya da biri diğerinin alt kümesidir; çünkü önekler ya uyuşur ya uyuşmaz. "İzin ver A, yasakla D" kuralının geçirdiği adresler \(A\setminus D\) kümesidir. Port numaraları da kümelerle tanımlanır: 0–1023 sistem portları, 1024–49151 kullanıcı portları, 49152–65535 dinamik portlardır (RFC 6335).</p></div>
+<p>IPv4 adres blokları CIDR gösterimiyle yazılır: <code>192.168.0.0/22</code>, ilk 22 biti sabit olan bütün adreslerdir; geriye \(32-22=10\) serbest bit kalır, yani blokta \(2^{10}=1024\) adres vardır (RFC 4632). İki CIDR bloğu ya ayrıktır ya da biri diğerinin alt kümesidir; çünkü önekler ya uyuşur ya uyuşmaz. Güvenlik duvarı bir paketi kural listesinde <b>yukarıdan aşağı</b> dener; paketin uyduğu <b>ilk</b> kural uygulanır, sonrakilere bakılmaz. Listenin sonunda her şeyi yasaklayan bir varsayılan kural (default deny) bulunur. Bu yüzden sıra önemlidir: önce "yasakla \(D\)", sonra "izin ver \(A\)" yazılırsa geçen adresler \(A\setminus D\) olur. Önce "izin ver \(A\)" yazılırsa \(D\)'deki adresler zaten ilk kurala uyup geçer; geçen küme \(A\) olur ve yasak kuralı hiç çalışmaz. Port numaraları da kümelerle tanımlanır: 0–1023 sistem portları, 1024–49151 kullanıcı portları, 49152–65535 dinamik portlardır (RFC 6335).</p></div>
 <h3>Alıştırmalar</h3>
 <ol class="ex">
 <li>\(U=\{1,\dots,10\}\), \(A=\{x\in U: x\ \text{çift}\}\), \(B=\{x\in U: x\le 4\}\). \(A\cap B\), \(A\setminus B\), \((A\cup B)^c\) kümelerini yaz.
@@ -221,8 +227,23 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="896" data-tol="0.001">
 <span class="tag">Zor problem · 1</span>
 <h3>Güvenlik duvarı kaç adresi geçirir?</h3>
-<p>Bir laboratuvar ağının sınır cihazında üç kural var: (i) <code>192.168.0.0/22</code> bloğuna izin ver; (ii) <code>192.168.4.0/24</code> bloğuna izin ver; (iii) <code>192.168.1.0/24</code> ve <code>192.168.3.128/25</code> bloklarını yasakla (yasak kuralı izinlerden önce gelir). Geçişine izin verilen kaynak adres kümesi \((A\cup C)\setminus D\)'dir. Bu kümede kaç adres vardır?</p>
-<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Adres blokları şeridi"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p>Ağdaki her cihazın bir adresi vardır. IPv4 adresi 32 bitlik bir sayıdır ve <code>192.168.1.20</code> gibi, noktalarla ayrılmış dört parça (bayt) hâlinde yazılır; posta kodu gibi düşün: ilk haneler bölgeyi, sonrakiler sokağı söyler. CIDR yazımında <code>/22</code>, adresin ilk 22 bitinin sabit olduğunu, kalan \(32-22=10\) bitin serbestçe değişebildiğini söyler; yani bir /\(k\) bloğunda \(2^{32-k}\) adres vardır. Güvenlik duvarı ağın kapısındaki bir görevli gibidir: elinde numaralı bir kural listesi vardır. Gelen her paketi listede <b>yukarıdan aşağı</b> dener ve pakete uyan <b>ilk</b> kuralı uygular ("geçsin" ya da "geçmesin"); sonraki kurallara hiç bakmaz. Hiçbir kurala uymayan paket, listenin sonundaki varsayılan kuralla durdurulur. Bu yüzden kuralların sırası, kuralların kendisi kadar önemlidir.</p></div>
+<p>Bir kampüste sunucu ağının girişindeki güvenlik duvarı, gelen her paketin <b>kaynak adresine</b> bakar. Kurallar aşağıdaki sırayla, yukarıdan aşağı denenir; paketin uyduğu <b>ilk</b> kural uygulanır.</p>
+<div class="scroll"><table class="dt">
+<tr><th>No</th><th>Eylem</th><th>Kaynak blok</th></tr>
+<tr><td>1</td><td>YASAKLA</td><td><code>192.168.1.0/24</code></td></tr>
+<tr><td>2</td><td>YASAKLA</td><td><code>192.168.3.128/25</code></td></tr>
+<tr><td>3</td><td>İZİN VER</td><td><code>192.168.0.0/22</code></td></tr>
+<tr><td>4</td><td>İZİN VER</td><td><code>192.168.4.0/24</code></td></tr>
+<tr><td>5</td><td>YASAKLA</td><td>her adres (varsayılan)</td></tr>
+</table></div>
+<p>İzin bloklarına \(A=\)<code>192.168.0.0/22</code> ve \(C=\)<code>192.168.4.0/24</code>, iki yasak bloğun birleşimine \(D\) de. Bu tabloya göre kaç farklı kaynak adresten gelen paket sunucu ağına geçebilir?</p>
+<p class="cap">Isınma: aşağıdaki çizimde bir adres seç ve hangi kuralın uygulandığını gör. "Sırayı ters çevir" düğmesi izin kurallarını yasakların üstüne taşır; aynı adresin sonucunun nasıl değiştiğine bak.</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Adres blokları şeridi ve seçilen adres"></svg></div>
+<div class="ctl"><label for="hz1a">3. bayt</label><input type="range" id="hz1a" min="0" max="5" step="1" value="2"><output id="oz1a"></output>
+<label for="hz1b">4. bayt</label><input type="range" id="hz1b" min="0" max="255" step="1" value="200"><output id="oz1b"></output>
+<div class="btns"><button type="button" id="hz1o">Sırayı ters çevir (izinler önce)</button></div>
+<div class="rd" id="hz1r"></div></div></div>
 <div class="try"><label for="i1">Adres sayısı:</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -234,7 +255,7 @@ footer{font-size:14px;color:var(--mute)}
 \(D_1=192.168.1.0\text{–}1.255\) ve \(D_2=192.168.3.128\text{–}3.255\) ikisi de \(A\)'nın içinde ve birbirinden ayrık: \(|D|=384\).
 <div class="eq">\[|(A\cup C)\setminus D|=1280-384=896\]</div>
 <b>Sağlama:</b> Adresleri tek tek sayan kısa bir döngü (192.168.0.0'dan 192.168.4.255'e, 1280 adres) aynı sonucu, 896'yı verir.</li>
-<li><b>Konunun kavramı nerede devreye giriyor?</b> Kurallar birleşim (\(\cup\)) ve fark (\(\setminus\)); "ayrık mı, alt küme mi?" sorusu içerme–dışarma formülündeki \(|A\cap C|\) teriminin sıfır olup olmadığına karar verir. Kesişimi unutup \(|D|\)'yi \(A\)'nın dışında sansaydın yanlış sayardın.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Yasak kuralları (1 ve 2) önce geldiği için bir adres önce \(D\)'ye bakılarak elenir; elenmeyenler \(A\) veya \(C\)'ye uyuyorsa kural 3 ya da 4 ile geçer, hiçbirine uymayan kural 5'e düşer. Sonuç \((A\cup C)\setminus D\). Sıra ters olsaydı, yani iki İZİN kuralı yasaklardan önce yazılsaydı, 192.168.1.x ve 192.168.3.128–255 adresleri de kural 3'e uyup hemen geçerdi; 1 ve 2 numaralı kurallar hiç çalışmazdı (bunlara "gölgelenmiş kural" denir). Geçen adres sayısı 1280 olurdu ve 384 istenmeyen adres içeri girerdi. Bu yüzden istisnalar her zaman genel kuralların üstüne yazılır. Kurallar birleşim (\(\cup\)) ve fark (\(\setminus\)); "ayrık mı, alt küme mi?" sorusu içerme–dışarma formülündeki \(|A\cap C|\) teriminin sıfır olup olmadığına karar verir. Kesişimi unutup \(|D|\)'yi \(A\)'nın dışında sansaydın yanlış sayardın.</li>
 </ol>
 <div class="ozet"><h4>Özet</h4>Kural kümesi = küme ifadesi. Eleman sayısı için önce ayrıklık ve alt küme ilişkilerini belirle, sonra \(|X\cup Y|=|X|+|Y|-|X\cap Y|\) ve \(|X\setminus Y|=|X|-|X\cap Y|\) kullan. Cevap: 896 adres.</div>
 </details>
@@ -294,8 +315,12 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="0.3433" data-tol="0.01">
 <span class="tag">Zor problem · 2</span>
 <h3>0,1 saniyenin bedeli: Patriot saat kayması</h3>
-<p>25 Şubat 1991'de Dhahran'da bir Patriot bataryası gelen bir Scud füzesini yakalayamadı; füze bir kışlaya düştü ve 28 asker öldü. ABD Sayıştayı (GAO) raporuna göre sistem, saati 0,1 s'lik tıklarla sayıyor ve süreyi tık sayısını 24 bitlik sabit noktalı bir yazmaçta tutulan 0,1 ile çarparak buluyordu; batarya yaklaşık 100 saattir kesintisiz çalışıyordu (GAO/IMTEC-92-26). 0,1'in ikili açılımı virgülden sonraki 23 bitte <b>kesilerek</b> (yuvarlanmadan) saklandığına göre, 100 saat sonunda hesaplanan süre gerçek süreden kaç saniye geride kalır?</p>
-<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Saat hatasının çalışma süresiyle büyümesi"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bilgisayar sayıları 0 ve 1'lerden oluşan sınırlı sayıda kutuya (bit) yazar. Ondalık sistemde 1/3 nasıl 0,333… diye bitmeden gidiyorsa, ikili sistemde de 0,1 bitmeden tekrar eder: \(0{,}0001100110011\ldots_2\). Kutular sınırlı olduğu için bir yerde kesilir ve saklanan sayı 0,1'e çok yakın ama ondan biraz küçük olur. <b>Sabit noktalı</b> saklama, virgülden sonra kaç bit tutulacağının baştan belli olduğu yöntemdir. <b>Kesmek</b>, fazla bitleri yuvarlamadan atmak demektir. Sistemin saati her 0,1 saniyede bir "tık" sayar ve geçen süreyi tık sayısı × saklanan 0,1 diye hesaplar. Benzetme: her adımı 1 mm kısa ölçen bir cetvel. Tek adımda fark edilmez, ama milyonlarca adımda hata birikir. Çizimde bit sayısını ve çalışma süresini değiştirip bu birikmeyi izle (23 bit sorunun kendisi olduğu için kaydırıcıda yok).</p></div>
+<p>25 Şubat 1991'de Dhahran'da bir Patriot bataryası gelen bir Scud füzesini yakalayamadı; füze bir kışlaya düştü ve 28 asker öldü. ABD Sayıştayı (GAO) raporuna göre sistem, saati 0,1 s'lik tıklarla sayıyor ve süreyi tık sayısını 24 bitlik sabit noktalı bir yazmaçta tutulan 0,1 ile çarparak buluyordu; batarya yaklaşık 100 saattir kesintisiz çalışıyordu (GAO/IMTEC-92-26). 0,1'in ikili açılımı virgülden sonraki ilk 23 bitte <b>kesilerek</b> (yuvarlanmadan) saklandığına göre (yazmacın 24 bitinden biri virgülün solundaki tam kısma ayrılmıştır; GAO raporundaki hata değerleri bu kesmeye karşılık gelir), 100 saat sonunda hesaplanan süre gerçek süreden kaç saniye geride kalır?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Saat hatasının çalışma süresiyle büyümesi"></svg></div>
+<div class="ctl"><label for="hz2b">virgülden sonra bit</label><input type="range" id="hz2b" min="8" max="20" step="1" value="12"><output id="oz2b"></output>
+<label for="hz2h">çalışma süresi (saat)</label><input type="range" id="hz2h" min="1" max="100" step="1" value="10"><output id="oz2h"></output>
+<div class="rd" id="hz2r"></div></div></div>
 <div class="try"><label for="i2">Hata (s):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -367,8 +392,13 @@ footer{font-size:14px;color:var(--mute)}
 <div class="hard" data-ans="2.625" data-tol="0.002">
 <span class="tag">Zor problem · 3</span>
 <h3>Gerilim bölücünün en kötü durumu</h3>
-<p>Bir mikrodenetleyicinin ADC girişine 5,00 V'luk kaynaktan iki direnç ile bölünmüş gerilim veriliyor: \(V_o=V_s\,\dfrac{R_2}{R_1+R_2}\), \(R_1=R_2=10\ \text{k}\Omega\), ikisi de %5 toleranslı. Tasarımcı \(V_o\)'nun 2,5 V'tan sapmasının üst sınırını bilmek istiyor. Toleranslar içinde \(V_o\)'nun alabileceği <b>en büyük</b> değer kaç volttur?</p>
-<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Çıkış geriliminin direnç değerlerine göre değişimi"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Gerilim</b> (volt) elektriği iten "basınç", <b>direnç</b> (ohm, Ω) ise akıma karşı koyan "darlık"tır. <b>Gerilim bölücü</b> seri bağlı iki dirençten oluşur: kaynak gerilimi bu dirençler arasında, büyüklükleri oranında paylaşılır. İki direncin birleştiği noktadaki gerilim \(V_o\), bir mikrodenetleyicinin <b>ADC</b> girişine (gerilimi ölçüp sayıya çeviren giriş) verilir. Fabrikada hiçbir direnç tam yazılı değerinde çıkmaz. <b>Tolerans</b> izin verilen sapmadır: %5 toleranslı 10 kΩ'luk bir direnç gerçekte 9,5 ile 10,5 kΩ arasında herhangi bir değerde olabilir. Mühendis "ortalama durum" ile yetinmez; <b>en kötü durum</b> analizinde her parçayı kendi aralığının, çıkışı en çok bozan ucunda seçer. Çizimde iki direnci ve kaynağı değiştirip \(V_o\)'nun hangi yöne kaydığını izle.</p></div>
+<p>Bir mikrodenetleyicinin ADC girişine 5,00 V'luk kaynaktan iki direnç ile bölünmüş gerilim veriliyor: \(V_o=V_s\,\dfrac{R_2}{R_1+R_2}\), \(R_1=R_2=10\ \text{k}\Omega\), ikisi de %5 toleranslı. Kaynağın tam 5,00 V olduğunu ve ADC girişinin akım çekmediğini (devreyi yüklemediğini) varsay. Tasarımcı \(V_o\)'nun 2,5 V'tan sapmasının üst sınırını bilmek istiyor. Toleranslar içinde \(V_o\)'nun alabileceği <b>en büyük</b> değer kaç volttur?</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Gerilim bölücü ve çıkış gerilimi"></svg></div>
+<div class="ctl"><label for="hz3s">kaynak \(V_s\)</label><input type="range" id="hz3s" min="3" max="12" step="0.1" value="3.3"><output id="oz3s"></output>
+<label for="hz3a">\(R_1\) (kΩ)</label><input type="range" id="hz3a" min="8" max="12" step="0.1" value="10"><output id="oz3a"></output>
+<label for="hz3b">\(R_2\) (kΩ)</label><input type="range" id="hz3b" min="8" max="12" step="0.1" value="10"><output id="oz3b"></output>
+<div class="rd" id="hz3r"></div></div></div>
 <div class="try"><label for="i3">\(V_{o,\max}\) (V):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -400,7 +430,7 @@ Sonuç: \(|V_o-2{,}5|\le0{,}125\) V, yani bağıl sapma %5. <b>Sağlama:</b> Dö
 <li><b>Kare almak</b> yeni kök ekleyebilir: \(a=b\Rightarrow a^2=b^2\), ama tersi doğru değil (\(a=-b\) de olabilir).</li>
 <li><b>Değişken içeren ifadeye bölmek</b> kök kaybettirebilir: \(x^2=x\)'i \(x\)'e bölersen \(x=0\) kaybolur.</li>
 </ul>
-<p>Örnek: \(\sqrt{x+2}=x\).</p>
+<p>Örnek (yandaki çizimdeki denklem): \(\sqrt{x+2}=x\).</p>
 <div class="eq">\[\begin{aligned}x+2&=x^2\quad\text{(kare)}\\ x^2-x-2&=0\\ (x-2)(x+1)&=0\Rightarrow x\in\{2,-1\}\end{aligned}\]</div>
 <p><b>Sağlama</b> burada zorunludur: \(x=2\): \(\sqrt4=2\) ✓. \(x=-1\): \(\sqrt1=1\ne-1\) ✗. Kare alma \(-1\)'i ekledi, çünkü \(-1\) aslında \(-\sqrt{x+2}=x\) denkleminin köküdür. Çözüm kümesi \(\{2\}\). Sağdaki çizimde iki eğrinin kesişimini ve karesi alınmış denklemin fazladan kesişimini gör.</p>
 <h3>İkinci derece denklem: tam kareye tamamlama</h3>
@@ -438,8 +468,12 @@ Sonuç: \(|V_o-2{,}5|\le0{,}125\) V, yani bağıl sapma %5. <b>Sağlama:</b> Dö
 <div class="hard" data-ans="5760" data-tol="0.005">
 <span class="tag">Zor problem · 4</span>
 <h3>555 ile 1 kHz, %60 doluluk</h3>
-<p>Bir buzzer sürücüsü için NE555 kararsız modda 1,00 kHz ve %60 doluluk oranında (periyodun %60'ı yüksek) bir kare dalga üretmeli. Kondansatör \(C=100\ \text{nF}\). Veri sayfası yaklaşımlarını (\(f=1{,}44/((R_A+2R_B)C)\), \(t_H=0{,}693(R_A+R_B)C\), \(t_L=0{,}693R_BC\)) kullanarak \(R_B\) kaç ohm olmalı?</p>
-<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="555 çıkış dalga biçimi"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>555</b>, içinde karşılaştırıcılar ve bir anahtar bulunan, çok yaygın ve ucuz bir zamanlayıcı entegresidir. <b>Kararsız (astable)</b> bağlantıda çıkışı kendiliğinden sürekli açılıp kapanır ve bir kare dalga üretir; böylece bir buzzer öter ya da bir LED yanıp söner. <b>Kondansatör</b> (\(C\)) su deposu gibi elektrik yükü biriktirir; \(R_A\) ve \(R_B\) dirençleri depoyu dolduran ve boşaltan muslukların darlığıdır. Depo belli bir seviyeye dolunca çıkış "düşük" olur, belli bir seviyeye boşalınca yeniden "yüksek" olur. <b>Frekans</b> \(f\) (hertz) saniyedeki tekrar sayısı, <b>periyot</b> \(T=1/f\) bir turun süresidir. <b>Doluluk oranı</b> (duty cycle), periyodun yüzde kaçında çıkışın "yüksek" kaldığıdır. Tasarım, istenen \(f\) ve doluluktan direnç değerlerini geri bulmaktır. Çizimde dirençleri değiştirip dalganın nasıl değiştiğini izle.</p></div>
+<p>Bir buzzer (ötme elemanı) sürücüsü için NE555 kararsız modda 1,00 kHz ve %60 doluluk oranında (periyodun %60'ı yüksek) bir kare dalga üretmeli. Kondansatör \(C=100\ \text{nF}\). Veri sayfası yaklaşımlarını (\(f=1{,}44/((R_A+2R_B)C)\), \(t_H=0{,}693(R_A+R_B)C\), \(t_L=0{,}693R_BC\)) kullanarak \(R_B\) kaç ohm olmalı?</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="555 çıkış dalga biçimi"></svg></div>
+<div class="ctl"><label for="hz4a">\(R_A\) (kΩ)</label><input type="range" id="hz4a" min="1" max="20" step="0.1" value="10"><output id="oz4a"></output>
+<label for="hz4b">\(R_B\) (kΩ)</label><input type="range" id="hz4b" min="1" max="20" step="0.1" value="10"><output id="oz4b"></output>
+<div class="rd" id="hz4r"></div></div></div>
 <div class="try"><label for="i4">\(R_B\) (Ω):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -508,8 +542,11 @@ Sonuç: \(|V_o-2{,}5|\le0{,}125\) V, yani bağıl sapma %5. <b>Sağlama:</b> Dö
 <div class="hard" data-ans="170" data-tol="0.005">
 <span class="tag">Zor problem · 5</span>
 <h3>USB'den beslenen LED için güvenli direnç</h3>
-<p>WP7113SRD/D LED'i USB VBUS'tan (4,75–5,25 V) seri bir dirençle sürülecek. LED'in ileri gerilimini 1,85 V (tipik) ile 2,5 V (en çok) arasında kabul et. Şartlar: (a) en kötü durumda bile akım 20 mA'i geçmesin; (b) en kötü durumda bile akım 5 mA'in altına düşmesin (gözle görülür parlaklık). (a) şartının izin verdiği <b>en küçük</b> \(R\) kaç ohm'dur? (Çözümde (b) ile birlikte izinli aralığı da bul.)</p>
-<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Akımın dirence göre en kötü durum eğrileri"></svg></div></div>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>LED</b>, akım geçince ışık veren bir diyottur. Yanarken üzerinde belirli bir gerilim düşer; buna <b>ileri gerilim</b> \(V_F\) denir ve kırmızı LED için yaklaşık 2 V'tur. LED'in garip bir huyu vardır: gerilim bu eşiği biraz aşınca akım çok hızlı artar ve LED kendini yakabilir. Bu yüzden LED'e seri bir <b>direnç</b> bağlanır; direnç akımı sınırlayan bir "fren" gibi çalışır. Kaynak geriliminin LED'den artakalan kısmı dirençte düşer: \(I=(V_s-V_F)/R\). Akım mA (miliamper, amperin binde biri) ile ölçülür. USB portunun verdiği 5 V da tam 5 V değildir; standart 4,75–5,25 V aralığına izin verir. Mühendis, hem kaynak hem LED en kötü uçlarındayken bile akımın güvenli (çok büyük değil) ve yeterli (çok küçük değil) kalmasını ister. Çizimde \(R\)'yi değiştirip iki köşe akımını izle.</p></div>
+<p>WP7113SRD/D LED'i USB VBUS'tan (4,75–5,25 V) seri bir dirençle sürülecek. Veri sayfası en küçük ileri gerilimi vermediği için, basitleştirme olarak \(V_F\)'yi 1,85 V (tipik değer, en küçük kabul edilecek) ile 2,5 V (en çok) arasında, akımdan bağımsız sabit bir sayı olarak al. Şartlar: (a) en kötü durumda bile akım 20 mA'i geçmesin; (b) en kötü durumda bile akım 5 mA'in altına düşmesin (gözle görülür parlaklık). (a) şartının izin verdiği <b>en küçük</b> \(R\) kaç ohm'dur? (Çözümde (b) ile birlikte izinli aralığı da bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Akımın dirence göre en kötü durum eğrileri"></svg></div>
+<div class="ctl"><label for="hz5r">\(R\) (Ω)</label><input type="range" id="hz5r" min="100" max="600" step="5" value="330"><output id="oz5r"></output>
+<div class="rd" id="hz5t"></div></div></div>
 <div class="try"><label for="i5">\(R_{\min}\) (Ω):</label><input id="i5" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
 <details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
 <ol class="steps">
@@ -518,7 +555,7 @@ Sonuç: \(|V_o-2{,}5|\le0{,}125\) V, yani bağıl sapma %5. <b>Sağlama:</b> Dö
 <li><b>Adım adım çözüm.</b>
 <div class="eq">\[\begin{aligned}\text{(a)}\ \ &\frac{5{,}25-1{,}85}{R}\le0{,}020\\ &3{,}40\le0{,}020\,R\\ &R\ge170\ \Omega\\ \text{(b)}\ \ &\frac{4{,}75-2{,}5}{R}\ge0{,}005\\ &R\le\frac{2{,}25}{0{,}005}=450\ \Omega\end{aligned}\]</div>
 <p>(a)'da \(R\gt0\) ile çarptık, bu yüzden yön korundu.</p>
-İzinli küme \(R\in[170,\,450]\ \Omega\); \(R_{\min}=170\ \Omega\). Pratikte %5'lik direncin kendisi de değiştiği için E24 serisinden 180 Ω veya 220 Ω seçilir. <b>Sağlama:</b> \(R=220\ \Omega\): en büyük akım \(3{,}40/220=15{,}5\) mA \(\le20\) ✓; en küçük \(2{,}25/220=10{,}2\) mA \(\ge5\) ✓. Birim: V/Ω = A ✓.</li>
+İzinli küme \(R\in[170,\,450]\ \Omega\); \(R_{\min}=170\ \Omega\). Pratikte %5'lik direncin kendisi de değiştiği için E24 serisinden seçim yapılır: 180 Ω %5 toleranslı olursa en küçük değeri 171 Ω'dur ve akım \(3{,}40/171\approx19{,}9\) mA ile sınırda kalır; bu yüzden 220 Ω daha güvenli bir seçimdir. <b>Sağlama:</b> \(R=220\ \Omega\): en büyük akım \(3{,}40/220=15{,}5\) mA \(\le20\) ✓; en küçük \(2{,}25/220=10{,}2\) mA \(\ge5\) ✓. Birim: V/Ω = A ✓.</li>
 <li><b>Konunun kavramı nerede devreye giriyor?</b> Eşitsizliği \(R\) ile çarparken \(R\)'nin pozitif olduğunu bildiğimiz için yön korundu; \(V_s\) ve \(V_F\) aralık olduğu için çözüm, iki eşitsizliğin kesişimi olan bir aralık oldu: küme, aralık, eşitsizlik üçü bir arada.</li>
 </ol>
 <div class="ozet"><h4>Özet</h4>Şartnameyi eşitsizliğe çevir, en kötü köşeyi monotonlukla seç, işareti bilinen ifadeyle çarp, çözüm kümelerini kesiştir. \(170\ \Omega\le R\le450\ \Omega\).</div>
@@ -632,13 +669,24 @@ $('venB').innerHTML=ops.map(o=>`<button type="button" data-op="${o[0]}" aria-pre
 $('venB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;venOp=b.dataset.op;$('venB').querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.toggle('pri',x===b)});dVen()});
 $('venB').querySelector('button').classList.add('pri');
 
-mount('f1h',(W,H)=>{const m={l:16,r:16};const X=v=>m.l+v/1280*(W-m.l-m.r);let s='';const y=H*0.4,h=34;
-const blk=(a,b,c,lab,yy,op=.35)=>`<rect x="${X(a).toFixed(1)}" y="${yy}" width="${(X(b)-X(a)).toFixed(1)}" height="${h}" style="fill:${c};fill-opacity:${op};stroke:${c}"/>`;
-s+=blk(0,1024,C.a,'A',y)+blk(1024,1280,C.b,'C',y)+blk(256,512,C.c,'',y,.75)+blk(896,1024,C.c,'',y,.75);
+let ord1=false;
+const dF1=mount('f1h',(W,H)=>{const m={l:16,r:16};const X=v=>m.l+v/1280*(W-m.l-m.r);let s='';const y=H*0.34,h=34;
+const blk=(a,b,c,op)=>`<rect x="${X(a).toFixed(1)}" y="${y}" width="${(X(b)-X(a)).toFixed(1)}" height="${h}" style="fill:${c};fill-opacity:${op};stroke:${c}"/>`;
+s+=blk(0,1024,C.a,.25)+blk(1024,1280,C.b,.25)+blk(256,512,C.c,.6)+blk(896,1024,C.c,.6);
 for(let k=0;k<=5;k++){s+=ln(X(k*256),y+h,X(k*256),y+h+8,C.m,1)+tx(X(k*256),y+h+24,k<5?`.${k}.0`:'',{a:'middle',cl:'s'})}
-s+=tx(X(512),y-10,'A = /22 (1024)',{a:'middle',c:C.a,cl:'bold'})+tx(X(1152),y-10,'C = /24',{a:'middle',c:C.b,cl:'bold'});
-s+=tx(X(384),y+h/2+5,'D₁',{a:'middle',cl:'bold'})+tx(X(960),y+h/2+5,'D₂',{a:'middle',cl:'bold'});
-s+=tx(W/2,H-10,'kehribar = yasak (D), geri kalan boyalı kısım geçer',{a:'middle',cl:'s'});return s});
+s+=tx(X(512),y-10,'A (kural 3)',{a:'middle',c:C.a,cl:'bold'})+tx(X(1152),y-10,'C (4)',{a:'middle',c:C.b,cl:'bold'});
+s+=tx(X(384),y+h/2+5,'1',{a:'middle',cl:'bold'})+tx(X(960),y+h/2+5,'2',{a:'middle',cl:'bold'});
+const b3=val('hz1a'),b4=val('hz1b'),i=b3*256+b4;
+const inD1=b3===1,inD2=b3===3&&b4>=128,inA=b3<=3,inC=b3===4;
+const rules=ord1?[[3,inA,1],[4,inC,1],[1,inD1,0],[2,inD2,0]]:[[1,inD1,0],[2,inD2,0],[3,inA,1],[4,inC,1]];
+let hit=[5,false,0];for(const r of rules){if(r[1]){hit=r;break}}
+const ok=hit[2]===1,xc=X(Math.min(i+0.5,1279.5));
+s+=ln(xc,y-2,xc,y+h+2,ok?C.ok:C.no,3)+`<path d="M${xc-7},${y+h+44}L${xc+7},${y+h+44}L${xc},${y+h+32}Z" style="fill:${ok?C.ok:C.no}"/>`;
+s+=tx(W/2,H-10,'kehribar: yasak bloklar (kural 1 ve 2)',{a:'middle',cl:'s'});
+$('hz1r').innerHTML=`Adres <b>192.168.${b3}.${b4}</b> → kural sırası ${ord1?'3, 4, 1, 2, 5':'1, 2, 3, 4, 5'}; uyan ilk kural: <b>${hit[0]}</b> → <b style="color:${ok?C.ok:C.no}">${ok?'GEÇER':'DÜŞER'}</b>`;
+return s});
+bindRange(['hz1a','hz1b'],dF1,[v=>F(v,0),v=>F(v,0)]);
+$('hz1o').addEventListener('click',()=>{ord1=!ord1;$('hz1o').classList.toggle('pri',ord1);$('hz1o').setAttribute('aria-pressed',ord1);$('hz1o').textContent=ord1?'Doğru sıraya dön (yasaklar önce)':'Sırayı ters çevir (izinler önce)';dF1()});
 
 /* ---------- 2 ikiye bölme ---------- */
 const dBis=mount('f2',(W,H)=>{const n=val('s2n');let a=1,b=2;const rows=[];for(let i=0;i<n;i++){const m=(a+b)/2;if(m*m<2)a=m;else b=m;}
@@ -653,11 +701,12 @@ $('t2').innerHTML='<tr><th>adım</th><th>m</th><th>m²</th><th>karar</th></tr>'+
 return s});
 bindRange(['s2n'],dBis,[v=>F(v,0)]);
 
-mount('f2h',(W,H)=>{const g=axes(W,H,{x:[0,100],y:[0,0.4],xl:'saat',yl:'hata (s)',m:{l:52}});let s=g.s;
-s+=pa(fp(t=>t*36000*9.5367431640625e-8,g.X,g.Y,0,100,10),C.c,2.5);
-[[20,0.0687],[48,0.1648],[72,0.2472],[100,0.3433]].forEach(p=>{s+=dot(g.X(p[0]),g.Y(p[1]),C.a,5)});
-s+=tx(g.X(100)-6,g.Y(0.3433)+20,'100 sa → 0,343 s',{a:'end',cl:'bold'});
-s+=tx(g.X(4),g.Y(0.37),'noktalar: GAO tablosu, çizgi: N·e',{cl:'s'});return s});
+const dF2=mount('f2h',(W,H)=>{const b=val('hz2b'),hr=val('hz2h');const ep=0.1-Math.floor(0.1*2**b)/2**b;const ymax=Math.max(1e-9,100*36000*ep)*1.1;
+const g=axes(W,H,{x:[0,100],y:[0,ymax],xl:'saat',yl:'kayma (s)',m:{l:56}});let s=g.s;
+s+=pa(fp(t=>t*36000*ep,g.X,g.Y,0,100,10),C.c,2.5)+dot(g.X(hr),g.Y(hr*36000*ep),C.a,6);
+$('hz2r').innerHTML=`saklanan 0,1 = ${Math.floor(0.1*2**b)}/2<sup>${b}</sup>; tık başına hata <b>${(ep*1e6).toFixed(3).replace('.',',')} µs</b>; ${hr} saatte ${F(hr*36000,0)} tık → kayma <b>${F(hr*36000*ep,4)} s</b>`;
+return s});
+bindRange(['hz2b','hz2h'],dF2,[v=>F(v,0),v=>F(v,0)]);
 
 /* ---------- 3 |x-a| ---------- */
 const dAbs=mount('f3',(W,H)=>{const a=val('s3a'),r=val('s3r');const g=axes(W,H,{x:[-5,5],y:[-0.5,4.5],xl:'x',yl:'y'});let s='';
@@ -670,10 +719,19 @@ s+=ln(g.X(-5),g.Y(0),g.X(a-r),g.Y(0),C.c,3)+ln(g.X(a+r),g.Y(0),g.X(5),g.Y(0),C.c
 s+=tx(g.X(a),g.Y(0)-12,`(${F(a-r,1)}; ${F(a+r,1)})`,{a:'middle',cl:'bold',c:C.a});return s});
 bindRange(['s3a','s3r'],dAbs,[v=>F(v,1),v=>F(v,1)]);
 
-mount('f3h',(W,H)=>{const g=axes(W,H,{x:[9,11],y:[2.3,2.7],xl:'R₂ (kΩ)',yl:'V₀ (V)',m:{l:52}});let s=vband(g,H,9.5,10.5,C.b,.1)+g.s;
-[[9.5,C.a,'R₁ = 9,5'],[10,C.k,'R₁ = 10'],[10.5,C.b,'R₁ = 10,5']].forEach(q=>{s+=pa(fp(R2=>5*R2/(q[0]+R2),g.X,g.Y,9,11,20),q[1],2.2);s+=tx(g.X(9.05),g.Y(5*9.05/(q[0]+9.05))-6,q[2],{cl:'s',c:q[1]})});
-s+=dot(g.X(10.5),g.Y(2.625),C.c,6)+tx(g.X(10.5)+8,g.Y(2.625)+4,'2,625 V',{cl:'bold'});
-s+=dot(g.X(9.5),g.Y(2.375),C.c,6)+tx(g.X(9.5)+8,g.Y(2.375)+16,'2,375 V',{cl:'bold'});return s});
+const dF3=mount('f3h',(W,H)=>{const vs=val('hz3s'),r1=val('hz3a'),r2=val('hz3b'),vo=vs*r2/(r1+r2);let s='';
+const x=W*0.3,t=24,b=H-28,hh=b-t;const ys=y=>b-y/12*hh;
+const zig=(y0,y1)=>{let d=`M${x},${y0}`;const n=6,dy=(y1-y0)/n;for(let k=0;k<n;k++){d+=`L${x+(k%2?-10:10)},${y0+dy*(k+0.5)}`}return d+`L${x},${y1}`};
+const ym=t+hh*r1/(r1+r2);
+s+=ln(x,t,x,t+14,C.k,2)+pa(zig(t+14,ym-14),C.a,2.5)+ln(x,ym-14,x,ym+14,C.k,2)+pa(zig(ym+14,b-14),C.b,2.5)+ln(x,b-14,x,b,C.k,2);
+s+=tx(x+16,(t+ym)/2,'R₁',{cl:'m',c:C.a})+tx(x+16,(ym+b)/2,'R₂',{cl:'m',c:C.b})+tx(x,t-8,'V_s',{a:'middle',cl:'s'})+tx(x,b+18,'0 V',{a:'middle',cl:'s'});
+s+=dot(x,ym,C.c,5)+ln(x,ym,x+60,ym,C.c,2)+tx(x+64,ym+4,'V₀ → ADC',{cl:'s',c:C.c});
+const bx=W*0.72,bw=Math.min(40,W*0.1);s+=`<rect x="${bx}" y="${t}" width="${bw}" height="${hh}" style="fill:none;stroke:${C.m}"/>`;
+s+=`<rect x="${bx}" y="${ys(vs)}" width="${bw}" height="${b-ys(vs)}" style="fill:${C.a};fill-opacity:.18"/>`+`<rect x="${bx}" y="${ys(vo)}" width="${bw}" height="${b-ys(vo)}" style="fill:${C.c};fill-opacity:.55"/>`;
+s+=tx(bx+bw/2,b+18,'0–12 V',{a:'middle',cl:'s'});
+$('hz3r').innerHTML=`oran R₂/(R₁+R₂) = <b>${F(r2/(r1+r2),4)}</b>; V₀ = <b>${F(vo,3)} V</b> (kaynağın %${F(100*r2/(r1+r2),2)}'i)`;
+return s});
+bindRange(['hz3s','hz3a','hz3b'],dF3,[v=>F(v,1)+' V',v=>F(v,1),v=>F(v,1)]);
 
 /* ---------- 4 karekök denklemi ---------- */
 let sq=false;
@@ -685,10 +743,13 @@ s+=dot(g.X(2),g.Y(2),C.ok,7)+tx(g.X(2)+10,g.Y(2)+18,'x = 2 ✓',{c:C.ok,cl:'bold
 s+=tx(g.X(-2),g.Y(-1.8),sq?'kehribar: y = x² ve y = x + 2':'√(x+2) = x',{cl:'s'});return s});
 $('b4').addEventListener('click',()=>{sq=!sq;$('b4').classList.toggle('pri',sq);$('b4').setAttribute('aria-pressed',sq);dSq()});
 
-mount('f4h',(W,H)=>{const g=axes(W,H,{x:[0,3],y:[-0.3,6.2],xl:'t (ms)',yl:'V',ny:3,m:{l:40}});let s=g.s;let d='';const T=1,th=0.6;
-for(let k=0;k<3;k++){const t0=k*T;d+=(k?'L':'M')+g.X(t0).toFixed(1)+','+g.Y(5).toFixed(1)+'L'+g.X(t0+th).toFixed(1)+','+g.Y(5).toFixed(1)+'L'+g.X(t0+th).toFixed(1)+','+g.Y(0).toFixed(1)+'L'+g.X(t0+T).toFixed(1)+','+g.Y(0).toFixed(1)+'L'+g.X(t0+T).toFixed(1)+','+g.Y(5).toFixed(1)}
-s+=pa(d,C.a,2.5);s+=ar(g.X(0),g.Y(5.7),g.X(0.6),g.Y(5.7),C.b,2)+ar(g.X(0.6),g.Y(5.7),g.X(0),g.Y(5.7),C.b,2)+tx(g.X(0.3),g.Y(5.7)-6,'t_H = 0,6 ms',{a:'middle',cl:'s'});
-s+=ar(g.X(0.6),g.Y(0.9),g.X(1),g.Y(0.9),C.c,2)+ar(g.X(1),g.Y(0.9),g.X(0.6),g.Y(0.9),C.c,2)+tx(g.X(0.8),g.Y(0.9)-6,'t_L',{a:'middle',cl:'s'});return s});
+const dF4=mount('f4h',(W,H)=>{const ra=val('hz4a')*1e3,rb=val('hz4b')*1e3,c=100e-9;const th=0.693*(ra+rb)*c*1e3,tl=0.693*rb*c*1e3,T=th+tl;
+const g=axes(W,H,{x:[0,6],y:[-0.3,6.2],xl:'t (ms)',yl:'V',ny:3,m:{l:40}});let s=g.s;let d='';
+for(let k=0;k*T<6;k++){const t0=k*T;const a=Math.min(6,t0+th),bq=Math.min(6,t0+T);d+=(k?'L':'M')+g.X(t0).toFixed(1)+','+g.Y(5).toFixed(1)+'L'+g.X(a).toFixed(1)+','+g.Y(5).toFixed(1);if(t0+th<6)d+='L'+g.X(a).toFixed(1)+','+g.Y(0).toFixed(1)+'L'+g.X(bq).toFixed(1)+','+g.Y(0).toFixed(1)+(t0+T<6?'L'+g.X(bq).toFixed(1)+','+g.Y(5).toFixed(1):'')}
+s+=pa(d,C.a,2.5);
+$('hz4r').innerHTML=`t<sub>H</sub> = ${F(th,3)} ms, t<sub>L</sub> = ${F(tl,3)} ms → f ≈ <b>${F(1/T*1000,0)} Hz</b>, doluluk <b>%${F(100*th/T,1)}</b> (C = 100 nF)`;
+return s});
+bindRange(['hz4a','hz4b'],dF4,[v=>F(v,1),v=>F(v,1)]);
 
 /* ---------- 5 işaret ---------- */
 const dSg=mount('f5',(W,H)=>{const p=val('s5p'),q=val('s5q');const f=x=>(x-p)/(x-q);const g=axes(W,H,{x:[-5,5],y:[-5,5],xl:'x',yl:'y'});let s='';
@@ -703,11 +764,15 @@ const sol=p>q?`(−∞; ${F(q,1)}) ∪ [${F(p,1)}; ∞)`:`(−∞; ${F(p,1)}] �
 $('c5').textContent='(x − p)/(x − q) ≥ 0 çözümü: '+sol;return s});
 bindRange(['s5p','s5q'],dSg,[v=>F(v,1),v=>F(v,1)]);
 
-mount('f5h',(W,H)=>{const g=axes(W,H,{x:[100,600],y:[0,32],xl:'R (Ω)',yl:'I (mA)',m:{l:44}});let s=vband(g,H,170,450,C.ok,.12)+g.s;
+const dF5=mount('f5h',(W,H)=>{const R=val('hz5r');const g=axes(W,H,{x:[100,600],y:[0,32],xl:'R (Ω)',yl:'I (mA)',m:{l:44}});let s=g.s;
 s+=ln(g.X(100),g.Y(20),g.X(600),g.Y(20),C.no,1.5,'6 5')+ln(g.X(100),g.Y(5),g.X(600),g.Y(5),C.no,1.5,'6 5');
+s+=tx(g.X(596),g.Y(20)-6,'20 mA',{a:'end',cl:'s',c:C.no})+tx(g.X(596),g.Y(5)-6,'5 mA',{a:'end',cl:'s',c:C.no});
 s+=pa(fp(R=>3400/R,g.X,g.Y,110,600),C.c,2.5)+pa(fp(R=>2250/R,g.X,g.Y,100,600),C.b,2.5);
-s+=tx(g.X(118),g.Y(30),'en büyük akım (5,25 V; 1,85 V)',{cl:'s',c:C.c})+tx(g.X(590),g.Y(2250/590)+16,'en küçük (4,75 V; 2,5 V)',{a:'end',cl:'s',c:C.b});
-s+=tx(g.X(310),g.Y(26),'izinli [170; 450] Ω',{a:'middle',cl:'bold',c:C.ok});return s});
+s+=tx(g.X(118),g.Y(30),'en büyük akım köşesi',{cl:'s',c:C.c})+tx(g.X(118),g.Y(2250/118)+16,'en küçük akım köşesi',{cl:'s',c:C.b});
+const hi=3400/R,lo=2250/R;s+=ln(g.X(R),g.Y(0),g.X(R),g.Y(32),C.m,1.2,'3 4')+dot(g.X(R),g.Y(Math.min(hi,32)),hi>20?C.no:C.ok,6)+dot(g.X(R),g.Y(lo),lo<5?C.no:C.ok,6);
+$('hz5t').innerHTML=`R = ${R} Ω: en büyük akım (5,25 V; 1,85 V) <b style="color:${hi>20?C.no:C.ok}">${F(hi,1)} mA</b>, en küçük akım (4,75 V; 2,5 V) <b style="color:${lo<5?C.no:C.ok}">${F(lo,1)} mA</b>`;
+return s});
+bindRange(['hz5r'],dF5,[v=>F(v,0)]);
 
 /* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
 document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
