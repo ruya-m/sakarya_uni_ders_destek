@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonksiyonlar ve özellikleri · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="fonksiyon">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 2/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Fonksiyonlar ve özellikleri</h1>
+<p class="lede">Bir sensör sıcaklığı gerilime, bir ADC gerilimi sayıya, bir şifre harfi başka bir harfe çevirir. Hepsi aynı fikirdir: her girdiye <i>tek</i> bir çıktı. Bu ünitede fonksiyonu tanımlamayı, grafiğini okumayı, kaydırıp ölçeklemeyi, fonksiyonları zincirlemeyi ve geri çevirmeyi öğreneceksin.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §1.3–1.5, §7.1 · Ders öğrenme çıktısı 2</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Tanım kümesinden değer kümesine eşleme"></svg></div>
+<div class="read">
+<h4>Girdi → kural → çıktı</h4>
+<p class="cap" style="margin-top:0">Soldaki eksende bir \(x\) seç; ok, \(f(x)=x^2-2\) kuralıyla sağdaki eksene gider. İki farklı girdinin aynı çıktıya gidebildiğine dikkat et: bu serbest. Bir girdinin iki çıktısı olması ise yasak.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sX">x</label><input type="range" id="sX" min="-2.5" max="2.5" step="0.1" value="1.5"><output id="oX"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#f1s">1 Fonksiyon nedir?</a><a class="pa" href="#f2s">2 Fonksiyon aileleri</a><a class="pa" href="#f3s">3 Dönüşümler ve simetri</a><a class="pa" href="#f4s">4 Bileşke</a><a class="pa" href="#f5s">5 Bire bir ve ters</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="f1s"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Fonksiyon nedir? Tek çıktı sözü</h2>
+<p>Bir ölçüm cihazına güvenebilmen için aynı girdiye her seferinde aynı sonucu vermesi gerekir. Fonksiyon tanımı bu sözü matematiğe çevirir.</p>
+<div class="box def"><h4>Tanım (Thomas §1.3)</h4>
+<p>\(D\) kümesinden \(Y\) kümesine bir <b>fonksiyon</b> \(f\), \(D\)'nin <b>her</b> \(x\) elemanına \(Y\)'nin <b>tek</b> bir \(f(x)\) elemanını karşılık getiren kuraldır. \(D\) tanım kümesi; \(\{f(x): x\in D\}\) değer (görüntü) kümesidir.</p></div>
+<p>Tanımdaki iki kelime iki ayrı şart koyar: "her" (tanım kümesinde cevapsız girdi kalmaz) ve "tek" (bir girdinin iki cevabı olmaz). İkincisini grafikte görmenin yolu <b>dikey doğru testi</b>dir: düzlemdeki bir eğri, ancak her dikey doğru onu en fazla bir noktada keserse bir fonksiyonun grafiğidir. Çember \(x^2+y^2=1\) testten geçmez: \(x=0\)'da \(y=\pm1\).</p>
+<h3>Doğal tanım kümesi</h3>
+<p>Kural bir formülle verilip tanım kümesi söylenmezse, formülün reel sayı verdiği en geniş küme alınır. İki yasak yeter: paydada 0 ve çift dereceli kök içinde negatif sayı (logaritma da pozitif ister).</p>
+<div class="eq">\[\begin{aligned}f(x)&=\frac{\sqrt{x+3}}{x-1}\\ x+3\ge0\ &\text{ve}\ x\ne1\\ D&=[-3,1)\cup(1,\infty)\end{aligned}\]</div>
+<details class="idea"><summary>İspat fikri: \(f(x)=x^2\)'nin \([0,\infty)\) üzerinde değer kümesi \([0,\infty)\)'dur</summary><ol>
+<li>İki yönlü göster: her çıktı kümededir ve kümedeki her sayı bir çıktıdır.</li>
+<li>\(x^2\ge0\) her zaman: çıktılar \([0,\infty)\)'un içinde.</li>
+<li>Tersine \(y\ge0\) verilsin. \(x=\sqrt y\) bir girdidir ve \(f(\sqrt y)=y\). Yani her \(y\ge0\) bir çıktıdır.</li>
+<li>Bu adım reel sayıların tamlığına dayanır: \(\sqrt y\)'nin var olması (Ünite 1, §2).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>"Fonksiyon" sözcüğünü bir eğriye bağlı nicelikler için ilk kullanan Leibniz'dir (1670'ler–1690'lar). Euler 1748'deki <i>Introductio in analysin infinitorum</i>'da fonksiyonu "değişken ve sabitlerden oluşan analitik ifade" olarak tanımladı, yani bir formül. Bu tanım, titreşen telin biçimi gibi tek bir formülle yazılamayan durumlarda tartışma doğurdu. Dirichlet 1837'de bugünkü görüşü savundu: her \(x\)'e bir \(y\) karşılık gelmesi yeter, kuralın formül olması gerekmez. 1829'da verdiği örnek (rasyonellerde 1, irrasyonellerde 0) hiçbir yerde sürekli olmayan bir fonksiyondu ve "fonksiyon = düzgün eğri" sezgisinin yetersiz olduğunu gösterdi (MacTutor, <i>The function concept</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: ADC bir fonksiyondur</h4>
+<p>ATmega328P (Arduino Uno) 10 bitlik ADC'si girişteki gerilimi \(\text{ADC}=\left\lfloor V_{in}\cdot1024/V_{ref}\right\rfloor\) kuralıyla 0–1023 arası bir tam sayıya çevirir (Microchip, <i>ATmega328P veri sayfası</i>, ADC bölümü). Tanım kümesi \([0,V_{ref})\), değer kümesi \(\{0,1,\dots,1023\}\). Her gerilim tek bir koda gider; ama bir kod bir gerilim <i>aralığından</i> gelir: bu fonksiyon bire bir değildir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(g(x)=\ln(4-x^2)\) fonksiyonunun doğal tanım kümesini bul.
+<details class="ans"><summary>Cevap</summary><div>\(4-x^2\gt0\iff x^2\lt4\iff|x|\lt2\): \(D=(-2,2)\). Sağlama \(x=0\): \(\ln4\) tanımlı ✓; \(x=2\): \(\ln0\) tanımsız ✓.</div></details></li>
+<li>\(y^2=x\) bağıntısı \(y\)'yi \(x\)'in fonksiyonu olarak verir mi?
+<details class="ans"><summary>Cevap</summary><div>Hayır: \(x=4\) için \(y=2\) ve \(y=-2\). Dikey doğru testinden kalır. \(y=\sqrt x\) ve \(y=-\sqrt x\) ayrı ayrı fonksiyondur.</div></details></li>
+<li>\(h(x)=\dfrac1{x^2+1}\) fonksiyonunun değer kümesini bul.
+<details class="ans"><summary>Cevap</summary><div>\(x^2+1\in[1,\infty)\) olduğundan \(h(x)\in(0,1]\). Her \(y\in(0,1]\) için \(x=\sqrt{1/y-1}\) bir girdidir. Değer kümesi \((0,1]\).</div></details></li>
+<li>Arduino Uno'da \(V_{ref}=5\) V iken ADC 512 okuyor. Gerilim hangi aralıktadır?
+<details class="ans"><summary>Cevap</summary><div>\(512\le V\cdot1024/5\lt513\Rightarrow V\in[2{,}5;\ 2{,}5049)\) V. Bir kodun ön görüntüsü bir aralıktır, genişliği \(5/1024\approx4{,}9\) mV.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Dikey doğru testi"></svg></div>
+<div class="ctl"><label for="s1x">dikey doğru x</label><input type="range" id="s1x" min="-1.9" max="1.9" step="0.05" value="0.6"><output id="o1x"></output>
+<div class="full btns" id="f1b" style="margin:0"><button type="button" data-k="0" class="pri">y = x² − 1</button><button type="button" data-k="1">x² + y² = 1,5</button><button type="button" data-k="2">x = y² − 1</button></div></div></div>
+<p class="cap" id="c1"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="675" data-tol="0.0001">
+<span class="tag">Zor problem · 1</span>
+<h3>3,3 V'luk sensör 5 V'luk ADC'de kaç okunur?</h3>
+<p>3,3 V ile çalışan bir sensör modülünün çıkışı (tam 3,300 V) Arduino Uno'nun analog girişine bağlanıyor; ADC referansı \(V_{ref}=5{,}000\) V. ATmega328P'nin dönüşüm kuralına göre okunan kod kaçtır? (Çözümde bu kodu veren gerilimlerin kümesini de bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="ADC basamak fonksiyonu"></svg></div></div>
+<div class="try"><label for="i1">ADC kodu:</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> 3,3 V ve 5 V'luk sistemleri birlikte kullanmak çok yaygındır. Okunan sayının hangi gerilime karşılık geldiğini bilmezsen kalibrasyon yapamazsın; tam ölçeğin sadece %66'sını kullandığını da fark etmezsin.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> 10 bitlik ADC \([0,V_{ref})\) aralığını \(2^{10}=1024\) eşit dilime böler; her dilimin genişliği \(\Delta=V_{ref}/1024\). Kod, gerilimin kaç tam dilim içerdiğidir: \(\lfloor V/\Delta\rfloor=\lfloor V\cdot1024/V_{ref}\rfloor\). \(\lfloor\cdot\rfloor\) (tam değer) bir sayının altındaki en büyük tam sayıdır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\frac{V\cdot1024}{V_{ref}}&=\frac{3{,}3\cdot1024}{5}\\ &=675{,}84\\ \text{ADC}&=\lfloor675{,}84\rfloor=675\end{aligned}\]</div>
+Bu kodu veren gerilimler: \(675\le V\cdot1024/5\lt676\):
+<div class="eq">\[\begin{aligned}V&\in\left[\tfrac{675\cdot5}{1024},\ \tfrac{676\cdot5}{1024}\right)\\ &=[3{,}2959;\ 3{,}3008)\ \text{V}\end{aligned}\]</div>
+<b>Sağlama:</b> 3,3 bu aralıkta ✓. Ters yönde \(675\cdot5/1024=3{,}2959\) V; okunan değerden geri hesaplanan gerilim en fazla bir dilim (4,9 mV) eksik olabilir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> ADC'nin tanım kümesi bir aralık, değer kümesi sonlu bir tam sayı kümesi. Fonksiyondur (her gerilime tek kod) ama bire bir değildir; bu yüzden bir kodun "tersi" bir sayı değil, bir aralıktır (ön görüntü). Bu ayrım ters fonksiyon bölümünün (§5) özüdür.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Kod = \(\lfloor V\cdot1024/V_{ref}\rfloor = 675\). Kodu veren gerilim kümesi \([3{,}2959;\ 3{,}3008)\) V. Fonksiyon kuralını, tanım ve değer kümesiyle birlikte düşün.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="f2s"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> Fonksiyon aileleri: doğayı hangi kalıpla modellersin?</h2>
+<p>Thomas §1.4, mühendisin elindeki hazır kalıpları sıralar. Bir veri setine model seçmek, hangi ailenin davranışının (büyüme hızı, asimptot, simetri) olguya uyduğuna karar vermektir.</p>
+<div class="scroll"><table class="dt">
+<tr><th>Aile</th><th>Biçim</th><th>Ayırt edici davranış</th></tr>
+<tr><td>doğrusal</td><td>\(mx+b\)</td><td>sabit değişim oranı</td></tr>
+<tr><td>kuvvet</td><td>\(x^a\)</td><td>ölçek değişmez biçim</td></tr>
+<tr><td>polinom</td><td>\(a_nx^n+\dots+a_0\)</td><td>en fazla \(n\) kök</td></tr>
+<tr><td>rasyonel</td><td>\(p(x)/q(x)\)</td><td>\(q=0\)'da kopukluk</td></tr>
+<tr><td>üstel</td><td>\(a^x\ (a\gt0)\)</td><td>sabit oranlı büyüme</td></tr>
+<tr><td>logaritmik</td><td>\(\log_a x\)</td><td>üstelin tersi</td></tr>
+</table></div>
+<p>Doğrusal ile üstel arasındaki fark özellikle önemlidir. Doğrusalda eşit adımlarda eşit <b>fark</b> eklenir: \(f(x+1)-f(x)=m\). Üstelde eşit adımlarda eşit <b>oran</b>la çarpılır: \(f(x+1)/f(x)=a\). Kondansatörün boşalması, radyoaktif bozunma ve bir şifre anahtarının kaba kuvvetle aranma süresi bu ikinci tiptir.</p>
+<div class="box def"><h4>Parçalı tanımlı fonksiyon</h4>
+<p>Farklı tanım aralıklarında farklı kurallar: \(f(x)=\begin{cases}-x,& x\lt0\\ x^2,& 0\le x\le1\\ 1,& x\gt1\end{cases}\). Her \(x\) tam bir parçaya düşmeli; sınır noktalarının hangi parçaya ait olduğu açıkça yazılmalı (Thomas §1.3).</p></div>
+<h3>Artan, azalan, sınırlı</h3>
+<p>Bir aralıkta \(x_1\lt x_2\Rightarrow f(x_1)\lt f(x_2)\) ise \(f\) orada <b>artan</b>dır; \(f(x_1)\gt f(x_2)\) ise <b>azalan</b>. \(|f(x)|\le M\) olacak bir \(M\) varsa \(f\) sınırlıdır. Bu sözcükler grafikten okunur; türev ünitesinde onları hesapla kanıtlamayı öğreneceksin.</p>
+<details class="idea"><summary>İspat fikri: \(a\gt1\) ise \(a^x\) artandır (rasyonel üsler için)</summary><ol>
+<li>\(x_1\lt x_2\) için \(a^{x_2}=a^{x_1}\cdot a^{x_2-x_1}\). Oranı incele: \(a^{x_2}/a^{x_1}=a^{h}\), \(h=x_2-x_1\gt0\).</li>
+<li>\(h=p/q\) pozitif rasyonel olsun. \(a\gt1\Rightarrow a^p\gt1\Rightarrow(a^p)^{1/q}\gt1\) (pozitif sayının köklerini almak 1'e göre konumu korur).</li>
+<li>Oran 1'den büyük ve \(a^{x_1}\gt0\): \(a^{x_2}\gt a^{x_1}\).</li>
+<li>İrrasyonel üsler, rasyonel yaklaşımların limiti olarak tanımlanır; artanlık limite taşınır (Thomas §7.3).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Logaritma, hesabı hızlandırmak için icat edildi: John Napier 1614'te <i>Mirifici Logarithmorum Canonis Descriptio</i>'yu yayımladı; çarpmayı toplamaya çeviren tablolar astronomların işini kısalttı. Henry Briggs ile birlikte 10 tabanlı logaritmaya geçildi (MacTutor, <i>John Napier</i>; <i>Henry Briggs</i>). Logaritmanın üstel fonksiyonun tersi olarak tanımlanması ise sonradan, Euler'in 1748 tarihli <i>Introductio</i>'suyla yerleşti (MacTutor, <i>Leonhard Euler</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: RC devresi üstel bir modeldir</h4>
+<p>Şarjlı bir kondansatör bir direnç üzerinden boşalırken \(V(t)=V_0e^{-t/\tau}\), \(\tau=RC\) (OpenStax, <i>University Physics Vol. 2</i>, §10.5). Her \(\tau\) süresinde gerilim aynı oranla (\(e^{-1}\approx0{,}368\)) çarpılır. Bu, düğme sıçrama süzgeçlerinin ve güç açılışında sıfırlama (reset) gecikmelerinin temelidir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>(0; 3) ve (2; 7) noktalarından geçen doğrusal ve üstel (\(ab^x\)) modelleri bul.
+<details class="ans"><summary>Cevap</summary><div>Doğrusal: \(m=(7-3)/2=2\), \(y=2x+3\). Üstel: \(a=3\), \(3b^2=7\Rightarrow b=\sqrt{7/3}\approx1{,}528\), \(y=3\cdot1{,}528^x\). Sağlama \(x=2\): \(3\cdot7/3=7\) ✓.</div></details></li>
+<li>\(f(x)=\dfrac{x^2-4}{x^2-x-2}\) rasyonel fonksiyonunun tanım kümesini ve sadeleşmiş biçimini bul.
+<details class="ans"><summary>Cevap</summary><div>\(x^2-x-2=(x-2)(x+1)\): \(D=\mathbb R\setminus\{-1,2\}\). \(x\ne2\) için \(f(x)=\dfrac{x+2}{x+1}\). \(x=2\)'de delik, \(x=-1\)'de düşey asimptot.</div></details></li>
+<li>Bir sinyal her 3 dB'de güç olarak iki katına çıkar mı? \(L=10\log_{10}(P/P_0)\) kullan.
+<details class="ans"><summary>Cevap</summary><div>\(P=2P_0\Rightarrow L=10\log_{10}2\approx3{,}01\) dB. Evet, yaklaşık olarak. Logaritma çarpmayı toplamaya çevirir: her ×2 için +3,01 dB.</div></details></li>
+<li>\(f(x)=|x|\) hangi aralıkta artan, hangisinde azalandır?
+<details class="ans"><summary>Cevap</summary><div>\((-\infty,0]\)'da azalan, \([0,\infty)\)'da artan.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Fonksiyon aileleri karşılaştırması"></svg></div>
+<div class="ctl"><label for="s2a">parametre</label><input type="range" id="s2a" min="0.3" max="3" step="0.05" value="1.5"><output id="o2a"></output>
+<div class="full btns" id="f2b" style="margin:0"><button type="button" data-k="0" class="pri">doğrusal</button><button type="button" data-k="1">kuvvet</button><button type="button" data-k="2">üstel</button><button type="button" data-k="3">logaritma</button><button type="button" data-k="4">rasyonel</button></div></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="1.204" data-tol="0.005">
+<span class="tag">Zor problem · 2</span>
+<h3>Güç kesilince bir pin ne zaman "0" okur?</h3>
+<p>Bir mikrodenetleyici kartında 10 µF'lık bir kondansatör 5,0 V'a dolu; güç kesildiğinde 100 kΩ'luk bir direnç üzerinden boşalıyor ve bu düğüm aynı zamanda ATmega328P'nin bir dijital girişine bağlı. Veri sayfasına göre 5 V beslemede girişin kesin "0" okunması için gerilim \(V_{IL}=0{,}3V_{CC}=1{,}5\) V'un altına inmeli (ATmega328P veri sayfası, DC karakteristikleri). Kondansatör gerilimi 1,5 V'a kaç saniyede iner?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Kondansatör boşalma eğrisi"></svg></div></div>
+<div class="try"><label for="i2">Süre (s):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Gecikme devreleri, düğme sıçrama süzgeçleri ve güç algılama hep bir RC'nin belli bir eşiğe ne zaman ulaşacağı sorusuna dayanır. Yanlış hesaplanırsa sistem güç kesildikten sonra bir süre "hâlâ açık" sanır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Boşalırken akım \(i=V/R\) ve kondansatör yükü \(q=CV\) olduğundan gerilimin azalma hızı gerilimle orantılıdır. "Azalma hızı mevcut miktarla orantılı" olan her büyüklük üstel modeli izler: \(V(t)=V_0e^{-t/RC}\). Süreyi bulmak için üstelin tersini, \(\ln\)'yi kullanırız.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\tau&=RC=10^5\cdot10^{-5}=1\ \text{s}\\ 1{,}5&=5\,e^{-t/1}\\ e^{-t}&=0{,}3\\ t&=-\ln0{,}3=\ln\tfrac{10}{3}\\ &\approx1{,}204\ \text{s}\end{aligned}\]</div>
+<b>Sağlama:</b> \(5e^{-1{,}204}=5\cdot0{,}3000=1{,}500\) V ✓. Birim: \(\Omega\cdot\text{F}=\tfrac{\text{V}}{\text{A}}\cdot\tfrac{\text{A·s}}{\text{V}}=\text{s}\) ✓. Sezgi: bir \(\tau\)'da %36,8'e (1,84 V) iner; 1,5 V biraz daha aşağıda olduğundan cevap 1 s'den biraz fazla olmalı ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Model seçimi (üstel aile), parametrelerin anlamı (\(\tau\) = oran sabiti) ve ters fonksiyon (\(\ln\) üstelin tersi olduğu için \(t\)'yi yalnız bırakabildik). Doğrusal model seçseydin "5 V'tan 1,5 V'a sabit hızla iner" gibi fiziksel olarak yanlış bir sonuç çıkardı.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(t=\tau\ln(V_0/V_{eşik})=1\cdot\ln(5/1{,}5)\approx1{,}20\) s. Değişim hızı miktarla orantılıysa üstel model; süre için logaritma.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="f3s"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Grafik dönüşümleri, simetri ve periyot</h2>
+<p>Bir osiloskopta "offset" düğmesi grafiği yukarı aşağı, "gain" düğmesi dikey olarak gerer, "time/div" yatayı ölçekler. Bunların hepsi tek bir fonksiyonun dört parametreli ailesidir:</p>
+<div class="eq">\[y=a\,f\big(b(x-c)\big)+d\]</div>
+<div class="scroll"><table class="dt">
+<tr><th>Parametre</th><th>Etki</th></tr>
+<tr><td>\(d\)</td><td>yukarı \(d\) birim kaydırma</td></tr>
+<tr><td>\(c\)</td><td>sağa \(c\) birim kaydırma</td></tr>
+<tr><td>\(a\)</td><td>dikey \(|a|\) kat; \(a\lt0\) ise \(x\)-eksenine göre yansıma</td></tr>
+<tr><td>\(b\)</td><td>yatay \(1/|b|\) kat; \(b\lt0\) ise \(y\)-eksenine göre yansıma</td></tr>
+</table></div>
+<p>En çok karıştırılan nokta: \(f(x-c)\) grafiği <i>sağa</i> kayar. Neden? Yeni grafikte \(x=c\) noktasındaki değer, eski grafiğin \(x=0\)'daki değeridir: \(f(c-c)=f(0)\). Eski olay şimdi \(c\) kadar sonra oluyor, tıpkı \(c\) saniye geciken bir sinyal gibi.</p>
+<div class="box def"><h4>Tek, çift, periyodik (Thomas §1.3, §1.6)</h4>
+<p>Her \(x\) için \(f(-x)=f(x)\) ise <b>çift</b> (grafik \(y\)-eksenine göre simetrik); \(f(-x)=-f(x)\) ise <b>tek</b> (orijine göre simetrik). Pozitif bir \(p\) için \(f(x+p)=f(x)\) ise <b>periyodik</b>; bunu sağlayan en küçük \(p\) periyottur.</p></div>
+<details class="idea"><summary>İspat fikri: her fonksiyon bir çift ve bir tek fonksiyonun toplamıdır</summary><ol>
+<li>Aday parçalar: \(E(x)=\dfrac{f(x)+f(-x)}2\), \(O(x)=\dfrac{f(x)-f(-x)}2\).</li>
+<li>\(E(-x)=\dfrac{f(-x)+f(x)}2=E(x)\): çift. \(O(-x)=\dfrac{f(-x)-f(x)}2=-O(x)\): tek.</li>
+<li>Topla: \(E(x)+O(x)=f(x)\). Örnek: \(e^x=\cosh x+\sinh x\) (Ünite 3).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Periyodik fonksiyonların gücünü gösteren Joseph Fourier'dir: 1822'de yayımlanan <i>Théorie analytique de la chaleur</i>'de ısı iletimini incelerken keyfi bir başlangıç sıcaklık dağılımını sinüs ve kosinüslerin toplamı olarak yazdı. Bu iddia, hangi fonksiyonların böyle yazılabileceği sorusunu açtı ve yukarıda anılan Dirichlet'nin fonksiyon tanımı bu tartışmanın içinden çıktı (MacTutor, <i>Joseph Fourier</i>; <i>The function concept</i>). Bugün her ses kodeği ve her radyo alıcısı Fourier'in fikriyle çalışır.</p></div>
+<div class="box eng"><h4>Mühendislikte: sensör çıkışını ADC aralığına uydurmak</h4>
+<p>TMP36 sıcaklık sensörünün çıkışı 25 °C'de 750 mV ve eğimi 10 mV/°C'dir; yani \(V(T)=0{,}5+0{,}01T\) (V, °C), çalışma aralığı −40 °C … 125 °C (Analog Devices, <i>TMP35/TMP36/TMP37 veri sayfası</i>). Bu aralıktaki çıkış \([0{,}1;\ 1{,}75]\) V'tur; 3,3 V'luk bir ADC'nin büyük kısmı boşa gider. Bir op-amp devresi \(g(v)=av+b\) dönüşümünü uygular: dikey ölçekleme ve kaydırma.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(y=\sqrt x\) grafiğinden \(y=-2\sqrt{x+3}+1\) grafiğini adım adım elde et.
+<details class="ans"><summary>Cevap</summary><div>Sola 3 (\(x\to x+3\)), dikey 2 kat ger, \(x\)-eksenine göre yansıt (\(-2\)), yukarı 1. Başlangıç noktası \((0,0)\to(-3,1)\). Sağlama \(x=-3\): \(-2\cdot0+1=1\) ✓.</div></details></li>
+<li>\(f(x)=x^3-x\) tek mi, çift mi?
+<details class="ans"><summary>Cevap</summary><div>\(f(-x)=-x^3+x=-(x^3-x)=-f(x)\): tek.</div></details></li>
+<li>\(v(t)=325\sin(100\pi t)\) sinyalinin periyodu ve frekansı nedir?
+<details class="ans"><summary>Cevap</summary><div>\(\sin\)'in periyodu \(2\pi\): \(100\pi T=2\pi\Rightarrow T=0{,}02\) s, \(f=50\) Hz (Türkiye şebekesi).</div></details></li>
+<li>\(f(x)=e^x\)'in çift ve tek parçalarını yaz.
+<details class="ans"><summary>Cevap</summary><div>\(E=\dfrac{e^x+e^{-x}}2=\cosh x\), \(O=\dfrac{e^x-e^{-x}}2=\sinh x\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="y = a f(b(x−c)) + d dönüşümü"></svg></div>
+<div class="ctl"><label for="s3a">a</label><input type="range" id="s3a" min="-2" max="2" step="0.1" value="1"><output id="o3a"></output>
+<label for="s3b">b</label><input type="range" id="s3b" min="-2" max="2" step="0.1" value="1"><output id="o3b"></output>
+<label for="s3c">c</label><input type="range" id="s3c" min="-3" max="3" step="0.1" value="1"><output id="o3c"></output>
+<label for="s3d">d</label><input type="range" id="s3d" min="-2" max="2" step="0.1" value="0"><output id="o3d"></output></div></div>
+<p class="cap">Kesikli gri: temel grafik \(f(x)=x^2\) (\(-1\le x\le2\) parçası, yönü görülsün diye kısa). Petrol: dönüşmüş grafik. Kehribar nokta temel grafiğin \((0,0)\) noktasının gittiği yer.</p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="1.3" data-tol="0.005">
+<span class="tag">Zor problem · 3</span>
+<h3>TMP36'yı 3,3 V'luk ADC'ye tam yaymak</h3>
+<p>TMP36'nın çıkışı \(V(T)=0{,}5+0{,}01T\) (V). Tasarımcı −40 °C'nin 0 V'a, 125 °C'nin 3,3 V'a gitmesini istiyor; bunu \(g(v)=av+b\) biçiminde bir op-amp katıyla yapacak. Bu durumda 25 °C'de ADC girişindeki gerilim kaç volttur?</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Sıcaklıktan ADC gerilimine iki aşamalı dönüşüm"></svg></div></div>
+<div class="try"><label for="i3">Gerilim (V):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> ADC'nin çözünürlüğü sabittir (3,3 V/4096 ≈ 0,8 mV, 12 bitte). Sinyal aralığın küçük bir kısmını kullanırsa sıcaklık çözünürlüğü boşa gider. Sinyali ölçekleyip kaydırmak, ADC'nin bütün basamaklarını kullanmaktır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> İki noktadan geçen doğrusal dönüşüm iki bilinmeyenle (\(a,b\)) iki denklem verir. \(a\) dikey ölçekleme, \(b\) dikey kaydırmadır (§3 tablosu). Bütün zincir \(T\mapsto V(T)\mapsto g(V(T))\) bir bileşkedir (§4).</li>
+<li><b>Adım adım çözüm.</b> Uç gerilimler: \(V(-40)=0{,}1\) V, \(V(125)=1{,}75\) V.
+<div class="eq">\[\begin{aligned}0{,}1a+b&=0\\ 1{,}75a+b&=3{,}3\\ 1{,}65a&=3{,}3\Rightarrow a=2\\ b&=-0{,}2\ \text{V}\\ g(0{,}75)&=2\cdot0{,}75-0{,}2\\ &=1{,}3\ \text{V}\end{aligned}\]</div>
+<b>Sağlama:</b> \(g(0{,}1)=0\) ✓, \(g(1{,}75)=3{,}3\) ✓. Doğrusallık: 25 °C, aralığın \((25+40)/165=0{,}394\)'üdür; \(0{,}394\cdot3{,}3=1{,}3\) V ✓. Yeni duyarlılık \(2\cdot10=20\) mV/°C.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> \(a\) grafiği dikey gerer, \(b\) aşağı kaydırır. Aynı işi \(y=a(v-c)\) biçiminde de yazabilirsin: \(2(v-0{,}1)\); burada \(c=0{,}1\) V yatay kaydırma gibi görünür. İki yazım aynı doğrudur, çünkü doğrusal bir fonksiyonda yatay ve dikey kaydırma birbirine çevrilebilir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(g(v)=2v-0{,}2\); 25 °C'de 1,3 V. Bir aralığı başka bir aralığa yaymak = ölçekle (\(a\)) + kaydır (\(b\)); iki uç nokta iki denklem verir.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="f4s"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Bileşke: fonksiyonları zincire dizmek</h2>
+<p>Bir ölçüm zinciri: sıcaklık → direnç (termistör) → gerilim (bölücü) → sayı (ADC). Her ok bir fonksiyondur; uçtan uca ok, bunların <b>bileşke</b>sidir.</p>
+<div class="box def"><h4>Tanım (Thomas §1.5)</h4>
+<div class="eq">\[(f\circ g)(x)=f\big(g(x)\big)\]</div>
+<p>Tanım kümesi: \(g\)'nin tanım kümesindeki ve \(g(x)\) değeri \(f\)'nin tanım kümesine düşen \(x\)'ler.</p></div>
+<p>Okuma yönüne dikkat: \(f\circ g\)'de <b>önce \(g\)</b> uygulanır. Sıra önemlidir: \(f(x)=\sqrt x\), \(g(x)=x-4\) için \((f\circ g)(x)=\sqrt{x-4}\) (\(x\ge4\)), ama \((g\circ f)(x)=\sqrt x-4\) (\(x\ge0\)). Grafikleri ve tanım kümeleri farklıdır.</p>
+<p>Tanım kümesi tuzağı: \(f(x)=x^2\), \(g(x)=\sqrt x\) ise \((f\circ g)(x)=(\sqrt x)^2=x\) gibi görünür, ama yalnızca \(x\ge0\) için. Sadeleşmiş formül, zincirin ilk halkasının koyduğu kısıtı "unutturur".</p>
+<details class="idea"><summary>İspat fikri: iki artan fonksiyonun bileşkesi artandır</summary><ol>
+<li>\(x_1\lt x_2\) al. \(g\) artan: \(g(x_1)\lt g(x_2)\).</li>
+<li>Bu iki sayıyı \(f\)'ye ver; \(f\) artan olduğundan \(f(g(x_1))\lt f(g(x_2))\).</li>
+<li>Benzer biçimde: artan ∘ azalan = azalan, azalan ∘ azalan = artan (iki kez yön çevirmek). Bir sinyal zincirinde ters çeviren (inverting) iki yükselteç art arda gelince işaret düzelir.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Bileşkeyi bir işlem olarak açıkça yazma ihtiyacı türevde doğdu: Leibniz'in \(\dfrac{dy}{dx}=\dfrac{dy}{du}\cdot\dfrac{du}{dx}\) yazımı, iç içe değişkenlerin değişim oranlarının çarpıldığını söyler. Bugün "zincir kuralı" dediğimiz bu fikir Ünite 5'te bileşke fonksiyonun türevi olarak geri gelecek (Thomas §3.5; MacTutor, <i>Gottfried Wilhelm von Leibniz</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: termistörlü ölçüm zinciri</h4>
+<p>Vishay NTCLE100E3103 NTC termistörünün 25 °C'de direnci 10 kΩ'dur; veri sayfasındaki tabloya göre 50 °C'de 3605 Ω, 0 °C'de 32 554 Ω olur (Vishay, <i>NTCLE100E3 veri sayfası</i>). Termistör, 5 V'a bağlı 10 kΩ'luk sabit dirençle bir bölücünün alt kolunda ise \(V=5\,R_T/(10\,000+R_T)\) ve ADC kodu \(\lfloor V\cdot1024/5\rfloor\). Bütün zincir \(T\mapsto R_T\mapsto V\mapsto\text{kod}\) üç fonksiyonun bileşkesidir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=\dfrac1x\), \(g(x)=x^2-1\). \(f\circ g\) ve \(g\circ f\)'yi tanım kümeleriyle yaz.
+<details class="ans"><summary>Cevap</summary><div>\((f\circ g)(x)=\dfrac1{x^2-1}\), \(x\ne\pm1\). \((g\circ f)(x)=\dfrac1{x^2}-1\), \(x\ne0\).</div></details></li>
+<li>\(h(x)=\sqrt{3x+1}\)'i iki basit fonksiyonun bileşkesi olarak yaz.
+<details class="ans"><summary>Cevap</summary><div>\(g(x)=3x+1\), \(f(u)=\sqrt u\): \(h=f\circ g\). (Zincir kuralının hazırlığı.)</div></details></li>
+<li>\(f(x)=2x+3\) için \(f\circ f\)'yi bul.
+<details class="ans"><summary>Cevap</summary><div>\(f(f(x))=2(2x+3)+3=4x+9\). İki kazançlı kat art arda: kazançlar çarpılır (\(2\cdot2\)), ofset de ikinci katta yeniden kazanç görür (\(2\cdot3+3\)).</div></details></li>
+<li>\(f(x)=\sqrt{x}\), \(g(x)=4-x^2\). \(f\circ g\)'nin tanım kümesi nedir?
+<details class="ans"><summary>Cevap</summary><div>\(4-x^2\ge0\iff x\in[-2,2]\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="İki aşamalı eşleme: x, g(x), f(g(x))"></svg></div>
+<div class="ctl"><label for="s4x">x</label><input type="range" id="s4x" min="-2" max="2" step="0.05" value="1.2"><output id="o4x"></output>
+<div class="full btns" style="margin:0"><button type="button" id="b4">Sırayı değiştir</button></div></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="271" data-tol="0.0001">
+<span class="tag">Zor problem · 4</span>
+<h3>50 °C'de termistör zinciri kaç okur?</h3>
+<p>NTCLE100E3103 termistörü bir gerilim bölücünün alt kolunda (üst kol 10,0 kΩ, besleme 5,00 V), bölücünün orta noktası Arduino Uno'nun ADC'sine (\(V_{ref}=5{,}00\) V) bağlı. Veri sayfasındaki tabloya göre 50 °C'de \(R_T=3605\ \Omega\). 50 °C'de okunan ADC kodu kaçtır?</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Sıcaklığa göre ADC kodu"></svg></div></div>
+<div class="try"><label for="i4">ADC kodu:</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Termistör en ucuz sıcaklık sensörlerinden biridir, ama doğrudan sayı vermez. Yazılımın okuduğu kodu sıcaklığa çevirebilmesi için önce zincirin ileri yönünü (sıcaklık → kod) eksiksiz kurmak gerekir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Bölücüde aynı akım iki dirençten geçer: \(V=V_s\,R_T/(R_1+R_T)\) (Ünite 1, §3 zor problem). ADC kuralı §1'den. Bileşke: \(\text{kod}=\lfloor(1024/5)\cdot V(R_T(T))\rfloor\).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}R_T(50)&=3605\ \Omega\\ V&=5\cdot\frac{3605}{10\,000+3605}\\ &=\frac{18\,025}{13\,605}\approx1{,}3249\ \text{V}\\ \frac{1024}{5}\,V&\approx271{,}34\\ \text{kod}&=271\end{aligned}\]</div>
+<b>Sağlama:</b> 25 °C'de \(R_T=10\) kΩ, \(V=2{,}5\) V, kod 512. Sıcaklık artınca NTC direnci düşer, \(V\) ve kod da düşer; 50 °C'de 271 \(\lt\) 512 ✓ (artan ∘ azalan = azalan).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Her halka bir fonksiyon: tablo/üstel model (\(T\to R\)), rasyonel fonksiyon (\(R\to V\)), tam değer (\(V\to\)kod). Bileşkenin monotonluğu, halkaların monotonluğundan hesap yapmadan okunur. Yazılımda ters zincir kurulurken (§5) her halkanın tersi alınır ve sıra tersine döner.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(T\mapsto R_T\mapsto V\mapsto\) kod; 50 °C → 3605 Ω → 1,325 V → 271. Bileşkede önce içteki fonksiyon, sonra dıştaki uygulanır.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 5 ================= -->
+<section class="band" id="f5s"><div class="wrap sec">
+<div>
+<h2><span class="n">5</span> Bire bir fonksiyonlar ve ters fonksiyon</h2>
+<p>Bir şifreleme fonksiyonunun tersi yoksa mesajı çözemezsin; bir kalibrasyon eğrisinin tersi yoksa okunan sayıdan sıcaklığa dönemezsin. Ters fonksiyon, "çıktıdan girdiyi geri bul" sorusudur ve ancak her çıktı tek bir girdiden geliyorsa anlamlıdır.</p>
+<div class="box def"><h4>Tanım (Thomas §7.1)</h4>
+<p>\(x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)\) ise \(f\) <b>bire bir</b>dir. Bire bir \(f\)'nin tersi \(f^{-1}\), değer kümesinden tanım kümesine giden ve</p>
+<div class="eq">\[f^{-1}(b)=a\iff f(a)=b\]</div>
+<p>kuralıyla tanımlanan fonksiyondur. \(f^{-1}(f(x))=x\) ve \(f(f^{-1}(y))=y\).</p></div>
+<p>Grafikte: <b>yatay doğru testi</b>. Her yatay doğru grafiği en fazla bir kez kesiyorsa \(f\) bire birdir. Bir aralıkta kesin artan ya da kesin azalan fonksiyon bu testten her zaman geçer. \(f^{-1}\)'in grafiği, \(f\)'nin grafiğinin \(y=x\) doğrusuna göre yansımasıdır: \((a,b)\) noktası \((b,a)\) olur.</p>
+<h3>Tersini bulmak</h3>
+<p>\(y=f(x)\) yaz, \(x\)'i yalnız bırak, sonra harfleri değiştir. \(f(x)=\dfrac{2x+1}{x-3}\):</p>
+<div class="eq">\[\begin{aligned}y(x-3)&=2x+1\\ yx-2x&=3y+1\\ x&=\frac{3y+1}{y-2}\\ f^{-1}(x)&=\frac{3x+1}{x-2}\end{aligned}\]</div>
+<p><b>Sağlama:</b> \(f(4)=9\); \(f^{-1}(9)=28/7=4\) ✓.</p>
+<p>Bire bir olmayan fonksiyonun tanım kümesi <b>kısıtlanarak</b> ters alınır: \(x^2\), \([0,\infty)\)'da artandır, tersi \(\sqrt x\). Ters trigonometrik fonksiyonlar (Ünite 3) tamamen bu fikirle tanımlanır.</p>
+<details class="idea"><summary>İspat fikri: kesin artan fonksiyon bire birdir</summary><ol>
+<li>\(x_1\ne x_2\) al; genelliği bozmadan \(x_1\lt x_2\).</li>
+<li>Kesin artan: \(f(x_1)\lt f(x_2)\), dolayısıyla \(f(x_1)\ne f(x_2)\).</li>
+<li>Tersi doğru değil: \(1/x\) tanım kümesinde (\(x\ne0\)) bire birdir ama tüm tanım kümesinde artan da azalan da değildir (iki ayrı parça).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Şifreleme, ters fonksiyonun en eski uygulamasıdır. Suetonius'un aktardığına göre Julius Caesar mektuplarında her harfi alfabede üç harf ileri kaydırıyordu; çözmek, üç harf geri kaydırmaktır. Kaydırma bire bir olduğu için tersi vardır; ama yalnızca 25 farklı anahtar olduğundan kaba kuvvete dayanıksızdır (Singh, <i>The Code Book</i>, Bölüm 1). Modern simetrik şifreler (AES gibi) de her anahtar için bire bir, tersi alınabilir bir fonksiyondur; fark, tersinin anahtar bilinmeden hesaplanamaz derecede zor olmasıdır (NIST FIPS 197).</p></div>
+<div class="box eng"><h4>Mühendislikte: termistörün ters fonksiyonu</h4>
+<p>NTC termistörler için yaygın "B modeli": \(R(T)=R_0\,e^{B(1/T-1/T_0)}\), \(T\) kelvin. NTCLE100E3103 için \(R_0=10\ \text{k}\Omega\), \(T_0=298{,}15\) K, \(B_{25/85}=3977\) K (Vishay veri sayfası). \(R(T)\) kesin azalandır, bu yüzden tersi vardır: \(\ln(R/R_0)=B(1/T-1/T_0)\Rightarrow\)</p>
+<div class="eq">\[T=\left(\frac1{T_0}+\frac1B\ln\frac R{R_0}\right)^{-1}\]</div>
+<p>Yazılım, okuduğu dirençten sıcaklığı bu formülle hesaplar.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=x^3+2\)'nin tersini bul ve sağla.
+<details class="ans"><summary>Cevap</summary><div>\(y=x^3+2\Rightarrow x=\sqrt[3]{y-2}\); \(f^{-1}(x)=\sqrt[3]{x-2}\). Sağlama: \(f(f^{-1}(x))=(x-2)+2=x\) ✓.</div></details></li>
+<li>\(f(x)=x^2-4x\) hangi aralıkta bire birdir? O aralıkta tersini yaz.
+<details class="ans"><summary>Cevap</summary><div>\(f(x)=(x-2)^2-4\); tepe \(x=2\). \([2,\infty)\)'da artan. \(y+4=(x-2)^2\Rightarrow x=2+\sqrt{y+4}\): \(f^{-1}(x)=2+\sqrt{x+4}\), \(x\ge-4\).</div></details></li>
+<li>B modeliyle \(R=3605\ \Omega\) için \(T\)'yi hesapla (°C). Tablodaki 50 °C ile karşılaştır.
+<details class="ans"><summary>Cevap</summary><div>\(\ln(0{,}3605)=-1{,}0202\); \(1/298{,}15-1{,}0202/3977=0{,}0033540-0{,}0002565=0{,}0030975\); \(T=322{,}84\) K \(=49{,}7\) °C. Tablo 50 °C diyor; fark B modelinin yaklaşık olmasından (0,3 °C).</div></details></li>
+<li>Bir fonksiyonun tersinin tersi nedir?
+<details class="ans"><summary>Cevap</summary><div>Kendisi: \((f^{-1})^{-1}=f\). Grafikte \(y=x\)'e göre iki kez yansıtmak.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f5" role="img" aria-label="Fonksiyon ve tersinin y = x'e göre yansıması"></svg></div>
+<div class="ctl"><label for="s5a">nokta a</label><input type="range" id="s5a" min="0" max="2.2" step="0.05" value="1.2"><output id="o5a"></output>
+<div class="full btns" id="f5b" style="margin:0"><button type="button" data-k="0" class="pri">x², x ≥ 0</button><button type="button" data-k="1">eˣ</button><button type="button" data-k="2">x², tüm x</button></div></div></div>
+<p class="cap" id="c5"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="6" data-tol="0.0001">
+<span class="tag">Zor problem · 5</span>
+<h3>Afin şifreyi tersine çevir</h3>
+<p>Afin şifrede harfler 0–25 sayılarıyla gösterilir (A=0, B=1, …, Z=25; İngiliz alfabesi) ve şifreleme \(E(x)=(5x+8)\bmod26\)'dır. Şifreli metindeki bir harf M (=12). Bu harfin açık metindeki karşılığının sayısı nedir? (Çözümde \(E\)'nin neden tersinin olduğunu ve \(E^{-1}\)'i bul.)</p>
+<div class="panel"><div class="fig short"><svg id="f5h" role="img" aria-label="Afin şifre eşlemesi"></svg></div></div>
+<div class="try"><label for="i5">Harf numarası:</label><input id="i5" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir şifreleme fonksiyonu bire bir değilse iki farklı mesaj aynı şifreli metne gider ve alıcı hangisinin gönderildiğini bilemez. Şifre tasarımının ilk şartı tersin varlığıdır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(\{0,\dots,25\}\) sonlu bir küme; \(E\) bire bir ise aynı zamanda örtendir ve tersi vardır. \(y=5x+8\) denkleminden \(x\)'i yalnız bırakmak için 5'e "bölmek" gerekir. Mod 26'da bölme, \(5k\equiv1\pmod{26}\) olan \(k\) ile çarpmaktır; böyle bir \(k\) ancak \(\text{ebob}(5,26)=1\) ise vardır (OpenStax, <i>Contemporary Mathematics</i>, modüler aritmetik).</li>
+<li><b>Adım adım çözüm.</b> \(5\cdot21=105=4\cdot26+1\), yani \(5^{-1}\equiv21\).
+<div class="eq">\[\begin{aligned}y&\equiv5x+8\\ y-8&\equiv5x\\ x&\equiv21\,(y-8)\pmod{26}\\ E^{-1}(12)&=21\cdot4=84\\ 84&=3\cdot26+6\Rightarrow6\end{aligned}\]</div>
+6 = G. <b>Sağlama:</b> \(E(6)=5\cdot6+8=38\equiv12\) = M ✓. Ayrıca 26 harfin hepsini şifreleyip farklı 26 çıktı alındığı (bire birlik) kodla doğrulandı.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Tersin varlığı = bire birlik. Çarpan 13 ya da çift bir sayı olsaydı (ebob ≠ 1) iki harf aynı şifreye giderdi: örneğin \(E(x)=(2x)\bmod26\)'da \(E(0)=E(13)=0\). Tersi bulmak, ilk bölümdeki "\(y=f(x)\)'ten \(x\)'i yalnız bırak" yönteminin aynısıdır; yalnızca bölme yerine modüler ters kullanılır.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(E^{-1}(y)=21(y-8)\bmod26\); M (12) → G (6). Ters fonksiyon ancak bire bir fonksiyonda vardır; şifrelemede bu, anahtar çarpanının 26 ile aralarında asal olmasıdır.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §1.3 Fonksiyonlar ve Grafikleri, §1.4 Fonksiyonları Tanımlamak; Matematik Modeller, §1.5 Fonksiyonları Birleştirmek; Grafikleri Kaydırmak ve Ölçeklemek, §7.1 Ters Fonksiyonlar ve Türevleri, §7.3. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §1.1–1.5. openstax.org</li>
+<li>OpenStax, <i>University Physics Volume 2</i>, §10.5 RC Circuits. openstax.org</li>
+<li>OpenStax, <i>Contemporary Mathematics</i>, modüler aritmetik bölümü. openstax.org</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>The function concept</i>; <i>John Napier; Henry Briggs; Leonhard Euler; Joseph Fourier; Gottfried Wilhelm von Leibniz</i>.</li>
+<li>S. Singh, <i>The Code Book</i>, Fourth Estate, 1999, Bölüm 1.</li>
+<li>NIST, FIPS 197, <i>Advanced Encryption Standard (AES)</i>, 2001 (güncelleme 2023).</li>
+<li>Microchip, <i>ATmega328P veri sayfası</i>: ADC dönüşüm sonucu ve DC karakteristikleri (\(V_{IL}\)).</li>
+<li>Analog Devices, <i>TMP35/TMP36/TMP37 Low Voltage Temperature Sensors</i> veri sayfası.</li>
+<li>Vishay, <i>NTCLE100E3 NTC Thermistors</i> veri sayfası (NTCLE100E3103: \(R_{25}=10\) kΩ, \(B_{25/85}=3977\) K, R–T tablosu).</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: eşleme ---------- */
+const fH=x=>x*x-2;
+const dHero=mount('hero',(W,H)=>{const x=val('sX'),y=fH(x);const yL=H-30,yT=30;const XL=W*0.22,XR=W*0.78;
+const S=v=>yL-(v+3)/(8)*(yL-yT);let s='';
+s+=ln(XL,yT,XL,yL,C.m,2)+ln(XR,yT,XR,yL,C.m,2);
+for(let k=-3;k<=5;k++){s+=ln(XL-5,S(k),XL+5,S(k),C.m,1)+tx(XL-10,S(k)+4,F(k,0),{a:'end',cl:'s'})+ln(XR-5,S(k),XR+5,S(k),C.m,1)+tx(XR+10,S(k)+4,F(k,0),{cl:'s'})}
+s+=tx(XL,yT-10,'girdi x',{a:'middle',cl:'s'})+tx(XR,yT-10,'çıktı f(x)',{a:'middle',cl:'s'});
+const x2=-x;
+if(Math.abs(x)>0.05)s+=pa(`M${XL},${S(x2)} C${W/2},${S(x2)} ${W/2},${S(y)} ${XR-8},${S(y)}`,C.b,1.8,'stroke-dasharray="6 5"')+dot(XL,S(x2),C.b,5);
+s+=pa(`M${XL},${S(x)} C${W/2},${S(x)} ${W/2},${S(y)} ${XR-8},${S(y)}`,C.a,2.5)+dot(XL,S(x),C.a,7)+dot(XR,S(y),C.c,7);
+s+=tx(W/2,S((x+y)/2)-10,'f(x) = x² − 2',{a:'middle',cl:'m'});
+$('heroT').innerHTML=[['x',F(x,1)],['f(x)',F(y,2)],['aynı çıktıyı veren diğer girdi',Math.abs(x)>0.05?F(-x,1):'yok']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+return s});
+bindRange(['sX'],dHero,[v=>F(v,1)]);
+
+/* ---------- 1 dikey doğru testi ---------- */
+let k1=0;
+const d1=mount('f1',(W,H)=>{const g=axes(W,H,{x:[-2,2],y:[-1.8,2.2],xl:'x',yl:'y'});const x=val('s1x');let s=g.s,pts=[];
+if(k1===0){s+=pa(fp(t=>t*t-1,g.X,g.Y,-1.75,1.75),C.k,2.5);pts=[x*x-1]}
+if(k1===1){const r=Math.sqrt(1.5);s+=`<ellipse cx="${g.X(0)}" cy="${g.Y(0)}" rx="${g.X(r)-g.X(0)}" ry="${g.Y(0)-g.Y(r)}" style="fill:none;stroke:var(--ink)" stroke-width="2.5"/>`;if(Math.abs(x)<=r){const y=Math.sqrt(1.5-x*x);pts=y<1e-6?[0]:[y,-y]}}
+if(k1===2){s+=pa(fp(t=>t,(t)=>g.X(t*t-1),g.Y,-1.7,1.7),C.k,2.5);if(x>=-1){const y=Math.sqrt(x+1);pts=y<1e-6?[0]:[y,-y]}}
+const ok=pts.length<=1;s+=ln(g.X(x),g.m.t,g.X(x),H-g.m.b,ok?C.a:C.no,2.5,'7 5');pts.forEach(p=>s+=dot(g.X(x),g.Y(p),ok?C.a:C.no,7));
+s+=tx(W-16,g.m.t+16,`${pts.length} kesişim`,{a:'end',cl:'bold',c:ok?C.a:C.no});
+$('c1').textContent=k1===0?'Parabol: her dikey doğru en fazla bir kez keser, fonksiyondur.':k1===1?'Çember: bazı dikey doğrular iki kez keser, y bir x fonksiyonu değildir.':'Yatay parabol (x = y² − 1): fonksiyon değildir; ama x bir y fonksiyonudur.';return s});
+bindRange(['s1x'],d1,[v=>F(v,2)]);
+document.querySelectorAll('#f1b button').forEach(b=>b.addEventListener('click',()=>{k1=+b.dataset.k;document.querySelectorAll('#f1b button').forEach(x=>x.classList.toggle('pri',x===b));d1()}));
+
+mount('f1h',(W,H)=>{const g=axes(W,H,{x:[3.27,3.33],y:[668.5,682.5],xl:'V (V)',yl:'kod',m:{l:48},dx:0.01,dy:2});let s=vband(g,H,675*5/1024,676*5/1024,C.c,.18)+g.s;
+for(let k=669;k<=682;k++){const a=k*5/1024,b=(k+1)*5/1024;if(b<3.27||a>3.33)continue;s+=ln(g.X(Math.max(a,3.27)),g.Y(k),g.X(Math.min(b,3.33)),g.Y(k),C.a,3);if(a>=3.27)s+=dot(g.X(a),g.Y(k),C.a,3.5)}
+s+=ln(g.X(3.3),g.m.t,g.X(3.3),H-g.m.b,C.b,2,'6 5')+tx(g.X(3.3)+6,g.m.t+14,'3,300 V → 675',{cl:'bold',c:C.b});return s});
+
+/* ---------- 2 aileler ---------- */
+let k2=0;
+const fam=[['doğrusal',p=>x=>p*x-1,'y = p·x − 1: eşit adımda eşit fark'],['kuvvet',p=>x=>x>=0?Math.pow(x,p):NaN,'y = x^p (x ≥ 0): p > 1 bükülür yukarı, p < 1 aşağı'],['üstel',p=>x=>Math.pow(p,x),'y = p^x: eşit adımda eşit oran; p < 1 azalan'],['logaritma',p=>x=>x>0&&p!==1?Math.log(x)/Math.log(p):NaN,'y = log_p x: üstelin tersi, x > 0'],['rasyonel',p=>x=>p/(x-1),'y = p/(x − 1): x = 1’de düşey asimptot']];
+const d2=mount('f2',(W,H)=>{const p=val('s2a');const g=axes(W,H,{x:[-2,4],y:[-3,5],xl:'x',yl:'y'});const f=fam[k2][1](p);let s=g.s+pa(fpSafe(f,g.X,g.Y,-2,4,700,[-4,6]),C.a,3);
+if(k2===0||k2===2){for(let i=0;i<=3;i++){const v=f(i);if(v>-3&&v<5)s+=dot(g.X(i),g.Y(v),C.c,5)}}
+if(k2===4)s+=ln(g.X(1),g.m.t,g.X(1),H-g.m.b,C.no,1.5,'5 5');
+$('c2').textContent=fam[k2][2]+(k2===2?` · oran f(x+1)/f(x) = ${F(p,2)}`:k2===0?` · fark f(x+1) − f(x) = ${F(p,2)}`:'');return s});
+bindRange(['s2a'],d2,[v=>F(v,2)]);
+document.querySelectorAll('#f2b button').forEach(b=>b.addEventListener('click',()=>{k2=+b.dataset.k;document.querySelectorAll('#f2b button').forEach(x=>x.classList.toggle('pri',x===b));d2()}));
+
+mount('f2h',(W,H)=>{const g=axes(W,H,{x:[0,4],y:[0,5.5],xl:'t (s)',yl:'V (V)',m:{l:40}});let s=hband(g,W,0,1.5,C.ok,.1)+g.s;
+s+=pa(fp(t=>5*Math.exp(-t),g.X,g.Y,0,4),C.a,3);s+=ln(g.X(0),g.Y(1.5),g.X(4),g.Y(1.5),C.c,1.8,'6 5')+tx(g.X(4)-4,g.Y(1.5)-8,'V_IL = 1,5 V',{a:'end',cl:'s'});
+s+=dot(g.X(1.204),g.Y(1.5),C.c,6)+ln(g.X(1.204),g.Y(1.5),g.X(1.204),g.Y(0),C.c,1.5,'3 4')+tx(g.X(1.204)+8,g.Y(1.5)-12,'t ≈ 1,20 s',{cl:'bold'});
+s+=dot(g.X(1),g.Y(5*Math.exp(-1)),C.b,4)+tx(g.X(1)+8,g.Y(5*Math.exp(-1))-8,'τ: %36,8',{cl:'s',c:C.b});return s});
+
+/* ---------- 3 dönüşümler ---------- */
+const d3=mount('f3',(W,H)=>{const a=val('s3a'),b=val('s3b'),c=val('s3c'),d=val('s3d');const g=axes(W,H,{x:[-5,5],y:[-4,5],xl:'x',yl:'y'});let s=g.s;
+const f=x=>x*x;s+=pa(fp(f,g.X,g.Y,-1,2),C.m,2,'stroke-dasharray="6 5"');
+if(Math.abs(b)<0.05){s+=tx(W/2,g.m.t+20,'b = 0: grafik sabit doğruya çöker',{a:'middle',cl:'bold',c:C.no});s+=pa(fp(x=>a*f(0)+d,g.X,g.Y,-5,5,2),C.a,3);return s}
+const u0=-1,u1=2;const P=[];for(let i=0;i<=120;i++){const u=u0+(u1-u0)*i/120;P.push([u/b+c,a*f(u)+d])}
+s+=pa(ptsPath(P,g.X,g.Y),C.a,3);s+=dot(g.X(c),g.Y(d),C.c,6);
+s+=tx(W-14,H-g.m.b-10,`y = ${F(a,1)}·(${F(b,1)}(x − ${F(c,1)}))² + ${F(d,1)}`,{a:'end',cl:'s'});return s});
+bindRange(['s3a','s3b','s3c','s3d'],d3,[v=>F(v,1),v=>F(v,1),v=>F(v,1),v=>F(v,1)]);
+
+mount('f3h',(W,H)=>{const g=axes(W,H,{x:[-40,125],y:[0,3.5],xl:'T (°C)',yl:'V',m:{l:40},dx:20});let s=g.s;
+s+=pa(fp(T=>0.5+0.01*T,g.X,g.Y,-40,125,2),C.b,2.5)+pa(fp(T=>2*(0.5+0.01*T)-0.2,g.X,g.Y,-40,125,2),C.a,3);
+s+=tx(g.X(120),g.Y(1.75)+18,'TMP36: 0,5 + 0,01T',{a:'end',cl:'s',c:C.b})+tx(g.X(30),g.Y(2.3)-8,'g: 2v − 0,2',{a:'end',cl:'s',c:C.a});
+s+=dot(g.X(25),g.Y(1.3),C.c,6)+tx(g.X(25)+8,g.Y(1.3)+18,'25 °C → 1,3 V',{cl:'bold'});return s});
+
+/* ---------- 4 bileşke ---------- */
+let sw=false;const gq=x=>x*x-1,fq=x=>2*x+1;
+const d4=mount('f4',(W,H)=>{const x=val('s4x');const A=sw?fq:gq,B=sw?gq:fq;const u=A(x),y=B(u);const cols=[W*0.14,W*0.5,W*0.86];const yT=36,yB=H-28;
+const S=v=>yB-(v+3)/(10)*(yB-yT);let s='';const names=['x',sw?'f(x)':'g(x)',sw?'g(f(x))':'f(g(x))'];
+cols.forEach((c,i)=>{s+=ln(c,yT,c,yB,C.m,2)+tx(c,yT-14,names[i],{a:'middle',cl:'m'});for(let k=-3;k<=7;k+=2)s+=ln(c-4,S(k),c+4,S(k),C.m,1)+(i===0?tx(c-8,S(k)+4,F(k,0),{a:'end',cl:'s'}):'')});
+const ok=v=>v>=-3&&v<=7;
+s+=pa(`M${cols[0]},${S(x)} L${cols[1]},${S(Math.max(-3,Math.min(7,u)))}`,C.b,2.5)+pa(`M${cols[1]},${S(Math.max(-3,Math.min(7,u)))} L${cols[2]},${S(Math.max(-3,Math.min(7,y)))}`,C.a,2.5);
+s+=dot(cols[0],S(x),C.k,6)+dot(cols[1],S(Math.max(-3,Math.min(7,u))),C.b,6)+dot(cols[2],S(Math.max(-3,Math.min(7,y))),C.a,6);
+s+=tx((cols[0]+cols[1])/2,yB+18,sw?'f(x) = 2x + 1':'g(x) = x² − 1',{a:'middle',cl:'s',c:C.b})+tx((cols[1]+cols[2])/2,yB+18,sw?'g(u) = u² − 1':'f(u) = 2u + 1',{a:'middle',cl:'s',c:C.a});
+$('c4').textContent=`x = ${F(x,2)} → ${F(u,3)} → ${F(y,3)}${ok(y)?'':' (eksen dışında)'}. ${sw?'g∘f: önce f, sonra g':'f∘g: önce g, sonra f'}.`;return s});
+bindRange(['s4x'],d4,[v=>F(v,2)]);
+$('b4').addEventListener('click',()=>{sw=!sw;$('b4').classList.toggle('pri',sw);d4()});
+
+const tab=[[-20,97072],[-10,55326],[0,32554],[10,19872],[20,12488],[25,10000],[30,8059],[40,5330],[50,3605],[60,2490],[70,1753],[80,1256],[90,915.4],[100,677.3]];
+const RB=T=>10000*Math.exp(3977*(1/(T+273.15)-1/298.15));
+mount('f4h',(W,H)=>{const g=axes(W,H,{x:[-20,100],y:[0,1023],xl:'T (°C)',yl:'kod',m:{l:46},dx:20,dy:256});let s=g.s;
+s+=pa(fp(T=>Math.floor(1024*RB(T)/(10000+RB(T))),g.X,g.Y,-20,100,240),C.a,2.5);
+tab.forEach(p=>{s+=dot(g.X(p[0]),g.Y(Math.floor(1024*p[1]/(10000+p[1]))),C.b,3.5)});
+s+=dot(g.X(50),g.Y(271),C.c,7)+tx(g.X(50)+10,g.Y(271)-10,'50 °C → 271',{cl:'bold'});
+s+=tx(W-16,g.m.t+14,'çizgi: B modeli · noktalar: tablo',{a:'end',cl:'s'});return s});
+
+/* ---------- 5 ters ---------- */
+let k5=0;
+const ff=[[x=>x*x,x=>Math.sqrt(x),[0,2.2],'f(x) = x², x ≥ 0  ↔  f⁻¹(x) = √x'],[x=>Math.exp(x),x=>Math.log(x),[-3,1.5],'f(x) = eˣ  ↔  f⁻¹(x) = ln x'],[x=>x*x,null,[-2.2,2.2],'x² tüm x’te bire bir değil: yatay doğru iki kez keser, ters fonksiyon yok']];
+const d5=mount('f5',(W,H)=>{const g=axes(W,H,{x:[-3,4],y:[-3,4],xl:'x',yl:'y'});let s=g.s;const [f,fi,dom,cap]=ff[k5];
+s+=ln(g.X(-3),g.Y(-3),g.X(4),g.Y(4),C.m,1.5,'6 5')+tx(g.X(3.6),g.Y(3.6)+16,'y = x',{a:'end',cl:'s'});
+s+=pa(fpSafe(f,g.X,g.Y,dom[0],dom[1],300,[-3.5,4.5]),C.a,3);
+let a=val('s5a');if(k5===1)a=a*2-3;if(k5===2)a=a*2-2.2;const b=f(a);
+if(fi){s+=pa(fpSafe(fi,g.X,g.Y,Math.max(-3,k5===1?0.02:0),4,300,[-3.5,4.5]),C.b,3);
+if(b<4.2){s+=dot(g.X(a),g.Y(b),C.a,6)+dot(g.X(b),g.Y(a),C.b,6)+ln(g.X(a),g.Y(b),g.X(b),g.Y(a),C.c,1.5,'3 4')}}
+else{const yy=Math.min(3.8,b);s+=ln(g.m.l,g.Y(yy),W-g.m.r,g.Y(yy),C.no,2,'7 5');const r=Math.sqrt(yy);s+=dot(g.X(r),g.Y(yy),C.no,6)+dot(g.X(-r),g.Y(yy),C.no,6)}
+$('c5').textContent=cap+(fi&&b<4.2?` · (${F(a,2)}; ${F(b,2)}) ↔ (${F(b,2)}; ${F(a,2)})`:'');return s});
+bindRange(['s5a'],d5,[v=>F(v,2)]);
+document.querySelectorAll('#f5b button').forEach(b=>b.addEventListener('click',()=>{k5=+b.dataset.k;document.querySelectorAll('#f5b button').forEach(x=>x.classList.toggle('pri',x===b));d5()}));
+
+mount('f5h',(W,H)=>{const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';const n=26,m=16,step=(W-2*m)/(n-1);const y1=34,y2=H-34;let s='';
+for(let i=0;i<n;i++){const x=m+i*step,j=(5*i+8)%26,x2=m+j*step;const hi=i===6;s+=ln(x,y1+8,x2,y2-14,hi?C.c:C.g,hi?2.5:1)}
+for(let i=0;i<n;i++){const x=m+i*step;s+=tx(x,y1,L[i],{a:'middle',cl:i===6?'bold':'s',c:i===6?C.c:undefined})+tx(x,y2+2,L[i],{a:'middle',cl:i===12?'bold':'s',c:i===12?C.c:undefined})}
+s+=tx(m,14,'açık metin x',{cl:'s'})+tx(m,H-6,'şifreli E(x) = (5x + 8) mod 26',{cl:'s'});return s});
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="01-kumeler-sayilar.html"><small>Önceki ünite</small><b>Kümeler, sayı kümeleri, denklem ve eşitsizlikler</b></a><a class="m1-pn-r" href="04-limit-sureklilik.html"><small>Sonraki ünite</small><b>Limit ve süreklilik</b></a></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>

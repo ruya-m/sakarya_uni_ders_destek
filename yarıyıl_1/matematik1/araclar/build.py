@@ -27,11 +27,13 @@ UNITELER = [
     dict(dosya="04-limit-sureklilik.html", id="limit", harita="Limit", kisa="Limit ve süreklilik",
          bolum="Thomas §2.1–2.6",
          ozet="Bir fonksiyon bir noktaya varmadan nereye gidiyor? Limit kuralları, ε–δ tanımı, tek taraflı ve sonsuz limitler, 0/0 ve diğer belirsizlikler, süreklilik, ara değer teoremi."),
+    dict(dosya="02-fonksiyonlar.html", id="fonksiyon", harita="Fonksiyon", kisa="Fonksiyonlar ve özellikleri",
+         bolum="Thomas §1.3–1.5, §7.1",
+         ozet="Tanım ve değer kümesi, fonksiyon aileleri ve modeller, kaydırma–ölçekleme, tek/çift/periyodik, bileşke, bire bir fonksiyon ve ters fonksiyon."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=2, harita="Fonksiyon", kisa="Fonksiyonlar ve özellikleri", bolum="Thomas §1.3–1.5, §7.1"),
     dict(no=3, harita="Özel fonk.", kisa="Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar", bolum="Thomas §1.6, §7.7–7.8"),
     dict(no=5, harita="Türev", kisa="Türev kavramı ve türev alma kuralları", bolum="Thomas §2.7, §3.1–3.4"),
     dict(no=6, harita="Kapalı türev", kisa="Yüksek mertebe ve kapalı türev; teğet ve normal", bolum="Thomas §3.2, §3.5–3.6"),

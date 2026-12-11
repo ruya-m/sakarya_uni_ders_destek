@@ -36,6 +36,40 @@ window.M1={
    "alistirma": 20
   },
   {
+   "no": 2,
+   "dosya": "02-fonksiyonlar.html",
+   "id": "fonksiyon",
+   "harita": "Fonksiyon",
+   "kisa": "Fonksiyonlar ve özellikleri",
+   "bolum": "Thomas §1.3–1.5, §7.1",
+   "ozet": "Tanım ve değer kümesi, fonksiyon aileleri ve modeller, kaydırma–ölçekleme, tek/çift/periyodik, bileşke, bire bir fonksiyon ve ters fonksiyon.",
+   "baslik": "Fonksiyonlar ve özellikleri",
+   "bolumler": [
+    {
+     "id": "f1s",
+     "t": "1 Fonksiyon nedir? Tek çıktı sözü"
+    },
+    {
+     "id": "f2s",
+     "t": "2 Fonksiyon aileleri: doğayı hangi kalıpla modellersin?"
+    },
+    {
+     "id": "f3s",
+     "t": "3 Grafik dönüşümleri, simetri ve periyot"
+    },
+    {
+     "id": "f4s",
+     "t": "4 Bileşke: fonksiyonları zincire dizmek"
+    },
+    {
+     "id": "f5s",
+     "t": "5 Bire bir fonksiyonlar ve ters fonksiyon"
+    }
+   ],
+   "zor": 5,
+   "alistirma": 20
+  },
+  {
    "no": 4,
    "dosya": "04-limit-sureklilik.html",
    "id": "limit",
@@ -103,12 +137,6 @@ window.M1={
   }
  ],
  "yakinda": [
-  {
-   "no": 2,
-   "harita": "Fonksiyon",
-   "kisa": "Fonksiyonlar ve özellikleri",
-   "bolum": "Thomas §1.3–1.5, §7.1"
-  },
   {
    "no": 3,
    "harita": "Özel fonk.",
