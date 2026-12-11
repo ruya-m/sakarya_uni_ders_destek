@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametrik türev, diferansiyel ve yaklaşık hesap · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="parametrik">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 7/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Parametrik türev, diferansiyel ve yaklaşık hesap</h1>
+<p class="lede">Bir robotun ucu, osiloskop ekranındaki ışık noktası ya da yuvarlanan bir tekerleğin üzerindeki işaret: hepsi zamanla hareket eder ve izledikleri yol \(y=f(x)\) diye yazılamayabilir. Bu ünitede böyle eğrilerin eğimini zaman üzerinden bulacak, sonra türevi tersinden kullanacaksın: bir fonksiyonu küçük bir aralıkta doğruyla değiştirip hesabı kolaylaştıracak ve ölçüm hatasının sonuca nasıl yayıldığını tahmin edeceksin.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §3.5, §3.8 · Ders öğrenme çıktısı 7</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Sikloit üzerinde hız vektörü ve teğet"></svg></div>
+<div class="read">
+<h4>Sikloit: \(x=t-\sin t,\ y=1-\cos t\)</h4>
+<p class="cap" style="margin-top:0">Yarıçapı 1 olan bir tekerlek yuvarlanırken kenarındaki bir noktanın izi. Hız vektörünün bileşenleri \(dx/dt\) ve \(dy/dt\); eğim ikisinin oranıdır: \(\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}\). Zamanı kaydır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sT">t</label><input type="range" id="sT" min="0.1" max="6.18" step="0.01" value="1.2"><output id="oT"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#k1">1 Parametrik eğrinin eğimi</a><a class="pa" href="#k2">2 Doğrusallaştırma</a><a class="pa" href="#k3">3 Diferansiyel ve hata</a><a class="pa" href="#k4">4 Bağıl hata ve desibel</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="k1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Parametrik eğrinin eğimi: zamanı aracı yap</h2>
+<p>Bir nokta düzlemde hareket ederken konumunu iki ayrı fonksiyonla yazarız: \(x=x(t)\), \(y=y(t)\). \(t\)'ye <b>parametre</b> denir; çoğu zaman zamandır. Bu yazım, dikey doğru testinden geçmeyen eğrileri (çember, sekiz biçimi, kendini kesen yollar) de anlatır ve hareketin yönünü ve hızını da taşır.</p>
+<p>Eğimi bulmak için \(y\)'yi \(x\) cinsinden yazmaya gerek yoktur. Küçük bir \(\Delta t\) zamanında nokta yatayda \(\Delta x\), düşeyde \(\Delta y\) kadar ilerler; eğim \(\Delta y/\Delta x\) oranıdır. Pay ve paydayı \(\Delta t\)'ye bölüp \(\Delta t\to0\) yapınca:</p>
+<div class="box def"><h4>Parametrik türev (Thomas §3.5)</h4>
+<div class="eq">\[\frac{dy}{dx}=\frac{dy/dt}{dx/dt}\qquad\left(\frac{dx}{dt}\ne0\right)\]</div>
+<p>İkinci türev için aynı kuralı \(y'=dy/dx\) fonksiyonuna bir kez daha uygula:</p>
+<div class="eq">\[\frac{d^2y}{dx^2}=\frac{d\,(y')/dt}{dx/dt}\]</div></div>
+<p>Dikkat: ikinci türev \(\dfrac{d^2y/dt^2}{d^2x/dt^2}\) <b>değildir</b>. Önce \(y'\)'yi \(t\) cinsinden bul, onu \(t\)'ye göre türevle, sonra \(dx/dt\)'ye böl.</p>
+<details class="idea"><summary>İspat fikri: neden oran?</summary><ol>
+<li>\(dx/dt\ne0\) olan bir aralıkta \(x(t)\) ya hep artar ya hep azalır; o aralıkta \(t\)'yi \(x\)'in bir fonksiyonu olarak geri yazabiliriz (ters fonksiyon). Böylece \(y\), o parça boyunca \(x\)'in bir fonksiyonudur.</li>
+<li>Zincir kuralı: \(\dfrac{dy}{dt}=\dfrac{dy}{dx}\cdot\dfrac{dx}{dt}\).</li>
+<li>İki tarafı \(dx/dt\)'ye böl: \(\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}\). \(dx/dt=0\), \(dy/dt\ne0\) olan noktalarda teğet dikeydir; ikisi birden 0 ise formül karar veremez (sikloidin sivri uçları gibi).</li>
+</ol></details>
+<p><b>Örnek.</b> Çember \(x=\cos t,\ y=\sin t\): \(\dfrac{dy}{dx}=\dfrac{\cos t}{-\sin t}=-\cot t\). \(t=\pi/4\)'te nokta \((\tfrac{\sqrt2}2,\tfrac{\sqrt2}2)\), eğim \(-1\). <b>Sağlama:</b> Kapalı türevle \(x^2+y^2=1\Rightarrow y'=-x/y=-1\) ✓ (Ünite 6).</p>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Yuvarlanan bir tekerleğin kenarındaki noktanın izi olan <b>sikloit</b>, 17. yüzyılda o kadar çok tartışıldı ki "geometricilerin Helen'i" diye anıldı. Adını Galileo koydu. Christiaan Huygens 1673'te yayımladığı <i>Horologium Oscillatorium</i>'da, ters çevrilmiş sikloit üzerinde kayan bir cismin nereden bırakılırsa bırakılsın dibe aynı sürede vardığını gösterdi ve bunu sarkaçlı saat tasarımında kullandı. Johann Bernoulli 1696'da "iki nokta arasında en kısa sürede kayma eğrisi" (brakistokron) sorusunu sordu; cevap yine sikloittir (MacTutor, <i>Cycloid</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: osiloskobun X-Y modu</h4>
+<p>Osiloskop normalde gerilimi zamana karşı çizer. X-Y modunda ise yatay saptırmaya bir sinyal, düşey saptırmaya başka bir sinyal verilir; ekrandaki nokta \(\big(x(t),y(t)\big)\) parametrik eğrisini çizer. İki sinüsün oluşturduğu bu desenlere <b>Lissajous eğrileri</b> denir; desenin biçiminden iki sinyalin frekans oranı ve faz farkı okunur (Tektronix, <i>XYZs of Oscilloscopes</i>). CNC tezgâhları ve robot kolları da yolu çoğu zaman parametrik verir: \(t\) zamanı, \((x(t),y(t))\) takımın konumu.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(x=t^2,\ y=t^3\) için \(t=2\)'de \(dy/dx\).
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{3t^2}{2t}=\dfrac{3t}2\); \(t=2\)'de 3.</div></details></li>
+<li>Çember \(x=\cos t,\ y=\sin t\)'nin \(t=\pi/4\)'teki teğet doğrusu.
+<details class="ans"><summary>Cevap</summary><div>Eğim \(-1\), nokta \((\tfrac{\sqrt2}2,\tfrac{\sqrt2}2)\): \(y=-x+\sqrt2\).</div></details></li>
+<li>\(x=t^2,\ y=t^3\) için \(d^2y/dx^2\) ve \(t=1\)'deki değeri.
+<details class="ans"><summary>Cevap</summary><div>\(y'=\tfrac32t\), \(\dfrac{d(y')}{dt}=\tfrac32\); \(dx/dt=2t\)'ye bölünce \(\dfrac{3}{4t}\). \(t=1\)'de \(0{,}75\).</div></details></li>
+<li>Sikloit \(x=t-\sin t,\ y=1-\cos t\)'de teğet hangi \(t\)'lerde yataydır?
+<details class="ans"><summary>Cevap</summary><div>\(dy/dt=\sin t=0\) ve \(dx/dt=1-\cos t\ne0\): \(t=\pi,3\pi,\dots\) (kemerin tepeleri). \(t=0,2\pi\)'de ikisi de 0: sivri uç.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Elips üzerinde hız bileşenleri"></svg></div>
+<div class="ctl"><label for="s1t">t</label><input type="range" id="s1t" min="0" max="6.28" step="0.01" value="0.9"><output id="o1t"></output></div></div>
+<p class="cap" id="c1"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="1.732" data-tol="0.003">
+<span class="tag">Zor problem · 1</span>
+<h3>Osiloskop ekranındaki çizginin eğimi</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Osiloskop</b>, elektrik sinyallerini ekranda çizen bir ölçü aletidir. Ekrandaki parlak nokta iki yönde saptırılır (itilir): yatay saptırma onu sağa-sola, düşey saptırma yukarı-aşağı götürür. Normal kullanımda yatay saptırma zamanla düzgün artar, böylece ekranda gerilimin zamanla değişimi görülür. <b>X-Y modunda</b> ise iki saptırma da birer sinyalle sürülür: noktanın yatay konumu birinci sinyalin, düşey konumu ikinci sinyalin o anki gerilimidir. Nokta çok hızlı hareket ettiği için göz onun izini sürekli bir çizgi olarak görür. Burada iki sinyal de sinüstür; \(\omega\) açısal frekanstır: sinüsün açısı \(\omega t\) her saniyede \(\omega\) radyan ilerler; \(\omega\) büyüdükçe sinyal daha hızlı salınır ve ikinci sinyal birincinin iki katı hızla salınır. Çizginin bir noktadaki <b>eğimi</b>, noktanın o anda yukarı doğru hızının sağa doğru hızına oranıdır. Çizimde frekans oranını, genliği ve zamanı değiştirip çizgiyi ve eğimi izle.</p></div>
+<p>Bir osiloskop X-Y modunda. Yatay girişe \(x(t)=2\sin(\omega t)\) V, düşey girişe \(y(t)=3\sin(2\omega t)\) V veriliyor. Işık noktası \(t=0\)'da orijinden çıkıyor ve ilk çeyrek periyotta (\(0\lt\omega t\lt\pi/2\)) sağa doğru gidiyor. Nokta bu sırada \(x=1\) V'tan geçerken ekrandaki çizginin eğimi \(dy/dx\) kaçtır?</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Lissajous eğrisi ve hareket eden nokta"></svg></div>
+<div class="ctl"><label for="hz1n">frekans oranı</label><input type="range" id="hz1n" min="1" max="3" step="1" value="3"><output id="oz1n"></output>
+<label for="hz1a">düşey genlik (V)</label><input type="range" id="hz1a" min="1.25" max="3.75" step="0.5" value="1.25"><output id="oz1a"></output>
+<label for="hz1t">ωt (derece)</label><input type="range" id="hz1t" min="1" max="85" step="4" value="45"><output id="oz1t"></output>
+<div class="rd" id="hz1r"></div></div></div>
+<div class="try"><label for="i1">\(dy/dx\):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> X-Y modundaki desen, iki sinyal arasındaki ilişkiyi tek bakışta gösterir. Desenin bir noktadaki eğimi, o anda düşey sinyalin yatay sinyale göre ne kadar hızlı değiştiğini söyler. Ekranda \(y\), \(x\)'in bir fonksiyonu olarak verilmemiştir; ikisi de zamana bağlıdır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Parametrik türev: \(\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}\). Önce noktanın \(x=1\) V'tan geçtiği anı (\(\omega t\) değerini) bul, sonra iki hızı o anda hesapla.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}2\sin(\omega t)&=1\\ \sin(\omega t)&=\tfrac12\\ \omega t&=\tfrac\pi6\ \ (0\lt\omega t\lt\tfrac\pi2)\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}\frac{dx}{dt}&=2\omega\cos(\omega t)\\ \frac{dy}{dt}&=6\omega\cos(2\omega t)\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}\frac{dy}{dx}&=\frac{6\omega\cos(\pi/3)}{2\omega\cos(\pi/6)}\\ &=\frac{6\cdot\tfrac12}{2\cdot\tfrac{\sqrt3}2}=\frac{3}{\sqrt3}\\ &=\sqrt3\approx1{,}732\end{aligned}\]</div>
+\(\omega\) sadeleşti: eğim, sinyallerin frekansına değil yalnızca desenin biçimine bağlıdır. <b>Sağlama:</b> \(\sin^2\theta+\cos^2\theta=1\) ve \(\sin2\theta=2\sin\theta\cos\theta\) ile \(y\)'yi \(x\) cinsinden yaz: \(y=3\cdot2\cdot\tfrac x2\sqrt{1-\tfrac{x^2}4}=3x\sqrt{1-x^2/4}\) (sağ üst kol). Türevi \(x=1\)'de \(3\sqrt{0{,}75}-\dfrac{3\cdot1}{4\sqrt{0{,}75}}=2{,}598-0{,}866=1{,}732\) ✓. Sayısal: \(\omega t=\pi/6\pm10^{-6}\) ile fark oranı 1,73205 ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Eğri tek bir \(y=f(x)\) değildir (sekiz biçimi kendini keser, aynı \(x\)'e birden çok \(y\) düşer); ama \(t\) üzerinden her nokta tektir. Parametrik türev, eğimi zaman üzerinden hesaplatır ve hangi kolda olduğunu \(\omega t\) aralığıyla seçtirir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Önce noktanın geçtiği anı bul (\(\omega t=\pi/6\)), sonra \(dy/dx=\dfrac{dy/dt}{dx/dt}\). Cevap: \(\sqrt3\approx1{,}732\).</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="k2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> Doğrusallaştırma: eğriyi yakından bir doğru say</h2>
+<p>Türevlenebilir bir eğriye bir noktada yeterince yakından bakarsan doğru gibi görünür; o doğru, teğettir. Teğetin denklemini fonksiyonun yerine kullanmak, karmaşık bir hesabı bir toplama ve çarpmaya indirir.</p>
+<div class="box def"><h4>Doğrusallaştırma (lineerizasyon, Thomas §3.8)</h4>
+<div class="eq">\[L(x)=f(a)+f'(a)\,(x-a)\]</div>
+<p>\(x\), \(a\)'ya yakınken \(f(x)\approx L(x)\). \(L\)'ye \(f\)'nin \(a\)'daki <b>doğrusallaştırması</b>, \(a\)'ya <b>merkez</b> denir.</p></div>
+<p>Merkez \(a=0\) iken en çok kullanılan yaklaşımlar:</p>
+<div class="eq">\[\begin{aligned}\sqrt{1+x}&\approx1+\tfrac x2\\ (1+x)^k&\approx1+kx\\ \sin x&\approx x\\ e^x&\approx1+x\\ \ln(1+x)&\approx x\end{aligned}\]</div>
+<p><b>Örnek.</b> \(\sqrt{1{,}1}\approx1+0{,}05=1{,}05\). Gerçek değer \(1{,}04881\); hata \(0{,}0012\), yani %0,11. <b>Sağlama:</b> \(1{,}05^2=1{,}1025\), \(1{,}1\)'e çok yakın ✓.</p>
+<details class="idea"><summary>İspat fikri: teğet en iyi doğrudur</summary><ol>
+<li>Hata \(E(x)=f(x)-L(x)=f(x)-f(a)-f'(a)(x-a)\).</li>
+<li>\(x\ne a\) için \(\dfrac{E(x)}{x-a}=\dfrac{f(x)-f(a)}{x-a}-f'(a)\). Türevin tanımından bu ifade \(x\to a\) iken \(0\)'a gider.</li>
+<li>Yani hata, \(x-a\)'dan bile daha hızlı küçülür. \(a\)'dan geçen başka bir eğimle kurulan doğrunun hatası ise \((m-f'(a))(x-a)\) kadar kalır ve bu oran sıfıra gitmez. Teğet, bu anlamda tek "en iyi" doğrudur.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Bir fonksiyonu bir noktadaki türevleriyle yaklaşık yazma fikri Brook Taylor'ın 1715 tarihli <i>Methodus Incrementorum Directa et Inversa</i>'sında genel bir seri olarak yayımlandı; doğrusallaştırma bu serinin ilk iki terimidir (MacTutor, <i>Brook Taylor</i>). Taylor serisine Matematik 2'de döneceksin.</p></div>
+<div class="box eng"><h4>Mühendislikte: küçük açı ve gerinim ölçer</h4>
+<p>Sarkacın hareket denklemindeki \(\sin\theta\) terimi küçük açılarda \(\theta\) ile değiştirilir; böylece denklem çözülebilir hâle gelir ve periyot \(2\pi\sqrt{L/g}\) bulunur (OpenStax, <i>University Physics Vol. 1</i>, §15.4). Elektronikte "küçük işaret modeli" (Ünite 6'daki diyot) aynı fikirdir. Gerinim ölçer köprülerinde de çıkış gerilimi aslında doğrusal değildir; basit ölçüm düzenlerinde çoğu zaman doğrusallaştırılmış formül kullanılır; NI gibi üreticiler ise doğrusal olmayan tam bağıntıyı da verir. Hangisinin yeterli olduğunu bilmek için doğrusallaştırmanın getirdiği hatayı hesaplamak gerekir (National Instruments, <i>Measuring Strain with Strain Gages</i>).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=\sqrt x\)'i \(a=4\)'te doğrusallaştır ve \(\sqrt{4{,}1}\)'i yaklaşık hesapla.
+<details class="ans"><summary>Cevap</summary><div>\(L(x)=2+\tfrac14(x-4)\); \(L(4{,}1)=2{,}025\). Gerçek \(2{,}02485\).</div></details></li>
+<li>\(\sin(0{,}1)\) yaklaşık kaçtır, hata ne kadar?
+<details class="ans"><summary>Cevap</summary><div>\(\sin x\approx x\): \(0{,}1\). Gerçek \(0{,}0998334\); hata \(1{,}67\cdot10^{-4}\).</div></details></li>
+<li>\((1{,}02)^{10}\)'u \((1+x)^k\approx1+kx\) ile tahmin et.
+<details class="ans"><summary>Cevap</summary><div>\(1+10\cdot0{,}02=1{,}2\). Gerçek \(1{,}21899\); \(x\) küçük ama \(k\) büyük olduğu için hata %1,6.</div></details></li>
+<li>\(\ln(1{,}05)\)'i tahmin et.
+<details class="ans"><summary>Cevap</summary><div>\(\ln(1+x)\approx x\): \(0{,}05\). Gerçek \(0{,}04879\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Fonksiyon ve doğrusallaştırması"></svg></div>
+<div class="ctl"><label for="s2x">x</label><input type="range" id="s2x" min="-1" max="1" step="0.01" value="0.4"><output id="o2x"></output>
+<div class="full btns" id="f2b" style="margin:0"><button type="button" data-k="0" class="pri">√(1+x)</button><button type="button" data-k="1">sin x</button><button type="button" data-k="2">eˣ</button></div></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="0.1" data-tol="0.01">
+<span class="tag">Zor problem · 2</span>
+<h3>Gerinim ölçer köprüsünü doğrusallaştırmanın bedeli</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Gerinim ölçer</b> (strain gage), bir parçaya yapıştırılan, ince metal folyodan (ya da telden) yapılmış zikzak bir ızgaradır. Parça çekilip uzadıkça tel de uzar, incelir ve direnci biraz artar. <b>Gerinim</b> \(\varepsilon\), boydaki bağıl uzamadır: \(\Delta\ell/\ell\). Çok küçük olduğu için "mikrogerinim" (µε, milyonda bir) ile söylenir; 1000 µε, her metrede 1 mm uzama demektir. <b>Gage faktörü</b> (GF), direncin bağıl değişiminin gerinime oranıdır: \(\Delta R/R=\mathrm{GF}\cdot\varepsilon\). Direnç değişimi çok küçüktür (350 Ω'da 1 Ω'un altında); sıradan bir ohmmetreyle güvenilir ölçülemez; bu yüzden ölçer, dört dirençli bir <b>Wheatstone köprüsü</b>nün bir koluna konur. Köprü dengedeyken çıkışı sıfırdır; ölçerin direnci değişince köprü dengesini kaybeder ve küçük bir çıkış gerilimi \(V_o\) oluşur. Köprüye verilen sabit gerilime <b>uyarma gerilimi</b> \(V_s\) denir. Köprünün dört kolundan yalnızca birinde ölçer, diğer üçünde sabit direnç varsa buna <b>çeyrek köprü</b> denir. Çizimde gerinimi değiştirip gerçek çıkış ile doğrusallaştırılmış çıkışı karşılaştır.</p></div>
+<p>Bir çeyrek köprüde \(R=350\ \Omega\)'luk bir gerinim ölçer (GF \(=2{,}0\)) ve üç adet 350 Ω'luk sabit direnç var; uyarma gerilimi \(V_s=5{,}00\) V. Çıkış gerilimi \(V_o(\Delta R)=V_s\,\dfrac{\Delta R}{4R+2\Delta R}\) bağıntısıyla verilir. Veri toplama yazılımı, bu fonksiyonun \(\Delta R=0\)'daki doğrusallaştırmasını kullanıyor. Gerinim \(1000\ \mu\varepsilon\) iken yazılımın kullandığı doğrusal değer, gerçek \(V_o\)'dan yüzde kaç büyüktür?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Köprü çıkışı: gerçek ve doğrusal"></svg></div>
+<div class="ctl"><label for="hz2e">gerinim (µε)</label><input type="range" id="hz2e" min="75" max="19875" step="150" value="4875"><output id="oz2e"></output>
+<div class="rd" id="hz2r"></div></div></div>
+<div class="try"><label for="i2">Fark (%):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Doğrusal formül hem hızlı hem de kalibrasyonu kolaydır: çıkışı bir sabitle çarpınca gerinim bulunur. Ama köprü aslında doğrusal değildir. Mühendis, hangi gerinim aralığında doğrusal formülün yeterince doğru olduğunu bilmek zorundadır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(L(\Delta R)=V_o(0)+V_o'(0)\,\Delta R\). Bölüm kuralıyla \(V_o'\)'yu bul; \(\Delta R\)'yi de gage faktöründen hesapla.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}V_o'(\Delta R)&=V_s\frac{(4R+2\Delta R)-2\Delta R}{(4R+2\Delta R)^2}\\ &=V_s\frac{4R}{(4R+2\Delta R)^2}\\ V_o'(0)&=\frac{V_s}{4R}\end{aligned}\]</div>
+<p>\(V_o(0)=0\) olduğundan \(L(\Delta R)=\dfrac{V_s\,\Delta R}{4R}\).</p>
+<div class="eq">\[\begin{aligned}\Delta R&=\mathrm{GF}\cdot\varepsilon\cdot R\\ &=2{,}0\cdot0{,}001\cdot350=0{,}70\ \Omega\\ L&=\frac{5\cdot0{,}70}{1400}=2{,}500\ \text{mV}\\ V_o&=\frac{5\cdot0{,}70}{1401{,}4}=2{,}4975\ \text{mV}\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}\frac{L}{V_o}-1&=\frac{4R+2\Delta R}{4R}-1\\ &=\frac{\Delta R}{2R}=\frac{0{,}70}{700}\\ &=0{,}001=\%0{,}1\end{aligned}\]</div>
+<b>Sağlama:</b> \(2{,}5000/2{,}4975=1{,}0010\) ✓. Fark gerinimle orantılıdır: \(\Delta R/(2R)=\mathrm{GF}\cdot\varepsilon/2\). NI'nin verdiği çeyrek köprü formülündeki \(1/(1+\mathrm{GF}\cdot\varepsilon/2)\) düzeltme çarpanı da tam bunu söyler ✓. Birim: \(\Omega/\Omega\) birimsiz ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Doğrusallaştırma, eğriyi merkezdeki teğetle değiştirmektir. Hata, merkezden uzaklaştıkça büyür: 1000 µε'de %0,1, 10 000 µε'de yaklaşık %1. Tipik metal yapılarda gerinim birkaç bin µε'u geçmediği için doğrusal formül çoğu zaman yeterlidir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(L(\Delta R)=V_s\Delta R/(4R)\); bağıl fark \(\Delta R/(2R)=\mathrm{GF}\cdot\varepsilon/2\). Cevap: %0,1.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="k3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Diferansiyel: küçük bir değişimin etkisi</h2>
+<p>Doğrusallaştırmayı değişimler cinsinden yazalım. \(x\), \(a\)'dan \(dx\) kadar değişsin. Fonksiyonun gerçek değişimi \(\Delta y=f(a+dx)-f(a)\); teğet boyunca değişim ise \(dy=f'(a)\,dx\). \(dx\) küçükken \(\Delta y\approx dy\).</p>
+<div class="box def"><h4>Diferansiyel (Thomas §3.8)</h4>
+<div class="eq">\[dy=f'(x)\,dx\]</div>
+<p>\(dx\) bağımsız bir değişkendir (istediğimiz küçük değişim); \(dy\) ona bağlıdır. Leibniz'in \(dy/dx\) yazımı burada gerçekten bir bölüm gibi davranır.</p></div>
+<p><b>Hata tahmini.</b> Bir \(x\) ölçümünde \(dx\) kadar belirsizlik varsa, hesaplanan \(y\)'deki belirsizlik yaklaşık \(dy\)'dir. Bağıl hata \(dy/y\), yüzde hata \(100\,dy/y\). Kuvvet fonksiyonunda özellikle sade bir kural çıkar:</p>
+<div class="eq">\[\begin{aligned}y&=kx^n\\ \frac{dy}{y}&=\frac{nkx^{n-1}dx}{kx^n}=n\,\frac{dx}{x}\end{aligned}\]</div>
+<p>Yani bağıl hata üsle çarpılır. Karekök (\(n=\tfrac12\)) hatayı yarıya indirir, kare (\(n=2\)) ikiye katlar.</p>
+<p><b>Örnek.</b> Yarıçapı \(r=10\) cm olarak ölçülen bir kürede ölçüm \(\pm0{,}1\) cm (%1) belirsiz. \(dV=4\pi r^2dr=4\pi\cdot100\cdot0{,}1\approx125{,}7\) cm³; \(V\approx4189\) cm³ olduğundan bağıl hata \(\approx\)%3. <b>Sağlama:</b> \(n=3\): \(3\cdot\)%1 = %3 ✓.</p>
+<details class="idea"><summary>İspat fikri: \(\Delta y\) ile \(dy\) arasındaki fark</summary><ol>
+<li>Türev tanımından \(\dfrac{\Delta y}{dx}=f'(a)+\varepsilon\), burada \(dx\to0\) iken \(\varepsilon\to0\).</li>
+<li>Çarp: \(\Delta y=f'(a)\,dx+\varepsilon\,dx=dy+\varepsilon\,dx\).</li>
+<li>Fark \(\varepsilon\,dx\), \(dx\)'ten çok daha hızlı küçülür. Bu yüzden küçük değişimlerde \(dy\) güvenilir bir tahmindir; büyük değişimlerde ise eğrilik (ikinci türev) devreye girer.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Leibniz 1684'te yayımlanan ilk türev makalesi <i>Nova Methodus pro Maximis et Minimis</i>'te \(dx\) ve \(dy\)'yi "diferansiyeller" olarak tanıttı ve hesap kurallarını onlar üzerinden yazdı (MacTutor, <i>Gottfried Wilhelm Leibniz</i>). Bugün diferansiyeli sonsuz küçük bir nicelik olarak değil, teğet boyunca değişim olarak tanımlıyoruz; ama Leibniz'in yazımı o kadar kullanışlıdır ki hâlâ yaşıyor.</p></div>
+<div class="box eng"><h4>Mühendislikte: tolerans yayılımı</h4>
+<p>Direnç ve kondansatörler üzerlerindeki harf koduyla (dirençlerde çoğu zaman renk bandıyla: altın ±%5, gümüş ±%10) toleranslarını bildirir: J \(=\pm\)%5, K \(=\pm\)%10 (IEC 60062). Formül kuvvetlerin çarpımı biçimindeyse (ör. \(f\propto L^{-1/2}C^{-1/2}\)) her parçanın bağıl hatası kendi üssüyle çarpılıp toplanır. Gerilim bölücü gibi başka biçimlerde de her parçaya göre ayrı türev alınarak aynı yaklaşım kurulur. "En kötü durum" tahmini bu toplamın mutlak değerleriyle yapılır. Bu yöntem, Ünite 1'deki gerilim bölücüde uç değerleri tek tek denemekten çok daha hızlıdır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(y=x^3\), \(x=2\), \(dx=0{,}01\): \(dy\) ve gerçek \(\Delta y\).
+<details class="ans"><summary>Cevap</summary><div>\(dy=3\cdot4\cdot0{,}01=0{,}12\); \(\Delta y=2{,}01^3-8=0{,}120601\).</div></details></li>
+<li>Kenarı \(10\pm0{,}05\) cm ölçülen karenin alanındaki hata.
+<details class="ans"><summary>Cevap</summary><div>\(dA=2\cdot10\cdot0{,}05=1\) cm²; bağıl %1 (\(n=2\), %0,5'in iki katı).</div></details></li>
+<li>\(P=V^2/R\)'de \(R\) kesin biliniyor, \(V\) %1 belirsiz. \(P\)'nin bağıl hatası?
+<details class="ans"><summary>Cevap</summary><div>\(n=2\): %2.</div></details></li>
+<li>Bir dairenin alanı %1 hatayla bulunmak isteniyor. Yarıçap en çok yüzde kaç hatalı ölçülebilir?
+<details class="ans"><summary>Cevap</summary><div>\(dA/A=2\,dr/r\le\)%1 \(\Rightarrow dr/r\le\)%0,5.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Δy ve dy karşılaştırması"></svg></div>
+<div class="ctl"><label for="s3d">dx</label><input type="range" id="s3d" min="-0.8" max="0.8" step="0.01" value="0.5"><output id="o3d"></output></div></div>
+<p class="cap" id="c3"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="7.5" data-tol="0.005">
+<span class="tag">Zor problem · 3</span>
+<h3>LC osilatörünün frekansı ne kadar kayabilir?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Ünite 6'dan hatırla: bir bobin (\(L\)) ile bir kondansatör (\(C\)) birbirine bağlanınca enerji aralarında gidip gelir ve devre \(f=\dfrac{1}{2\pi\sqrt{LC}}\) frekansında salınır. Bu frekans bir radyonun hangi istasyonu alacağını ya da bir zamanlayıcı devrenin ne hızla saydığını belirler. Fabrikada hiçbir parça tam yazılı değerinde üretilmez. <b>Tolerans</b>, izin verilen en büyük sapmadır: "±%5" yazan bir bobin, yazılı değerinden en çok %5 büyük ya da küçük olabilir. Parçanın üzerindeki harf bunu kodlar: J ±%5, K ±%10. <b>En kötü durum</b> sorusu şudur: her iki parça da toleransının sonuna kadar, frekansı aynı yöne itecek şekilde saparsa frekans yüzde kaç kayar? Diferansiyel, bunu her parçanın etkisini ayrı ayrı hesaplayıp toplayarak çabucak tahmin ettirir. Çizimde iki parçanın sapmasını değiştirip frekansın gerçek kaymasını izle.</p></div>
+<p>Bir LC osilatöründe \(L=10\) mH (J, \(\pm\)%5) ve \(C=100\) nF (K, \(\pm\)%10) kullanılıyor; frekans \(f=\dfrac1{2\pi\sqrt{LC}}\). Diferansiyelle (doğrusal yaklaşımla) hesaplanan en kötü durumda \(f\) nominal değerinden yüzde kaç sapabilir? (Cevabı yüzde olarak, işaretsiz gir. Çözümde gerçek uç değerlerle de karşılaştır.)</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Frekansın parça sapmalarına göre değişimi"></svg></div>
+<div class="ctl"><label for="hz3l">L sapması (%)</label><input type="range" id="hz3l" min="-4.5" max="4.5" step="1" value="2.5"><output id="oz3l"></output>
+<label for="hz3c">C sapması (%)</label><input type="range" id="hz3c" min="-9.5" max="9.5" step="1" value="-3.5"><output id="oz3c"></output>
+<div class="rd" id="hz3r"></div></div></div>
+<div class="try"><label for="i3">Sapma (%):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir osilatörün frekansı, bir haberleşme kanalının içinde kalmalı ya da bir zamanlayıcının hatası sınırda olmalıdır. Tasarımcı parça toleranslarının frekansı nereye kadar itebileceğini önceden bilmek ister; binlerce olasılığı tek tek denemek yerine diferansiyel kullanır.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(f=\dfrac1{2\pi}L^{-1/2}C^{-1/2}\) bir kuvvet çarpımıdır. Logaritma alıp türevlersek (ya da her değişkene ayrı ayrı \(dy/y=n\,dx/x\) kuralını uygularsak) bağıl değişimler üslerle çarpılıp toplanır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\ln f&=-\ln(2\pi)-\tfrac12\ln L-\tfrac12\ln C\\ \frac{df}{f}&=-\tfrac12\frac{dL}{L}-\tfrac12\frac{dC}{C}\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}\left|\frac{df}{f}\right|&\le\tfrac12\cdot5\%+\tfrac12\cdot10\%\\ &=2{,}5\%+5\%=7{,}5\%\end{aligned}\]</div>
+<b>Sağlama (gerçek uç değerler):</b> \(L\) ve \(C\) ikisi birden en küçükken \(f\) oranı \(1/\sqrt{0{,}95\cdot0{,}90}=1{,}0815\), yani %+8,15. İkisi birden en büyükken \(1/\sqrt{1{,}05\cdot1{,}10}=0{,}9305\), yani %−6,95. Diferansiyel tahmini %7,5, bu iki gerçek değerin arasında ve ortalamalarına (%7,55) çok yakın ✓. Nominal frekans \(1/(2\pi\sqrt{10^{-9}})=5033\) Hz; en kötü durum aralığı yaklaşık 4683–5443 Hz.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Diferansiyel, değişimi teğet boyunca ölçer; bu yüzden artı ve eksi yöne simetrik bir tahmin verir. Gerçek fonksiyon eğri olduğu için iki yöndeki gerçek sapma biraz farklıdır (%8,15 ve %6,95). Toleranslar küçüldükçe bu fark da hızla küçülür.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(df/f=-\tfrac12\,dL/L-\tfrac12\,dC/C\); en kötü durumda mutlak değerler toplanır. Cevap: %7,5.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="k4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Bağıl hata ve logaritmik ölçek: desibel</h2>
+<p>\(\ln y\)'nin diferansiyeli doğrudan bağıl değişimi verir:</p>
+<div class="eq">\[d(\ln y)=\frac{dy}{y}\]</div>
+<p>Bu yüzden logaritmik bir ölçekte <b>sabit bağıl hata, sabit bir kaymaya</b> dönüşür. Mühendislikte güç ve gerilim oranları çoğu zaman <b>desibel</b> (dB) ile söylenir. Bir güç oranı için \(10\log_{10}\), bir gerilim oranı için \(20\log_{10}\) kullanılır (aynı direnç üzerinde güç gerilimin karesiyle orantılı olduğu için):</p>
+<div class="eq">\[\begin{aligned}L_P&=10\log_{10}\frac{P}{P_0}\ \text{dB}\\ L_V&=20\log_{10}\frac{V}{V_0}\ \text{dB}\end{aligned}\]</div>
+<p>\(\log_{10}u=\dfrac{\ln u}{\ln10}\) olduğundan diferansiyel alınca:</p>
+<div class="eq">\[\begin{aligned}dL_P&=\frac{10}{\ln10}\frac{dP}{P}\approx4{,}343\,\frac{dP}{P}\\ dL_V&=\frac{20}{\ln10}\frac{dV}{V}\approx8{,}686\,\frac{dV}{V}\end{aligned}\]</div>
+<p><b>Örnek.</b> Gerilim %1 artarsa seviye yaklaşık \(8{,}686\cdot0{,}01=0{,}087\) dB artar. <b>Sağlama:</b> \(20\log_{10}1{,}01=0{,}0864\) dB ✓.</p>
+<details class="idea"><summary>İspat fikri: \(d(\ln y)=dy/y\)</summary><ol>
+<li>Zincir kuralı: \(\dfrac{d}{dx}\ln y(x)=\dfrac1{y}\,y'(x)\) (Ünite 5).</li>
+<li>İki tarafı \(dx\) ile çarp: \(d(\ln y)=\dfrac{y'\,dx}{y}=\dfrac{dy}{y}\).</li>
+<li>Bir çarpımın logaritması toplam olduğu için, çarpım biçimindeki formüllerde bağıl hatalar toplanır; Bölüm 3'teki LC hesabı bunun bir örneğiydi.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Logaritmayı John Napier 1614'te çarpmayı toplamaya indirmek için tanıttı (Ünite 2). Telefon mühendisliğinde hat kayıplarını toplamak için logaritmik bir birim gerekti; bugünkü adıyla <b>bel</b>, Alexander Graham Bell'in adını taşır ve pratikte onda biri olan desibel kullanılır. Logaritmik büyüklükler ve birimleri IEC 60027-3 standardında tanımlanır.</p></div>
+<div class="box eng"><h4>Mühendislikte: dBm ve sinyal gücü</h4>
+<p>Kablosuz ağlarda alınan sinyal gücü dBm ile verilir: \(P_{\text{dBm}}=10\log_{10}(P/1\ \text{mW})\). 0 dBm = 1 mW, \(-30\) dBm = 1 µW. Bir yükselticinin kazancı dB olarak eklenir, bir kablonun kaybı dB olarak çıkarılır; çarpımlar toplama dönüşür. Ölçüm cihazlarının doğruluğu da çoğu zaman "±0,2 dB" gibi dB cinsinden verilir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Güç iki katına çıkarsa kaç dB artar? Diferansiyel tahmini ne verir?
+<details class="ans"><summary>Cevap</summary><div>Tam: \(10\log_{10}2=3{,}01\) dB. Diferansiyel \(4{,}343\cdot1=4{,}34\) dB: değişim %100 olduğu için küçük değil, tahmin kötü.</div></details></li>
+<li>\(-30\) dBm kaç mW'tır?
+<details class="ans"><summary>Cevap</summary><div>\(10^{-3}\) mW = 1 µW.</div></details></li>
+<li>Gerilim %2 azalırsa seviye yaklaşık kaç dB değişir?
+<details class="ans"><summary>Cevap</summary><div>\(8{,}686\cdot(-0{,}02)=-0{,}174\) dB. Tam: \(20\log_{10}0{,}98=-0{,}175\) dB.</div></details></li>
+<li>\(y=\dfrac{x^3}{\sqrt z}\)'de \(x\) %1, \(z\) %4 belirsiz. \(y\)'nin en kötü bağıl hatası?
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{dy}{y}=3\dfrac{dx}{x}-\tfrac12\dfrac{dz}{z}\); en kötü \(3+2=\)%5.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Desibel eğrisi ve teğeti"></svg></div>
+<div class="ctl"><label for="s4p">P (mW)</label><input type="range" id="s4p" min="0.2" max="10" step="0.1" value="2"><output id="o4p"></output></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="0.217" data-tol="0.015">
+<span class="tag">Zor problem · 4</span>
+<h3>Güç ölçerin %5 hatası kaç dB eder?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Telefonun ya da Wi-Fi kartının aldığı sinyal çok zayıftır: bir milivatın (mW, vatın binde biri) milyarda biri kadar küçük olabilir. Bu kadar geniş bir aralığı rahatça konuşmak için mühendisler gücü doğrudan değil, logaritmasıyla söyler. <b>dBm</b>, gücün 1 mW'a oranının 10 tabanında logaritmasının 10 katıdır: 1 mW = 0 dBm, 10 mW = 10 dBm, 0,001 mW = −30 dBm. Logaritmanın güzel tarafı şudur: gücü 10 ile çarpmak dBm'ye 10 eklemek demektir; çarpma toplamaya dönüşür. <b>Güç ölçer</b>, bir kablodaki ya da antendeki gücü ölçen cihazdır; hiçbir cihaz kusursuz değildir ve doğruluğu "gerçek değerin ±%5'i" gibi verilir. Soru şu: güçteki yüzde hata, dBm ekranında kaç dB'lik bir kayma olarak görünür? Çizimde güçteki hatayı değiştirip dB kaymasını izle.</p></div>
+<p>Bir RF güç ölçerin doğruluğu, okunan gücün \(\pm\)%5'i olarak veriliyor. Ölçer sonucu dBm olarak gösteriyor: \(P_{\text{dBm}}=10\log_{10}(P/1\ \text{mW})\). Diferansiyel kullanarak, %5'lik güç hatasının dBm ekranında yaklaşık kaç dB'lik bir kaymaya karşılık geldiğini bul. (Cevap gösterilen güçten bağımsız mı? Çözümde gerçek değerle de karşılaştır.)</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Güç hatası ile dB kayması"></svg></div>
+<div class="ctl"><label for="hz4e">güç hatası (%)</label><input type="range" id="hz4e" min="0.75" max="30.75" step="1.5" value="12.75"><output id="oz4e"></output>
+<label for="hz4p">okunan güç (mW)</label><input type="range" id="hz4p" min="0.1" max="10" step="0.1" value="2"><output id="oz4p"></output>
+<div class="rd" id="hz4r"></div></div></div>
+<div class="try"><label for="i4">Kayma (dB):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir bağlantı bütçesi (verici gücü + kazançlar − kayıplar) dB cinsinden toplanır. Ölçer doğruluğu yüzde olarak verildiyse, onu da dB'ye çevirip bütçeye "belirsizlik payı" olarak eklemek gerekir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(\log_{10}u=\ln u/\ln10\) ve \(d(\ln P)=dP/P\). Böylece \(dP_{\text{dBm}}=\dfrac{10}{\ln10}\dfrac{dP}{P}\).</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}P_{\text{dBm}}&=\frac{10}{\ln10}\big(\ln P-\ln(1\,\text{mW})\big)\\ dP_{\text{dBm}}&=\frac{10}{\ln10}\cdot\frac{dP}{P}\\ &=4{,}3429\cdot0{,}05\\ &\approx0{,}217\ \text{dB}\end{aligned}\]</div>
+Sonuç \(P\)'ye bağlı değildir: aynı bağıl hata, 1 µW'ta da 10 W'ta da aynı dB kaymasını verir. <b>Sağlama (gerçek değer):</b> \(10\log_{10}1{,}05=+0{,}212\) dB, \(10\log_{10}0{,}95=-0{,}223\) dB. Diferansiyel tahmini 0,217 dB, bu ikisinin ortasındadır ✓. Birim: \(dP/P\) birimsiz, sonuç dB ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Diferansiyel, logaritmanın türevi sayesinde bağıl hatayı doğrudan sabit bir dB kaymasına çevirdi. Bu, logaritmik ölçeğin en büyük avantajıdır: çarpımsal belirsizlik eklemeli hâle gelir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(dL=\dfrac{10}{\ln10}\dfrac{dP}{P}\approx4{,}343\cdot\)(bağıl hata). %5 → yaklaşık 0,217 dB, gücün değerinden bağımsız.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §3.5 Zincir Kuralı ve Parametrik Denklemler, §3.8 Lineerizasyon ve Diferansiyeller. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §4.2 Linear Approximations and Differentials; <i>Calculus Volume 2</i>, §7.2 Calculus of Parametric Curves. openstax.org</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, §15.4 Pendulums. openstax.org</li>
+<li>Tektronix, <i>XYZs of Oscilloscopes</i> (X-Y modu ve Lissajous desenleri).</li>
+<li>National Instruments, <i>Measuring Strain with Strain Gages</i> (çeyrek köprü bağıntısı).</li>
+<li>IEC 60062, <i>Marking codes for resistors and capacitors</i>; IEC 60027-3, <i>Letter symbols to be used in electrical technology – Logarithmic and related quantities, and their units</i>.</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Cycloid; Brook Taylor; Gottfried Wilhelm Leibniz; John Napier</i>.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: sikloit ---------- */
+const cyc=t=>[t-Math.sin(t),1-Math.cos(t)];
+const dHero=mount('hero',(W,H)=>{const g=axes(W,H,{x:[-0.3,6.6],y:[-0.3,3.2],xl:'x',yl:'y',dx:1,dy:1});let s=g.s;const t=val('sT');
+s+=pa(ptsPath(Array.from({length:301},(_,i)=>cyc(i*2*Math.PI/300)),g.X,g.Y),C.k,2.5);
+const p=cyc(t),cx=t;s+=`<circle cx="${g.X(cx).toFixed(1)}" cy="${g.Y(1).toFixed(1)}" r="${(g.X(1)-g.X(0)).toFixed(1)}" style="fill:none;stroke:${C.b};stroke-width:1.5;stroke-dasharray:4 4"/>`;
+s+=ln(g.X(cx),g.Y(1),g.X(p[0]),g.Y(p[1]),C.b,1.5);
+const dx=1-Math.cos(t),dy=Math.sin(t),k=0.8;
+s+=ar(g.X(p[0]),g.Y(p[1]),g.X(p[0]+k*dx),g.Y(p[1]),C.a,2.5)+ar(g.X(p[0]+k*dx),g.Y(p[1]),g.X(p[0]+k*dx),g.Y(p[1]+k*dy),C.a,2.5)+ar(g.X(p[0]),g.Y(p[1]),g.X(p[0]+k*dx),g.Y(p[1]+k*dy),C.c,3);
+s+=dot(g.X(p[0]),g.Y(p[1]),C.c,6);
+$('heroT').innerHTML=[['nokta',`(${F(p[0],2)}; ${F(p[1],2)})`],['dx/dt = 1 − cos t',F(dx,3)],['dy/dt = sin t',F(dy,3)],['dy/dx',Math.abs(dx)<1e-9?'tanımsız':F(dy/dx,3)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+return s});
+bindRange(['sT'],dHero,[v=>F(v,2)]);
+
+/* ---------- 1 elips ---------- */
+const d1=mount('f1',(W,H)=>{const t=val('s1t');const g=axes(W,H,{x:[-4.5,4.5],y:[-3.5,3.5],xl:'x',yl:'y',dx:1,dy:1});let s=g.s;
+s+=pa(ptsPath(Array.from({length:201},(_,i)=>{const u=i*2*Math.PI/200;return[3*Math.cos(u),2*Math.sin(u)]}),g.X,g.Y),C.k,2.5);
+const x=3*Math.cos(t),y=2*Math.sin(t),vx=-3*Math.sin(t),vy=2*Math.cos(t),k=0.5;
+s+=ar(g.X(x),g.Y(y),g.X(x+k*vx),g.Y(y),C.a,2.5)+ar(g.X(x+k*vx),g.Y(y),g.X(x+k*vx),g.Y(y+k*vy),C.b,2.5)+ar(g.X(x),g.Y(y),g.X(x+k*vx),g.Y(y+k*vy),C.c,3)+dot(g.X(x),g.Y(y),C.c,6);
+const m=Math.abs(vx)<1e-6?null:vy/vx;
+$('c1').textContent=`Elips x = 3 cos t, y = 2 sin t. Petrol ok dx/dt, çivit ok dy/dt, kehribar ok hız vektörü (teğet yönü). t = ${F(t,2)}: dx/dt = ${F(vx,3)}, dy/dt = ${F(vy,3)}, eğim ${m===null?'tanımsız (dikey teğet)':F(m,3)}.`;return s});
+bindRange(['s1t'],d1,[v=>F(v,2)]);
+
+const dZ1=mount('f1h',(W,H)=>{const n=val('hz1n'),A=val('hz1a'),th=val('hz1t')*Math.PI/180;const g=axes(W,H,{x:[-2.6,2.6],y:[-4,4],xl:'x (V)',yl:'y (V)',dx:1,dy:2,m:{l:36}});let s=g.s;
+s+=pa(ptsPath(Array.from({length:401},(_,i)=>{const u=i*2*Math.PI/400;return[2*Math.sin(u),A*Math.sin(n*u)]}),g.X,g.Y),C.a,2.5);
+const x=2*Math.sin(th),y=A*Math.sin(n*th),vx=2*Math.cos(th),vy=n*A*Math.cos(n*th),m=vy/vx,L=0.7/Math.sqrt(1+m*m);
+s+=ln(g.X(x-L),g.Y(y-L*m),g.X(x+L),g.Y(y+L*m),C.c,2.2)+dot(g.X(x),g.Y(y),C.c,6);
+$('hz1r').innerHTML=`ωt = ${F(val('hz1t'),0)}°: nokta (${F(x,3)}; ${F(y,3)}) V, eğim dy/dx = <b>${F(m,3)}</b>`;return s});
+bindRange(['hz1n','hz1a','hz1t'],dZ1,[v=>'1 : '+F(v,0),v=>F(v,2),v=>F(v,0)]);
+
+/* ---------- 2 doğrusallaştırma ---------- */
+let k2=0;const F2=[[x=>Math.sqrt(1+x),x=>1+x/2,'√(1+x)','1 + x/2',[-1,1],[0,1.6]],[Math.sin,x=>x,'sin x','x',[-1,1],[-1.2,1.2]],[Math.exp,x=>1+x,'eˣ','1 + x',[-1,1],[0,3]]];
+const d2=mount('f2',(W,H)=>{const [f,L,fn,Ln,xr,yr]=F2[k2];const x=val('s2x');const g=axes(W,H,{x:[-1.2,1.2],y:yr,xl:'x',yl:'y'});let s=g.s;
+s+=pa(fp(f,g.X,g.Y,k2===0?-1:-1.2,1.2,200),C.k,2.5)+pa(fp(L,g.X,g.Y,-1.2,1.2,2),C.a,2);
+s+=ln(g.X(x),g.Y(f(x)),g.X(x),g.Y(L(x)),C.c,3)+dot(g.X(x),g.Y(f(x)),C.k,5)+dot(g.X(x),g.Y(L(x)),C.a,5)+dot(g.X(0),g.Y(f(0)),C.c,5);
+const e=f(x)-L(x);$('c2').textContent=`Siyah: ${fn}, petrol: L(x) = ${Ln} (merkez 0). x = ${F(x,2)}: f = ${F(f(x),5)}, L = ${F(L(x),5)}, hata ${F(e,5)}${Math.abs(f(x))>1e-9?` (%${F(100*Math.abs(e/f(x)),2)})`:''}. Kehribar çizgi hatayı gösterir; merkezden uzaklaştıkça hızla büyür.`;return s});
+bindRange(['s2x'],d2,[v=>F(v,2)]);
+document.querySelectorAll('#f2b button').forEach(b=>b.addEventListener('click',()=>{k2=+b.dataset.k;document.querySelectorAll('#f2b button').forEach(x=>x.classList.toggle('pri',x===b));d2()}));
+
+const dZ2=mount('f2h',(W,H)=>{const eps=val('hz2e')*1e-6,R=350,Vs=5,GF=2;const Vo=d=>Vs*d/(4*R+2*d)*1000,Lv=d=>Vs*d/(4*R)*1000;
+const g=axes(W,H,{x:[0,20000],y:[0,55],xl:'µε',yl:'V₀ (mV)',m:{l:40,r:26},dx:5000,dy:10});let s=g.s;
+const ue=u=>GF*u*1e-6*R;s+=pa(fp(u=>Lv(ue(u)),g.X,g.Y,0,20000,2),C.a,2.2,'stroke-dasharray="6 5"')+pa(fp(u=>Vo(ue(u)),g.X,g.Y,0,20000,200),C.k,2.5);
+const d=GF*eps*R;s+=dot(g.X(eps*1e6),g.Y(Vo(d)),C.k,5)+dot(g.X(eps*1e6),g.Y(Lv(d)),C.a,5);
+s+=tx(g.X(17000),g.Y(Lv(ue(17000)))-10,'doğrusal',{a:'end',cl:'s',c:C.a})+tx(g.X(17000),g.Y(Vo(ue(17000)))+18,'gerçek',{a:'start',cl:'s'});
+$('hz2r').innerHTML=`ΔR = ${F(d,3)} Ω; gerçek V₀ = <b>${F(Vo(d),4)} mV</b>, doğrusal L = <b>${F(Lv(d),4)} mV</b>`;return s});
+bindRange(['hz2e'],dZ2,[v=>F(v,0)]);
+
+/* ---------- 3 Δy ve dy ---------- */
+const f3=x=>x*x*x/3+0.3,a3=1;
+const d3=mount('f3',(W,H)=>{const dx=val('s3d');const g=axes(W,H,{x:[-0.2,2.2],y:[-0.3,3.6],xl:'x',yl:'y'});let s=g.s;
+s+=pa(fp(f3,g.X,g.Y,-0.2,2.2,200),C.k,2.5)+tanline(f3,g,a3,-0.2,2.2,C.a,2);
+const b=a3+dx,m=1;s+=ln(g.X(a3),g.Y(f3(a3)),g.X(b),g.Y(f3(a3)),C.m,1.5,'4 4');
+s+=ln(g.X(b)+4,g.Y(f3(a3)),g.X(b)+4,g.Y(f3(a3)+m*dx),C.a,3)+ln(g.X(b)-4,g.Y(f3(a3)),g.X(b)-4,g.Y(f3(b)),C.c,3);
+s+=dot(g.X(a3),g.Y(f3(a3)),C.k,5)+dot(g.X(b),g.Y(f3(b)),C.c,5);
+const Dy=f3(b)-f3(a3);$('c3').textContent=`f(x) = x³/3 + 0,3, a = 1, f′(1) = 1. dx = ${F(dx,2)}: teğet boyunca dy = ${F(dx,4)} (petrol), gerçek Δy = ${F(Dy,4)} (kehribar), fark ${F(Dy-dx,4)}. dx yarıya inince fark yaklaşık dörtte birine iner.`;return s});
+bindRange(['s3d'],d3,[v=>F(v,2)]);
+
+const dZ3=mount('f3h',(W,H)=>{const pl=val('hz3l'),pc=val('hz3c');const f0=1/(2*Math.PI*Math.sqrt(1e-2*1e-7));
+const g=axes(W,H,{x:[-10,10],y:[-10,10],xl:'C sapması (%)',yl:'f değişimi (%)',m:{l:44,t:30},dx:5,dy:5});let s=g.s;
+s+=pa(fp(c=>100*(1/Math.sqrt((1+pl/100)*(1+c/100))-1),g.X,g.Y,-10,10,100),C.k,2.5)+pa(fp(c=>-0.5*pl-0.5*c,g.X,g.Y,-10,10,2),C.a,2,'stroke-dasharray="6 5"');
+const ex=100*(1/Math.sqrt((1+pl/100)*(1+pc/100))-1),ap=-0.5*pl-0.5*pc;s+=dot(g.X(pc),g.Y(ex),C.c,6);
+s+=tx(W-16,16,'siyah: gerçek · kesikli: diferansiyel',{a:'end',cl:'s'});
+$('hz3r').innerHTML=`f = <b>${F(f0*(1+ex/100),0)} Hz</b>; gerçek değişim <b>%${F(ex,2)}</b>, diferansiyel tahmini <b>%${F(ap,2)}</b>`;return s});
+bindRange(['hz3l','hz3c'],dZ3,[v=>F(v,1),v=>F(v,1)]);
+
+/* ---------- 4 desibel ---------- */
+const d4=mount('f4',(W,H)=>{const P=val('s4p');const L=p=>10*Math.log10(p);const g=axes(W,H,{x:[0,10],y:[-8,11],xl:'P (mW)',yl:'dBm',dx:2,dy:5});let s=g.s;
+s+=pa(fp(L,g.X,g.Y,0.15,10,300),C.k,2.5)+tanline(L,g,P,Math.max(0.1,P-2),Math.min(10,P+2),C.a,2)+dot(g.X(P),g.Y(L(P)),C.c,6);
+$('c4').textContent=`P = ${F(P,1)} mW = ${F(L(P),2)} dBm. Teğet eğimi 4,343/P = ${F(4.343/P,3)} dB/mW: aynı 1 mW'lık artış küçük güçte büyük, büyük güçte küçük bir dB değişimi verir. Ama aynı yüzde artış her yerde aynı dB değişimini verir.`;return s});
+bindRange(['s4p'],d4,[v=>F(v,1)]);
+
+const dZ4=mount('f4h',(W,H)=>{const e=val('hz4e')/100,P=val('hz4p');const g=axes(W,H,{x:[0,35],y:[-1.8,1.8],xl:'güç hatası (%)',yl:'dB kayması',m:{l:44,t:30},dx:5,dy:0.5});let s=g.s;
+s+=pa(fp(u=>10*Math.log10(1+u/100),g.X,g.Y,0,35,100),C.k,2.5)+pa(fp(u=>10*Math.log10(1-u/100),g.X,g.Y,0,35,100),C.k,2.5)+pa(fp(u=>4.3429*u/100,g.X,g.Y,0,35,2),C.a,2,'stroke-dasharray="6 5"')+pa(fp(u=>-4.3429*u/100,g.X,g.Y,0,35,2),C.a,2,'stroke-dasharray="6 5"');
+s+=dot(g.X(e*100),g.Y(10*Math.log10(1+e)),C.c,5)+dot(g.X(e*100),g.Y(10*Math.log10(1-e)),C.c,5);
+s+=tx(W-16,16,'siyah: gerçek · kesikli: diferansiyel',{a:'end',cl:'s'});
+const L=10*Math.log10(P);$('hz4r').innerHTML=`okunan ${F(P,1)} mW = ${F(L,2)} dBm; gerçek kayma <b>+${F(10*Math.log10(1+e),3)} / ${F(10*Math.log10(1-e),3)} dB</b>, diferansiyel ±${F(4.3429*e,3)} dB`;return s});
+bindRange(['hz4e','hz4p'],dZ4,[v=>F(v,2),v=>F(v,1)]);
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="06-kapali-turev.html"><small>Önceki ünite</small><b>Yüksek mertebe ve kapalı türev; teğet ve normal</b></a><span class="m1-pn-bos"></span></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>

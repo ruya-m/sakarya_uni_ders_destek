@@ -236,15 +236,39 @@ window.M1={
    ],
    "zor": 4,
    "alistirma": 16
+  },
+  {
+   "no": 7,
+   "dosya": "07-parametrik-diferansiyel.html",
+   "id": "parametrik",
+   "harita": "Parametrik türev ve diferansiyel",
+   "kisa": "Parametrik türev, diferansiyel ve yaklaşık hesap",
+   "bolum": "Thomas §3.5, §3.8",
+   "ozet": "Parametrik eğrinin eğimi, doğrusallaştırma, diferansiyelle hata tahmini, desibel; osiloskop, gerinim ölçer, LC toleransı, dBm.",
+   "baslik": "Parametrik türev, diferansiyel ve yaklaşık hesap",
+   "bolumler": [
+    {
+     "id": "k1",
+     "t": "1 Parametrik eğrinin eğimi: zamanı aracı yap"
+    },
+    {
+     "id": "k2",
+     "t": "2 Doğrusallaştırma: eğriyi yakından bir doğru say"
+    },
+    {
+     "id": "k3",
+     "t": "3 Diferansiyel: küçük bir değişimin etkisi"
+    },
+    {
+     "id": "k4",
+     "t": "4 Bağıl hata ve logaritmik ölçek: desibel"
+    }
+   ],
+   "zor": 4,
+   "alistirma": 16
   }
  ],
  "yakinda": [
-  {
-   "no": 7,
-   "harita": "Diferansiyel",
-   "kisa": "Parametrik türev, diferansiyel ve yaklaşık hesap",
-   "bolum": "Thomas §3.5, §3.8"
-  },
   {
    "no": 8,
    "harita": "L'Hôpital",

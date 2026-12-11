@@ -39,11 +39,13 @@ UNITELER = [
     dict(dosya="06-kapali-turev.html", id="kapali", harita="Kapalı türev", kisa="Yüksek mertebe ve kapalı türev; teğet ve normal",
          bolum="Thomas §3.2, §3.5–3.6, §7.1, §7.7–7.8",
          ozet="f″ ile bükülme, kapalı türev, ters ve hiperbolik fonksiyon türevleri, teğet–normal; LC devresi, diyot, termistör, çanak anten."),
+    dict(dosya="07-parametrik-diferansiyel.html", id="parametrik", harita="Parametrik türev ve diferansiyel", kisa="Parametrik türev, diferansiyel ve yaklaşık hesap",
+         bolum="Thomas §3.5, §3.8",
+         ozet="Parametrik eğrinin eğimi, doğrusallaştırma, diferansiyelle hata tahmini, desibel; osiloskop, gerinim ölçer, LC toleransı, dBm."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=7, harita="Diferansiyel", kisa="Parametrik türev, diferansiyel ve yaklaşık hesap", bolum="Thomas §3.5, §3.8"),
     dict(no=8, harita="L'Hôpital", kisa="Belirsiz şekiller ve L'Hôpital kuralı", bolum="Thomas §4.6"),
     dict(no=9, harita="Ekstremum", kisa="Ekstremum problemleri ve ortalama değer teoremi", bolum="Thomas §4.1–4.3, §4.5"),
     dict(no=10, harita="Grafik", kisa="Konkavlık, asimptotlar ve eğri çizimi", bolum="Thomas §4.4, §2.4–2.5"),
