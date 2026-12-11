@@ -187,7 +187,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
  </ol>
  <div class="box you">
   <h4>Senin için ayrıca yoğunlaştırılan yerler</h4>
-  <p>İlk 20 soruda takıldığın ve hata yaptığın sorular bu bölümlerde ayrıca işleniyor. Siyah etiketli bölümler bunlar:</p>
+  <p>İlk 20 soruda takıldığın ve hata yaptığın sorular bu bölümlerde ayrıca işleniyor. Turuncu etiketli bölümler bunlar:</p>
   <div class="tbl"><table class="stack">
    <thead><tr><th>Zorlandığın soru</th><th>Asıl eksik</th><th>Bölüm</th></tr></thead>
    <tbody>
@@ -282,7 +282,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
    <p>Bu modelde tezgâhın kesici ucu çemberi gerçek bir eğri olarak izlemiyor; kısa düz çizgilerle (kirişlerle) kesiyor. Her kirişin ortasında, kesilen düz çizgi ile olması gereken çember arasında küçük bir boşluk kalıyor. Az parça kaba bir yüzey bırakır, gereğinden fazla parça boşuna uzun bir program demektir. Soru: <b>kaç parça yeterli?</b></p>
    <h4>2. Formül nereden geliyor?</h4>
    <p>Çember \(n\) eşit parçaya bölündüğü için bir kirişi gören merkez açısı \(2\pi/n\), yarısı \(\pi/n\). Çizimdeki dik üçgende hipotenüs yarıçap \(R\); merkezden kirişin ortasına giden yeşil kenar komşu kenardır, uzunluğu \(R\cos(\pi/n)\). Aynı doğrultuda çembere kadar uzaklık ise \(R\). Fark sapmadır:</p>
-   <div class="formula">\[s(n)=R-R\cos\frac{\pi}{n}=R\Big(1-\cos\frac{\pi}{n}\Big)\]</div>
+   <div class="formula">\[\begin{aligned}s(n)&=R-R\cos\frac{\pi}{n}\\ &=R\Big(1-\cos\frac{\pi}{n}\Big)\end{aligned}\]</div>
    <p>Ezberlenecek bir şey yok: "yarıçap eksi merkezden kirişe uzaklık".</p>
    <h4>3. (a) Adım adım</h4>
    <ol class="steps">
@@ -295,9 +295,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
    </ol>
    <h4>4. Limit nerede devreye giriyor? Mühendis kısayolu</h4>
    <p>Hesap makinesi olmadan \(\arccos(0{,}9998)\) bulunmaz. Ama 7. bölümdeki limiti biliyoruz. Kosinüsün içindeki \(\pi/n\)'ye kısa bir ad verelim: \(u=\pi/n\). \(n\) büyüdükçe \(u\) çok küçülür (\(n=158\)'de \(u\approx0{,}02\)). Bu durumda soru şu olur: açı sıfıra yakınken \(1-\cos u\) ne kadar büyük? Cevabı limit veriyor:</p>
-   <div class="formula">\[\lim_{u\to0}\frac{1-\cos u}{u^2}=\frac12\quad\Longrightarrow\quad u\text{ küçükken }\ 1-\cos u\approx\frac{u^2}{2}\]</div>
+   <div class="formula">\[\begin{gathered}\lim_{u\to0}\frac{1-\cos u}{u^2}=\frac12\\ \Downarrow\\ u\text{ küçükken }\ 1-\cos u\approx\frac{u^2}{2}\end{gathered}\]</div>
    <p>Bu limit, pay ve paydayı \(1+\cos u\) ile çarpınca \(\big(\tfrac{\sin u}{u}\big)^2\cdot\tfrac{1}{1+\cos u}\to1\cdot\tfrac12\) olarak çıkar (7. bölüm). \(u=0{,}02\)'de oran \(\frac{1-\cos u}{u^2/2}\) \(\approx0{,}99997\), yaklaşım neredeyse tam. Yerine koyunca:</p>
-   <div class="formula">\[s(n)\approx R\frac{(\pi/n)^2}{2}=\frac{R\pi^2}{2n^2}\le0{,}01\ \Longrightarrow\ n\ge\pi\sqrt{\frac{R}{0{,}02}}=50\pi\approx157{,}08\]</div>
+   <div class="formula">\[\begin{gathered}s(n)\approx R\frac{(\pi/n)^2}{2}=\frac{R\pi^2}{2n^2}\le0{,}01\\ \Downarrow\\ n\ge\pi\sqrt{\frac{R}{0{,}02}}=50\pi\approx157{,}08\end{gathered}\]</div>
    <p>Aynı sonuç, ama \(\cos\) olmadan, elle. Bu formülden bir sonuç daha çıkıyor: sapma \(1/n^2\) ile orantılı. Parça sayısını iki katına çıkarırsan sapma yaklaşık dörtte birine iner.</p>
    <h4>5. (b) ve (c)</h4>
    <p><b>(b)</b> \(\pi/n\to0\), \(\cos(\pi/n)\to1\), dolayısıyla \(s(n)\to0\). Bu doğrudan yerine koyma; \(\cos\) sürekli olduğu için yapılabiliyor (2. bölüm). Ama her sonlu \(n\) için \(s(n)\gt0\): sapma istediğin kadar küçülür, hiçbir zaman tam sıfır olmaz.</p>
@@ -315,7 +315,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Kurallar</h3>
  <p>\(\lim_{x\to a}f(x)=L\) ve \(\lim_{x\to a}g(x)=M\) (ikisi de sonlu) ise (Thomas §2.2 Teorem&nbsp;1; OS-Calc §2.3):</p>
- <div class="formula">\[\lim(f\pm g)=L\pm M,\quad \lim(f\cdot g)=L\cdot M,\quad \lim(k\,f)=kL,\quad \lim\frac fg=\frac LM\ (M\ne0),\quad \lim f^{r/s}=L^{r/s}\]</div>
+ <div class="formula">\[\begin{gathered}\lim(f\pm g)=L\pm M\\ \lim(f\cdot g)=L\cdot M,\quad \lim(k\,f)=kL\\ \lim\frac fg=\frac LM\ (M\ne0)\\ \lim f^{r/s}=L^{r/s}\end{gathered}\]</div>
  <p class="small mute">Kuvvet kuralında \(L^{r/s}\) reel sayı olmalı; \(s\) çiftse \(L\gt0\) varsayılır (Thomas §2.2).</p>
 
  <h3>Nereden geliyor: tolerans yığılması</h3>
@@ -357,7 +357,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="tag">Gerçek hayat problemi 2 · NTC termistör ile sıcaklık ölçümü</div>
   <h3>Sensör zincirinde limit, süreklilik ve modelin sınırı</h3>
   <p>Vishay NTCLE331E3103 termistörünün veri sayfasındaki değerler: \(R_{25}=10\,000\ \Omega\), \(B_{25/85}=3435\) K, çalışma aralığı \(-40\)…\(+125\) °C (konnektörlü versiyonda 85 °C) (VIS-NTC). Basit üstel termistör modeli (BIPM; HMC E80 ders notu):</p>
-  <div class="formula">\[R(T)=R_{25}\,\exp\!\Big[B\Big(\frac1T-\frac1{T_0}\Big)\Big],\qquad T_0=298{,}15\ \text{K}\]</div>
+  <div class="formula">\[\begin{gathered}R(T)=R_{25}\,\exp\!\Big[B\Big(\frac1T-\frac1{T_0}\Big)\Big]\\ T_0=298{,}15\ \text{K}\end{gathered}\]</div>
   <p>Termistör, \(R_f=10\ \text{k}\Omega\)'luk sabit bir dirençle gerilim bölücüye bağlı. Çıkış \(V(T)=3{,}3\cdot\dfrac{R(T)}{R(T)+R_f}\) volt.</p>
   <div class="fig short" data-f="ntcCirc" aria-label="Gerilim bölücü devre şeması"><svg></svg></div>
   <p><b>(a)</b> \(\lim_{T\to298{,}15}V(T)\) kaçtır? Hangi kuralları kullandın? <b>(b)</b> 0 °C'de ve 100 °C'de çıkış gerilimi kaçtır? <b>(c)</b> Model için \(\lim_{T\to\infty}R(T)\) ve \(\lim_{T\to0^+}R(T)\)'yi bul. Bu limitler fiziksel olarak anlamlı mı?</p>
@@ -404,7 +404,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Sezgi: müşteri ve tezgâh</h3>
  <p>Müşteri diyor ki: "Çıkış değeri \(L\)'den en fazla \(\varepsilon\) sapsın." Sen tezgâha diyorsun ki: "Girişi \(a\)'dan en fazla \(\delta\) saptır." Limit tanımı, bu konuşmanın <b>her</b> \(\varepsilon\) için yapılabileceğini söyler. Müşteri ne kadar titiz olursa olsun, sen ona uyan bir \(\delta\) bulabiliyorsan \(\lim_{x\to a}f(x)=L\)'dir.</p>
- <div class="formula">\[\forall\varepsilon>0\ \ \exists\delta>0:\quad 0\lt|x-a|\lt\delta\ \Longrightarrow\ |f(x)-L|\lt\varepsilon\]
+ <div class="formula">\[\begin{gathered}\forall\varepsilon>0\ \ \exists\delta>0:\\ 0\lt|x-a|\lt\delta\ \Longrightarrow\ |f(x)-L|\lt\varepsilon\end{gathered}\]
  <span class="small">(Thomas §2.3; OS-Calc §2.5). \(\varepsilon\) çıkış toleransıdır, \(\delta\) giriş toleransıdır. \(0\lt|x-a|\) kısmı "\(x=a\) noktasının kendisine bakma" demektir.</span></div>
  <p>OpenStax bu işlemi bir arama olarak tarif eder: çıkış eşitsizliğinden geriye doğru giderek \(\delta\)'yı bulursun. Daha küçük \(\varepsilon\) genelde daha küçük \(\delta\) ister. Bulduğun \(\delta\)'dan küçük her değer de iş görür (OS-Calc §2.5).</p>
 
@@ -475,8 +475,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Sezgi</h3>
  <p>Bir şalteri düşün. Kapanmadan bir an önce (\(t=0^-\)) devreden akım geçmez, kapandıktan bir an sonra (\(t=0^+\)) geçer. "\(t=0\)'da akım kaç?" sorusu tek cevaplı değildir, ama "hemen önce" ve "hemen sonra" sorularının net cevabı vardır. Devre analizinde \(0^-\) ve \(0^+\) gösterimi tam bu yüzden kullanılır.</p>
- <div class="formula">\[\lim_{x\to a^+}f(x)\ \ (\text{sağdan: }x\gt a),\qquad \lim_{x\to a^-}f(x)\ \ (\text{soldan: }x\lt a)\]
- \[\lim_{x\to a}f(x)=L\iff \lim_{x\to a^-}f(x)=L\ \text{ ve }\ \lim_{x\to a^+}f(x)=L\]
+ <div class="formula">\[\begin{gathered}\lim_{x\to a^+}f(x)\ \ (\text{sağdan: }x\gt a)\\ \lim_{x\to a^-}f(x)\ \ (\text{soldan: }x\lt a)\end{gathered}\]
+ \[\begin{gathered}\lim_{x\to a}f(x)=L\\ \Updownarrow\\ \lim_{x\to a^-}f(x)=L\ \text{ ve }\ \lim_{x\to a^+}f(x)=L\end{gathered}\]
  <span class="small">(Thomas §2.4 Teorem&nbsp;6). İki taraflı limit, iki tek taraflı limit var ve eşitse vardır.</span></div>
 
  <h3>Tek taraflı limit nerelerde zorunlu?</h3>
@@ -543,7 +543,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="tag">Gerçek hayat problemi 4 · RC devresinde anahtar kapanması</div>
   <h3>Bir kondansatörü şarj ederken \(t=0^-\), \(t=0^+\) ve \(t\to\infty\)</h3>
   <p>12 V'luk bir kaynak, \(R=1\ \text{k}\Omega\) direnç ve başlangıçta boş \(C=100\ \mu\text{F}\) kondansatör seri bağlı. Anahtar \(t=0\)'da kapanıyor. Şarj sırasında (OS-UP2 §10.5):</p>
-  <div class="formula">\[i(t)=\frac{\mathcal E}{R}e^{-t/RC},\qquad v_C(t)=\mathcal E\big(1-e^{-t/RC}\big)\qquad(t\ge0)\]</div>
+  <div class="formula">\[\begin{gathered}i(t)=\frac{\mathcal E}{R}e^{-t/RC}\\ v_C(t)=\mathcal E\big(1-e^{-t/RC}\big)\\ (t\ge0)\end{gathered}\]</div>
   <p>\(t\lt0\) için anahtar açık: \(i=0\), \(v_C=0\).</p>
   <div class="fig short" data-f="rcCirc" aria-label="Seri RC devresi şeması"><svg></svg></div>
   <p><b>(a)</b> \(\lim_{t\to0^-}i(t)\) ve \(\lim_{t\to0^+}i(t)\)'yi bul. \(t=0\)'da akımın iki taraflı limiti var mı? <b>(b)</b> Aynı soruyu \(v_C\) için cevapla. <b>(c)</b> \(\lim_{t\to\infty}i(t)\) ve \(\lim_{t\to\infty}v_C(t)\) nedir? <b>(d)</b> Akım ilk değerinin %1'ine ne zaman düşer?</p>
@@ -578,7 +578,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Sezgi: iki sıfırın yarışı</h3>
  <p>Pay da payda da sıfıra gidiyorsa sonuç, <em>hangisinin daha hızlı</em> gittiğine bağlıdır:</p>
- <div class="formula">\[\lim_{x\to0}\frac{x^2}{x}=0,\qquad \lim_{x\to0}\frac{3x}{x}=3,\qquad \lim_{x\to0}\frac{x}{x^2}\ \text{yok }(\pm\infty)\]</div>
+ <div class="formula">\[\begin{gathered}\lim_{x\to0}\frac{x^2}{x}=0,\qquad \lim_{x\to0}\frac{3x}{x}=3\\ \lim_{x\to0}\frac{x}{x^2}\ \text{yok }(\pm\infty)\end{gathered}\]</div>
  <p>Üçünde de yerine koyunca \(\frac00\) çıkıyor, ama sonuçlar tamamen farklı. Bu yüzden \(\frac00\)'a <b>belirsiz</b> denir: tek başına bir değeri yoktur, ifadenin içine bakmayı gerektirir.</p>
 
  <h3>Nereden geliyor: çarpan teoremi</h3>
@@ -586,8 +586,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Araç kutusu</h3>
  <h4>1. Çarpanlara ayırma: özdeşlikler nereden geliyor?</h4>
- <div class="formula">\[a^2-b^2=(a-b)(a+b),\qquad a^3-b^3=(a-b)(a^2+ab+b^2),\qquad a^3+b^3=(a+b)(a^2-ab+b^2)\]
- \[x^n-a^n=(x-a)\big(x^{n-1}+x^{n-2}a+\cdots+xa^{n-2}+a^{n-1}\big)\]</div>
+ <div class="formula">\[\begin{aligned}a^2-b^2&=(a-b)(a+b)\\ a^3-b^3&=(a-b)(a^2+ab+b^2)\\ a^3+b^3&=(a+b)(a^2-ab+b^2)\end{aligned}\]
+ \[\begin{aligned}x^n-a^n=(x-a)\big(&x^{n-1}+x^{n-2}a+\cdots\\ &+xa^{n-2}+a^{n-1}\big)\end{aligned}\]</div>
  <p>Ezberleme, çarpıp gör. \((x-a)(x^2+xa+a^2)\) \(=x^3+x^2a+xa^2-ax^2-xa^2-a^3\) \(=x^3-a^3\). Ortadaki terimler çiftler hâlinde birbirini götürür. Genel formül de aynı şekilde "teleskop" gibi kapanır. Son satırdan doğal bir sonuç çıkar: sadeleştirince kalan parantezde \(n\) tane terim var ve \(x=a\)'da her biri \(a^{n-1}\) olur:</p>
  <div class="formula">\[\lim_{x\to a}\frac{x^n-a^n}{x-a}=n\,a^{n-1}\]</div>
  <p>Kökünü bildiğin bir üçüncü dereceden polinomu ayırmak için polinom bölmesi (veya Horner) yap: \(x^3-2x^2-x+2\), \(x=1\)'de \(0\) olduğundan \((x-1)\)'e bölünür ve \((x-1)(x^2-x-2)\) olur.</p>
@@ -682,7 +682,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Sezgi</h3>
  <p>İki polis bir şüpheliyi ortalarına alıp aynı karakola götürüyorsa şüpheli de oraya gider. Fonksiyonlarda: \(a\)'yı içeren bir açık aralıktaki bütün \(x\)'ler için (belki \(x=a\) hariç) \(g(x)\le f(x)\le h(x)\) ise ve \(g\) ile \(h\) aynı \(L\)'ye gidiyorsa \(f\) de \(L\)'ye gider (Thomas §2.2 Teorem&nbsp;4; OS-Calc §2.3).</p>
- <div class="formula">\[g(x)\le f(x)\le h(x)\ \text{ ve }\ \lim_{x\to a}g=\lim_{x\to a}h=L\ \Longrightarrow\ \lim_{x\to a}f=L\]</div>
+ <div class="formula">\[\begin{gathered}g(x)\le f(x)\le h(x)\\ \text{ve}\ \ \lim_{x\to a}g=\lim_{x\to a}h=L\\ \Longrightarrow\ \lim_{x\to a}f=L\end{gathered}\]</div>
  <p>Bu teorem en çok, kendisinin limiti olmayan ama <b>sınırlı</b> bir parçayı (\(\sin\), \(\cos\) gibi) sıfıra giden bir şeyle çarptığında işe yarar. \(\lfloor\cdot\rfloor\) gibi sınırlı olmayan ama bir eşitsizlikle sıkıştırılabilen parçalarda da kullanılır.</p>
 
  <h3>Nereden geliyor: Arşimet'in iki çokgeni</h3>
@@ -717,7 +717,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="tag">Gerçek hayat problemi 6 · Sönümlü RLC devresi (elektronik / mekatronik)</div>
   <h3>Salınan bir sinyalin ne zaman "durulduğunu" garanti et</h3>
   <p>Seri RLC devresi: \(R=10\ \Omega\), \(L=10\) mH, \(C=10\ \mu\)F. Kondansatör başlangıçta yüklü ve anahtar \(t=0\)'da kapanıyor. Az sönümlü durumda (\(\sqrt{1/LC}\gt R/2L\)) yük şöyle değişir (OS-UP2 §14.6). Burada \(q_0\) genlik, \(\phi\) faz sabitidir; ikisi de başlangıç koşullarından belirlenir.</p>
-  <div class="formula">\[q(t)=q_0\,e^{-Rt/2L}\cos(\omega' t+\phi),\qquad \omega'=\sqrt{\frac1{LC}-\Big(\frac R{2L}\Big)^2}\]</div>
+  <div class="formula">\[\begin{gathered}q(t)=q_0\,e^{-Rt/2L}\cos(\omega' t+\phi)\\ \omega'=\sqrt{\frac1{LC}-\Big(\frac R{2L}\Big)^2}\end{gathered}\]</div>
   <p><b>(a)</b> Devrenin gerçekten az sönümlü olduğunu kontrol et ve \(\omega'\)'yi bul. <b>(b)</b> \(\cos\)'un limiti yokken \(\lim_{t\to\infty}q(t)=0\) olduğunu göster. <b>(c)</b> Hangi andan sonra \(|q(t)|\le0{,}02\,q_0\) (genliğin %2'si) olduğu <em>garanti</em> edilir?</p>
   <details><summary>İpucu</summary><p>\(|\cos|\le1\) olduğundan \(|q(t)|\le q_0e^{-\alpha t}\), burada \(\alpha=R/2L\). Zarfın %2'ye indiği anı bul.</p></details>
   <div class="try"><label for="hp6">(c) Garanti anı t (ms):</label><input id="hp6" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
@@ -763,7 +763,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
  <h3>Nereden geliyor: üç alan, bir sandviç</h3>
  <p>Thomas Teorem 7'nin mantığı (Thomas §2.4), \(0\lt\theta\lt\pi/2\) için şu sıralamaya dayanır: içteki üçgenin alanı \(\lt\) daire diliminin alanı \(\lt\) dıştaki üçgenin alanı.</p>
  <div class="formula">\[\tfrac12\sin\theta\ \lt\ \tfrac12\theta\ \lt\ \tfrac12\tan\theta\]
- \[\Longrightarrow\ 1\lt\frac{\theta}{\sin\theta}\lt\frac1{\cos\theta}\ \Longrightarrow\ \cos\theta\lt\frac{\sin\theta}{\theta}\lt1\]</div>
+ \[\begin{gathered}\Longrightarrow\ 1\lt\frac{\theta}{\sin\theta}\lt\frac1{\cos\theta}\\ \Longrightarrow\ \cos\theta\lt\frac{\sin\theta}{\theta}\lt1\end{gathered}\]</div>
  <p>\(\theta\to0^+\) iken \(\cos\theta\to1\), dolayısıyla Sandviç Teoremi ile \(\frac{\sin\theta}{\theta}\to1\). \(\frac{\sin\theta}{\theta}\) çift fonksiyon olduğu için soldan limit de 1'dir (Thomas §2.4).</p>
  <div class="box trap">
   <h4>Neden radyan?</h4>
@@ -771,7 +771,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
  </div>
 
  <h3>Aile: tek kalıptan türeyen dört limit</h3>
- <div class="formula">\[\lim_{\square\to0}\frac{\sin\square}{\square}=1,\qquad \lim_{\square\to0}\frac{\tan\square}{\square}=1,\qquad \lim_{\square\to0}\frac{1-\cos\square}{\square}=0,\qquad \lim_{\square\to0}\frac{1-\cos\square}{\square^2}=\frac12\]</div>
+ <div class="formula">\[\begin{gathered}\lim_{\square\to0}\frac{\sin\square}{\square}=1,\quad \lim_{\square\to0}\frac{\tan\square}{\square}=1\\ \lim_{\square\to0}\frac{1-\cos\square}{\square}=0\\ \lim_{\square\to0}\frac{1-\cos\square}{\square^2}=\frac12\end{gathered}\]</div>
  <ul>
   <li><b>tan:</b> \(\frac{\tan\square}{\square}\) \(=\frac{\sin\square}{\square}\cdot\frac1{\cos\square}\to1\cdot1\).</li>
   <li><b>1−cos:</b> yarım açı \(1-\cos\square=2\sin^2\frac\square2\) (Thomas §2.4 Örnek&nbsp;5) ya da eşlenik \((1-\cos\square)(1+\cos\square)\) \(=\sin^2\square\). İkincisiyle: \(\frac{1-\cos\square}{\square^2}\) \(=\frac{\sin^2\square}{\square^2}\cdot\frac1{1+\cos\square}\to1\cdot\frac12\).</li>
@@ -843,7 +843,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
    <p class="small mute">Dikkat: bu çıkarma da Problem 5'teki gibi iki yakın sayının farkı. Elle ya da hesap makinesiyle yaparken çok basamak tutmak gerekir. (b)'deki yaklaşım bu sorunu tamamen ortadan kaldırıyor.</p>
    <h4>4. (b) Limitle yaklaşık formül</h4>
    <p>\(u\) çok küçük olduğu için \(1-\cos u\approx\frac{u^2}{2}\) (\(\lim\frac{1-\cos u}{u^2}\) \(=\frac12\)'nin anlamı). Yerine koy:</p>
-   <div class="formula">\[h\approx R\frac{u^2}{2}=R\cdot\frac12\Big(\frac{d}{2R}\Big)^2=\frac{d^2}{8R}=\frac{900}{8\cdot6371}\approx0{,}0176581\ \text{km}=17{,}658\ \text{m}\]</div>
+   <div class="formula">\[\begin{aligned}h&\approx R\frac{u^2}{2}=R\cdot\frac12\Big(\frac{d}{2R}\Big)^2=\frac{d^2}{8R}\\ &=\frac{900}{8\cdot6371}\approx0{,}0176581\ \text{km}\\ &=17{,}658\ \text{m}\end{aligned}\]</div>
    <p>Bu formülde ne \(\cos\) var ne de yakın iki sayının farkı; kâğıt kalemle hesaplanır. Ayrıca bir mühendislik içgörüsü veriyor: kabarma mesafenin <b>karesiyle</b> büyür. Bağlantı 60 km olsaydı kabarma 4 katına, yaklaşık 70,6 m'ye çıkardı.</p>
    <h4>5. (c) Neden bu kadar doğru?</h4>
    <p>Göreli fark yaklaşık \(4{,}6\times10^{-7}\). Çünkü \(u\approx0{,}0024\) rad. 7. bölümdeki tabloda 5° (0,087 rad) bile oranı 0,49968 ile verir; bizim açımız ondan yaklaşık 37 kat küçük. Limit noktasına ne kadar yakınsan yaklaşım o kadar iyidir.</p>
@@ -885,7 +885,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Kökler ve negatif sonsuz: işaret tuzağı</h3>
  <p>\(\sqrt{x^2}=|x|\). \(x\to+\infty\)'da bu \(x\)'tir, \(x\to-\infty\)'da ise \(-x\)'tir. Kökten \(x\) dışarı alırken bu ayrım unutulursa cevabın işareti ters çıkar:</p>
- <div class="formula">\[x\lt0:\quad \sqrt{4x^2+x}=|x|\sqrt{4+\tfrac1x}=-x\sqrt{4+\tfrac1x}\]</div>
+ <div class="formula">\[\begin{aligned}x\lt0:\quad \sqrt{4x^2+x}&=|x|\sqrt{4+\tfrac1x}\\ &=-x\sqrt{4+\tfrac1x}\end{aligned}\]</div>
  <p>\(\infty-\infty\) biçimindeki köklü farkta (\(\sqrt{x^2+3x}-x\) gibi) önce eşlenikle çarp, sonra baskın terime böl (sorulardaki 29–31).</p>
 
  <h3>Asimptotlar</h3>
@@ -929,7 +929,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
    </ol>
    <h4>3. (a) Limit: \(\frac\infty\infty\)</h4>
    <p>\(A\to\infty\) iken pay da payda da sonsuza gidiyor. 8. bölümdeki yöntem: baskın terime, yani \(A\)'ya böl:</p>
-   <div class="formula">\[G=\frac{A}{1+A\beta}=\frac{1}{\frac1A+\beta}\ \xrightarrow{A\to\infty}\ \frac{1}{0+\beta}=\frac1\beta=\frac{R_1+R_2}{R_1}=1+\frac{R_2}{R_1}=10\]</div>
+   <div class="formula">\[\begin{aligned}G=\frac{A}{1+A\beta}&=\frac{1}{\frac1A+\beta}\\ &\xrightarrow{A\to\infty}\ \frac{1}{0+\beta}=\frac1\beta\\ &=\frac{R_1+R_2}{R_1}\\ &=1+\frac{R_2}{R_1}=10\end{aligned}\]</div>
    <p>Ders kitaplarındaki \(1+R_2/R_1\) formülü bu limittir; "ideal op-amp" demek "\(A\to\infty\) limitini al" demektir.</p>
    <div class="fig short" data-f="opG" aria-label="Kapalı çevrim kazancının açık çevrim kazancıyla değişimi, logaritmik yatay eksen"><svg></svg></div>
    <p class="small mute">Grafik: \(G(A)\), yatay eksen logaritmik (\(A\) = 10 ile \(10^7\) arası). Eğri \(y=10\) asimptotuna yaklaşıyor. İşaretli noktalar: en kötü (20 V/mV), %0,01 sınırı (≈100 V/mV) ve tipik (200 V/mV).</p>
@@ -958,7 +958,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>Sezgi</h3>
  <p>Sıfıra çok yakın bir sayıya bölmek sonucu büyütür: \(1/0{,}001=1000\). Pay sıfırdan farklı bir \(k\)'ya, payda \(0\)'a gidiyorsa sonucun <b>büyüklüğü sınırsız</b> büyür. Tek soru işarettir. Bunun için \(0^+\) (pozitif taraftan sıfıra) ve \(0^-\) (negatif taraftan sıfıra) ayrımı var:</p>
- <div class="formula">\[\frac{+}{0^+}\to+\infty,\quad \frac{-}{0^+}\to-\infty,\quad \frac{+}{0^-}\to-\infty,\quad \frac{-}{0^-}\to+\infty\]</div>
+ <div class="formula">\[\begin{gathered}\frac{+}{0^+}\to+\infty,\quad \frac{-}{0^+}\to-\infty\\ \frac{+}{0^-}\to-\infty,\quad \frac{-}{0^-}\to+\infty\end{gathered}\]</div>
  <p>Not: \(\lim f=\infty\) bir reel sayı sonucu değildir, "değerler sınırsız büyüyor" demenin kısa yoludur. Thomas \(1/x^2\) için \(\lim_{x\to0}=\infty\) yazarken, \(1/x\) için tek söylenebilecek şeyin limitin var olmadığı olduğunu belirtir. Çünkü \(1/x\)'in iki yanı zıt sonsuzlara gider (Thomas §2.5 Örnek&nbsp;2).</p>
 
  <h3>İşaret analizi: beş adım</h3>
@@ -1020,7 +1020,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="tag">Gerçek hayat problemi 9 · Optik: kamera objektifi</div>
   <h3>Odak uzaklığına yaklaşan bir cisim</h3>
   <p>Odak uzaklığı \(f=50\) mm olan ince, yakınsak bir mercek. İnce mercek denklemi ve işaret kuralı: \(d_i\gt0\) gerçek görüntü, \(d_i\lt0\) sanal görüntü (OS-UP3 §2.4).</p>
-  <div class="formula">\[\frac1{d_o}+\frac1{d_i}=\frac1f\ \Longrightarrow\ d_i(d_o)=\frac{f\,d_o}{d_o-f}\]</div>
+  <div class="formula">\[\begin{gathered}\frac1{d_o}+\frac1{d_i}=\frac1f\\ \Longrightarrow\ d_i(d_o)=\frac{f\,d_o}{d_o-f}\end{gathered}\]</div>
   <p><b>(a)</b> \(\lim_{d_o\to50^+}d_i\) ve \(\lim_{d_o\to50^-}d_i\)'yi işaret analiziyle bul ve fiziksel olarak yorumla. <b>(b)</b> \(\lim_{d_o\to\infty}d_i\) nedir? "Sonsuza odaklamak" ne demek? <b>(c)</b> Objektif, merceği sensörden en fazla 55 mm uzağa taşıyabiliyorsa netlenebilecek, <em>mercekten ölçülen</em> en yakın cisim uzaklığı kaçtır?</p>
   <details><summary>İpucu</summary><p>(a) Pay \(f d_o\to2500\gt0\). Payda \(d_o-50\)'nin işaretine bak. (c) \(d_i=55\) için \(d_o\)'yu çöz. \(d_o\) büyüdükçe \(d_i\) küçülür.</p></details>
   <div class="try"><label for="hp9">(c) En yakın cisim uzaklığı (mm):</label><input id="hp9" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
@@ -1076,11 +1076,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
  <h3>\(e\) nereden geliyor: faiz, sürekli büyüme</h3>
  <p>Yıllık %100 faizi yılda \(m\) kez işletirsen bir lira yıl sonunda \((1+\frac1m)^m\) olur. \(m\) büyüdükçe bu değer artar ama sonsuza gitmez. OpenStax'ın tablosu: \(m=10\) için 2,5937; \(m=100\) için 2,7048; \(m=1000\) için 2,71692; \(m=10^6\) için 2,718280. Bu sayıların yaklaştığı değere \(e\approx2{,}718282\) denir. Harfi 1720'lerde Euler kullanmaya başlamıştır (OS-Calc §1.5). Aynı kitap bu limiti sürekli bileşik faizde \(\lim_{n\to\infty}(1+\frac{r}{n})^{nt}\) \(=e^{rt}\) biçiminde kullanır (OS-Calc Bölüm 6, Örnek 6.43).</p>
- <div class="formula">\[\lim_{m\to\infty}\Big(1+\frac1m\Big)^m=e,\qquad \lim_{u\to0}(1+u)^{1/u}=e,\qquad \lim_{x\to\infty}\Big(1+\frac kx\Big)^x=e^k\]</div>
+ <div class="formula">\[\begin{gathered}\lim_{m\to\infty}\Big(1+\frac1m\Big)^m=e\\ \lim_{u\to0}(1+u)^{1/u}=e\\ \lim_{x\to\infty}\Big(1+\frac kx\Big)^x=e^k\end{gathered}\]</div>
 
  <h3>\(1^\infty\) için kısayol ve mantığı</h3>
  <p>\(f\to1\) ve \(g\to\infty\) ise \(u=f-1\to0\) yaz:</p>
- <div class="formula">\[f^{\,g}=(1+u)^{g}=\Big[(1+u)^{1/u}\Big]^{g\,u}\ \longrightarrow\ e^{\lim g\,(f-1)}\]</div>
+ <div class="formula">\[\begin{gathered}f^{\,g}=(1+u)^{g}=\Big[(1+u)^{1/u}\Big]^{g\,u}\\ \longrightarrow\ e^{\lim g\,(f-1)}\end{gathered}\]</div>
  <p>Köşeli parantez \(e\)'ye gider. Geriye üsteki \(g(f-1)\) çarpımı kalır. Bu çarpım bir \(\infty\cdot0\) biçimidir ve bildiğin yöntemlerle hesaplanır. Örnek: \(\big(\frac{x+c}{x-c}\big)^x\) için \(f-1=\frac{2c}{x-c}\), \(g(f-1)=\frac{2cx}{x-c}\to2c\), sonuç \(e^{2c}\) (sorulardaki 48).</p>
 
  <div class="fig short" id="eFig" aria-label="(1+1/n)^n değerlerinin e'ye yaklaşması"><svg id="eSvg"></svg></div>
@@ -1122,7 +1122,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
    </ol>
    <h4>3. \(1^\infty\) kısayolu nereden geliyor?</h4>
    <p>10. bölümdeki dönüşüm: \(u=f-1=-p\to0\) dersek</p>
-   <div class="formula">\[(1-p)^N=\big[(1+u)^{1/u}\big]^{u\cdot N}\quad\text{ve}\quad(1+u)^{1/u}\to e\ \Longrightarrow\ (1-p)^N\approx e^{-Np}\]</div>
+   <div class="formula">\[\begin{gathered}(1-p)^N=\big[(1+u)^{1/u}\big]^{u\cdot N}\\ \text{ve}\ \ (1+u)^{1/u}\to e\\ \Longrightarrow\ (1-p)^N\approx e^{-Np}\end{gathered}\]</div>
    <p>Tek bir sayıya baktığımız için bu bir limit değil, limite dayanan bir yaklaşım. Ama \(p\) son derece küçük olduğu için çok iyi bir yaklaşım: kesin değerle farkı yaklaşık \(5\times10^{-15}\).</p>
    <h4>4. Adım adım</h4>
    <ol class="steps">
@@ -1195,7 +1195,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="tag">Gerçek hayat problemi 11 · Mekatronik: trapez hız profili</div>
   <h3>Bir doğrusal eksen için sürekli hız profili tasarla</h3>
   <p>Bir robotun doğrusal ekseni \(D=0{,}5\) m yol alacak. Sabit ivme \(a=2\ \text{m/s}^2\) ile hızlanacak, \(V=0{,}5\) m/s'de sabit gidecek, sonra aynı ivmeyle yavaşlayıp duracak:</p>
-  <div class="formula">\[v(t)=\begin{cases}a\,t, & 0\le t\lt t_1\\ V, & t_1\le t\lt t_2\\ V-a\,(t-t_2), & t_2\le t\le t_3\end{cases}\]</div>
+  <div class="formula">\[\begin{aligned}&v(t)=\\ &\begin{cases}a\,t, & 0\le t\lt t_1\\ V, & t_1\le t\lt t_2\\ V-a\,(t-t_2), & t_2\le t\le t_3\end{cases}\end{aligned}\]</div>
   <p><b>(a)</b> \(v\)'nin \(t_1\)'de sürekli olması için \(t_1\) ne olmalı? <b>(b)</b> Hızlanma sırasında alınan yolu \(v^2=v_0^2+2a\Delta x\) ile bul (OS-UP1 §3.4). Toplam yol \(D\) olacak şekilde \(t_2\) ve \(t_3\)'ü hesapla. <b>(c)</b> Yazılımcı yanlışlıkla \(t_1=0{,}2\) s girerse \(t_1\)'de hangi tür süreksizlik oluşur? Ortalama ivme \(\frac{\Delta v}{\Delta t}\), \(\Delta t\to0^+\) iken ne olur?</p>
   <details><summary>İpucu</summary><p>(a) \(\lim_{t\to t_1^-}v=at_1\) ve \(v(t_1)=V\) eşit olmalı. Yavaşlama hızlanmanın simetriği.</p></details>
   <div class="try"><label for="hp11">(b) t₃ (s):</label><input id="hp11" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
@@ -1271,7 +1271,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="tag">Gerçek hayat problemi 12 · Mühendislik ekonomisi: iç verim oranı</div>
   <h3>Bir yatırımın iç verim oranını ikiye bölmeyle bul</h3>
   <p>Bir yazılım projesi bugün 1000 birim maliyetli ve sonraki 3 yılın her birinde 400 birim nakit girişi sağlıyor. Net bugünkü değer, girişlerin bugünkü değerinden çıkışların bugünkü değerinin çıkarılmasıdır. İç verim oranı (IRR), NBD'yi sıfır yapan iskonto oranıdır (OS-Fin §16):</p>
-  <div class="formula">\[\text{NBD}(r)=-1000+\frac{400}{1+r}+\frac{400}{(1+r)^2}+\frac{400}{(1+r)^3}\]</div>
+  <div class="formula">\[\begin{aligned}\text{NBD}(r)=&-1000+\frac{400}{1+r}\\ &+\frac{400}{(1+r)^2}\\ &+\frac{400}{(1+r)^3}\end{aligned}\]</div>
   <p><b>(a)</b> NBD'nin \(r\ge0\)'da sürekli olduğunu gerekçelendir. \(\text{NBD}(0)\) ve \(\text{NBD}(0{,}10)\)'u hesaplayıp ADT ile \((0;0{,}10)\)'da bir IRR olduğunu göster. <b>(b)</b> Bu aralıktan başlayarak IRR'yi \(10^{-4}\) genişliğinde bir aralığa sıkıştırmak için kaç ikiye bölme adımı gerekir? <b>(c)</b> Aşağıdaki adım adım aracı kullanarak IRR'yi bul.</p>
   <div class="fig short" data-f="npv" aria-label="Net bugünkü değer eğrisi ve ikiye bölme aralığı"><svg></svg></div>
   <div class="ctrl"><button id="bsStep" type="button">Bir adım böl</button><button id="bsReset" type="button">Baştan başla</button></div>
