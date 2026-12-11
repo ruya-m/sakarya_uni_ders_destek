@@ -168,15 +168,47 @@ window.M1={
    ],
    "zor": 12,
    "alistirma": 64
+  },
+  {
+   "no": 5,
+   "dosya": "05-turev-kurallar.html",
+   "id": "turev",
+   "harita": "Türev",
+   "kisa": "Türev kavramı ve türev alma kuralları",
+   "bolum": "Thomas §2.7, §3.1–3.5, §7.2–7.3",
+   "ozet": "Teğet ve anlık hız, türevin limit tanımı ve türevlenebilirlik, kuralların tanımdan ispatı, değişim oranı (hız, ivme, akım), trigonometrik türevler, zincir kuralı, eˣ ve ln x.",
+   "baslik": "Türev kavramı ve türev alma kuralları",
+   "bolumler": [
+    {
+     "id": "d1",
+     "t": "1 Teğet ve anlık hız: aynı sorunun iki yüzü"
+    },
+    {
+     "id": "d2",
+     "t": "2 Türevin tanımı: noktadan fonksiyona"
+    },
+    {
+     "id": "d3",
+     "t": "3 Türev alma kuralları ve tanımdan ispatları"
+    },
+    {
+     "id": "d4",
+     "t": "4 Değişim oranı olarak türev: hız, ivme, akım"
+    },
+    {
+     "id": "d5",
+     "t": "5 Trigonometrik fonksiyonların türevleri"
+    },
+    {
+     "id": "d6",
+     "t": "6 Zincir kuralı, e^x ve lnx"
+    }
+   ],
+   "zor": 6,
+   "alistirma": 24
   }
  ],
  "yakinda": [
-  {
-   "no": 5,
-   "harita": "Türev",
-   "kisa": "Türev kavramı ve türev alma kuralları",
-   "bolum": "Thomas §2.7, §3.1–3.4"
-  },
   {
    "no": 6,
    "harita": "Kapalı türev",

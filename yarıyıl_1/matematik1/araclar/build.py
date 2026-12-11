@@ -33,11 +33,13 @@ UNITELER = [
     dict(dosya="03-trigonometrik-ozel.html", id="trig", harita="Özel fonk.", kisa="Trigonometrik, ters trigonometrik, hiperbolik ve özel fonksiyonlar",
          bolum="Thomas §1.6, §7.7–7.8",
          ozet="Radyan ve sinüzoit, toplam ve çarpım–toplam özdeşlikleri, arcsin/arccos/arctan ve atan2, cosh–sinh–tanh ve katener, mutlak değer, tam değer, işaret fonksiyonu."),
+    dict(dosya="05-turev-kurallar.html", id="turev", harita="Türev", kisa="Türev kavramı ve türev alma kuralları",
+         bolum="Thomas §2.7, §3.1–3.5, §7.2–7.3",
+         ozet="Teğet ve anlık hız, türevin limit tanımı ve türevlenebilirlik, kuralların tanımdan ispatı, değişim oranı (hız, ivme, akım), trigonometrik türevler, zincir kuralı, eˣ ve ln x."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=5, harita="Türev", kisa="Türev kavramı ve türev alma kuralları", bolum="Thomas §2.7, §3.1–3.4"),
     dict(no=6, harita="Kapalı türev", kisa="Yüksek mertebe ve kapalı türev; teğet ve normal", bolum="Thomas §3.2, §3.5–3.6"),
     dict(no=7, harita="Diferansiyel", kisa="Parametrik türev, diferansiyel ve yaklaşık hesap", bolum="Thomas §3.5, §3.8"),
     dict(no=8, harita="L'Hôpital", kisa="Belirsiz şekiller ve L'Hôpital kuralı", bolum="Thomas §4.6"),
