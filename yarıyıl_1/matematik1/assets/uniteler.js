@@ -266,15 +266,39 @@ window.M1={
    ],
    "zor": 4,
    "alistirma": 16
+  },
+  {
+   "no": 8,
+   "dosya": "08-lhopital.html",
+   "id": "lhopital",
+   "harita": "L'Hôpital",
+   "kisa": "Belirsiz şekiller ve L'Hôpital kuralı",
+   "bolum": "Thomas §4.6",
+   "ozet": "0/0, ∞/∞, 0·∞, ∞−∞ ve üstel belirsizlikler; rezonans, algoritma yarışı, entropi, paket hata oranı.",
+   "baslik": "Belirsiz şekiller ve L'Hôpital kuralı",
+   "bolumler": [
+    {
+     "id": "k1",
+     "t": "1 0/0 biçimi ve L'Hôpital kuralı"
+    },
+    {
+     "id": "k2",
+     "t": "2 ∞/∞ biçimi ve büyüme yarışı"
+    },
+    {
+     "id": "k3",
+     "t": "3 0·∞ ve ∞ − ∞: önce bir kesre çevir"
+    },
+    {
+     "id": "k4",
+     "t": "4 Üstel belirsizlikler: 1^∞, 0^0, ∞^0"
+    }
+   ],
+   "zor": 4,
+   "alistirma": 16
   }
  ],
  "yakinda": [
-  {
-   "no": 8,
-   "harita": "L'Hôpital",
-   "kisa": "Belirsiz şekiller ve L'Hôpital kuralı",
-   "bolum": "Thomas §4.6"
-  },
   {
    "no": 9,
    "harita": "Ekstremum",

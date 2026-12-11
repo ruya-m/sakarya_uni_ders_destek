@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belirsiz şekiller ve L'Hôpital kuralı · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="lhopital">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 8/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Belirsiz şekiller ve L'Hôpital kuralı</h1>
+<p class="lede">Pay da payda da sıfıra gidiyorsa oran neye gider? "0 bölü 0" bir sayı değil, bir sorudur: iki niceliğin hangisinin daha hızlı küçüldüğünü sorar. Bu ünitede bu soruyu türevlerle cevaplayacak; rezonanstaki bir yapının titreşimini, iki algoritmanın yarışını, bir anahtar üretecinin belirsizliğini ve bir veri paketinin hatasız ulaşma olasılığını aynı fikirle hesaplayacaksın.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §4.6 · Ders öğrenme çıktısı 8</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Sıfıra giden iki fonksiyon ve teğetleri"></svg></div>
+<div class="read">
+<h4>\(\dfrac{e^{2x}-1}{\sin x}\) sıfırda neye gider?</h4>
+<p class="cap" style="margin-top:0">İki eğri de \(x=0\)'da sıfırdan geçer. Sıfıra çok yakınken ikisi de teğet doğrularına benzer, bu yüzden oranları teğetlerin eğimlerinin oranına yaklaşır. \(x\)'i sıfıra yaklaştır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sX">x</label><input type="range" id="sX" min="-0.9" max="0.9" step="0.01" value="0.6"><output id="oX"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#k1">1 0/0 ve L'Hôpital</a><a class="pa" href="#k2">2 ∞/∞ ve büyüme yarışı</a><a class="pa" href="#k3">3 0·∞ ve ∞ − ∞</a><a class="pa" href="#k4">4 Üstel belirsizlikler</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="k1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> 0/0 biçimi ve L'Hôpital kuralı</h2>
+<p>Limit ünitesinde \(\lim_{x\to0}\frac{\sin x}{x}=1\)'i geometrik bir sıkıştırmayla bulmuştuk. Her 0/0 limiti için yeni bir hile aramak yerine genel bir yol var: sıfıra yakın bir noktada türevlenebilir her fonksiyon teğetine benzer. \(f(a)=g(a)=0\) ise</p>
+<div class="eq">\[\frac{f(x)}{g(x)}\approx\frac{f'(a)(x-a)}{g'(a)(x-a)}=\frac{f'(a)}{g'(a)}\]</div>
+<div class="box def"><h4>L'Hôpital kuralı (Thomas §4.6)</h4>
+<p>\(f\) ve \(g\), \(a\)'yı içeren açık bir aralıkta türevlenebilir, \(a\) dışında \(g'(x)\ne0\) olsun. \(\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0\) ise</p>
+<div class="eq">\[\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\]</div>
+<p>(sağdaki limit varsa ya da \(\pm\infty\) ise). Payı ve paydayı <b>ayrı ayrı</b> türevle; bölüm kuralı <b>değil</b>.</p></div>
+<p><b>Örnek.</b> \(\lim_{x\to0}\dfrac{1-\cos x}{x^2}\): 0/0. Bir kez: \(\dfrac{\sin x}{2x}\), yine 0/0. Bir kez daha: \(\dfrac{\cos x}{2}\to\dfrac12\). <b>Sağlama:</b> \(x=0{,}01\): \((1-\cos0{,}01)/10^{-4}=0{,}49999\) ✓.</p>
+<p><b>Uyarı.</b> Kural yalnızca belirsiz biçimde geçerlidir. \(\lim_{x\to0}\dfrac{x+1}{x+2}=\dfrac12\)'dir; türevleri oranlasan yanlışlıkla 1 bulursun.</p>
+<details class="idea"><summary>İspat fikri: Cauchy'nin ortalama değer teoremi</summary><ol>
+<li>Cauchy'nin genelleştirilmiş ortalama değer teoremi: \(f,g\) \([a,x]\)'te sürekli, \((a,x)\)'te türevlenebilir ve \(g'\ne0\) ise öyle bir \(c\in(a,x)\) vardır ki \(\dfrac{f(x)-f(a)}{g(x)-g(a)}=\dfrac{f'(c)}{g'(c)}\). (Ünite 9'da \(g(x)=x\) özel hâlini, yani ortalama değer teoremini göreceksin.)</li>
+<li>\(f(a)=g(a)=0\) olduğundan sol taraf tam olarak \(f(x)/g(x)\)'tir.</li>
+<li>\(x\to a^+\) iken \(c\) de \(a\) ile \(x\) arasında sıkıştığı için \(c\to a\); dolayısıyla \(f(x)/g(x)\), \(f'/g'\)'nin limitine gider. Soldan da aynı yol izlenir.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Kural, ilk diferansiyel hesap ders kitabı sayılan <i>Analyse des infiniment petits pour l'intelligence des lignes courbes</i> (1696) ile yayıldı. Kitabın yazarı Marquis de l'Hôpital'dir, ama kuralın kendisi ona ders veren Johann Bernoulli'ye aittir: l'Hôpital, Bernoulli'ye düzenli bir ücret ödüyor, karşılığında onun buluşlarını kullanma hakkını alıyordu. Bernoulli bunu l'Hôpital'in ölümünden sonra dile getirdi; mektuplar ortaya çıkınca iddiası doğrulandı (MacTutor, <i>Guillaume de l'Hôpital</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: rezonans ve sinc</h4>
+<p>Sönümsüz bir yay–kütle sistemi durgun hâlden başlayıp doğal frekansında (\(\omega_0\)) zorlanırsa, konumu veren formül \(\omega\to\omega_0\) limitinde 0/0 biçimine girer. L'Hôpital, titreşimin zarfının zamanla doğrusal büyüdüğünü gösterir: rezonansın neden tehlikeli olduğunun matematiksel nedeni budur (Boyce &amp; DiPrima, <i>Elementary Differential Equations</i>, §3.8; OpenStax, <i>University Physics Vol. 1</i>, §15.6). Sinyal işlemede de \(\operatorname{sinc}x=\frac{\sin x}{x}\) fonksiyonu \(x=0\)'da 0/0'dır ve değeri limitle 1 olarak tanımlanır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\lim_{x\to2}\dfrac{x^2-4}{x-2}\)
+<details class="ans"><summary>Cevap</summary><div>L'Hôpital: \(2x/1\to4\). Çarpanlarla: \(x+2\to4\) ✓.</div></details></li>
+<li>\(\lim_{x\to0}\dfrac{\sin3x}{x}\)
+<details class="ans"><summary>Cevap</summary><div>\(3\cos3x/1\to3\).</div></details></li>
+<li>\(\lim_{x\to0}\dfrac{e^x-1-x}{x^2}\)
+<details class="ans"><summary>Cevap</summary><div>İki kez: \(\dfrac{e^x-1}{2x}\to\dfrac{e^x}{2}\to\dfrac12\).</div></details></li>
+<li>\(\lim_{x\to0}\dfrac{x+\sin x}{x+2}\)
+<details class="ans"><summary>Cevap</summary><div>Belirsiz değil: \(0/2=0\). L'Hôpital uygulanmaz.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="f/g ve f′/g′ oranları"></svg></div>
+<div class="ctl"><label for="s1x">x</label><input type="range" id="s1x" min="-1.5" max="1.5" step="0.01" value="1"><output id="o1x"></output>
+<div class="full btns" id="f1b" style="margin:0"><button type="button" data-k="0" class="pri">sin x / x</button><button type="button" data-k="1">(1 − cos x)/x²</button><button type="button" data-k="2">(eˣ − 1)/x</button></div></div></div>
+<p class="cap" id="c1"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="0.375" data-tol="0.005">
+<span class="tag">Zor problem · 1</span>
+<h3>Rezonansta titreşim ne kadar büyür?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bir yaya bağlı kütleyi çekip bırakırsan, kendine özgü bir tempoyla ileri geri sallanır. Bu kendi salınım temposuna <b>doğal frekans</b> \(\omega_0\) denir (rad/s; bir tam salınım \(2\pi\) radyandır, yani 20 rad/s saniyede yaklaşık 3,2 salınım demektir); \(\omega_0=\sqrt{k/m}\), burada \(k\) yayın sertliği (N/m), \(m\) kütledir (kg). Bir makine gövdesi, bir motor ayağı ya da bir köprü de böyle davranır. Sisteme dışarıdan periyodik bir kuvvet uygulanırsa (örneğin dengesiz dönen bir motor), sistem o kuvvetin frekansı \(\omega\) ile titreşir. \(\omega\), \(\omega_0\)'a eşit olunca <b>rezonans</b> olur: salıncağı tam doğru anlarda itmek gibi, her itiş salınımı biraz daha büyütür. <b>Sönüm</b> (sürtünme gibi enerjiyi yutan etkiler) yoksa genlik sınırsız büyür. Konum formülünde \(\omega=\omega_0\) koyunca 0/0 çıkar; bu yüzden cevap bir limittir. Çizimde zorlama frekansını değiştirip titreşimi izle.</p></div>
+<p>Sönümsüz bir yay–kütle sisteminde \(m=2{,}0\) kg, \(k=800\) N/m (\(\omega_0=20\) rad/s). Sistem durgunken \(t=0\)'da \(F(t)=F_0\cos(\omega t)\) kuvvetiyle (\(F_0=10\) N) zorlanmaya başlıyor. Konum \(\omega\ne\omega_0\) için</p>
+<div class="eq">\[x(t)=\frac{F_0}{m}\cdot\frac{\cos\omega t-\cos\omega_0t}{\omega_0^2-\omega^2}\]</div>
+<p>dir. \(\omega\to\omega_0\) limitinde \(x(t)\)'yi bul. Rezonansta, \(t=3{,}0\) s anında titreşimin zarfı (genliğin o andaki büyüklüğü) kaç metredir? (İdealleştirilmiş model; gerçek sistemde sönüm ve yapı sınırları genliği keser.)</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Zorlanmış titreşim"></svg></div>
+<div class="ctl"><label for="hz1w">zorlama frekansı ω (rad/s)</label><input type="range" id="hz1w" min="15.1" max="24.9" step="0.3" value="17.8"><output id="oz1w"></output>
+<div class="rd" id="hz1r"></div></div></div>
+<div class="try"><label for="i1">Zarf (m):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Tasarımcı, makinenin çalışma hızının yapının doğal frekansına denk gelmesinin ne kadar tehlikeli olduğunu bilmek ister. Formül tam rezonansta 0/0 verdiği için doğrudan yerine koymak işe yaramaz.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(t\) sabit tutulup \(\omega\to\omega_0\) limiti alınır. Pay ve payda \(\omega\)'nın fonksiyonlarıdır ve ikisi de sıfıra gider: L'Hôpital'i \(\omega\)'ya göre türevle uygula.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\frac{d}{d\omega}(\cos\omega t-\cos\omega_0t)&=-t\sin\omega t\\ \frac{d}{d\omega}(\omega_0^2-\omega^2)&=-2\omega\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}&\lim_{\omega\to\omega_0}\frac{\cos\omega t-\cos\omega_0t}{\omega_0^2-\omega^2}\\ &\quad=\frac{-t\sin\omega_0t}{-2\omega_0}\\ &x(t)=\frac{F_0}{2m\omega_0}\,t\sin\omega_0t\end{aligned}\]</div>
+<p>Zarf \(\dfrac{F_0}{2m\omega_0}t\) zamanla doğrusal büyür.</p>
+<div class="eq">\[\begin{aligned}\frac{F_0\,t}{2m\omega_0}&=\frac{10\cdot3{,}0}{2\cdot2{,}0\cdot20}\\ &=\frac{30}{80}=0{,}375\ \text{m}\end{aligned}\]</div>
+<b>Sağlama:</b> \(\omega=20{,}001\) rad/s ile özgün formülün \(t=3\) s'den önceki son tepesi \(t\approx2{,}9068\) s'de \(0{,}3633\) m'dir; zarfın o andaki değeri \(0{,}375\cdot2{,}9068/3=0{,}3633\) m ile aynı ✓. Birim: N/(kg·rad/s)·s = (kg·m/s²)/(kg/s)·s = m ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Limitin değişkeni \(t\) değil \(\omega\)'ydı; L'Hôpital hangi değişkene göre limit alınıyorsa ona göre türev ister. Sonuçtaki \(t\) çarpanı, rezonansın neden yıkıcı olabildiğini gösterir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(\omega\to\omega_0\): \(x(t)=\dfrac{F_0}{2m\omega_0}t\sin\omega_0t\). Zarf \(t=3\) s'de \(0{,}375\) m.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="k2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> ∞/∞ biçimi ve büyüme yarışı</h2>
+<p>L'Hôpital kuralı, pay ve payda ikisi birden \(\pm\infty\)'a gittiğinde de geçerlidir; \(a\) yerine \(\pm\infty\) da olabilir (Thomas §4.6). Bu biçimin en önemli kullanımı, fonksiyonların "kim daha hızlı büyür" yarışını çözmektir.</p>
+<div class="eq">\[\begin{aligned}\lim_{x\to\infty}\frac{\ln x}{x^p}&=\lim_{x\to\infty}\frac{1/x}{p\,x^{p-1}}=\lim_{x\to\infty}\frac{1}{p\,x^p}=0\\ \lim_{x\to\infty}\frac{x^n}{e^x}&=\lim_{x\to\infty}\frac{n\,x^{n-1}}{e^x}=\dots=\lim_{x\to\infty}\frac{n!}{e^x}=0\end{aligned}\]</div>
+<p>Sonuç bir sıralamadır (her \(p\gt0\), her \(n\) için): \(\ln x\ \ll\ x^p\ \ll\ e^x\). Logaritma, her pozitif kuvvetin sonunda gerisinde kalır; üstel fonksiyon ise her polinomun sonunda önüne geçer.</p>
+<p><b>Uyarı.</b> L'Hôpital bazen döngüye girer: \(\lim_{x\to\infty}\frac{\sqrt{x^2+1}}{x}\) türevlenince \(\frac{x}{\sqrt{x^2+1}}\) olur, bir kez daha türevlenince başa döner. Cebir daha hızlıdır: \(\sqrt{1+1/x^2}\to1\).</p>
+<details class="idea"><summary>İspat fikri: neden üstel her polinomu geçer?</summary><ol>
+<li>Her L'Hôpital adımında payın derecesi bir azalır, payda \(e^x\) olarak kalır.</li>
+<li>\(n\) adım sonra pay sabit \(n!\) olur, payda hâlâ sonsuza gider: limit 0.</li>
+<li>Logaritma için tek adım yeter: \(\dfrac{1/x}{p\,x^{p-1}}=\dfrac{1}{p\,x^p}\to0\).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Büyüme hızlarını karşılaştırmak için kullanılan \(O(\cdot)\) gösterimini Paul Bachmann 1894'te sayılar kuramında kullandı; Edmund Landau 1909'da yaygınlaştırdı. Donald Knuth 1976'da \(\Omega\) ve \(\Theta\) ile birlikte bilgisayar bilimine yerleştirdi (Knuth, "Big Omicron and Big Omega and Big Theta", <i>SIGACT News</i>, 1976).</p></div>
+<div class="box eng"><h4>Mühendislikte: algoritma karmaşıklığı</h4>
+<p>Bir sıralama algoritmasının çalışma süresi girdi boyutu \(n\) ile büyür. Birleştirmeli sıralama \(c_1\,n\log_2n\), araya eklemeli sıralama \(c_2\,n^2\) ile büyür. Sabitler ne olursa olsun \(\lim_{n\to\infty}\frac{n\log_2n}{n^2}=0\) olduğu için büyük \(n\)'de birleştirmeli sıralama kazanır; ama küçük \(n\)'de sabitler belirleyicidir. Bu yüzden pratik kütüphaneler küçük parçalarda araya eklemeli sıralamaya geçer (Cormen vd., <i>Introduction to Algorithms</i>, §1.2, §2.3 ve Problem 2-1).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\lim_{x\to\infty}\dfrac{\ln x}{x}\)
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{1/x}{1}\to0\).</div></details></li>
+<li>\(\lim_{x\to\infty}\dfrac{x^2}{e^x}\)
+<details class="ans"><summary>Cevap</summary><div>İki kez: \(\dfrac{2x}{e^x}\to\dfrac{2}{e^x}\to0\).</div></details></li>
+<li>\(\lim_{x\to\infty}\dfrac{3x^2+x}{5x^2-2}\)
+<details class="ans"><summary>Cevap</summary><div>İki kez: \(\dfrac{6x+1}{10x}\to\dfrac{6}{10}=\dfrac35\). Cebirle: \(x^2\)'ye böl, aynı sonuç ✓.</div></details></li>
+<li>\(\lim_{x\to\infty}\dfrac{x^{0{,}01}}{\ln x}\)
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{0{,}01x^{-0{,}99}}{1/x}=0{,}01x^{0{,}01}\to\infty\). Çok küçük bir kuvvet bile sonunda logaritmayı geçer.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Büyüme yarışı oranı"></svg></div>
+<div class="ctl"><label for="s2n">kuvvet n</label><input type="range" id="s2n" min="1" max="6" step="1" value="3"><output id="o2n"></output></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="144" data-tol="0.001">
+<span class="tag">Zor problem · 2</span>
+<h3>Hangi girdi boyutundan sonra hızlı algoritma gerçekten hızlı?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Algoritma</b>, bir problemi çözmek için adım adım bir tarif; <b>sıralama algoritması</b> da bir listeyi küçükten büyüğe dizen tariftir. Girdi boyutu \(n\), listedeki eleman sayısıdır. <b>Çalışma süresi</b> \(n\) büyüdükçe artar ve bir fonksiyonla tahmin edilir. Araya eklemeli sıralama her yeni elemanı önceki elemanların hepsiyle karşılaştırabilir; süresi kabaca (en kötü durumda) \(n^2\) ile büyür. Birleştirmeli sıralama listeyi ikiye bölüp her yarıyı ayrı sıralar ve sonra birleştirir; süresi \(n\log_2n\) ile büyür. \(\log_2n\), \(n\)'yi elde etmek için kaç tane 2'yi birbiriyle çarpman gerektiğidir: \(2^{10}=1024\) olduğundan \(\log_21024=10\). Süreler ns (nanosaniye, saniyenin milyarda biri) ile ölçülmüş. Fonksiyonun önündeki sabit (burada 20), bir adımın ne kadar "pahalı" olduğunu gösterir: bölme ve birleştirme ek iş getirir. Limit "sonunda kim kazanır?" sorusunu cevaplar; mühendis ise "nereden itibaren kazanır?" diye de sorar. Çizimde sabiti değiştirip kesişme noktasının nasıl kaydığını izle.</p></div>
+<p>Bir gömülü sistemde iki sıralama rutini ölçülmüş: birleştirmeli sıralama \(T_1(n)=20\,n\log_2n\) ns, araya eklemeli sıralama \(T_2(n)=n^2\) ns. Önce \(\lim_{n\to\infty}T_1/T_2\)'yi bul. Sonra, \(T_1(n)\lt T_2(n)\) eşitsizliğinin sağlandığı en küçük tam sayı \(n\gt2\) kaçtır?</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="İki algoritmanın süre oranı"></svg></div>
+<div class="ctl"><label for="hz2c">sabit c (T₁ = c·n·log₂n)</label><input type="range" id="hz2c" min="3" max="59" step="7" value="45"><output id="oz2c"></output>
+<div class="rd" id="hz2r"></div></div></div>
+<div class="try"><label for="i2">En küçük n:</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Asimptotik analiz sonsuzdaki davranışı söyler, ama gerçek sistemde \(n\) sonludur. Kütüphaneler, küçük girdilerde hangi algoritmaya geçeceklerine tam bu kesişme noktasına bakarak karar verir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Limit: ∞/∞ biçiminde L'Hôpital. Kesişme: \(T_1\lt T_2\iff20\log_2n\lt n\) (iki taraf \(n\gt0\)'a bölündü). \(h(n)=n-20\log_2n\)'nin işaretine bakılır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\frac{T_1}{T_2}&=\frac{20\log_2n}{n}=\frac{20}{\ln2}\cdot\frac{\ln n}{n}\\ \lim_{n\to\infty}\frac{\ln n}{n}&=\lim_{n\to\infty}\frac{1/n}{1}=0\end{aligned}\]</div>
+<p>Yani sonunda birleştirmeli sıralama kazanır. Kesişme: \(h(n)=n-20\log_2n\). \(h'(n)=1-\dfrac{20}{n\ln2}\gt0\) (\(n\gt28{,}9\)), yani büyük \(n\)'de \(h\) artandır ve tek bir işaret değişimi vardır.</p>
+<div class="eq">\[\begin{aligned}h(143)&=143-20\log_2143\\ &=143-143{,}197=-0{,}197\\ h(144)&=144-20\log_2144\\ &=144-143{,}399=0{,}601\end{aligned}\]</div>
+En küçük \(n=144\). <b>Sağlama:</b> \(T_1(144)=20\cdot144\cdot7{,}1699=20\,649\) ns \(\lt T_2(144)=20\,736\) ns ✓; \(T_1(143)=20\,477\gt T_2(143)=20\,449\) ✓. Küçük \(n\)'de (ör. \(n=4\): \(T_1=160\), \(T_2=16\)) araya eklemeli hızlıdır ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> L'Hôpital, \(\ln n\)'nin \(n\)'den yavaş büyüdüğünü kanıtladı; bu da kesişmenin <i>var</i> olduğunu ve sonrasında sıranın bir daha değişmediğini garanti eder. Kesişmenin <i>yeri</i> ise sabite bağlıdır ve sayısal olarak bulunur.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(\lim T_1/T_2=0\); kesişme \(n=20\log_2n\)'nin hemen üstünde. En küçük \(n=144\).</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="k3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> 0·∞ ve ∞ − ∞: önce bir kesre çevir</h2>
+<p>L'Hôpital yalnızca bir orana uygulanır. Diğer belirsiz biçimler önce cebirle 0/0 ya da ∞/∞'a dönüştürülür.</p>
+<div class="box def"><h4>Dönüşümler (Thomas §4.6)</h4>
+<div class="eq">\[0\cdot\infty:\quad f\,g=\frac{f}{1/g}\ \text{ya da}\ \frac{g}{1/f}\]</div>
+<p>\(\infty-\infty\): ortak paydada birleştir ya da eşlenikle çarp.</p></div>
+<p><b>Örnek.</b> \(\lim_{x\to0^+}x\ln x\): \(0\cdot(-\infty)\). Kesre çevir: \(\dfrac{\ln x}{1/x}\) (∞/∞).</p>
+<div class="eq">\[\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0\]</div>
+<p><b>Sağlama:</b> \(x=10^{-6}\): \(10^{-6}\cdot(-13{,}8)=-1{,}4\cdot10^{-5}\) ✓. Doğrusal bir \(x\), logaritmanın yavaş patlamasını yener; bu sonuç bilgi kuramında kullanılan \(0\log0=0\) kuralının dayanağıdır.</p>
+<details class="idea"><summary>İspat fikri: hangi kesir?</summary><ol>
+<li>\(x\ln x=\dfrac{x}{1/\ln x}\) de yazılabilir (0/0), ama türevi \(\dfrac{1}{-1/(x\ln^2x)}=-x\ln^2x\) daha karmaşıktır.</li>
+<li>Kural: paydaya, türevi kolay ve sadeleşmeye yol açan çarpanı koy; genellikle logaritma payda kalır.</li>
+<li>Seçim yanlışsa ifade sadeleşmez; o zaman diğer kesri dene.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Claude Shannon 1948 tarihli "A Mathematical Theory of Communication" makalesinde bir kaynağın belirsizliğini \(H=-\sum p_i\log p_i\) ile tanımladı ve \(H\)'nin yalnızca bir sonuç kesinken (biri 1, diğerleri 0) sıfır olduğunu gösterdi. Bu özellik \(0\log0\) teriminin 0 sayılmasını gerektirir; bu da \(p\log p\)'nin \(p\to0^+\) limitinin 0 olmasıyla tutarlıdır (Shannon, <i>Bell System Technical Journal</i>, 1948; Cover &amp; Thomas, <i>Elements of Information Theory</i>, §2.1).</p></div>
+<div class="box eng"><h4>Mühendislikte: entropi ve parola gücü</h4>
+<p>Siber güvenlikte bir anahtarın ya da parolanın tahmin edilmesinin zorluğu entropiyle ölçülür. Rastgele seçilmiş 8 karakterlik, 62 simgelik bir parolanın entropisi \(8\log_262\approx47{,}6\) bittir. Ama NIST SP 800-63B, kullanıcıların seçtiği parolaların öngörülebilir olduğunu ve gerçek entropilerinin bu tür hesaplarla güvenilir biçimde kestirilemeyeceğini vurgular. Olasılıkları eşit olmayan bir üretecin entropisi, eşit olasılıklı olanınkinden küçüktür.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\lim_{x\to\infty}x\sin\dfrac1x\)
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{\sin(1/x)}{1/x}\); \(u=1/x\to0\): \(\dfrac{\sin u}{u}\to1\).</div></details></li>
+<li>\(\lim_{x\to0}\left(\dfrac1x-\dfrac1{\sin x}\right)\)
+<details class="ans"><summary>Cevap</summary><div>Ortak payda: \(\dfrac{\sin x-x}{x\sin x}\) (0/0). İki kez L'Hôpital: \(\dfrac{\cos x-1}{\sin x+x\cos x}\to\dfrac{-\sin x}{2\cos x-x\sin x}\to\dfrac02=0\).</div></details></li>
+<li>\(\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)\)
+<details class="ans"><summary>Cevap</summary><div>Eşlenik: \(\dfrac{x}{\sqrt{x^2+x}+x}=\dfrac{1}{\sqrt{1+1/x}+1}\to\dfrac12\).</div></details></li>
+<li>\(\lim_{x\to0^+}\sqrt x\,\ln x\)
+<details class="ans"><summary>Cevap</summary><div>\(\dfrac{\ln x}{x^{-1/2}}\to\dfrac{1/x}{-\tfrac12x^{-3/2}}=-2\sqrt x\to0\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="x ln x grafiği"></svg></div>
+<div class="ctl"><label for="s3x">x</label><input type="range" id="s3x" min="0.005" max="1.5" step="0.005" value="0.6"><output id="o3x"></output></div></div>
+<p class="cap" id="c3"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="1.5" data-tol="0.005">
+<span class="tag">Zor problem · 3</span>
+<h3>Kusurlu bir anahtar üretecinin entropisi</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bir şifreleme anahtarı ne kadar <b>tahmin edilemez</b> ise o kadar güvenlidir. Bunu ölçen sayıya <b>entropi</b> denir ve birimi <b>bit</b>tir. Sezgi: hilesiz bir yazı-tura 1 bit belirsizlik taşır; iki yazı-tura (4 eşit olasılıklı sonuç) 2 bit taşır. Genel formül \(H=-\sum p_i\log_2p_i\)'dir; \(p_i\), \(i\). sonucun çıkma olasılığıdır (0 ile 1 arasında, hepsinin toplamı 1). Olasılıklar eşit değilse, yani üreteç bazı sonuçları daha sık veriyorsa, saldırgan önce onları dener ve entropi düşer. Sorun şu: hiç çıkmayan bir sonuç için \(p=0\) olur ve formülde \(0\cdot\log_20\) çıkar; \(\log_20\) tanımsızdır. Bu terimin ne olacağına bir limit karar verir. Çizimde iki sonuçlu bir üretecin olasılığını değiştirip entropinin nasıl değiştiğini izle.</p></div>
+<p>Bir donanım rastgele sayı üretecinin 2 bitlik çıktısı \(00,01,10,11\) değerlerini almalıydı. Bir arıza yüzünden ölçülen olasılıklar \(p_{00}=\tfrac12\), \(p_{01}=\tfrac14\), \(p_{10}=\tfrac14\), \(p_{11}=0\). \(\lim_{p\to0^+}p\log_2p\)'yi bularak \(0\cdot\log_20\) teriminin değerine karar ver ve üretecin entropisini (bit) hesapla.</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="İkili entropi eğrisi"></svg></div>
+<div class="ctl"><label for="hz3p">"1" çıkma olasılığı p</label><input type="range" id="hz3p" min="0.002" max="0.998" step="0.012" value="0.302"><output id="oz3p"></output>
+<div class="rd" id="hz3r"></div></div></div>
+<div class="try"><label for="i3">Entropi (bit):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Güvenlik denetiminde bir üretecin ürettiği anahtarların gerçekte kaç bitlik belirsizlik taşıdığı hesaplanır. Hiç çıkmayan değerler olduğunda formül \(0\log0\) içerir; bunun bir sayı olarak anlamı limitle belirlenir. (Not: saldırganın ilk tahmininde başarı olasılığına dayanan <b>min-entropi</b> burada \(-\log_2\tfrac12=1\) bittir; rastgele sayı üreteci standartları (NIST SP 800-90B) daha temkinli olan bu ölçüyü kullanır.)</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(p\log_2p=\dfrac{p\ln p}{\ln2}\): 0·∞ biçimi. Kesre çevir, L'Hôpital uygula.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\lim_{p\to0^+}p\ln p&=\lim_{p\to0^+}\frac{\ln p}{1/p}\\ &=\lim_{p\to0^+}\frac{1/p}{-1/p^2}\\ &=\lim_{p\to0^+}(-p)=0\end{aligned}\]</div>
+<p>Yani \(0\log_20\) terimi 0 sayılır.</p>
+<div class="eq">\[\begin{aligned}H&=-\Big[\tfrac12\log_2\tfrac12+2\cdot\tfrac14\log_2\tfrac14+0\Big]\\ &=-\Big[\tfrac12(-1)+\tfrac12(-2)\Big]\\ &=0{,}5+1=1{,}5\ \text{bit}\end{aligned}\]</div>
+<b>Sağlama:</b> Sağlam bir 2 bitlik üreteç \(\log_24=2\) bit verir; arızalı olan daha az belirsizdir (\(1{,}5\lt2\)) ✓. Sezgisel yorum: önce \"çıktı 00 mı?\" diye sor; cevap yarı yarıya evet/hayır olduğu için bu soru 1 bit taşır. Cevap \"hayır\" ise geriye eşit olasılıklı 01 ve 10 kalır; bu durum zamanın yarısında olur ve 1 bit daha taşır. \(1+\tfrac12\cdot1=1{,}5\) ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> 0·∞ biçimi önce \(\ln p/(1/p)\) kesrine çevrildi; L'Hôpital, doğrusal \(p\)'nin logaritmayı yendiğini gösterdi. Bu limit, entropi formülünü \(p=0\)'da sürekli kılar.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(\lim_{p\to0^+}p\log_2p=0\), bu yüzden \(0\log0=0\). Entropi \(1{,}5\) bit (sağlam üreteçte 2 bit).</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="k4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Üstel belirsizlikler: \(1^\infty\), \(0^0\), \(\infty^0\)</h2>
+<p>Hem tabanı hem üssü değişen \(f(x)^{g(x)}\) biçimlerinde logaritma alınır: \(y=f^g\Rightarrow\ln y=g\ln f\). \(\ln y\)'nin limiti \(L\) ise \(y\to e^L\) (üstel fonksiyon sürekli olduğu için).</p>
+<div class="box def"><h4>Yöntem (Thomas §4.6)</h4>
+<div class="eq">\[\begin{aligned}\lim f^g&=\exp\Big(\lim g\ln f\Big)\end{aligned}\]</div>
+<p>\(1^\infty\), \(0^0\), \(\infty^0\) biçimlerinin üçü de \(g\ln f\)'yi \(0\cdot\infty\) biçimine çevirir; sonra Bölüm 3'teki gibi devam edilir.</p></div>
+<p><b>Örnek (e sayısı).</b> \(\lim_{x\to\infty}\left(1+\tfrac1x\right)^x\): \(1^\infty\).</p>
+<div class="eq">\[\begin{aligned}\ln y&=x\ln\!\left(1+\tfrac1x\right)=\frac{\ln(1+1/x)}{1/x}\\ &\to\lim_{u\to0^+}\frac{\ln(1+u)}{u}=\lim_{u\to0^+}\frac{1}{1+u}=1\end{aligned}\]</div>
+<p>Yani limit \(e^1=e\). <b>Sağlama:</b> \(x=1000\): \(1{,}001^{1000}=2{,}71692\) ✓.</p>
+<details class="idea"><summary>İspat fikri: neden \(1^\infty\) belirsiz?</summary><ol>
+<li>Taban 1'e, üs sonsuza gidiyor. Taban tam 1 olsaydı sonuç hep 1 olurdu; tabanın 1'den farkı ise üsle çarpılarak büyür.</li>
+<li>\(\ln(1+u)\approx u\) (Ünite 7, doğrusallaştırma) olduğundan \(g\ln f\approx g\cdot(f-1)\): yarış, "\(f-1\) ne hızla sıfıra gidiyor, \(g\) ne hızla sonsuza gidiyor" yarışıdır.</li>
+<li>Bu çarpımın limiti \(L\) ise sonuç \(e^L\); \(L\) her sayı olabilir. Bu yüzden \(1^\infty\) tek başına bir değer belirtmez.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>\(\left(1+\frac1n\right)^n\) limiti Jacob Bernoulli'nin 1683'te bileşik faiz üzerine çalışırken ortaya çıktı; değerin 2 ile 3 arasında olduğunu gösterdi. Sayıya \(e\) adını veren ve onu ayrıntılı inceleyen Leonhard Euler'dir (MacTutor, <i>The number e</i>). Bu bağlantıyı Ünite 5'te türev bağlamında görmüştün.</p></div>
+<div class="box eng"><h4>Mühendislikte: bit hata oranı ve paket hatası</h4>
+<p>Bir dijital bağlantıda her bit, birbirinden bağımsız olarak küçük bir \(p\) olasılığıyla (bit hata oranı, BER) bozuluyorsa, \(N\) bitlik bir paketin hiç bozulmadan ulaşma olasılığı \((1-p)^N\)'dir. \(p\) çok küçük, \(N\) çok büyükken bu bir \(1^\infty\) biçimidir ve \(e^{-Np}\)'ye çok yakındır. Böylece PER \(\approx1-e^{-Np}\) olur; \(Np\) küçükse bu yaklaşık olarak \(Np\)'ye eşittir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(\lim_{x\to\infty}\left(1+\dfrac3x\right)^x\)
+<details class="ans"><summary>Cevap</summary><div>\(\ln y=x\ln(1+3/x)\to3\); limit \(e^3\approx20{,}09\).</div></details></li>
+<li>\(\lim_{x\to0^+}x^x\)
+<details class="ans"><summary>Cevap</summary><div>\(\ln y=x\ln x\to0\) (Bölüm 3); limit \(e^0=1\).</div></details></li>
+<li>\(\lim_{x\to\infty}x^{1/x}\)
+<details class="ans"><summary>Cevap</summary><div>\(\ln y=\dfrac{\ln x}{x}\to0\); limit 1.</div></details></li>
+<li>\(\lim_{x\to0}(1+2x)^{1/x}\)
+<details class="ans"><summary>Cevap</summary><div>\(\ln y=\dfrac{\ln(1+2x)}{x}\to\dfrac{2/(1+2x)}{1}\to2\); limit \(e^2\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="(1+1/n)^n dizisi"></svg></div>
+<div class="ctl"><label for="s4n">n</label><input type="range" id="s4n" min="1" max="60" step="1" value="5"><output id="o4n"></output></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="1.193" data-tol="0.005">
+<span class="tag">Zor problem · 4</span>
+<h3>1500 baytlık bir paket hatasız ulaşır mı?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bilgisayar ağlarında veri, <b>paket</b> denen parçalar hâlinde gönderilir. Ethernet'te bir paketin taşıdığı veri en çok 1500 bayt, yani \(1500\cdot8=12\,000\) bittir (bayt = 8 bit). Yolda gürültü yüzünden bazı bitler ters döner (0 → 1 ya da 1 → 0). <b>Bit hata oranı</b> (BER), bir bitin bozulma olasılığıdır; \(10^{-6}\), ortalama milyon bitte bir hata demektir. Bir pakette tek bir bit bile bozulsa alıcı paketin bütününü bozuk sayıp atar; gerekirse üst katman (ör. TCP) paketi yeniden gönderir. <b>Paket hata oranı</b> (PER), bir paketin bozuk ulaşma olasılığıdır. Her bit bağımsızsa, bir bitin sağlam kalma olasılığı \(1-p\), \(N\) bitin hepsinin sağlam kalma olasılığı \((1-p)^N\)'dir (bağımsız olayların olasılıkları çarpılır). \(p\) çok küçük, \(N\) çok büyük olduğunda bu ifade \(1^\infty\) biçimine yaklaşır ve bir limitle sade bir formüle iner. Çizimde paket boyunu ve BER'i değiştirip PER'i izle.</p></div>
+<p>Bir bağlantıda bit hata oranı \(p=1{,}0\cdot10^{-6}\), bitler bağımsız. Paket boyu \(N=12\,000\) bit. \(\lim_{N\to\infty}\left(1-\tfrac{\lambda}{N}\right)^N\)'i bularak \((1-p)^N\approx e^{-Np}\) yaklaşımını gerekçelendir ve paket hata oranını yüzde olarak hesapla.</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Paket hata oranının paket boyuna göre değişimi"></svg></div>
+<div class="ctl"><label for="hz4n">paket boyu N (bit)</label><input type="range" id="hz4n" min="500" max="30500" step="1500" value="6500"><output id="oz4n"></output>
+<label for="hz4b">BER üssü (p = 10^…)</label><input type="range" id="hz4b" min="-7.5" max="-3.5" step="0.5" value="-5.5"><output id="oz4b"></output>
+<div class="rd" id="hz4r"></div></div></div>
+<div class="try"><label for="i4">PER (%):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Ağ tasarımcısı, bağlantının BER değerinden paketlerin ne kadarının tekrar gönderileceğini tahmin etmek ister; bu, verimi ve gecikmeyi belirler. \((1-p)^N\)'i hesap makinesiz düşünmek zordur; limit onu tek bir üstele indirir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(1^\infty\) biçimi: logaritma al, 0·∞'u kesre çevir, L'Hôpital uygula.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\ln y&=N\ln\!\left(1-\tfrac{\lambda}{N}\right)\\ &=\frac{\ln(1-\lambda u)}{u}\quad(u=\tfrac1N)\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}&\lim_{u\to0^+}\frac{\ln(1-\lambda u)}{u}\\ &\quad=\lim_{u\to0^+}\frac{-\lambda}{1-\lambda u}=-\lambda\end{aligned}\]</div>
+<p>Yani \(\left(1-\tfrac{\lambda}{N}\right)^N\to e^{-\lambda}\). Burada \(\lambda=Np=12\,000\cdot10^{-6}=0{,}012\).</p>
+<div class="eq">\[\begin{aligned}P(\text{sağlam})&\approx e^{-0{,}012}=0{,}988072\\ \text{PER}&=1-0{,}988072\\ &=0{,}011928\approx\%1{,}193\end{aligned}\]</div>
+<b>Sağlama:</b> Tam değer \(1-(1-10^{-6})^{12000}=0{,}0119283\); yaklaşımla farkı \(6\cdot10^{-9}\) ✓. Daha kaba bir tahmin \(Np=0{,}012\) (%1,2) de yakındır (ama istenen hassaslıkta değil), çünkü \(e^{-\lambda}\approx1-\lambda\) (Ünite 7) ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> \(1^\infty\) biçimi logaritmayla 0·∞'a, oradan bir kesre çevrildi; L'Hôpital limit \(e^{-\lambda}\)'yı verdi. Bu, olasılıkta "nadir olayların Poisson yaklaşımı"nın da temelidir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\((1-\lambda/N)^N\to e^{-\lambda}\); \(\lambda=Np=0{,}012\). PER \(\approx\)%1,193.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §4.6 Belirsiz Şekiller ve L'Hôpital Kuralı. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §4.8 L'Hôpital's Rule. openstax.org</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, §15.6 Forced Oscillations. openstax.org</li>
+<li>T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein, <i>Introduction to Algorithms</i>, MIT Press, §1.2, §2.3, §3.</li>
+<li>D. E. Knuth, "Big Omicron and Big Omega and Big Theta", <i>SIGACT News</i> 8(2), 1976.</li>
+<li>C. E. Shannon, "A Mathematical Theory of Communication", <i>Bell System Technical Journal</i> 27, 1948.</li>
+<li>NIST SP 800-63B, <i>Digital Identity Guidelines: Authentication and Lifecycle Management</i>.</li>
+<li>W. E. Boyce, R. C. DiPrima, <i>Elementary Differential Equations</i>, Wiley, §3.8 Forced Vibrations.</li>
+<li>T. M. Cover, J. A. Thomas, <i>Elements of Information Theory</i>, Wiley, §2.1; NIST SP 800-90B, <i>Recommendation for the Entropy Sources Used for Random Bit Generation</i>.</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Guillaume de l'Hôpital; Johann Bernoulli; The number e</i>.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero ---------- */
+const fH=x=>Math.exp(2*x)-1,gH=x=>Math.sin(x);
+const dHero=mount('hero',(W,H)=>{const g=axes(W,H,{x:[-1,1],y:[-1.5,3],xl:'x',yl:'y'});let s=g.s;const x=val('sX');
+s+=pa(fp(fH,g.X,g.Y,-1,0.7,200),C.a,2.5)+pa(fp(gH,g.X,g.Y,-1,1,200),C.b,2.5);
+s+=pa(fp(t=>2*t,g.X,g.Y,-0.75,1,2),C.a,1.2,'stroke-dasharray="5 5"')+pa(fp(t=>t,g.X,g.Y,-1,1,2),C.b,1.2,'stroke-dasharray="5 5"');
+s+=ln(g.X(x),g.Y(0),g.X(x),g.Y(fH(x)),C.a,3)+ln(g.X(x)+5,g.Y(0),g.X(x)+5,g.Y(gH(x)),C.b,3)+dot(g.X(x),g.Y(fH(x)),C.a,5)+dot(g.X(x),g.Y(gH(x)),C.b,5);
+s+=tx(g.X(0.62),g.Y(fH(0.62))-8,'e²ˣ − 1',{a:'end',cl:'s',c:C.a})+tx(g.X(0.98),g.Y(gH(0.98))+18,'sin x',{a:'end',cl:'s',c:C.b});
+const r=Math.abs(x)<1e-9?null:fH(x)/gH(x);
+$('heroT').innerHTML=[['f(x) = e²ˣ − 1',F(fH(x),4)],['g(x) = sin x',F(gH(x),4)],['f/g',r===null?'0/0':F(r,4)],["f′/g′ = 2e²ˣ/cos x",F(2*Math.exp(2*x)/Math.cos(x),4)]].map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td></tr>`).join('');return s});
+bindRange(['sX'],dHero,[v=>F(v,2)]);
+
+/* ---------- 1 ---------- */
+let k1=0;const F1=[[x=>Math.sin(x)/x,'sin x / x',1],[x=>(1-Math.cos(x))/(x*x),'(1 − cos x)/x²',0.5],[x=>(Math.exp(x)-1)/x,'(eˣ − 1)/x',1]];
+const d1=mount('f1',(W,H)=>{const [r,nm,L]=F1[k1];const x=val('s1x');const g=axes(W,H,{x:[-1.6,1.6],y:[0,1.6],xl:'x',yl:'oran'});let s=g.s;
+s+=pa(fpSafe(t=>Math.abs(t)<1e-6?NaN:r(t),g.X,g.Y,-1.6,1.6,300,[-1,3]),C.k,2.5)+hole(g.X(0),g.Y(L),C.c,7)+ln(g.m.l,g.Y(L),W-g.m.r,g.Y(L),C.c,1.2,'5 5');
+if(Math.abs(x)>1e-6)s+=dot(g.X(x),g.Y(r(x)),C.a,6);
+$('c1').textContent=`${nm}: x = ${F(x,2)} için oran ${Math.abs(x)<1e-6?'tanımsız (0/0)':F(r(x),5)}. x = 0'da delik var; limit ${F(L,2)} (kesikli çizgi). Oran, x sıfıra yaklaştıkça bu değere yerleşir.`;return s});
+bindRange(['s1x'],d1,[v=>F(v,2)]);
+document.querySelectorAll('#f1b button').forEach(b=>b.addEventListener('click',()=>{k1=+b.dataset.k;document.querySelectorAll('#f1b button').forEach(x=>x.classList.toggle('pri',x===b));d1()}));
+
+const dZ1=mount('f1h',(W,H)=>{const w=val('hz1w'),w0=20,F0=10,m=2;const x=t=>F0/m*(Math.cos(w*t)-Math.cos(w0*t))/(w0*w0-w*w);
+const g=axes(W,H,{x:[0,5],y:[-0.7,0.7],xl:'t (s)',yl:'x (m)',m:{l:44},dx:1,dy:0.35});let s=g.s;
+s+=pa(fp(x,g.X,g.Y,0,5,1500),C.a,1.6);let mx=0;for(let i=0;i<=3000;i++){const t=5*i/3000;mx=Math.max(mx,Math.abs(x(t)))}
+$('hz1r').innerHTML=`ω = ${F(w,1)} rad/s (ω₀ = 20): 0–5 s arasında en büyük |x| = <b>${F(mx,3)} m</b>; ω, ω₀'a yaklaştıkça titreşim vuru yapmayı bırakıp büyür.`;return s});
+bindRange(['hz1w'],dZ1,[v=>F(v,1)]);
+
+/* ---------- 2 ---------- */
+const d2=mount('f2',(W,H)=>{const n=val('s2n');const r=x=>Math.pow(x,n)/Math.exp(x);let mx=0,xm=n;for(let i=1;i<=400;i++){const x=i*40/400;mx=Math.max(mx,r(x))}
+const g=axes(W,H,{x:[0,40],y:[0,mx*1.15],xl:'x',yl:'xⁿ/eˣ',m:{l:52},dx:10});let s=g.s;
+s+=pa(fp(r,g.X,g.Y,0,40,400),C.a,2.5)+dot(g.X(n),g.Y(r(n)),C.c,6);
+$('c2').textContent=`xⁿ/eˣ, n = ${n}: oran önce büyür, x = n'de en büyük değeri ${F(r(n),3)}'e ulaşır, sonra sıfıra iner. n büyüdükçe tepe sağa kayar ve yükselir, ama sonunda üstel her zaman kazanır.`;return s});
+bindRange(['s2n'],d2,[v=>F(v,0)]);
+
+const dZ2=mount('f2h',(W,H)=>{const c=val('hz2c');const r=n=>c*Math.log2(n)/n;
+const g=axes(W,H,{x:[2,800],y:[0,8],xl:'n',yl:'T₁/T₂',m:{l:40},dx:200,dy:2});let s=g.s;
+s+=hband(g,W,0,1,C.ok,.1)+pa(fp(r,g.X,g.Y,2,800,400),C.a,2.5)+ln(g.m.l,g.Y(1),W-g.m.r,g.Y(1),C.c,1.5,'6 5');
+let n=3;while(!(c*Math.log2(n)<n))n++;s+=dot(g.X(n),g.Y(r(n)),C.c,6);
+s+=tx(W-16,g.Y(1)-6,'T₁ = T₂',{a:'end',cl:'s',c:C.c});
+$('hz2r').innerHTML=`c = ${c}: T₁/T₂ = ${c}·log₂n / n → 0; T₁ &lt; T₂ olan en küçük n = <b>${n}</b>`;return s});
+bindRange(['hz2c'],dZ2,[v=>F(v,0)]);
+
+/* ---------- 3 ---------- */
+const d3=mount('f3',(W,H)=>{const x=val('s3x');const g=axes(W,H,{x:[0,1.5],y:[-0.5,0.7],xl:'x',yl:'y',dx:0.5,dy:0.25});let s=g.s;
+s+=pa(fp(t=>t*Math.log(t),g.X,g.Y,0.0005,1.5,400),C.a,2.5)+hole(g.X(0),g.Y(0),C.c,6)+dot(g.X(x),g.Y(x*Math.log(x)),C.c,6);
+$('c3').textContent=`y = x ln x. x = ${F(x,3)}: ln x = ${F(Math.log(x),3)}, çarpım ${F(x*Math.log(x),5)}. x → 0⁺ iken ln x → −∞ ama x daha hızlı sıfıra gider; çarpım 0'a yaklaşır. En küçük değer x = 1/e'de: −1/e ≈ −0,368.`;return s});
+bindRange(['s3x'],d3,[v=>F(v,3)]);
+
+const dZ3=mount('f3h',(W,H)=>{const p=val('hz3p');const Hb=q=>(q<=0||q>=1)?0:-(q*Math.log2(q)+(1-q)*Math.log2(1-q));
+const g=axes(W,H,{x:[0,1],y:[0,1.1],xl:'p',yl:'H (bit)',m:{l:44},dx:0.2,dy:0.2});let s=g.s;
+s+=pa(fp(Hb,g.X,g.Y,0.0005,0.9995,400),C.a,2.5)+dot(g.X(p),g.Y(Hb(p)),C.c,6)+hole(g.X(0),g.Y(0),C.c,5)+hole(g.X(1),g.Y(0),C.c,5);
+$('hz3r').innerHTML=`p = ${F(p,3)}: −p·log₂p = ${F(-p*Math.log2(p),4)}, −(1−p)·log₂(1−p) = ${F(-(1-p)*Math.log2(1-p),4)} → H = <b>${F(Hb(p),4)} bit</b>`;return s});
+bindRange(['hz3p'],dZ3,[v=>F(v,3)]);
+
+/* ---------- 4 ---------- */
+const d4=mount('f4',(W,H)=>{const n=val('s4n');const g=axes(W,H,{x:[0,61],y:[1.9,2.8],xl:'n',yl:'(1 + 1/n)ⁿ',m:{l:44},dx:10,dy:0.2});let s=g.s;
+s+=ln(g.m.l,g.Y(Math.E),W-g.m.r,g.Y(Math.E),C.c,1.5,'6 5')+tx(W-16,g.Y(Math.E)-6,'e',{a:'end',cl:'m',c:C.c});
+for(let k=1;k<=60;k++)s+=dot(g.X(k),g.Y(Math.pow(1+1/k,k)),k===n?C.c:C.a,k===n?6:2.5);
+$('c4').textContent=`n = ${n}: (1 + 1/n)ⁿ = ${F(Math.pow(1+1/n,n),5)}; e = 2,71828. Taban 1'e, üs sonsuza giderken sonuç ne 1'e ne sonsuza, e'ye gider. Yaklaşma yavaştır: fark yaklaşık e/(2n).`;return s});
+bindRange(['s4n'],d4,[v=>F(v,0)]);
+
+const dZ4=mount('f4h',(W,H)=>{const N=val('hz4n'),b=val('hz4b'),p=Math.pow(10,b);
+const ym=Math.min(100,Math.max(2,110*(1-Math.pow(1-p,32000))));const g=axes(W,H,{x:[0,32000],y:[0,ym],xl:'N (bit)',yl:'PER (%)',m:{l:44,r:24,t:30},dx:8000});let s=g.s;
+s+=pa(fp(n=>100*(1-Math.pow(1-p,n)),g.X,g.Y,0,32000,300),C.a,2.5)+pa(fp(n=>Math.min(100,100*n*p),g.X,g.Y,0,32000,300),C.b,1.5,'stroke-dasharray="6 5"');
+const per=1-Math.pow(1-p,N);s+=dot(g.X(N),g.Y(100*per),C.c,6);
+s+=tx(W-28,16,'düz: 1 − (1 − p)ᴺ · kesikli: Np',{a:'end',cl:'s'});
+$('hz4r').innerHTML=`p = 10<sup>${F(b,1)}</sup>, N = ${F(N,0)}: λ = Np = ${F(N*p,4)}; PER = <b>%${F(100*per,3)}</b> (e<sup>−λ</sup> ile %${F(100*(1-Math.exp(-N*p)),3)})`;return s});
+bindRange(['hz4n','hz4b'],dZ4,[v=>F(v,0),v=>F(v,1)]);
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="07-parametrik-diferansiyel.html"><small>Önceki ünite</small><b>Parametrik türev, diferansiyel ve yaklaşık hesap</b></a><span class="m1-pn-bos"></span></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>

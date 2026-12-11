@@ -42,11 +42,13 @@ UNITELER = [
     dict(dosya="07-parametrik-diferansiyel.html", id="parametrik", harita="Parametrik türev ve diferansiyel", kisa="Parametrik türev, diferansiyel ve yaklaşık hesap",
          bolum="Thomas §3.5, §3.8",
          ozet="Parametrik eğrinin eğimi, doğrusallaştırma, diferansiyelle hata tahmini, desibel; osiloskop, gerinim ölçer, LC toleransı, dBm."),
+    dict(dosya="08-lhopital.html", id="lhopital", harita="L'Hôpital", kisa="Belirsiz şekiller ve L'Hôpital kuralı",
+         bolum="Thomas §4.6",
+         ozet="0/0, ∞/∞, 0·∞, ∞−∞ ve üstel belirsizlikler; rezonans, algoritma yarışı, entropi, paket hata oranı."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=8, harita="L'Hôpital", kisa="Belirsiz şekiller ve L'Hôpital kuralı", bolum="Thomas §4.6"),
     dict(no=9, harita="Ekstremum", kisa="Ekstremum problemleri ve ortalama değer teoremi", bolum="Thomas §4.1–4.3, §4.5"),
     dict(no=10, harita="Grafik", kisa="Konkavlık, asimptotlar ve eğri çizimi", bolum="Thomas §4.4, §2.4–2.5"),
 ]
