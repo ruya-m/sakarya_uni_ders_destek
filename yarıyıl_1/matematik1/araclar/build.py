@@ -48,11 +48,13 @@ UNITELER = [
     dict(dosya="09-ekstremum-odt.html", id="ekstremum", harita="Ekstremum", kisa="Ekstremum problemleri ve ortalama değer teoremi",
          bolum="Thomas §4.1–4.3, §4.5",
          ozet="Mutlak ve yerel ekstremum, Rolle ve ortalama değer teoremi, monotonluk, optimizasyon; güç aktarımı, hız koridoru, termal kamera, sac kutu."),
+    dict(dosya="10-konkavlik-grafik.html", id="grafik", harita="Grafik", kisa="Konkavlık, asimptotlar ve eğri çizimi",
+         bolum="Thomas §4.4, §2.4–2.5",
+         ozet="Konkavlık, büküm noktası, ikinci türev testi, yatay/düşey/eğik asimptotlar; solucan yayılımı, güç eğrisi, op-amp geri beslemesi, kamera odağı."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=10, harita="Grafik", kisa="Konkavlık, asimptotlar ve eğri çizimi", bolum="Thomas §4.4, §2.4–2.5"),
 ]
 
 TEX = [(r"\\varepsilon(?![a-zA-Z])", "ε"), (r"\\epsilon(?![a-zA-Z])", "ε"), (r"\\delta(?![a-zA-Z])", "δ"), (r"\\theta(?![a-zA-Z])", "θ"), (r"\\pi(?![a-zA-Z])", "π"),

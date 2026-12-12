@@ -326,15 +326,38 @@ window.M1={
    ],
    "zor": 4,
    "alistirma": 16
-  }
- ],
- "yakinda": [
+  },
   {
    "no": 10,
+   "dosya": "10-konkavlik-grafik.html",
+   "id": "grafik",
    "harita": "Grafik",
    "kisa": "Konkavlık, asimptotlar ve eğri çizimi",
-   "bolum": "Thomas §4.4, §2.4–2.5"
+   "bolum": "Thomas §4.4, §2.4–2.5",
+   "ozet": "Konkavlık, büküm noktası, ikinci türev testi, yatay/düşey/eğik asimptotlar; solucan yayılımı, güç eğrisi, op-amp geri beslemesi, kamera odağı.",
+   "baslik": "Konkavlık, asimptotlar ve eğri çizimi",
+   "bolumler": [
+    {
+     "id": "k1",
+     "t": "1 Konkavlık ve büküm noktası"
+    },
+    {
+     "id": "k2",
+     "t": "2 İkinci türev testi ve eğri çizim yöntemi"
+    },
+    {
+     "id": "k3",
+     "t": "3 Yatay asimptotlar: çok uzakta eğri neye benzer?"
+    },
+    {
+     "id": "k4",
+     "t": "4 Düşey ve eğik asimptotlar, tam eğri çizimi"
+    }
+   ],
+   "zor": 4,
+   "alistirma": 16
   }
  ],
+ "yakinda": [],
  "toplam": 10
 };

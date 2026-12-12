@@ -540,7 +540,7 @@ $('hz1t').innerHTML=`R<sub>s</sub> = ${F(Rs,2)} Ω, R<sub>L</sub> = ${F(RL,2)} �
 bindRange(['hz1s','hz1r'],dZ1,[v=>F(v,2),v=>F(v,2)]);
 
 /* ---------- 2 ---------- */
-const sP=t=>90*t+18*Math.sin(Math.PI*t)*Math.sin(Math.PI*t/2)*2;const vP=t=>(sP(t+1e-5)-sP(t-1e-5))/2e-5;
+const sP=t=>90*t+20*Math.sin(Math.PI*t);const vP=t=>(sP(t+1e-5)-sP(t-1e-5))/2e-5;
 const d2=mount('f2',(W,H)=>{const t=val('s2t');const g=axes(W,H,{x:[0,2],y:[0,200],xl:'t (saat)',yl:'s (km)',m:{l:44},dx:0.5,dy:50});let s=g.s;
 s+=pa(fp(sP,g.X,g.Y,0,2,200),C.k,2.5)+ln(g.X(0),g.Y(0),g.X(2),g.Y(sP(2)),C.b,2,'6 5');
 s+=tanline(sP,g,t,Math.max(0,t-0.35),Math.min(2,t+0.35),C.a,2.5)+dot(g.X(t),g.Y(sP(t)),C.c,6);
@@ -571,7 +571,7 @@ $('hz3r').innerHTML=`T = ${T} K (${F(T-273.15,1)} °C): sıcaklık arttıkça te
 bindRange(['hz3t'],dZ3,[v=>F(v,0)]);
 
 /* ---------- 4 ---------- */
-const d4=mount('f4',(W,H)=>{const x=val('s4x');const g=axes(W,H,{x:[0,50],y:[0,1400],xl:'x (m)',yl:'A (m²)',m:{l:48},dx:10,dy:400});let s=g.s;
+const d4=mount('f4',(W,H)=>{const x=val('s4x');const g=axes(W,H,{x:[0,50],y:[0,1400],xl:'x',yl:'A (m²)',m:{l:48},dx:10,dy:400});let s=g.s;
 s+=pa(fp(t=>t*(100-2*t),g.X,g.Y,0,50,200),C.a,2.5)+dot(g.X(x),g.Y(x*(100-2*x)),C.c,6);
 $('c4').textContent=`x = ${F(x,1)} m: paralel kenar ${F(100-2*x,1)} m, alan ${F(x*(100-2*x),1)} m². Tepe noktası A′(x) = 100 − 4x = 0'da.`;return s});
 bindRange(['s4x'],d4,[v=>F(v,1)]);
@@ -595,7 +595,7 @@ sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDe
 }
 </script>
 <!-- m1:pn -->
-<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="08-lhopital.html"><small>Önceki ünite</small><b>Belirsiz şekiller ve L&#x27;Hôpital kuralı</b></a><span class="m1-pn-bos"></span></div></div></nav>
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="08-lhopital.html"><small>Önceki ünite</small><b>Belirsiz şekiller ve L&#x27;Hôpital kuralı</b></a><a class="m1-pn-r" href="10-konkavlik-grafik.html"><small>Sonraki ünite</small><b>Konkavlık, asimptotlar ve eğri çizimi</b></a></div></div></nav>
 <!-- /m1:pn -->
 </body>
 </html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konkavlık, asimptotlar ve eğri çizimi · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="grafik">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 10/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Konkavlık, asimptotlar ve eğri çizimi</h1>
+<p class="lede">Birinci türev bir eğrinin yukarı mı aşağı mı gittiğini söyler; ikinci türev ise nasıl büküldüğünü: hızlanarak mı, yavaşlayarak mı. Asimptotlar eğrinin çok uzakta ya da bir tekilliğin yanında neye benzediğini gösterir. Bu ünitede bu üç bilgiyi birleştirip bir fonksiyonun grafiğini hesap makinesi olmadan çizecek, bir solucanın ağa yayılmasını, bir güç eğrisini, bir işlemsel yükselticiyi ve bir kamera objektifini bu gözle okuyacaksın.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §4.4, §2.4–2.5 · Ders öğrenme çıktısı 10</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Eğri, asimptotlar ve konkavlık"></svg></div>
+<div class="read">
+<h4>Bir grafiğin dört ipucu</h4>
+<p class="cap" style="margin-top:0">\(f(x)=\dfrac{x^2}{x-1}\). Kesikli çizgiler asimptotlar: düşey \(x=1\), eğik \(y=x+1\). Eğri yeşilken yukarı konkav (\(f''\gt0\)), turuncuyken aşağı konkav. Noktayı kaydır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sX">x</label><input type="range" id="sX" min="-3" max="5" step="0.01" value="3.4"><output id="oX"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#k1">1 Konkavlık ve büküm noktası</a><a class="pa" href="#k2">2 İkinci türev testi</a><a class="pa" href="#k3">3 Yatay asimptotlar</a><a class="pa" href="#k4">4 Düşey ve eğik asimptotlar, eğri çizimi</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="k1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Konkavlık ve büküm noktası</h2>
+<p>İki araba düşün; ikisi de hızlanıyor (konum artıyor), ama biri gaza giderek daha çok basıyor, öteki gazı yavaş yavaş bırakıyor. Konum grafiklerinin ikisi de yukarı gider; birincisi yukarı doğru kıvrılır, ikincisi düzleşir. Bu farkı ikinci türev ölçer.</p>
+<div class="box def"><h4>Tanım ve test (Thomas §4.4)</h4>
+<p>Bir aralıkta \(f'\) artan ise \(f\)'nin grafiği <b>yukarı konkav</b> (dışbükey, "kâse"), \(f'\) azalan ise <b>aşağı konkav</b> ("kubbe")dir. <b>İkinci türev testi:</b> \(f''\gt0\) ise yukarı konkav, \(f''\lt0\) ise aşağı konkav.</p>
+<p>Grafiğin teğetinin var olduğu ve konkavlığın değiştiği noktaya <b>büküm noktası</b> denir. Büküm noktasında ya \(f''=0\) ya da \(f''\) tanımsızdır.</p></div>
+<p><b>Örnek.</b> \(f(x)=x^3-3x^2\): \(f''(x)=6x-6\). \(x\lt1\)'de \(f''\lt0\) (aşağı konkav), \(x\gt1\)'de \(f''\gt0\) (yukarı konkav). Büküm noktası \((1,\,f(1))=(1,-2)\). <b>Sağlama:</b> \(f'(x)=3x^2-6x\) en küçük değerini \(x=1\)'de alır (\(f'(1)=-3\)): eğri en dik iniş noktasındadır ✓.</p>
+<p><b>Uyarı.</b> \(f''(c)=0\) büküm için yetmez: \(f(x)=x^4\)'te \(f''(0)=0\) ama \(f''\ge0\), konkavlık değişmez.</p>
+<details class="idea"><summary>İspat fikri: \(f''\gt0\) neden "kâse" yapar?</summary><ol>
+<li>\(f''\gt0\) ise \(f'\) artandır (Ünite 9, monotonluk testi \(f'\)'ye uygulanır): soldan sağa gittikçe teğetler dikleşir.</li>
+<li>Eğimleri giderek artan teğetler, eğriyi alttan destekler; eğri her teğetinin üstünde kalır. Bu, kâse şeklidir.</li>
+<li>Büküm noktasında \(f'\) artmaktan azalmaya (ya da tersine) geçer; yani \(f'\)'nin bir yerel ekstremumudur. Bu yüzden büküm noktası, eğrinin yakın çevresinde en dik olduğu yerdir.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Pierre-François Verhulst 1838'de, bir nüfusun sınırsız büyüyemeyeceğini, kaynaklar doldukça büyümenin yavaşlayacağını öne sürerek bugün <i>lojistik</i> dediğimiz S biçimli eğriyi önerdi. Eğrinin büküm noktası, büyümenin en hızlı olduğu andır (O'Connor &amp; Robertson, MacTutor, <i>Pierre François Verhulst</i>). Büküm noktalarının türevle sistematik incelenmesi ise ilk diferansiyel hesap ders kitabı olan L'Hôpital'in 1696 tarihli <i>Analyse des infiniment petits</i>'inde yer alır.</p></div>
+<div class="box eng"><h4>Mühendislikte: ağ solucanlarının yayılması</h4>
+<p>2001'deki Code Red solucanı, internette güvenlik açığı olan sunucuları rastgele tarayarak yayıldı. Staniford, Paxson ve Weaver, yayılmanın lojistik eğriye uyduğunu gösterdi: başta yavaş, sonra patlayıcı, en sonda neredeyse tüm savunmasız makineler ele geçince yine yavaş (USENIX Security 2002). Savunma açısından büküm noktası kritik andır: o ana kadar müdahale edilmezse yeni bulaşma hızı tepe yapar.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=x^3-6x^2+9x\)'in konkavlık aralıkları ve büküm noktası.
+<details class="ans"><summary>Cevap</summary><div>\(f''=6x-12\): \(x\lt2\) aşağı, \(x\gt2\) yukarı konkav. Büküm \((2,2)\).</div></details></li>
+<li>\(f(x)=x^{1/3}\)'ün büküm noktası var mı?
+<details class="ans"><summary>Cevap</summary><div>\(f''=-\tfrac29x^{-5/3}\), 0'da tanımsız; \(x\lt0\)'da \(+\), \(x\gt0\)'da \(-\). Teğet düşey ama var: \((0,0)\) büküm noktasıdır.</div></details></li>
+<li>\(f(x)=e^{-x^2}\)'nin büküm noktaları.
+<details class="ans"><summary>Cevap</summary><div>\(f''=(4x^2-2)e^{-x^2}=0\Rightarrow x=\pm\tfrac1{\sqrt2}\approx\pm0{,}707\).</div></details></li>
+<li>\(f(x)=x^4\) için \(f''(0)=0\). 0 büküm noktası mı?
+<details class="ans"><summary>Cevap</summary><div>Hayır: \(f''=12x^2\ge0\), konkavlık değişmez.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig tall"><svg id="f1" role="img" aria-label="f ve f′′ ile konkavlık"></svg></div>
+<div class="ctl"><label for="s1x">x</label><input type="range" id="s1x" min="-1" max="3" step="0.02" value="-0.4"><output id="o1x"></output></div></div>
+<p class="cap" id="c1"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="8.633" data-tol="0.002">
+<span class="tag">Zor problem · 1</span>
+<h3>Bir solucan ağda en hızlı ne zaman yayılır?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bir <b>solucan</b> (worm), kendini kullanıcıya hiçbir şey yaptırmadan bilgisayardan bilgisayara kopyalayan zararlı bir programdır. Bulaşmış her makine rastgele adresleri tarar; savunmasız bir makineye rastlarsa onu da bulaştırır. Başta bulaşmış makine azdır, yayılma yavaştır. Bulaşanlar çoğaldıkça tarayan sayısı artar ve yayılma hızlanır. Ama bir noktadan sonra taranan adreslerin çoğu zaten bulaşmış makinedir; yeni kurban bulmak zorlaşır, yayılma yavaşlar. Bu "önce hızlan, sonra yavaşla" davranışı S biçimli <b>lojistik eğri</b>dir. <b>Yayılma hızı</b>, saatte kaç yeni makinenin bulaştığıdır; eğrinin eğimidir. Eğimin en büyük olduğu an, eğrinin yukarı konkavdan aşağı konkava geçtiği <b>büküm noktası</b>dır. \(K\), savunmasız makine sayısının tamamı; \(r\), bir makinenin ne kadar hızlı tarayıp bulaştırdığını ölçen hız sabitidir. Model; düzgün rastgele taramayı, sabit \(K\)'yı ve yayılma sırasında yama ya da temizleme yapılmadığını varsayar. Çizimde \(r\)'yi ve ilk bulaşmış makine sayısını değiştirip eğriyi izle.</p></div>
+<p>\(K=10\,000\) savunmasız sunuculu bir ağda, \(t=0\)'da \(N_0=10\) sunucu bulaşmış. Bulaşmış sunucu sayısı lojistik modelle \(N(t)=\dfrac{K}{1+Ae^{-rt}}\), \(A=\dfrac{K-N_0}{N_0}\), \(r=0{,}80\ \text{saat}^{-1}\). Yayılma hızının en büyük olduğu an (büküm noktası) kaçıncı saattir? Çözümde bu andaki yayılma hızını da bul.</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Lojistik yayılma eğrisi"></svg></div>
+<div class="ctl"><label for="hz1r">hız sabiti r (1/saat)</label><input type="range" id="hz1r" min="0.45" max="1.45" step="0.1" value="1.05"><output id="oz1r"></output>
+<label for="hz1n">ilk bulaşmış N<sub>0</sub></label><input type="range" id="hz1n" min="3" max="93" step="15" value="48"><output id="oz1n"></output>
+<label for="hz1t">zaman t (saat)</label><input type="range" id="hz1t" min="0.25" max="19.75" step="0.5" value="4.25"><output id="oz1t"></output>
+<div class="rd" id="hz1d"></div></div></div>
+<div class="try"><label for="i1">Büküm anı (saat):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir olay müdahale ekibi, salgının ne zaman tepe hıza ulaşacağını bilirse yamaları, ağ filtrelerini ve izolasyonu o andan önce devreye sokmayı planlayabilir. Tepe hızı bilmek de ağ ve kayıt sistemlerinin kaldırması gereken yükü verir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Yayılma hızı \(N'(t)\)'dir. En büyük olduğu an \(N'\)'nün kritik noktası, yani \(N''(t)=0\) olan andır: büküm noktası. Lojistik model \(N'=rN\big(1-\tfrac NK\big)\) diferansiyel denkleminden gelir: hız, bulaşmışlarla (\(N\)) ve henüz bulaşmamışların oranıyla (\(1-N/K\)) orantılıdır.</li>
+<li><b>Adım adım çözüm.</b>
+<p>\(N'=rN-\dfrac rKN^2\)'yi \(t\)'ye göre türet (zincir kuralı):</p>
+<div class="eq">\[\begin{aligned}N''&=rN'-\frac{2r}{K}NN'\\ &=rN'\Big(1-\frac{2N}{K}\Big)\end{aligned}\]</div>
+<p>\(N'\gt0\) olduğundan \(N''=0\iff N=K/2\): büküm, ağın yarısı bulaştığında. Zamanı bul:</p>
+<div class="eq">\[\begin{aligned}\frac{K}{1+Ae^{-rt}}&=\frac K2\ \Rightarrow\ Ae^{-rt}=1\\ t^*&=\frac{\ln A}{r}=\frac{\ln999}{0{,}80}\\ &=\frac{6{,}9068}{0{,}80}\approx8{,}633\ \text{saat}\end{aligned}\]</div>
+<p>Bu andaki hız: \(N'=r\cdot\frac K2\cdot\frac12=\dfrac{rK}4=\dfrac{0{,}80\cdot10\,000}{4}=2000\) sunucu/saat.</p>
+<b>Sağlama:</b> \(N(8{,}633)=10\,000/(1+999e^{-6{,}9068})=10\,000/2=5000\) ✓. \(N''\)'nün işareti: \(N\lt K/2\) iken \(+\) (yukarı konkav), sonra \(-\): gerçekten büküm ✓. Birim: \(\ln A\) boyutsuz, \(r\) 1/saat, \(t^*\) saat ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> "En hızlı" sorusu bir ekstremum sorusudur, ama \(N\)'nin değil \(N'\)'nün ekstremumu. Bu yüzden cevap \(N''=0\), yani büküm noktasıdır. Konkavlık değişimi, büyümenin hızlanmaktan yavaşlamaya geçtiği anı işaretler.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Lojistikte büküm \(N=K/2\)'de: \(t^*=\ln A/r\approx8{,}633\) saat; tepe yayılma hızı \(rK/4=2000\) sunucu/saat.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="k2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> İkinci türev testi ve eğri çizim yöntemi</h2>
+<p>Bir kritik noktada teğet yataydır; eğri orada kâse gibiyse çukur, kubbe gibiyse tepe vardır. Bu, işaret tablosu kurmadan karar vermenin kısa yoludur.</p>
+<div class="box def"><h4>Yerel ekstremumlar için ikinci türev testi (Thomas §4.4)</h4>
+<p>\(f'(c)=0\) olsun. \(f''(c)\lt0\) ise \(c\)'de <b>yerel en büyük</b>, \(f''(c)\gt0\) ise <b>yerel en küçük</b> değer vardır. \(f''(c)=0\) ise test sonuç vermez (birinci türev testine dön).</p></div>
+<p><b>Eğri çizim adımları.</b> (1) Tanım kümesi, simetri. (2) \(f'\): kritik noktalar, artan/azalan aralıklar. (3) \(f''\): konkavlık, büküm noktaları. (4) Asimptotlar (Bölüm 3–4). (5) Önemli noktaları işaretleyip eğriyi bu bilgilere uyacak biçimde birleştir.</p>
+<p><b>Örnek.</b> \(f(x)=x^4-4x^3\). \(f'=4x^2(x-3)\): kritik noktalar 0 ve 3. \(f''=12x(x-2)\). \(f''(3)=36\gt0\): \(x=3\)'te yerel en küçük, \(f(3)=-27\). \(f''(0)=0\): test sonuç vermez; \(f'\) 0'ın iki yanında negatif, ekstremum yok. Büküm noktaları: \(x=0\) ve \(x=2\) (\(f''\) işaret değiştirir), \(f(2)=-16\). <b>Sağlama:</b> Yandaki çizimde tablo ve eğri aynı ✓.</p>
+<details class="idea"><summary>İspat fikri: \(f''(c)\gt0\) neden çukur verir?</summary><ol>
+<li>\(f''(c)=\lim_{h\to0}\dfrac{f'(c+h)-f'(c)}{h}=\lim\dfrac{f'(c+h)}{h}\gt0\).</li>
+<li>Limit pozitifse yeterince küçük \(h\) için oran da pozitif: \(h\gt0\)'da \(f'(c+h)\gt0\), \(h\lt0\)'da \(f'(c+h)\lt0\).</li>
+<li>Yani \(f'\), \(c\)'de \(-\)'den \(+\)'ya geçer; birinci türev testi gereği yerel en küçük.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Colin Maclaurin 1742 tarihli <i>Treatise of Fluxions</i>'ta bir kritik noktanın tipini ilk sıfırdan farklı yüksek mertebe türevin işaretiyle belirleyen kuralı verdi; ikinci türev testi bunun ilk adımıdır (O'Connor &amp; Robertson, MacTutor, <i>Colin Maclaurin</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: güç eğrisinin şekli</h4>
+<p>Ünite 9'da yüke aktarılan gücün \(R_L=R_s\)'de en büyük olduğunu gördük. Eğrinin geri kalanı da tasarımda önemlidir: yük direnci tepeden uzaklaştıkça güç önce yavaş, sonra hızlanarak, en sonda yine yavaşlayarak düşer. Düşüşün en hızlı olduğu yer büküm noktasıdır; bunun ötesinde yük direncindeki değişimler gücü az etkiler. Bu bilgi, örneğin bir sensörün çıkış gücünün yük değişimlerine ne kadar duyarlı olduğunu tahmin etmekte kullanılır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=x^3-3x\)'in ekstremumlarını ikinci türev testiyle sınıflandır.
+<details class="ans"><summary>Cevap</summary><div>\(f'=0\Rightarrow x=\pm1\); \(f''=6x\): \(f''(-1)=-6\) (yerel en büyük 2), \(f''(1)=6\) (yerel en küçük \(-2\)).</div></details></li>
+<li>\(f(x)=x+\dfrac4x\) (\(x\gt0\)).
+<details class="ans"><summary>Cevap</summary><div>\(f'=1-4/x^2=0\Rightarrow x=2\); \(f''=8/x^3\gt0\): yerel en küçük \(f(2)=4\).</div></details></li>
+<li>\(f(x)=x^4\) için ikinci türev testi ne der?
+<details class="ans"><summary>Cevap</summary><div>\(f''(0)=0\): sonuç yok. Birinci türev testi: \(f'\) \(-\to+\), yerel (ve mutlak) en küçük.</div></details></li>
+<li>\(f(x)=xe^{-x}\)'in büküm noktası.
+<details class="ans"><summary>Cevap</summary><div>\(f''=(x-2)e^{-x}\): \(x=2\), \(f(2)=2e^{-2}\approx0{,}271\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig tall"><svg id="f2" role="img" aria-label="x⁴ − 4x³ eğri çizimi"></svg></div>
+<div class="ctl"><label for="s2x">x</label><input type="range" id="s2x" min="-1.5" max="4.2" step="0.02" value="1.1"><output id="o2x"></output></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="-0.1481" data-tol="0.003">
+<span class="tag">Zor problem · 2</span>
+<h3>Yük direnci artarken güç en hızlı nerede düşer?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bir kaynağı (açık devre gerilimi \(V\), iç direnci \(R_s\)) bir <b>yük direnci</b> \(R\)'ye bağladığını düşün. Ünite 9'da yükte harcanan gücün \(P(R)=\dfrac{V^2R}{(R+R_s)^2}\) olduğunu ve \(R=R_s\)'de tepe yaptığını gördün. Tepeden sonra \(R\) büyüdükçe güç düşer. "Ne kadar hızlı düştüğü", \(P'(R)\) türevidir; birimi W/Ω'dur: yük direnci 1 Ω artınca gücün yaklaşık kaç watt değiştiği. Bu düşüş hep aynı hızda olmaz: hemen tepeden sonra yavaş başlar (tepede teğet yataydır), sonra hızlanır, en sonda yine yavaşlar (güç sıfıra yaklaşır ama hiç ulaşmaz). En hızlı düşüş, eğrinin kubbe biçiminden (aşağı konkav) kâse biçimine (yukarı konkav) geçtiği <b>büküm noktasında</b>dır. Çizimde \(V\)'yi, \(R_s\)'yi ve yükü değiştir; teğetin eğimini izle.</p></div>
+<p>\(V=10{,}0\) V, \(R_s=5{,}0\ \Omega\). \(P(R)=\dfrac{V^2R}{(R+R_s)^2}\) eğrisinin büküm noktasını bul ve orada gücün yük direncine göre değişim hızını (\(P'\), W/Ω) hesapla.</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Güç eğrisi ve teğet"></svg></div>
+<div class="ctl"><label for="hz2v">V (V)</label><input type="range" id="hz2v" min="7.3" max="16.3" step="1.5" value="13.3"><output id="oz2v"></output>
+<label for="hz2s">R<sub>s</sub> (Ω)</label><input type="range" id="hz2s" min="2.3" max="9.3" step="0.5" value="3.3"><output id="oz2s"></output>
+<label for="hz2r">yük R (Ω)</label><input type="range" id="hz2r" min="0.7" max="39.7" step="1.5" value="21.7"><output id="oz2r"></output>
+<div class="rd" id="hz2d"></div></div></div>
+<div class="try"><label for="i2">P′ (W/Ω):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir kaynağın yükü çalışma sırasında değişebilir (ısınan bir direnç, değişen bir sensör). Tasarımcı, gücün yük değişimine en duyarlı olduğu bölgeyi bilmek ister; çalışma noktasını o bölgeden uzak seçmek kararlılık sağlar.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Duyarlılık \(P'(R)\)'dir. En büyük (mutlak değerce) düşüş \(P'\)'nün ekstremumunda, yani \(P''=0\) olan büküm noktasındadır.</li>
+<li><b>Adım adım çözüm.</b> Ünite 9'dan \(P'(R)=V^2\dfrac{R_s-R}{(R+R_s)^3}\). Bölüm kuralı, \(u=R_s-R\), \(w=(R+R_s)^3\): \(P''=V^2\dfrac{u'w-uw'}{w^2}\), burada
+<div class="eq">\[\begin{aligned}u'w-uw'&=-(R+R_s)^3\\ &\quad-3(R_s-R)(R+R_s)^2\\ &=(R+R_s)^2\,(2R-4R_s)\end{aligned}\]</div>
+<p>\(w^2=(R+R_s)^6\) ile sadeleştirince:</p>
+<div class="eq">\[P''=V^2\frac{2R-4R_s}{(R+R_s)^4}\]</div>
+<p>\(P''=0\Rightarrow R=2R_s=10\ \Omega\). \(R\lt10\)'da \(P''\lt0\), \(R\gt10\)'da \(P''\gt0\): büküm ✓.</p>
+<div class="eq">\[\begin{aligned}P'(10)&=100\cdot\frac{5-10}{15^3}\\ &=\frac{-500}{3375}=-\frac4{27}\\ &\approx-0{,}1481\ \text{W/Ω}\end{aligned}\]</div>
+<b>Sağlama:</b> Sonlu fark: \(P(10{,}5)=4{,}3704\), \(P(9{,}5)=4{,}5184\); \(\dfrac{4{,}3704-4{,}5184}{1}\approx-0{,}148\) ✓. Büküm noktasında güç \(P(10)=1000/225\approx4{,}444\) W, tepe gücün (5 W) yaklaşık %89'u. Birim: V²/Ω² = W/Ω ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> "En hızlı değişim" yine türevin türevine bakmak demekti: \(P'\)'nün ekstremumu, \(P''=0\) ve işaret değişimi, yani büküm noktası. Sonuç \(R=2R_s\), \(V\)'den bağımsızdır; eğrinin şekli yalnızca \(R/R_s\) oranına bağlıdır.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(P''=V^2\dfrac{2R-4R_s}{(R+R_s)^4}=0\Rightarrow R=2R_s=10\ \Omega\); orada \(P'=-4/27\approx-0{,}148\) W/Ω.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="k3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Yatay asimptotlar: çok uzakta eğri neye benzer?</h2>
+<p>Ünite 4'te \(x\to\pm\infty\) iken limitleri gördün. Grafik açısından anlamı şudur: eğri sağa ya da sola uzadıkça bir yatay doğruya yapışıyorsa, o doğru bir <b>yatay asimptot</b>tur.</p>
+<div class="box def"><h4>Tanım (Thomas §2.4)</h4>
+<p>\(\lim_{x\to\infty}f(x)=b\) ya da \(\lim_{x\to-\infty}f(x)=b\) ise \(y=b\) doğrusu \(f\)'nin grafiğinin yatay asimptotudur.</p>
+<p><b>Rasyonel fonksiyonlar.</b> Pay ve paydanın en yüksek dereceli terimleri karşılaştırılır: dereceler eşitse asimptot baş katsayıların oranıdır; payın derecesi küçükse \(y=0\); büyükse yatay asimptot yoktur.</p></div>
+<p><b>Örnek.</b> \(f(x)=\dfrac{2x^2+1}{x^2+1}\): pay ve paydayı \(x^2\)'ye böl: \(\dfrac{2+1/x^2}{1+1/x^2}\to2\). Asimptot \(y=2\). Eğri asimptotu keser mi? \(f(x)=2\iff2x^2+1=2x^2+2\): hiçbir zaman; \(f(x)=2-\dfrac1{x^2+1}\lt2\), eğri hep altta kalır ✓.</p>
+<p><b>Uyarı.</b> Bir eğri yatay asimptotunu kesebilir: \(f(x)=\dfrac{\sin x}{x}\), \(y=0\)'ı sonsuz kez keser ama \(x\to\infty\)'da yine 0'a yaklaşır.</p>
+<details class="idea"><summary>İspat fikri: neden en yüksek dereceler belirler?</summary><ol>
+<li>Pay ve paydayı paydanın en yüksek kuvveti \(x^m\)'ye böl.</li>
+<li>\(\dfrac1{x^k}\to0\) (\(k\gt0\)) olduğundan, daha düşük dereceli bütün terimler sıfıra gider.</li>
+<li>Geriye yalnızca baş terimlerin oranı kalır; payın derecesi daha yüksekse bu oran sınırsız büyür.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p><i>Asimptot</i> sözcüğü Yunanca "birlikte düşmeyen, kesişmeyen" anlamına gelir. Pergeli Apollonius (MÖ 3. yüzyıl) <i>Konikler</i>'de hiperbole sınırsız yaklaşan ama onu kesmeyen doğrulardan söz eder (MacTutor, <i>Apollonius of Perga</i>). Bugünkü tanım daha geniştir: eğri asimptotunu kesebilir; önemli olan uzakta yaklaşmasıdır.</p></div>
+<div class="box eng"><h4>Mühendislikte: geri beslemenin gücü</h4>
+<p>1927'de Bell Laboratuvarları'nda Harold Black, telefon hatlarındaki yükselticilerin bozulmasını önlemek için <i>negatif geri besleme</i>yi buldu: çıkışın bir kesri (\(\beta\)) girişten çıkarılır. Kazancı \(A\) olan bir yükselticinin kapalı çevrim kazancı \(G=\dfrac{A}{1+A\beta}\) olur. \(A\to\infty\) iken \(G\to1/\beta\): devrenin kazancı artık yükselticiye değil, yalnızca iki direncin oranıyla belirlenir; örneğin evirmeyen yükselteçte \(1/\beta=1+R_2/R_1\) (Sedra &amp; Smith, <i>Microelectronic Circuits</i>, 7. baskı, Böl. 2 ve 11).</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=\dfrac{3x-1}{x+2}\)'nin yatay asimptotu.
+<details class="ans"><summary>Cevap</summary><div>Dereceler eşit: \(y=3\).</div></details></li>
+<li>\(f(x)=\dfrac{x}{x^2+1}\).
+<details class="ans"><summary>Cevap</summary><div>Payın derecesi küçük: \(y=0\).</div></details></li>
+<li>\(f(x)=\dfrac{\sqrt{4x^2+1}}{x}\), \(x\to\pm\infty\).
+<details class="ans"><summary>Cevap</summary><div>\(x\to\infty\): \(\sqrt{4+1/x^2}\to2\), \(y=2\). \(x\to-\infty\): \(\sqrt{x^2}=-x\), \(y=-2\). İki farklı asimptot.</div></details></li>
+<li>\(f(x)=e^{-x}\)'in yatay asimptotu.
+<details class="ans"><summary>Cevap</summary><div>\(x\to\infty\)'da \(y=0\); \(x\to-\infty\)'da sınırsız büyür.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Yatay asimptot ve uzaklaştırma"></svg></div>
+<div class="ctl"><label for="s3z">görüş genişliği</label><input type="range" id="s3z" min="2" max="60" step="1" value="5"><output id="o3z"></output></div></div>
+<p class="cap" id="c3"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="99900" data-tol="0.002">
+<span class="tag">Zor problem · 3</span>
+<h3>Yükselticinin kazancı ne kadar büyük olmalı?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>İşlemsel yükselteç</b> (op-amp), iki girişi arasındaki çok küçük gerilim farkını çok büyük bir sayıyla, \(A\) ile çarpan bir yongadır; \(A\)'ya <b>açık çevrim kazancı</b> denir. \(A\) çok büyüktür ama güvenilmezdir: sıcaklıkla, yongadan yongaya değişir. Çözüm <b>negatif geri besleme</b>dir: çıkışın küçük bir kesri \(\beta\) (iki dirençle ayarlanır) girişe geri verilip giriş sinyalinden çıkarılır. Sonuçta devrenin toplam, yani <b>kapalı çevrim</b> kazancı \(G=\dfrac{A}{1+A\beta}\) olur. \(A\) sonsuza giderken \(G\), \(1/\beta\)'ya yaklaşır: bu bir yatay asimptottur. Gerçekte \(A\) sonludur, bu yüzden \(G\) asimptotun biraz altında kalır; aradaki farka <b>kazanç hatası</b> denir. Çizimde \(A\)'yı ve hedef kazancı değiştirip eğrinin asimptota nasıl yaklaştığını izle.</p></div>
+<p>Hedef kazanç \(1/\beta=100\) (yani \(\beta=0{,}01\)). Bağıl kazanç hatası \(\varepsilon=\dfrac{1/\beta-G}{1/\beta}\) en çok \(\%0{,}1\) olacaksa, açık çevrim kazancı \(A\) en az kaç olmalıdır?</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Kapalı çevrim kazancı ve asimptot"></svg></div>
+<div class="ctl"><label for="hz3a">log<sub>10</sub> A</label><input type="range" id="hz3a" min="1.1" max="6.1" step="0.2" value="2.3"><output id="oz3a"></output>
+<label for="hz3b">hedef kazanç 1/β</label><input type="range" id="hz3b" min="11" max="191" step="20" value="51"><output id="oz3b"></output>
+<div class="rd" id="hz3d"></div></div></div>
+<div class="try"><label for="i3">En küçük A:</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Ölçüm yükselticilerinde kazancın tam olarak bilinmesi gerekir; \(\%0{,}1\) hata, 12 bitlik bir ADC'nin birkaç adımına karşılık gelir. Tasarımcı, seçeceği op-amp'in veri sayfasındaki \(A\) değerinin yetip yetmediğini bu hesapla kontrol eder.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(\lim_{A\to\infty}G=\lim\dfrac{1}{1/A+\beta}=\dfrac1\beta\): yatay asimptot. Hata, eğrinin asimptottan uzaklığının asimptota oranıdır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\varepsilon&=1-\beta G=1-\frac{A\beta}{1+A\beta}\\ &=\frac{1}{1+A\beta}\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}\frac1{1+A\beta}&\le0{,}001\\ 1+A\beta&\ge1000\\ A&\ge\frac{999}{0{,}01}=99\,900\end{aligned}\]</div>
+<b>Sağlama:</b> \(A=99\,900\): \(G=\dfrac{99\,900}{1+999}=99{,}9\); hata \(0{,}1/100=\%0{,}1\) ✓. Pratikte: yaygın bir genel amaçlı op-amp olan LM741'in veri sayfasında tipik \(A\) değeri 200 000 (106 dB) verilir; bu durumda \(G=99{,}95\), hata \(\%0{,}05\) ✓. Bu hesap DC ve düşük frekans içindir: LM741'de \(A\) frekansla düşer (kazanç–bant genişliği çarpımı \(\approx1\) MHz, 1 kHz'de \(A\approx1000\)). Ayrıca sezgiyle \(\varepsilon\approx\dfrac{1}{A\beta}\) (\(A\beta\gg1\)): \(1/(99\,900\cdot0{,}01)\approx0{,}001\) ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Yatay asimptot "ideal" davranıştır; mühendislikte gerçek değer onun yakınındadır ve "ne kadar yakın" sorusu bir eşitsizliğe dönüşür. Asimptota yaklaşma hızı (\(\approx1/(A\beta)\)), gereken \(A\)'yı belirler.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(G=\dfrac A{1+A\beta}\to\dfrac1\beta\). Hata \(\dfrac1{1+A\beta}\le10^{-3}\Rightarrow A\ge99\,900\) (yaklaşık 100 dB).</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="k4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Düşey ve eğik asimptotlar, tam eğri çizimi</h2>
+<p>Bir paydanın sıfıra gittiği yerde fonksiyon patlayabilir; grafikte bu, eğrinin bir düşey doğru boyunca sonsuza tırmanmasıdır.</p>
+<div class="box def"><h4>Tanımlar (Thomas §2.5)</h4>
+<p>\(\lim_{x\to a^+}f(x)=\pm\infty\) ya da \(\lim_{x\to a^-}f(x)=\pm\infty\) ise \(x=a\) bir <b>düşey asimptot</b>tur.</p>
+<p>Payın derecesi paydanınkinden tam bir fazlaysa, bölme \(f(x)=mx+n+\dfrac{r(x)}{q(x)}\) verir; kalan terim sıfıra gittiği için \(y=mx+n\) bir <b>eğik asimptot</b>tur.</p></div>
+<p><b>Örnek (tam çizim).</b> \(f(x)=\dfrac{x^2}{x-1}\). Tanım: \(x\ne1\). Bölme: \(f=x+1+\dfrac1{x-1}\), eğik asimptot \(y=x+1\). \(x\to1^+\): \(+\infty\); \(x\to1^-\): \(-\infty\), düşey asimptot \(x=1\).</p>
+<div class="eq">\[\begin{aligned}f'(x)&=1-\frac1{(x-1)^2}=0\\ &\Rightarrow x=0\ \text{ya da}\ x=2\\ f''(x)&=\frac2{(x-1)^3}\end{aligned}\]</div>
+<p>\(f''(0)=-2\): yerel en büyük \(f(0)=0\). \(f''(2)=2\): yerel en küçük \(f(2)=4\). Konkavlık \(x=1\)'de değişir ama orada fonksiyon tanımsızdır: büküm noktası yok. <b>Sağlama:</b> Yukarıdaki ilk çizim ✓.</p>
+<details class="idea"><summary>İspat fikri: kalan terim neden asimptotu verir?</summary><ol>
+<li>\(f(x)-(mx+n)=\dfrac{r(x)}{q(x)}\), burada \(r\)'nin derecesi \(q\)'nunkinden küçüktür.</li>
+<li>Bölüm 3'teki kurala göre bu kesir \(x\to\pm\infty\)'da 0'a gider.</li>
+<li>Yani eğri ile doğru arasındaki dikey uzaklık sıfıra iner: eğri uzakta doğruya yapışır.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>İnce mercek denklemi \(\frac1{d_o}+\frac1{d_i}=\frac1f\) 17. yüzyılda geometrik optiğin gelişmesiyle ortaya çıktı; Kepler 1611 tarihli <i>Dioptrice</i>'de merceklerden geçen ışınları ve görüntü oluşumunu sistemli olarak inceledi; denklemin bugünkü cebirsel biçimi daha sonra yerleşti. Denklemin grafiği bir hiperboldür ve iki asimptotunun da fiziksel bir anlamı vardır: \(d_o=f\)'de görüntü sonsuza kaçar, \(d_o\to\infty\)'da görüntü odak düzlemine yerleşir (OpenStax, <i>University Physics Vol. 3</i>, §2.4).</p></div>
+<div class="box eng"><h4>Mühendislikte: otomatik odaklama</h4>
+<p>Akıllı telefon kameralarında mercek, bir <i>bobinli eyleyici</i> (voice coil motor) ile görüntü algılayıcısına göre mikrometre düzeyinde hassasiyetle ileri geri itilir (toplam hareket yalnızca yaklaşık 0,3–0,5 mm). Telefon kameralarında \(f\approx4{,}5\) mm olduğundan 10 cm'ye odaklanmak için gereken ilerleme yalnızca \(\approx0{,}21\) mm'dir. Uzak bir manzarada mercek, algılayıcıdan tam odak uzaklığı kadar uzaktadır (yatay asimptot); yakın bir nesneye odaklanmak için mercek dışarı itilmelidir. Nesne odak uzaklığına yaklaştıkça gereken itme sınırsız büyür (düşey asimptot); her objektifin bir "en yakın odak mesafesi" olmasının nedeni budur.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=\dfrac{x+1}{x^2-4}\)'ün asimptotları.
+<details class="ans"><summary>Cevap</summary><div>Düşey \(x=2\), \(x=-2\); yatay \(y=0\).</div></details></li>
+<li>\(f(x)=\dfrac{x^2+1}{x}\)'in eğik asimptotu.
+<details class="ans"><summary>Cevap</summary><div>\(f=x+\dfrac1x\): \(y=x\). Düşey asimptot \(x=0\).</div></details></li>
+<li>\(f(x)=\dfrac{x^2-1}{x-1}\)'in düşey asimptotu var mı?
+<details class="ans"><summary>Cevap</summary><div>Hayır: \(x\ne1\) için \(f=x+1\); \(x=1\)'de yalnızca bir delik var, limit 2.</div></details></li>
+<li>\(f(x)=\dfrac{2x^3}{x^2+1}\)'in eğik asimptotu.
+<details class="ans"><summary>Cevap</summary><div>\(2x^3=2x(x^2+1)-2x\): \(f=2x-\dfrac{2x}{x^2+1}\), asimptot \(y=2x\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Eğik asimptota uzaklık"></svg></div>
+<div class="ctl"><label for="s4x">x</label><input type="range" id="s4x" min="1.2" max="12" step="0.1" value="2.6"><output id="o4x"></output></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="5.556" data-tol="0.002">
+<span class="tag">Zor problem · 4</span>
+<h3>Kamera merceği yakın odak için ne kadar ilerlemeli?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bir kamera merceği, bir nesneden gelen ışığı toplayıp arkada keskin bir <b>görüntü</b> oluşturur. Görüntünün keskin olması için görüntü algılayıcısının (fotoğrafı çeken yonganın) tam görüntünün oluştuğu yerde durması gerekir. Üç uzaklık vardır: nesnenin merceğe uzaklığı \(d_o\), görüntünün merceğe uzaklığı \(d_i\) ve merceğin kendine özgü <b>odak uzaklığı</b> \(f\) (örneğin "50 mm objektif"). Bunlar <b>ince mercek denklemi</b> \(\frac1{d_o}+\frac1{d_i}=\frac1f\) ile bağlıdır. Nesne çok uzaktaysa (\(d_o\to\infty\)) görüntü tam \(f\) uzaklığında oluşur; buna "sonsuza odak" denir. Nesne yaklaştıkça görüntü merceğin arkasında daha uzağa kayar, bu yüzden mercek algılayıcıdan uzaklaştırılmalıdır. Bu ileri itme miktarına <b>odak ilerlemesi</b> denir. Çizimde odak uzaklığını ve nesne uzaklığını değiştirip görüntünün nereye kaydığını izle.</p></div>
+<p>Odak uzaklığı \(f=50{,}0\) mm olan bir kamera merceği sonsuza odaklıyken algılayıcıdan \(50{,}0\) mm uzakta. Merceği ince mercek kabul et (gerçek objektifler çok elemanlıdır). Merceğin \(d_o=0{,}500\) m uzaktaki bir devre kartını keskin göstermesi için, sonsuz odak konumuna göre kaç mm ileri itilmesi gerekir? \(d_i(d_o)\)'nun asimptotlarını da yorumla.</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Görüntü uzaklığı ve asimptotlar"></svg></div>
+<div class="ctl"><label for="hz4f">odak uzaklığı f (mm)</label><input type="range" id="hz4f" min="23" max="83" step="6" value="35"><output id="oz4f"></output>
+<label for="hz4d">nesne uzaklığı d<sub>o</sub> (mm)</label><input type="range" id="hz4d" min="130" max="3130" step="100" value="830"><output id="oz4d"></output>
+<div class="rd" id="hz4r"></div></div></div>
+<div class="try"><label for="i4">İlerleme (mm):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Odaklama eyleyicisinin hareket aralığı sınırlıdır. Tasarımcı, en yakın odak mesafesine kadar keskin görüntü almak için merceğin ne kadar ilerlemesi gerektiğini bilmeli ve eyleyiciyi buna göre seçmelidir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Mercek denkleminden \(d_i=\dfrac{f\,d_o}{d_o-f}\). Bu rasyonel fonksiyonun yatay asimptotu sonsuz odağı, düşey asimptotu da en yakın odağın kuramsal sınırını verir. İlerleme \(\Delta=d_i-f\)'dir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\frac1{d_i}&=\frac1f-\frac1{d_o}=\frac{d_o-f}{f\,d_o}\\ d_i&=\frac{f\,d_o}{d_o-f}\end{aligned}\]</div>
+<p>Asimptotlar: \(\lim_{d_o\to\infty}d_i=f\) (yatay, sonsuza odak); \(\lim_{d_o\to f^+}d_i=+\infty\) (düşey, nesne odakta: ışınlar paralel çıkar, görüntü oluşmaz).</p>
+<div class="eq">\[\begin{aligned}d_i&=\frac{50\cdot500}{500-50}=\frac{25\,000}{450}\\ &\approx55{,}556\ \text{mm}\\ \Delta&=d_i-f\approx5{,}556\ \text{mm}\end{aligned}\]</div>
+<b>Sağlama:</b> \(\frac1{500}+\frac1{55{,}556}=0{,}002+0{,}018=0{,}020=\frac1{50}\) ✓. Ayrıca \(\Delta=d_i-f=\dfrac{f^2}{d_o-f}=\dfrac{2500}{450}\) ✓; bu biçim, ilerlemenin \(d_o\) büyüdükçe 0'a gittiğini (yatay asimptot) açıkça gösterir. Birim mm ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> İki asimptot, bir objektifin iki fiziksel sınırıdır: uzak manzara (\(\Delta\to0\)) ve yakın odak (\(\Delta\to\infty\)). Eğrinin bu iki doğru arasında nasıl büküldüğünü bilmek, eyleyici aralığının hangi yakın odak mesafesine yeteceğini söyler.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(d_i=\dfrac{fd_o}{d_o-f}\): yatay asimptot \(d_i=f\), düşey asimptot \(d_o=f\). \(\Delta=\dfrac{f^2}{d_o-f}=\dfrac{2500}{450}\approx5{,}556\) mm.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §2.4 Tek taraflı limitler ve sonsuzda limitler, §2.5 Sonsuz limitler ve düşey asimptotlar, §4.4 Konkavlık ve eğri çizimi. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §4.5 Derivatives and the Shape of a Graph, §4.6 Limits at Infinity and Asymptotes. openstax.org</li>
+<li>S. Staniford, V. Paxson, N. Weaver, "How to 0wn the Internet in Your Spare Time", <i>Proc. 11th USENIX Security Symposium</i>, 2002.</li>
+<li>A. S. Sedra, K. C. Smith, <i>Microelectronic Circuits</i>, Oxford University Press, 7. baskı, Böl. 2 (Operational Amplifiers) ve Böl. 11 (Feedback). Texas Instruments, <i>LM741 Operational Amplifier</i> veri sayfası.</li>
+<li>OpenStax, <i>University Physics Volume 3</i>, §2.4 Thin Lenses, §2.6 The Camera. openstax.org</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Pierre François Verhulst; Colin Maclaurin; Apollonius of Perga</i>.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero ---------- */
+const fR=x=>x*x/(x-1),d2R=x=>2/Math.pow(x-1,3);
+const dHero=mount('hero',(W,H)=>{const x=val('sX');const g=axes(W,H,{x:[-3,5],y:[-6,10],xl:'x',yl:'y',dy:2});let s=g.s;
+s+=ln(g.X(1),g.Y(-6),g.X(1),g.Y(10),C.m,1.4,'6 5')+ln(g.X(-3),g.Y(-2),g.X(5),g.Y(6),C.m,1.4,'6 5');
+s+=pa(fpSafe(fR,g.X,g.Y,-3,0.93,200,[-6,10]),C.c,2.6)+pa(fpSafe(fR,g.X,g.Y,1.1,5,200,[-6,10]),C.ok,2.6);
+const ok=Math.abs(x-1)>0.08;if(ok){const y=fR(x);if(y>-6&&y<10)s+=dot(g.X(x),g.Y(y),C.b,6)}
+$('heroT').innerHTML=[['x',F(x,2)],['f(x)',ok?F(fR(x),3):'tanımsız'],['f(x) − (x+1)',ok?F(fR(x)-x-1,3):'—'],["f″(x)",ok?F(d2R(x),3)+(d2R(x)>0?' (yukarı konkav)':' (aşağı konkav)'):'—']].map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td></tr>`).join('');return s});
+bindRange(['sX'],dHero,[v=>F(v,2)]);
+
+/* ---------- 1 ---------- */
+const f1=x=>x*x*x-3*x*x,d1f=x=>6*x-6;
+const d1=mount('f1',(W,H)=>{const x=val('s1x');const h=H/2;let s='';
+const g1=axes(W,h,{x:[-1,3],y:[-5,1],yl:'f',ny:2,noxt:true,xl:''});s+=g1.s+pa(fp(f1,g1.X,g1.Y,-1,1,150),C.c,2.6)+pa(fp(f1,g1.X,g1.Y,1,3,150),C.ok,2.6)+tanline(f1,g1,x,x-0.6,x+0.6,C.b,2)+dot(g1.X(x),g1.Y(f1(x)),C.b,5)+dot(g1.X(1),g1.Y(-2),C.k,4);
+const g2=axes(W,h,{x:[-1,3],y:[-13,13],yl:'f″',ny:2,xl:'x'});s+=`<g transform="translate(0,${h})">`+g2.s+pa(fp(d1f,g2.X,g2.Y,-1,3,50),C.a,2.5)+dot(g2.X(x),g2.Y(d1f(x)),C.b,5)+'</g>';
+const d=d1f(x);$('c1').textContent=`f = x³ − 3x². x = ${F(x,2)}: f″ = ${F(d,2)} ${Math.abs(d)<0.07?'(≈ 0: büküm noktası)':d>0?'> 0, yukarı konkav (kâse)':'< 0, aşağı konkav (kubbe)'}. Turuncu: aşağı konkav, yeşil: yukarı konkav.`;return s});
+bindRange(['s1x'],d1,[v=>F(v,2)]);
+
+const dZ1=mount('f1h',(W,H)=>{const r=val('hz1r'),N0=val('hz1n'),t=val('hz1t'),K=10000,A=(K-N0)/N0;const N=u=>K/(1+A*Math.exp(-r*u));const Nd=u=>r*N(u)*(1-N(u)/K);
+const g=axes(W,H,{x:[0,20],y:[0,11000],xl:'t (saat)',yl:'N',m:{l:52},dx:5,dy:5000});let s=hband(g,W,0,K/2,C.a,.06)+g.s;
+s+=pa(fp(N,g.X,g.Y,0,20,300),C.c,2.6)+tanline(N,g,t,Math.max(0,t-1.2),Math.min(20,t+1.2),C.b,2)+dot(g.X(t),g.Y(N(t)),C.b,6);
+const cc=r*N(t)*(1-2*N(t)/K);
+$('hz1d').innerHTML=`t = ${F(t,2)} saat: bulaşmış ${F(N(t),0)} sunucu, yayılma hızı <b>${F(Nd(t),0)} sunucu/saat</b>; eğri burada ${cc>0?'yukarı konkav (hız artıyor)':'aşağı konkav (hız azalıyor)'}`;return s});
+bindRange(['hz1r','hz1n','hz1t'],dZ1,[v=>F(v,2),v=>F(v,0),v=>F(v,2)]);
+
+/* ---------- 2 ---------- */
+const f2=x=>x*x*x*x-4*x*x*x,df2=x=>4*x*x*(x-3),dd2=x=>12*x*(x-2);
+const d2=mount('f2',(W,H)=>{const x=val('s2x');const g=axes(W,H,{x:[-1.5,4.2],y:[-32,16],xl:'x',yl:'y',dy:8});let s=g.s;
+s+=pa(fp(f2,g.X,g.Y,-1.5,4.2,300),C.k,2.6)+tanline(f2,g,x,x-0.5,x+0.5,C.b,2)+dot(g.X(x),g.Y(f2(x)),C.b,6);
+[[3,-27,C.no],[0,0,C.a],[2,-16,C.a]].forEach(p=>s+=dot(g.X(p[0]),g.Y(p[1]),p[2],4));
+const sg=v=>Math.abs(v)<0.05?'0':v>0?'+':'−';
+$('c2').textContent=`f = x⁴ − 4x³. x = ${F(x,2)}: f′ işareti ${sg(df2(x))}, f″ işareti ${sg(dd2(x))}. Kırmızı: yerel en küçük (3; −27); petrol: büküm noktaları (0; 0) ve (2; −16).`;return s});
+bindRange(['s2x'],d2,[v=>F(v,2)]);
+
+const dZ2=mount('f2h',(W,H)=>{const V=val('hz2v'),Rs=val('hz2s'),R=val('hz2r');const P=r=>V*V*r/((r+Rs)*(r+Rs)),Pd=r=>V*V*(Rs-r)/Math.pow(r+Rs,3);
+const ym=Math.ceil(V*V/(4*Rs)*1.15);const g=axes(W,H,{x:[0,40],y:[0,ym],xl:'R (Ω)',yl:'P (W)',m:{l:40},dx:10,ny:4});let s=g.s;
+s+=pa(fp(P,g.X,g.Y,0,40,300),C.k,2.6)+tanline(P,g,R,Math.max(0,R-5),Math.min(40,R+5),C.b,2)+dot(g.X(R),g.Y(P(R)),C.b,6);
+$('hz2d').innerHTML=`V = ${F(V,1)} V, R<sub>s</sub> = ${F(Rs,1)} Ω, R = ${F(R,1)} Ω: P = ${F(P(R),3)} W, teğet eğimi P′ = <b>${F(Pd(R),4)} W/Ω</b>`;return s});
+bindRange(['hz2v','hz2s','hz2r'],dZ2,[v=>F(v,1),v=>F(v,1),v=>F(v,1)]);
+
+/* ---------- 3 ---------- */
+const f3=x=>(2*x*x+1)/(x*x+1);
+const d3=mount('f3',(W,H)=>{const z=val('s3z');const g=axes(W,H,{x:[-z,z],y:[0,2.6],xl:'x',yl:'y',dy:1,nx:4});let s=g.s;
+s+=ln(g.X(-z),g.Y(2),g.X(z),g.Y(2),C.m,1.4,'6 5')+pa(fp(f3,g.X,g.Y,-z,z,400),C.a,2.6);
+$('c3').textContent=`f(x) = (2x² + 1)/(x² + 1), görüş [−${z}; ${z}]. x = ${z}'de f = ${F(f3(z),4)}, asimptota uzaklık ${F(2-f3(z),4)}. Genişlettikçe eğri y = 2'ye yapışır.`;return s});
+bindRange(['s3z'],d3,[v=>F(v,0)]);
+
+const dZ3=mount('f3h',(W,H)=>{const la=val('hz3a'),ib=val('hz3b'),A=Math.pow(10,la),b=1/ib;const G=l=>{const a=Math.pow(10,l);return a/(1+a*b)};
+const g=axes(W,H,{x:[1,6.2],y:[0,ib*1.15],xl:'log₁₀ A',yl:'G',m:{l:44,t:30},dx:1,ny:4});let s=g.s;
+s+=ln(g.X(1),g.Y(ib),g.X(6.2),g.Y(ib),C.m,1.4,'6 5')+tx(g.X(1.1),g.Y(ib)-6,'asimptot 1/β',{cl:'s',c:C.m});
+s+=pa(fp(G,g.X,g.Y,1,6.2,200),C.a,2.6)+dot(g.X(la),g.Y(G(la)),C.c,6);
+const e=1/(1+A*b);
+$('hz3d').innerHTML=`A = ${F(A,0)}, 1/β = ${ib}: G = ${F(A/(1+A*b),3)}, kazanç hatası <b>%${F(100*e,3)}</b>`;return s});
+bindRange(['hz3a','hz3b'],dZ3,[v=>F(v,1),v=>F(v,0)]);
+
+/* ---------- 4 ---------- */
+const d4=mount('f4',(W,H)=>{const x=val('s4x');const g=axes(W,H,{x:[0,12],y:[0,14],xl:'x',yl:'y',dx:2,dy:2});let s=g.s;
+s+=ln(g.X(0),g.Y(1),g.X(12),g.Y(13),C.m,1.4,'6 5')+ln(g.X(1),g.Y(0),g.X(1),g.Y(14),C.m,1.4,'6 5');
+s+=pa(fpSafe(fR,g.X,g.Y,1.05,12,300,[0,14]),C.ok,2.6);const y=fR(x);if(y<14)s+=ln(g.X(x),g.Y(y),g.X(x),g.Y(x+1),C.c,2.5)+dot(g.X(x),g.Y(y),C.b,5);
+$('c4').textContent=`f(x) = x²/(x − 1), x = ${F(x,1)}: f(x) − (x + 1) = 1/(x − 1) = ${F(1/(x-1),3)}. Turuncu dikey çizgi bu farkı gösterir; x büyüdükçe sıfıra iner.`;return s});
+bindRange(['s4x'],d4,[v=>F(v,1)]);
+
+const dZ4=mount('f4h',(W,H)=>{const f=val('hz4f'),d=val('hz4d');const di=u=>f*u/(u-f);
+const g=axes(W,H,{x:[0,3200],y:[0,4*f],xl:'d_o (mm)',yl:'d_i (mm)',m:{l:44},dx:1000,ny:4});let s=g.s;
+s+=ln(g.X(0),g.Y(f),g.X(3200),g.Y(f),C.m,1.4,'6 5')+ln(g.X(f),g.Y(0),g.X(f),g.Y(4*f),C.m,1.4,'6 5');
+s+=pa(fpSafe(di,g.X,g.Y,f*1.02,3200,400,[0,4*f]),C.b,2.6)+dot(g.X(d),g.Y(di(d)),C.c,6);
+$('hz4r').innerHTML=`f = ${f} mm, d<sub>o</sub> = ${d} mm: görüntü d<sub>i</sub> = ${F(di(d),3)} mm, mercek ilerlemesi <b>${F(di(d)-f,3)} mm</b>`;return s});
+bindRange(['hz4f','hz4d'],dZ4,[v=>F(v,0),v=>F(v,0)]);
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="09-ekstremum-odt.html"><small>Önceki ünite</small><b>Ekstremum problemleri ve ortalama değer teoremi</b></a><span class="m1-pn-bos"></span></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>
