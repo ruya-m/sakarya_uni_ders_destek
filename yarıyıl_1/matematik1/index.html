@@ -93,6 +93,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 @media(max-width:600px){body{font-size:16px}.map{height:200px}.stats b{font-size:24px}.resume .go{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ai-note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -131,6 +132,16 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify
    </div>
   </div>
  </section>
+ <section class="band" style="padding-top:0" aria-labelledby="h-cs">
+  <div class="wrap">
+   <h2 id="h-cs">Çalışma soruları</h2>
+   <p>2016–2024 arası çıkmış MAT-I sınavlarından seçilmiş 50 çoktan seçmeli soru (25 vize, 25 final). Bir kısmı birebir, bir kısmı sayıları değiştirilerek alındı; ★ işaretli sorular farklı yıllarda aynen sorulmuş. Önce soruları çöz, sonra çözümlü kitapçığa bak.</p>
+   <div class="how">
+    <div><h3>Soru kitapçığı</h3><p>50 soru · 12 sayfa · vize (Ünite 1–5) ve final (Ünite 5–10), temel/orta/zor sırasıyla.</p><p><a class="btn" href="calisma/MAT111-test-seti-sorular.pdf">Soruları aç (PDF)</a></p></div>
+    <div><h3>Çözümlü kitapçık</h3><p>39 sayfa · her soru için konu özeti, adım adım çözüm, çeldiricilerin hangi hatadan geldiği ve yol haritası.</p><p><a class="btn" href="calisma/MAT111-test-seti-cozumler.pdf">Çözümleri aç (PDF)</a></p></div>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer class="band">
@@ -139,6 +150,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify
   <button class="btn" id="reset" type="button">İlerlemeyi sıfırla</button>
  </div>
  <div class="wrap"><p>Kaynaklar: G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri) ve çözümlü örnekleri; OpenStax <i>Calculus</i> Cilt 1; MIT OpenCourseWare 18.01. Her ünitenin kendi kaynakçası sayfasının sonundadır.</p></div>
+ <div class="wrap"><p class="ai-note">Bu site <b>Claude</b> (Anthropic'in yapay zekâ asistanı) ile hazırlandı. Yapay zekâ hata yapabilir: anlatımlar, çözümler ve sayısal sonuçlar özenle kontrol edildi ama yanlış olabilir. Site resmî bir ders kaynağı değildir; sınava hazırlanırken ders kitabını ve hocanın notlarını esas al. İçerikten doğabilecek sonuçlardan sorumluluk kabul edilmez.</p></div>
 </footer>
 
 <script src="assets/uniteler.js"></script>
