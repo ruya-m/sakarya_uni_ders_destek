@@ -296,15 +296,39 @@ window.M1={
    ],
    "zor": 4,
    "alistirma": 16
+  },
+  {
+   "no": 9,
+   "dosya": "09-ekstremum-odt.html",
+   "id": "ekstremum",
+   "harita": "Ekstremum",
+   "kisa": "Ekstremum problemleri ve ortalama değer teoremi",
+   "bolum": "Thomas §4.1–4.3, §4.5",
+   "ozet": "Mutlak ve yerel ekstremum, Rolle ve ortalama değer teoremi, monotonluk, optimizasyon; güç aktarımı, hız koridoru, termal kamera, sac kutu.",
+   "baslik": "Ekstremum problemleri ve ortalama değer teoremi",
+   "bolumler": [
+    {
+     "id": "k1",
+     "t": "1 Ekstremum değerler: tepe ve çukurlar nerede olabilir?"
+    },
+    {
+     "id": "k2",
+     "t": "2 Ortalama değer teoremi: ortalama hız bir anda gerçekleşir"
+    },
+    {
+     "id": "k3",
+     "t": "3 Monotonluk ve birinci türev testi"
+    },
+    {
+     "id": "k4",
+     "t": "4 Uygulamalı optimizasyon: sözden fonksiyona"
+    }
+   ],
+   "zor": 4,
+   "alistirma": 16
   }
  ],
  "yakinda": [
-  {
-   "no": 9,
-   "harita": "Ekstremum",
-   "kisa": "Ekstremum problemleri ve ortalama değer teoremi",
-   "bolum": "Thomas §4.1–4.3, §4.5"
-  },
   {
    "no": 10,
    "harita": "Grafik",

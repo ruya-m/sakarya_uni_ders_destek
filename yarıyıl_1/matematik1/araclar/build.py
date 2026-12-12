@@ -45,11 +45,13 @@ UNITELER = [
     dict(dosya="08-lhopital.html", id="lhopital", harita="L'Hôpital", kisa="Belirsiz şekiller ve L'Hôpital kuralı",
          bolum="Thomas §4.6",
          ozet="0/0, ∞/∞, 0·∞, ∞−∞ ve üstel belirsizlikler; rezonans, algoritma yarışı, entropi, paket hata oranı."),
+    dict(dosya="09-ekstremum-odt.html", id="ekstremum", harita="Ekstremum", kisa="Ekstremum problemleri ve ortalama değer teoremi",
+         bolum="Thomas §4.1–4.3, §4.5",
+         ozet="Mutlak ve yerel ekstremum, Rolle ve ortalama değer teoremi, monotonluk, optimizasyon; güç aktarımı, hız koridoru, termal kamera, sac kutu."),
 ]
 
 # Henüz hazırlanmamış konular (ders öğrenme çıktılarındaki sırayla). Ana sayfada soluk kart olarak görünür.
 YAKINDA = [
-    dict(no=9, harita="Ekstremum", kisa="Ekstremum problemleri ve ortalama değer teoremi", bolum="Thomas §4.1–4.3, §4.5"),
     dict(no=10, harita="Grafik", kisa="Konkavlık, asimptotlar ve eğri çizimi", bolum="Thomas §4.4, §2.4–2.5"),
 ]
 

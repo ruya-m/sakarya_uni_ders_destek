@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekstremum problemleri ve ortalama değer teoremi · Matematik 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+/* VOICE  sakin, kesin, öğretici: bir mühendisin kareli defteri
+   IDEA   kareli kâğıt + üç kalem: petrol yeşili (ana fikir), çivit (ikinci parça / karşılaştırma), kehribar (sonuç, ε-bandı)
+   COLOUR beyaz kâğıt, mürekkep #17211f; petrol #0f766e önde, çivit #4338ca destek, kehribar #b45309 sonucu işaretler
+          (Fizik 111'in pembe/mavisinden ayrışır; aynı nötr zemin ve tipografi)
+   TYPE   Archivo 800 başlık + IBM Plex Sans metin + STIX Two Text sembol; formüller KaTeX
+   LAYOUT renkli başlık bandı, altında tam genişlik canlı çizim; bölümlerde metin solda, yapışkan çizim sağda;
+          telefonda başlık, çizim, denetimler alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1413);--ink:light-dark(#17211f,#e6eeec);--mute:light-dark(#4d5c59,#a6b5b1);
+--paper:light-dark(#fbfdfc,#111a18);--grid:light-dark(#e1ece8,#1b2926);--grid2:light-dark(#c4dad3,#29403a);
+--a:light-dark(#0f766e,#3ed1c0);--b:light-dark(#4338ca,#a5b0ff);--c:light-dark(#b45309,#fbb84a);
+--tint:light-dark(#f3f7f6,#152020);--line:light-dark(#d3dfdb,#2a3a36);
+--ok:light-dark(#15803d,#5fd38d);--no:light-dark(#b91c1c,#ff8a80);
+--band1:light-dark(#0f5f58,#0b3a36);--band2:light-dark(#3730a3,#1f1b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .read p,.hero .read .cap{color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:400px;touch-action:none}
+.read{background:var(--bg);color:var(--ink);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.eq .katex-display{margin:.2em 0}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mth,i.v{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.def{border-left:4px solid var(--a);border-radius:0 12px 12px 0;background:var(--tint)}
+.def h4{color:var(--a)}
+details.idea{border:1px dashed var(--b);border-radius:12px;padding:6px 14px;margin:1em 0}
+details.idea>summary{color:var(--b)}
+details.idea ol{padding-left:1.3em}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.kav{border-left:4px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:.7em 0}
+.kav h4{margin:0 0 .3em;color:var(--b)}
+.kav p{margin:.3em 0}
+.ctl .rd{grid-column:1/-1;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctl .rd b{color:var(--ink)}
+.ctl .btns{grid-column:1/-1;margin:0}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:320px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.katex{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- m1:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /m1:head -->
+</head>
+<body data-unite="ekstremum">
+<!-- m1:bar -->
+<div class="m1-bar"><div class="m1-in"><a class="m1-home" href="../index.html"><span aria-hidden="true">←</span> Matematik 1</a><span class="m1-pos">Ünite 9/10</span><span class="m1-prog" aria-live="polite"></span></div></div>
+<!-- /m1:bar -->
+<header class="hero band">
+<div class="wrap">
+<h1>Ekstremum problemleri ve ortalama değer teoremi</h1>
+<p class="lede">Mühendisliğin büyük kısmı "en"lerle ilgilidir: en çok güç, en az malzeme, en kısa süre. Türev bu sorulara tek bir ipucuyla cevap verir: düzgün bir tepe ya da çukurda teğet yataydır. Bu ünitede en büyük ve en küçük değerleri sistemli olarak bulacak, ortalama değer teoreminin "ortalama hız bir anda mutlaka gerçekleşir" sözünü kanıtlayacak ve bu fikirleri bir yükseltici, bir hız koridoru, bir termal kamera ve bir cihaz kutusu üzerinde kullanacaksın.</p>
+<p class="meta">Sakarya Üniversitesi BSM · MAT 111 · Thomas Calculus §4.1–4.3, §4.5 · Ders öğrenme çıktısı 9</p>
+<div class="panel herofig">
+<div class="fig"><svg id="hero" role="img" aria-label="Ortalama değer teoremi: kesen ve paralel teğet"></svg></div>
+<div class="read">
+<h4>Kesene paralel bir teğet her zaman vardır</h4>
+<p class="cap" style="margin-top:0">\([a,b]\) aralığının uçlarını birleştiren kesenin eğimi, fonksiyonun ortalama değişim hızıdır. Ortalama değer teoremi: aralığın içinde, teğetin bu kesene paralel olduğu en az bir \(c\) noktası vardır. Sağ ucu kaydır.</p>
+<table id="heroT"></table>
+<div class="ctl" style="padding:10px 0 0;border:0"><label for="sB">b</label><input type="range" id="sB" min="0.6" max="3.4" step="0.01" value="2.6"><output id="oB"></output></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="scroll">
+<a class="pa" href="#k1">1 Ekstremum değerler</a><a class="pa" href="#k2">2 Ortalama değer teoremi</a><a class="pa" href="#k3">3 Monotonluk ve birinci türev testi</a><a class="pa" href="#k4">4 Uygulamalı optimizasyon</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- ================= 1 ================= -->
+<section class="band" id="k1"><div class="wrap sec">
+<div>
+<h2><span class="n">1</span> Ekstremum değerler: tepe ve çukurlar nerede olabilir?</h2>
+<p>\(f\)'nin bir \(D\) kümesindeki <b>mutlak (global) en büyük değeri</b>, her \(x\in D\) için \(f(x)\le f(c)\) olan \(f(c)\)'dir; en küçük değer benzer biçimde tanımlanır. <b>Yerel</b> en büyük değer ise yalnızca \(c\)'nin yakınındaki noktalarla karşılaştırılır. Her ikisine birden <b>ekstremum</b> denir.</p>
+<div class="box def"><h4>İki temel teorem (Thomas §4.1)</h4>
+<p><b>Ekstremum değer teoremi.</b> \(f\), kapalı ve sınırlı \([a,b]\) aralığında sürekli ise bu aralıkta mutlak en büyük ve en küçük değerlerini alır.</p>
+<p><b>Yerel ekstremum için birinci türev teoremi (Fermat).</b> \(f\)'nin iç bir \(c\) noktasında yerel ekstremumu varsa ve \(f'(c)\) varsa, \(f'(c)=0\)'dır.</p></div>
+<p>\(f'(c)=0\) olan ya da \(f'(c)\)'nin tanımsız olduğu iç noktalara <b>kritik nokta</b> denir. Buradan kapalı aralık yöntemi çıkar:</p>
+<ol>
+<li>\((a,b)\) içindeki bütün kritik noktaları bul.</li>
+<li>\(f\)'yi kritik noktalarda ve iki uçta (\(a\), \(b\)) hesapla.</li>
+<li>Bu değerlerin en büyüğü mutlak en büyük, en küçüğü mutlak en küçük değerdir.</li>
+</ol>
+<p><b>Örnek.</b> \(f(x)=x^3-3x\), \([-2,\,2{,}5]\). \(f'(x)=3x^2-3=0\Rightarrow x=\pm1\). Değerler: \(f(-2)=-2\), \(f(-1)=2\), \(f(1)=-2\), \(f(2{,}5)=8{,}125\). Mutlak en büyük \(8{,}125\) (uçta), mutlak en küçük \(-2\) (\(x=-2\) ve \(x=1\)'de). <b>Sağlama:</b> Yandaki çizimde aralığı aynı seç ✓.</p>
+<p><b>Uyarı.</b> \(f'(c)=0\) ekstremum için gerekir, ama yetmez: \(f(x)=x^3\)'te \(f'(0)=0\), ancak 0'da ne tepe ne çukur vardır.</p>
+<details class="idea"><summary>İspat fikri: tepede teğet neden yataydır?</summary><ol>
+<li>\(c\)'de yerel en büyük değer olsun. \(c\)'ye yakın her \(x\) için \(f(x)-f(c)\le0\).</li>
+<li>Sağdan (\(x\gt c\)): \(\dfrac{f(x)-f(c)}{x-c}\le0\), limiti \(f'(c)\le0\). Soldan (\(x\lt c\)): payda negatif, oran \(\ge0\), limiti \(f'(c)\ge0\).</li>
+<li>İkisi birden yalnızca \(f'(c)=0\) iken doğrudur. (Uç noktalarda yalnızca bir taraf olduğu için bu akıl yürütme çalışmaz; bu yüzden uçlar ayrıca kontrol edilir.)</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Pierre de Fermat 1630'larda, türev kavramı henüz yokken, en büyük ve en küçük değerleri bulmak için bir yöntem geliştirdi: \(f(x)\) ile \(f(x+e)\)'yi "neredeyse eşit" sayıp \(e\)'ye bölüyor, sonra \(e\)'yi atıyordu. Bu, bugün \(f'(x)=0\) koşulu dediğimiz şeydir (MacTutor, <i>Pierre de Fermat</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: en büyük güç aktarımı</h4>
+<p>Her gerçek kaynağın (pil, sinyal üreteci, anten) bir iç direnci \(R_s\) vardır. Yüke aktarılan güç \(P(R_L)=\dfrac{V^2R_L}{(R_s+R_L)^2}\)'dir ve türevi sıfıra eşitlenince \(R_L=R_s\) bulunur: yük direnci kaynak direncine eşitken güç en büyüktür (Alexander &amp; Sadiku, <i>Fundamentals of Electric Circuits</i>, §4.8). Radyo frekanslarında kaynak, kablo ve anten aynı empedansa (çoğunlukla 50 Ω) "uydurulur"; böylece hem aktarılan güç en büyük olur hem de sinyal yansımaları önlenir (empedans uydurma). Dikkat: \(R_L=R_s\) iken verim yalnızca %50'dir, gücün yarısı kaynağın içinde ısıya dönüşür. Şebeke ve güç elektroniğinde amaç verim olduğu için \(R_L\gg R_s\) seçilir.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=x^3-3x\)'in \([-2,2]\)'deki mutlak ekstremumları.
+<details class="ans"><summary>Cevap</summary><div>Adaylar: \(f(-2)=-2\), \(f(-1)=2\), \(f(1)=-2\), \(f(2)=2\). En büyük 2 (\(x=-1\) ve \(2\)), en küçük \(-2\) (\(x=-2\) ve \(1\)).</div></details></li>
+<li>\(f(x)=x^{2/3}\), \([-1,8]\).
+<details class="ans"><summary>Cevap</summary><div>\(f'=\tfrac23x^{-1/3}\), \(x=0\)'da tanımsız: kritik nokta. \(f(-1)=1\), \(f(0)=0\), \(f(8)=4\). En büyük 4, en küçük 0.</div></details></li>
+<li>\(f(x)=|x|\)'in \([-1,2]\)'deki en küçük değeri nerededir? Fermat teoremiyle çelişir mi?
+<details class="ans"><summary>Cevap</summary><div>\(x=0\)'da, değeri 0. \(f'(0)\) yok; teorem yalnızca türev varsa \(f'=0\) der, çelişki yok. Bu yüzden türevin tanımsız olduğu noktalar da kritik noktadır.</div></details></li>
+<li>\(f(x)=x^3\)'ün \(x=0\)'da ekstremumu var mı?
+<details class="ans"><summary>Cevap</summary><div>Hayır: \(f'(0)=0\) ama \(x\lt0\)'da \(f\lt0\), \(x\gt0\)'da \(f\gt0\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Kapalı aralıkta ekstremumlar"></svg></div>
+<div class="ctl"><label for="s1a">a</label><input type="range" id="s1a" min="-2.5" max="0.5" step="0.05" value="-2"><output id="o1a"></output>
+<label for="s1b">b</label><input type="range" id="s1b" min="0.6" max="2.6" step="0.05" value="2.5"><output id="o1b"></output></div></div>
+<p class="cap" id="c1"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="8.816" data-tol="0.002">
+<span class="tag">Zor problem · 1</span>
+<h3>Ayarlı yükte en büyük güç</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Gerçek bir pil ya da güç kaynağını, ideal bir \(V\) gerilim kaynağı ile ona seri bağlı gizli bir direnç gibi düşün; bu dirence <b>iç direnç</b> \(R_s\), \(V\)'ye de hiçbir şey bağlı değilken ölçülen <b>açık devre gerilimi</b> denir. Kaynağa bir <b>yük</b> (lamba, hoparlör, ısıtıcı; direnci \(R_L\)) bağlayınca akım hem iç dirençten hem yükten geçer. Yükte harcanan <b>güç</b> (watt, W), yükün saniyede aldığı enerjidir. İki aşırı uç düşün: yük direnci sıfıra yakınsa akım büyüktür ama yükün üzerinde neredeyse hiç gerilim kalmaz; yük direnci çok büyükse gerilim büyüktür ama akım neredeyse sıfırdır. İki durumda da güç küçüktür; arada bir yerde en büyük olmalıdır. Ama bu "en büyük" nokta, yükün alabileceği değerler aralığının içinde olmayabilir. Kapalı bir aralıkta en büyük değer ya bir kritik noktada ya da aralığın bir ucundadır. Çizimde kaynak direncini ve yükü değiştirip güç eğrisini izle.</p></div>
+<p>Bir test düzeneğinde açık devre gerilimi \(V=12{,}0\) V, iç direnci \(R_s=4{,}0\ \Omega\) olan bir kaynak, ayarlı bir yük direncini besliyor. Yük direnci yalnızca \(1{,}0\ \Omega\le R_L\le3{,}0\ \Omega\) aralığında ayarlanabiliyor. Yükteki güç \(P(R_L)=\dfrac{V^2R_L}{(R_s+R_L)^2}\). Bu aralıkta yükün çekebileceği <b>en büyük</b> güç kaç watt'tır?</p>
+<div class="panel"><div class="fig short"><svg id="f1h" role="img" aria-label="Güç–yük direnci eğrisi"></svg></div>
+<div class="ctl"><label for="hz1s">kaynak direnci R<sub>s</sub> (Ω)</label><input type="range" id="hz1s" min="2.15" max="7.75" step="0.7" value="6.35"><output id="oz1s"></output>
+<label for="hz1r">yük R<sub>L</sub> (Ω)</label><input type="range" id="hz1r" min="0.55" max="9.85" step="0.3" value="5.05"><output id="oz1r"></output>
+<div class="rd" id="hz1t"></div></div></div>
+<div class="try"><label for="i1">En büyük güç (W):</label><input id="i1" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Gerçek düzeneklerde parametreler her değeri alamaz: ayarlı direncin bir alt ve üst sınırı vardır. "Türevi sıfıra eşitle" alışkanlığı, kritik nokta aralığın dışında kaldığında yanlış cevap verir; kapalı aralık yöntemi bunu yakalar.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Ekstremum değer teoremi: \(P\), \([1,3]\)'te sürekli olduğu için en büyük değerini alır. Adaylar: aralık içindeki kritik noktalar ve iki uç.</li>
+<li><b>Adım adım çözüm.</b>
+<p>Bölüm kuralı: \(P'=V^2\dfrac{N}{(R_s+R_L)^4}\), burada pay</p>
+<div class="eq">\[\begin{aligned}N&=(R_s+R_L)^2-2R_L(R_s+R_L)\\ &=(R_s+R_L)(R_s-R_L)\end{aligned}\]</div>
+<p>Ortak \((R_s+R_L)\) çarpanı sadeleşince:</p>
+<div class="eq">\[P'(R_L)=V^2\frac{R_s-R_L}{(R_s+R_L)^3}\]</div>
+<p>\(P'=0\Rightarrow R_L=R_s=4\ \Omega\): bu nokta \([1,3]\)'ün <b>dışında</b>. Aralıkta \(R_L\lt4\) olduğundan \(P'\gt0\): güç sürekli artıyor. Yalnızca uçlar aday:</p>
+<div class="eq">\[\begin{aligned}P(1)&=\frac{144\cdot1}{5^2}=5{,}760\ \text{W}\\ P(3)&=\frac{144\cdot3}{7^2}=\frac{432}{49}\\ &\approx8{,}816\ \text{W}\end{aligned}\]</div>
+En büyük güç \(R_L=3\ \Omega\)'da, \(\approx8{,}816\) W. <b>Sağlama:</b> Sınırsız durumda \(R_L=4\): \(144\cdot4/64=9\) W; aralık kısıtlı olduğu için cevap bundan biraz küçük olmalı ✓ (\(8{,}816\lt9\)). Birim: V²/Ω = W ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Fermat teoremi yalnızca iç noktalar için konuşur; uçlarda türev sıfır olmak zorunda değildir. Kapalı aralık yöntemi uçları ayrıca kontrol ettirdiği için doğru cevabı verdi.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Kritik nokta \(R_L=R_s=4\ \Omega\) aralık dışında; \(P\) aralıkta artan. En büyük güç uçta: \(P(3)=432/49\approx8{,}816\) W.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 2 ================= -->
+<section class="band" id="k2"><div class="wrap sec">
+<div>
+<h2><span class="n">2</span> Ortalama değer teoremi: ortalama hız bir anda gerçekleşir</h2>
+<p>Bir arabanın 2 saatte 180 km gittiğini düşün. Ortalama hızı 90 km/h'tir. Hız göstergesi yolculuk boyunca hiç tam olarak 90 göstermemiş olabilir mi? Göstergenin sıçramadığını (hızın sürekli değiştiğini) kabul edersen hayır: bir an mutlaka 90'ı göstermiştir.</p>
+<div class="box def"><h4>Rolle ve ortalama değer teoremleri (Thomas §4.2)</h4>
+<p><b>Rolle.</b> \(f\), \([a,b]\)'de sürekli, \((a,b)\)'de türevlenebilir ve \(f(a)=f(b)\) ise, \(f'(c)=0\) olan en az bir \(c\in(a,b)\) vardır.</p>
+<p><b>Ortalama değer teoremi (ODT).</b> \(f\), \([a,b]\)'de sürekli ve \((a,b)\)'de türevlenebilir ise, en az bir \(c\in(a,b)\) için</p>
+<div class="eq">\[f'(c)=\frac{f(b)-f(a)}{b-a}\]</div></div>
+<p>Geometrik olarak: uçları birleştiren kesene paralel bir teğet vardır (yukarıdaki çizim). Teorem \(c\)'nin <i>varlığını</i> söyler, yerini değil.</p>
+<p><b>Örnek.</b> \(f(x)=\sqrt x\), \([0,4]\): kesenin eğimi \(\frac{2-0}{4}=\frac12\). \(f'(c)=\frac1{2\sqrt c}=\frac12\Rightarrow c=1\in(0,4)\) ✓.</p>
+<details class="idea"><summary>İspat fikri: ODT, eğilmiş Rolle'dür</summary><ol>
+<li>Rolle: \(f(a)=f(b)\) olsun. \(f\) sabitse her noktada \(f'=0\)'dır. Sabit değilse \([a,b]\)'de bir iç noktada en büyük ya da en küçük değerini alır (ekstremum değer teoremi); orada Fermat gereği \(f'(c)=0\).</li>
+<li>ODT için kesen doğrusunu çıkar: \(g(x)=f(x)-\Big[f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\Big]\). \(g(a)=g(b)=0\).</li>
+<li>Rolle'yi \(g\)'ye uygula: \(g'(c)=0\), yani \(f'(c)=\frac{f(b)-f(a)}{b-a}\).</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Michel Rolle teoremi 1691'de polinomlar için, türev kavramını kullanmadan yayımladı; ilginçtir ki Rolle o yıllarda diferansiyel hesabın sağlamlığını eleştirenlerdendi. Ortalama değer teoreminin bugünkü biçimi Lagrange'ın 1797 tarihli <i>Théorie des fonctions analytiques</i>'inde yer alır; Cauchy 1820'lerde onu analizin kesin temellerine yerleştirdi (MacTutor, <i>Michel Rolle; Joseph-Louis Lagrange</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: ortalama hız denetimi</h4>
+<p>Bazı ülkelerde otoyolların uzun kesimlerinde, aracın girişte ve çıkışta okunan plakası arasındaki süreden ortalama hız hesaplanır. Ortalama hız sınırın üstündeyse, ODT gereği araç o kesimde en az bir anda bu hızla gitmiştir: anlık bir radar ölçümüne gerek kalmaz. Aynı mantık bir enkoderin iki okuması arasındaki ortalama hızın, motorun bir an mutlaka ulaştığı bir hız olduğunu söyler.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=x^2-4x+3\), \([1,3]\) için Rolle'nin \(c\)'sini bul.
+<details class="ans"><summary>Cevap</summary><div>\(f(1)=f(3)=0\); \(f'=2x-4=0\Rightarrow c=2\).</div></details></li>
+<li>\(f(x)=x^2\), \([0,2]\) için ODT'nin \(c\)'si.
+<details class="ans"><summary>Cevap</summary><div>Kesen eğimi \(4/2=2\); \(2c=2\Rightarrow c=1\).</div></details></li>
+<li>\(f(x)=|x|\), \([-1,1]\): Rolle uygulanır mı?
+<details class="ans"><summary>Cevap</summary><div>Hayır: \(f(-1)=f(1)\) ama \(x=0\)'da türevlenemez; gerçekten de \(f'=0\) olan nokta yoktur.</div></details></li>
+<li>ODT ile \(|\sin a-\sin b|\le|a-b|\) olduğunu göster.
+<details class="ans"><summary>Cevap</summary><div>\(\sin a-\sin b=\cos c\,(a-b)\) bir \(c\) için; \(|\cos c|\le1\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Konum–zaman grafiğinde ortalama ve anlık hız"></svg></div>
+<div class="ctl"><label for="s2t">t (saat)</label><input type="range" id="s2t" min="0" max="2" step="0.01" value="0.4"><output id="o2t"></output></div></div>
+<p class="cap" id="c2"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="490.9" data-tol="0.002">
+<span class="tag">Zor problem · 2</span>
+<h3>Hız koridorunu en az kaç saniyede geçebilirsin?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p><b>Ortalama hız</b>, alınan yolun geçen süreye bölümüdür: 15 km'yi 10 dakikada gitmek, ortalama 90 km/h demektir. <b>Anlık hız</b> ise arabanın hız göstergesinin o anda gösterdiği değerdir; konumun zamana göre türevidir. <b>Ortalama hız koridoru</b>, yolun bir kesiminin başına ve sonuna kamera konarak, plakası iki kez okunan aracın kesimi ne kadar sürede geçtiğine bakılan bir denetimdir. Sürücü kameraların arasında hızlanıp yavaşlayabilir; ama ODT der ki ortalama hız hangi değerse, araç o değere bir anda mutlaka ulaşmıştır. Yani ortalama hız sınırı aşıyorsa, sürücü bir anda sınırı kesinlikle aşmıştır. Saati saniyeye çevirmek için 1 saat = 3600 s olduğunu hatırla. Çizimde geçiş süresini değiştirip konum–zaman grafiğindeki keseni ve ortalama hızı izle.</p></div>
+<p>Bir otoyolda iki kamera arasındaki kesim \(15{,}0\) km, hız sınırı \(110\) km/h. Konum \(s(t)\) türevlenebilir bir fonksiyon. Ortalama değer teoremini kullanarak, sınırı <b>hiçbir anda</b> aşmayan bir sürücünün bu kesimi en az kaç saniyede geçebileceğini bul.</p>
+<div class="panel"><div class="fig short"><svg id="f2h" role="img" aria-label="Kesimde konum–zaman grafiği ve kesen"></svg></div>
+<div class="ctl"><label for="hz2t">geçiş süresi (s)</label><input type="range" id="hz2t" min="300" max="900" step="25" value="650"><output id="oz2t"></output>
+<div class="rd" id="hz2r"></div></div></div>
+<div class="try"><label for="i2">En kısa süre (s):</label><input id="i2" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Denetim sistemi aracın anlık hızını ölçmez; yalnızca iki zaman damgası vardır. Bir ihlali kesin olarak kanıtlamak için "ortalama hız sınırı aştıysa anlık hız da bir anda aşmıştır" önermesi gerekir. Sürücü açısından soru tersidir: kurallara uyarak en hızlı ne kadar sürede geçilebilir?</li>
+<li><b>Formül/yöntem nereden geliyor?</b> ODT: \(s'(c)=\dfrac{s(T)-s(0)}{T}\). Eğer \(T\) çok kısaysa sağ taraf 110 km/h'yi geçer; o zaman \(s'(c)\gt110\) olan bir an vardır, yani ihlal olmuştur. Sınır durumu, ortalama hızın tam 110 km/h olduğu süredir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}\frac{15{,}0}{T}&\le110\ \ \text{(km/h, T saat)}\\ T&\ge\frac{15{,}0}{110}\ \text{h}=0{,}13636\ \text{h}\\ T&\ge0{,}13636\cdot3600\\ &\approx490{,}9\ \text{s}\end{aligned}\]</div>
+Kanıt yönü: \(T\lt490{,}9\) s ise ortalama hız \(\gt110\) km/h; ODT gereği bir \(c\) anında \(s'(c)\gt110\): ihlal. \(T=490{,}9\) s, kesim boyunca sabit 110 km/h ile tam olarak gerçekleşir; daha kısa süre mümkün değildir. <b>Sağlama:</b> 110 km/h \(=30{,}56\) m/s; \(15\,000/30{,}56=490{,}9\) s ✓ (8 dk 11 s).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> ODT yalnızca varlık söyler: ihlalin <i>ne zaman</i> olduğunu bilmeyiz, ama olduğunu kesin biliriz. Teoremin koşulu (konumun türevlenebilir, yani hızın her an tanımlı olması) fiziksel bir araç için doğaldır.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>ODT: ortalama hız \(\gt\) sınır ⇒ bir an anlık hız \(\gt\) sınır. En kısa yasal süre \(15/110\) h \(\approx490{,}9\) s.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 3 ================= -->
+<section class="band" id="k3"><div class="wrap sec">
+<div>
+<h2><span class="n">3</span> Monotonluk ve birinci türev testi</h2>
+<p>ODT'nin en kullanışlı sonucu, türevin işaretinin fonksiyonun gidişini belirlemesidir.</p>
+<div class="box def"><h4>Monotonluk ve birinci türev testi (Thomas §4.3)</h4>
+<p>\((a,b)\)'de \(f'\gt0\) ise \(f\) artan, \(f'\lt0\) ise azalandır. \(c\) bir kritik nokta olsun:</p>
+<ul>
+<li>\(f'\), \(c\)'de \(+\)'dan \(-\)'ye geçerse \(c\)'de <b>yerel en büyük</b>,</li>
+<li>\(-\)'den \(+\)'ya geçerse <b>yerel en küçük</b>,</li>
+<li>işaret değiştirmezse ekstremum yoktur.</li>
+</ul></div>
+<p><b>Örnek.</b> \(f(x)=x^3-12x\): \(f'=3(x-2)(x+2)\). İşaret: \((-\infty,-2)\)'de \(+\), \((-2,2)\)'de \(-\), \((2,\infty)\)'da \(+\). \(x=-2\)'de yerel en büyük \(f(-2)=16\), \(x=2\)'de yerel en küçük \(f(2)=-16\). <b>Sağlama:</b> \(f(-2{,}1)=15{,}939\lt16\), \(f(-1{,}9)=15{,}941\lt16\) ✓.</p>
+<details class="idea"><summary>İspat fikri: \(f'\gt0\) neden artanlık verir?</summary><ol>
+<li>\(x_1\lt x_2\) iki nokta al. ODT: \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)\), bir \(c\in(x_1,x_2)\) için.</li>
+<li>\(f'(c)\gt0\) ve \(x_2-x_1\gt0\) olduğundan \(f(x_2)\gt f(x_1)\).</li>
+<li>Bir sonuç daha: bir aralıkta \(f'\equiv0\) ise \(f\) sabittir. Türevleri eşit iki fonksiyonun farkı sabittir; ters türev (integral) bu sonuca dayanır.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>Isıtılmış bir cismin yaydığı ışığın rengi sıcaklıkla değişir: demir önce kızarır, sonra beyazlaşır. Wilhelm Wien 1893'te ışımanın en şiddetli olduğu dalga boyunun sıcaklıkla ters orantılı olduğunu gösterdi. Max Planck 1900'de bu eğrinin tam formülünü buldu; Wien yasası, Planck eğrisinin tepesini türevle bulunca kendiliğinden çıkar (OpenStax, <i>University Physics Vol. 3</i>, §6.1).</p></div>
+<div class="box eng"><h4>Mühendislikte: termal kamera</h4>
+<p>Termal kameralar görünür ışığı değil, cisimlerin sıcaklıklarından dolayı yaydığı kızılötesi ışınımı algılar. Oda sıcaklığındaki cisimlerin ışıması en çok yaklaşık 10 µm civarında yoğunlaştığı için bu kameraların çoğu uzun dalga kızılötesi bantta (yaklaşık 8–14 µm) çalışır; bu bant aynı zamanda atmosferin ışınımı az soğurduğu bir "penceredir". Bandın seçimi kısmen aşağıdaki zor problemdeki türev hesabına, kısmen de atmosfer penceresine ve algılayıcı teknolojisine dayanır.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>\(f(x)=xe^{-x}\)'in yerel ekstremumu.
+<details class="ans"><summary>Cevap</summary><div>\(f'=(1-x)e^{-x}\): \(+\to-\) geçiş \(x=1\)'de; yerel en büyük \(1/e\approx0{,}368\).</div></details></li>
+<li>\(f(x)=x+\dfrac1x\) (\(x\gt0\)).
+<details class="ans"><summary>Cevap</summary><div>\(f'=1-\dfrac1{x^2}\): \(x=1\)'de \(-\to+\); en küçük \(f(1)=2\).</div></details></li>
+<li>\(f(x)=\dfrac{\ln x}{x}\) en büyük değerini nerede alır?
+<details class="ans"><summary>Cevap</summary><div>\(f'=\dfrac{1-\ln x}{x^2}=0\Rightarrow x=e\); \(+\to-\), en büyük \(1/e\).</div></details></li>
+<li>\(f(x)=x^3\) monoton mudur? \(f'(0)=0\) bunu bozar mı?
+<details class="ans"><summary>Cevap</summary><div>Kesin artandır; tek bir noktada \(f'=0\) olması artanlığı bozmaz, çünkü işaret değişmez.</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig tall"><svg id="f3" role="img" aria-label="f ve f′ işaret tablosu"></svg></div>
+<div class="ctl"><label for="s3x">x</label><input type="range" id="s3x" min="-4" max="4" step="0.02" value="-3"><output id="o3x"></output></div></div>
+<p class="cap" id="c3"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="9.35" data-tol="0.003">
+<span class="tag">Zor problem · 3</span>
+<h3>İnsan vücudu en çok hangi dalga boyunda ışır?</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Sıcaklığı mutlak sıfırın üstündeki her cisim <b>elektromanyetik ışınım</b> yayar; ışık, radyo dalgaları ve kızılötesi aynı şeyin farklı dalga boylarıdır. <b>Dalga boyu</b> \(\lambda\), dalganın bir tepesinden ötekine olan uzunluktur; görünür ışık yaklaşık 0,4–0,7 µm (mikrometre, metrenin milyonda biri), kızılötesi daha uzundur. <b>Kara cisim</b>, üzerine düşen bütün ışınımı soğuran ideal bir cisimdir; insan derisi kızılötesinde buna oldukça yakındır. Planck formülü, kara cismin her dalga boyunda ne kadar ışıdığını verir; grafiği bir tepe yapar. Termal kamera tasarlarken bu tepenin nerede olduğunu bilmek gerekir. Sıcaklık <b>kelvin</b> (K) ile yazılır: °C + 273,15. Formüldeki \(h\) (Planck sabiti), \(c\) (ışık hızı) ve \(k\) (Boltzmann sabiti) evrensel doğa sabitleridir. Çizimde sıcaklığı değiştirip eğrinin tepesinin nasıl kaydığını izle.</p></div>
+<p>Kara cisim ışıması, dalga boyuna göre \(B(\lambda)=\dfrac{2hc^2}{\lambda^5}\cdot\dfrac{1}{e^{hc/(\lambda kT)}-1}\) ile verilir. \(x=\dfrac{hc}{\lambda kT}\) değişken değiştirmesiyle \(B\)'nin tepesinin \(5(1-e^{-x})=x\) denklemini sağladığını göster, bu denklemi sayısal olarak çöz (\(x\gt0\)) ve vücut sıcaklığını \(T=310\) K (37 °C) varsayarak (gerçek deri yüzeyi biraz daha soğuktur, yaklaşık 33 °C)  en şiddetli ışımanın dalga boyunu µm cinsinden bul. (\(h=6{,}626\cdot10^{-34}\) J·s, \(c=2{,}998\cdot10^8\) m/s, \(k=1{,}381\cdot10^{-23}\) J/K.)</p>
+<div class="panel"><div class="fig short"><svg id="f3h" role="img" aria-label="Planck eğrisi"></svg></div>
+<div class="ctl"><label for="hz3t">sıcaklık T (K)</label><input type="range" id="hz3t" min="203" max="1757" step="37" value="499"><output id="oz3t"></output>
+<div class="rd" id="hz3r"></div></div></div>
+<div class="try"><label for="i3">Dalga boyu (µm):</label><input id="i3" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Bir termal kameranın algılayıcısı, bakılacak cisimlerin en çok ışıdığı bantta duyarlı olmalıdır. Bunu bilmek için Planck eğrisinin tepesini bulmak gerekir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> \(B\)'nin en büyük olduğu \(\lambda\)'yı bulmak için \(B'(\lambda)=0\) çözülür ve birinci türev testiyle tepe olduğu doğrulanır. Sabitler kalabalık olduğu için \(x=hc/(\lambda kT)\) ile sadeleştirilir: \(\lambda=\dfrac{hc}{xkT}\) ve \(B\propto\dfrac{x^5}{e^x-1}\) (sabit \(T\)'de). \(\lambda\) ile \(x\) ters orantılı ve azalan bir eşleme olduğu için \(B\)'nin \(\lambda\)'daki tepesi \(g(x)=\dfrac{x^5}{e^x-1}\)'in tepesine karşılık gelir.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}g'(x)&=\frac{5x^4(e^x-1)-x^5e^x}{(e^x-1)^2}=0\\ 5(e^x-1)&=xe^x\\ 5(1-e^{-x})&=x\end{aligned}\]</div>
+<p>\(h(x)=5(1-e^{-x})-x\): \(h(4)=0{,}908\gt0\), \(h(5)=-0{,}034\lt0\). İkiye bölmeyle (Ünite 1): \(x\approx4{,}9651\). \(g'\) işareti burada \(+\)'dan \(-\)'ye geçer: tepe ✓.</p>
+<div class="eq">\[\begin{aligned}\lambda_{\max}&=\frac{hc}{x\,k\,T}\\ &=\frac{6{,}626\cdot10^{-34}\cdot2{,}998\cdot10^{8}}{4{,}9651\cdot1{,}381\cdot10^{-23}\cdot310}\\ &\approx9{,}35\cdot10^{-6}\ \text{m}=9{,}35\ \mu\text{m}\end{aligned}\]</div>
+<b>Sağlama:</b> Wien sabiti \(b=hc/(xk)=2{,}897\cdot10^{-3}\) m·K; \(b/310=9{,}35\) µm ✓ (OpenStax'taki Wien yasası). Güneş yüzeyi (\(\approx5800\) K) için \(b/5800=0{,}50\) µm, görünür ışığın ortası ✓. Sonuç 8–14 µm bandının içindedir ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Ekstremum aramak \(g'(x)=0\) denklemine indi; bu denklem cebirle çözülemediği için ara değer teoremi ve ikiye bölmeyle çözüldü. Birinci türev testi, bulunan noktanın gerçekten tepe olduğunu gösterdi.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(5(1-e^{-x})=x\Rightarrow x\approx4{,}965\); \(\lambda_{\max}=b/T\), \(b\approx2{,}897\cdot10^{-3}\) m·K. 310 K'de \(\approx9{,}35\) µm.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ================= 4 ================= -->
+<section class="band" id="k4"><div class="wrap sec">
+<div>
+<h2><span class="n">4</span> Uygulamalı optimizasyon: sözden fonksiyona</h2>
+<p>Gerçek bir optimizasyon problemi bir fonksiyonla gelmez; fonksiyonu kurmak işin yarısıdır (Thomas §4.5):</p>
+<ol>
+<li>Bir çizim yap, değişkenleri adlandır.</li>
+<li>Enbüyüklenecek ya da enküçüklenecek niceliği <b>tek bir değişken</b> cinsinden yaz (kısıt denklemini kullanarak öteki değişkenleri yok et).</li>
+<li>Değişkenin anlamlı aralığını (tanım kümesini) belirle.</li>
+<li>Kritik noktaları bul; uçlar ve birinci türev testiyle karar ver.</li>
+<li>Cevabı sorunun diliyle ve birimiyle yaz; makul mü diye bak.</li>
+</ol>
+<p><b>Örnek.</b> Bir nehir kenarına, nehir tarafı açık kalacak biçimde 100 m tel örgüyle dikdörtgen alan çevrilecek. Nehre dik kenarlar \(x\), paralel kenar \(100-2x\); alan \(A(x)=x(100-2x)\), \(0\lt x\lt50\). \(A'=100-4x=0\Rightarrow x=25\), \(A=1250\) m². <b>Sağlama:</b> \(A(24)=1248\), \(A(26)=1248\) ✓.</p>
+<details class="idea"><summary>İspat fikri: tek kritik nokta yeter mi?</summary><ol>
+<li>Açık bir aralıkta sürekli bir fonksiyonun tek kritik noktası varsa ve orada yerel en büyük ise, o nokta mutlak en büyüktür.</li>
+<li>Çünkü başka bir yerde daha büyük bir değer olsaydı, aradaki bir yerde bir çukur (yerel en küçük) olması gerekirdi; bu da ikinci bir kritik nokta demektir.</li>
+<li>Bu yüzden optimizasyon problemlerinde çoğu zaman tek bir kritik noktayı bulup birinci türev testiyle tipini belirlemek yeterlidir.</li>
+</ol></details>
+<div class="box hist"><h4>Fikrin kökü</h4>
+<p>İskenderiyeli Heron (MS 1. yüzyıl) <i>Catoptrica</i>'da, ışığın bir aynadan yansırken iki nokta arasındaki en kısa yolu izlediğini, bunun da "gelme açısı = yansıma açısı" kuralını verdiğini gösterdi. Bu, doğa yasalarını bir "en" ilkesiyle anlatmanın bilinen ilk örneklerindendir; Fermat aynı fikri 1662'de kırılmaya "ışık en kısa süreli yolu izler" diye genişletti (MacTutor, <i>Heron of Alexandria; Pierre de Fermat</i>).</p></div>
+<div class="box eng"><h4>Mühendislikte: sac metal muhafaza</h4>
+<p>Elektronik kartlar çoğu zaman bükülmüş sacdan yapılmış kutulara yerleştirilir. En basit yöntem, dikdörtgen bir sacın köşelerinden kareler kesip kenarları yukarı katlamaktır. Kesilen karenin kenarı küçükse kutu sığ, büyükse dar olur; arada hacmi en büyük yapan bir değer vardır. Aynı tür "tek değişkenli" modeller kablo uzunluğu, ısı kaybı ve malzeme maliyeti hesaplarında da kurulur.</p></div>
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Toplamı 20 olan iki pozitif sayının çarpımı en çok kaçtır?
+<details class="ans"><summary>Cevap</summary><div>\(P=x(20-x)\), \(P'=20-2x=0\Rightarrow x=10\); en büyük 100.</div></details></li>
+<li>Çevresi 40 cm olan dikdörtgenlerden alanı en büyük olanı.
+<details class="ans"><summary>Cevap</summary><div>\(A=x(20-x)\): \(x=10\), kare; \(A=100\) cm².</div></details></li>
+<li>\(y=\sqrt x\) eğrisinin \((2,0)\) noktasına en yakın noktası.
+<details class="ans"><summary>Cevap</summary><div>Uzaklığın karesi \(d^2=(x-2)^2+x\); türev \(2(x-2)+1=0\Rightarrow x=1{,}5\). Nokta \((1{,}5;\ 1{,}225)\), uzaklık \(\sqrt{1{,}75}\approx1{,}323\).</div></details></li>
+<li>Hacmi 1000 cm³ olan kapaklı silindirik kutunun yüzey alanını en küçük yapan yarıçap.
+<details class="ans"><summary>Cevap</summary><div>\(S=2\pi r^2+\dfrac{2000}{r}\); \(S'=4\pi r-\dfrac{2000}{r^2}=0\Rightarrow r=\sqrt[3]{500/\pi}\approx5{,}42\) cm, \(h=2r\).</div></details></li>
+</ol>
+</div>
+<aside class="side">
+<div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Nehir kenarı alan problemi"></svg></div>
+<div class="ctl"><label for="s4x">x (m)</label><input type="range" id="s4x" min="1" max="49" step="0.5" value="12"><output id="o4x"></output></div></div>
+<p class="cap" id="c4"></p>
+</aside>
+</div>
+<div class="wrap">
+<div class="hard" data-ans="40.42" data-tol="0.002">
+<span class="tag">Zor problem · 4</span>
+<h3>A4 alüminyum sacdan en büyük hacimli kutu</h3>
+<div class="kav"><h4>Önce kavramlar</h4><p>Bir elektronik projeyi korumak için açık üstlü bir kutu yapacaksın. Elinde A4 boyutunda (297 mm × 210 mm) ince bir alüminyum <b>sac</b> var. Yöntem: dört köşeden kenarı \(x\) olan eşit kareler kesip atarsın, sonra kalan dört kanadı yukarı katlarsın. Katlanan kanatların yüksekliği \(x\) olur; tabanın boyutları ise her kenardan iki kez \(x\) eksildiği için \(297-2x\) ve \(210-2x\) olur. <b>Hacim</b> (taban alanı × yükseklik) kutunun içine ne kadar şey sığacağını söyler; birimi mm³'tür (1 litre = \(10^6\) mm³). \(x\) çok küçükse kutu çok sığ, çok büyükse taban çok dar olur. \(x\) ancak tabanın kenarları pozitif kalacak kadar büyük olabilir. Çizimde \(x\)'i değiştirip kutunun hacminin nasıl değiştiğini izle.</p></div>
+<p>297 mm × 210 mm'lik bir sacın dört köşesinden kenarı \(x\) mm olan kareler kesilip kenarlar katlanarak açık üstlü bir kutu yapılacak. Sac kalınlığı ve büküm payı ihmal edilir; köşe birleşimi (perçin ya da kaynak) ayrıca yapılır. Hacmi en büyük yapan \(x\) kaç mm'dir? (Çözümde en büyük hacmi de bul ve sonucun gerçekten en büyük olduğunu göster.)</p>
+<div class="panel"><div class="fig short"><svg id="f4h" role="img" aria-label="Kesim deseni ve hacim eğrisi"></svg></div>
+<div class="ctl"><label for="hz4x">kesilen kare x (mm)</label><input type="range" id="hz4x" min="5.5" max="101.5" step="3" value="77.5"><output id="oz4x"></output>
+<div class="rd" id="hz4r"></div></div></div>
+<div class="try"><label for="i4">x (mm):</label><input id="i4" type="text" inputmode="decimal" autocomplete="off"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary>
+<ol class="steps">
+<li><b>Problem neden var?</b> Tek bir sac parçasından en çok iç hacim almak hem malzemeyi verimli kullanır hem de kartın sığmasını kolaylaştırır. Deneme yanılma yerine türev, en iyi kesimi tek hesapla verir.</li>
+<li><b>Formül/yöntem nereden geliyor?</b> Hacim = taban × yükseklik: \(V(x)=x(297-2x)(210-2x)\). Tanım aralığı: \(0\lt x\lt105\) (kısa kenar pozitif kalmalı). Kritik noktaları bul, aralıkta olanı birinci türev testiyle sına.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="eq">\[\begin{aligned}V(x)&=4x^3-1014x^2+62\,370x\\ V'(x)&=12x^2-2028x+62\,370\\ &=6(2x^2-338x+10\,395)\end{aligned}\]</div>
+<div class="eq">\[\begin{aligned}x&=\frac{338\pm\sqrt{338^2-8\cdot10\,395}}{4}\\ &=\frac{338\pm\sqrt{31\,084}}{4}\\ &=\frac{338\pm176{,}31}{4}\end{aligned}\]</div>
+<p>\(x_1\approx40{,}42\) mm, \(x_2\approx128{,}58\) mm. \(x_2\gt105\): aralık dışında. \(V'\) \(x_1\)'de \(+\)'dan \(-\)'ye geçer (\(V'(40)=+450\), \(V'(41)=-606\)): yerel ve tek kritik nokta olduğu için mutlak en büyük.</p>
+<div class="eq">\[\begin{aligned}V(40{,}42)&\approx40{,}42\cdot216{,}15\cdot129{,}15\\ &\approx1{,}128\cdot10^{6}\ \text{mm}^3\approx1{,}13\ \text{L}\end{aligned}\]</div>
+<b>Sağlama:</b> \(V(35)=1{,}112\cdot10^6\), \(V(45)=1{,}118\cdot10^6\), ikisi de daha küçük ✓. Uçlarda \(V(0)=V(105)=0\) ✓. Birim mm³ ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b> Kısıt (sacın boyutları) üç boyutu tek bir değişkene, \(x\)'e bağladı. Türevin iki kökünden biri fiziksel olarak anlamsızdı; tanım aralığı onu eledi. Birinci türev testi tepeyi doğruladı.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>\(V(x)=x(297-2x)(210-2x)\), \(0\lt x\lt105\). \(V'=0\Rightarrow x\approx40{,}42\) mm; en büyük hacim \(\approx1{,}13\) L.</div>
+</details>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak" style="background:var(--tint)"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>G. B. Thomas vd., <i>Thomas Calculus</i> Cilt 1 (Türkçe çeviri), §4.1 Fonksiyonların Ekstremum Değerleri, §4.2 Ortalama Değer Teoremi, §4.3 Monoton Fonksiyonlar ve Birinci Türev Testi, §4.5 Uygulamalı Optimizasyon Problemleri. Proje dosyası.</li>
+<li>OpenStax, <i>Calculus Volume 1</i>, §4.3 Maxima and Minima, §4.4 The Mean Value Theorem, §4.5 Derivatives and the Shape of a Graph, §4.7 Applied Optimization Problems. openstax.org</li>
+<li>C. K. Alexander, M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, McGraw-Hill, §4.8 Maximum Power Transfer.</li>
+<li>OpenStax, <i>University Physics Volume 3</i>, §6.1 Blackbody Radiation. openstax.org</li>
+<li>MacTutor History of Mathematics (University of St Andrews): <i>Pierre de Fermat; Michel Rolle; Joseph-Louis Lagrange; Heron of Alexandria</i>.</li>
+</ol>
+<footer><p>Sayısal sonuçların tümü kodla (Python, sympy) yeniden hesaplanmıştır.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+/* F: sayı biçimi (virgül, gerçek eksi işareti) */
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)',no:'var(--no)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+/* hole: boş daire (tanımsız nokta / limit deliği) */
+const hole=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--paper);stroke:${c}" stroke-width="2"/>`;
+const figs={};
+/* mount(id, (W,H,svg)=>svgString): çizimi boyuta göre yeniden çizer; dönen fonksiyonu çağırınca yeniler */
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+/* axes(W,H,{x:[x0,x1],y:[y0,y1],xl,yl,m:{l,r,t,b},nx,ny,dx,dy,noxt}) → {X,Y,s,m} */
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?(dx<.1?2:1):0,dpy=dy<1?(dy<.1?2:1):0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+if(x0<0&&x1>0)s+=ln(X(0),m.t,X(0),H-m.b,C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+/* fp: sürekli fonksiyon yolu. fpSafe: tanımsız/sonsuz noktalarda ve büyük sıçramalarda kalemi kaldırır (asimptot, sıçrama) */
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const fpSafe=(f,X,Y,a,b,n=400,yr=[-1e9,1e9])=>{let d='',up=true,py=null;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);if(!isFinite(v)||v<yr[0]||v>yr[1]){up=true;py=null;continue}const yy=Y(v);if(py!==null&&Math.abs(yy-py)>400)up=true;d+=(up?'M':'L')+X(t).toFixed(1)+','+yy.toFixed(1);up=false;py=yy}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+/* hband / vband: yatay (ε) ve dikey (δ) şerit; g = axes sonucu */
+const hband=(g,W,y0,y1,c,op=.16)=>`<rect x="${g.m.l}" y="${g.Y(y1).toFixed(1)}" width="${(W-g.m.l-g.m.r).toFixed(1)}" height="${(g.Y(y0)-g.Y(y1)).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+const vband=(g,H,x0,x1,c,op=.16)=>`<rect x="${g.X(x0).toFixed(1)}" y="${g.m.t}" width="${(g.X(x1)-g.X(x0)).toFixed(1)}" height="${(H-g.m.t-g.m.b).toFixed(1)}" style="fill:${c};fill-opacity:${op}"/>`;
+/* riemann: n dikdörtgen (yer 'l' sol, 'r' sağ, 'm' orta uç) → {s, toplam} */
+const riemann=(f,g,a,b,n,yer='m',c=C.b)=>{let s='',S=0;const dx=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*dx,xs=yer==='l'?x:yer==='r'?x+dx:x+dx/2,v=f(xs);S+=v*dx;const y0=g.Y(0),y1=g.Y(v);s+=`<rect x="${g.X(x).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(g.X(x+dx)-g.X(x)).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" style="fill:${c};fill-opacity:.16;stroke:${c}" stroke-width="1"/>`}return {s,toplam:S}};
+/* tanline: f'nin a'daki teğeti (sayısal türev, merkezi fark) x ∈ [p,q] */
+const slope=(f,a,h=1e-5)=>(f(a+h)-f(a-h))/(2*h);
+const tanline=(f,g,a,p,q,c=C.a,w=2.5)=>{const m=slope(f,a),y=x=>f(a)+m*(x-a);return ln(g.X(p),g.Y(y(p)),g.X(q),g.Y(y(q)),c,w)};
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: ODT ---------- */
+const fH=x=>0.25*x*x*x-x*x+0.8*x+1.2,dfH=x=>0.75*x*x-2*x+0.8,aH=0.2;
+const dHero=mount('hero',(W,H)=>{const b=val('sB');const g=axes(W,H,{x:[-0.2,3.6],y:[0,2.2],xl:'x',yl:'y'});let s=g.s;
+s+=pa(fp(fH,g.X,g.Y,-0.2,3.6,200),C.k,2.5);const m=(fH(b)-fH(aH))/(b-aH);
+s+=ln(g.X(aH),g.Y(fH(aH)),g.X(b),g.Y(fH(b)),C.b,2.2)+dot(g.X(aH),g.Y(fH(aH)),C.b,5)+dot(g.X(b),g.Y(fH(b)),C.b,5);
+const D=4-3*(0.8-m);const cs=[];if(D>=0){[(2-Math.sqrt(D))/1.5,(2+Math.sqrt(D))/1.5].forEach(c=>{if(c>aH+1e-6&&c<b-1e-6)cs.push(c)})}
+cs.forEach(c=>{const y=x=>fH(c)+m*(x-c);s+=ln(g.X(c-0.7),g.Y(y(c-0.7)),g.X(c+0.7),g.Y(y(c+0.7)),C.a,2.5)+dot(g.X(c),g.Y(fH(c)),C.c,6)});
+$('heroT').innerHTML=[['[a, b]',`[${F(aH,2)}; ${F(b,2)}]`],['kesen eğimi',F(m,3)],['c',cs.length?cs.map(c=>F(c,3)).join(' ve '):'—'],["f′(c)",cs.length?F(dfH(cs[0]),3):'—']].map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td></tr>`).join('');return s});
+bindRange(['sB'],dHero,[v=>F(v,2)]);
+
+/* ---------- 1 ---------- */
+const f1=x=>x*x*x-3*x;
+const d1=mount('f1',(W,H)=>{const a=val('s1a'),b=val('s1b');const g=axes(W,H,{x:[-2.7,2.8],y:[-3,9],xl:'x',yl:'y',dy:3});let s=vband(g,H,a,b,C.a,.1)+g.s;
+s+=pa(fp(f1,g.X,g.Y,-2.7,2.4,300),C.m,1.5)+pa(fp(f1,g.X,g.Y,a,b,300),C.k,2.8);
+const cand=[[a,'uç'],[b,'uç']];[-1,1].forEach(c=>{if(c>a&&c<b)cand.push([c,'kritik'])});
+let mx=cand[0],mn=cand[0];cand.forEach(p=>{if(f1(p[0])>f1(mx[0]))mx=p;if(f1(p[0])<f1(mn[0]))mn=p});
+cand.forEach(p=>s+=dot(g.X(p[0]),g.Y(f1(p[0])),C.b,4));s+=dot(g.X(mx[0]),g.Y(f1(mx[0])),C.ok,7)+dot(g.X(mn[0]),g.Y(f1(mn[0])),C.no,7);
+$('c1').textContent=`f(x) = x³ − 3x, [${F(a,2)}; ${F(b,2)}]. Adaylar: ${cand.map(p=>`${p[1]} x = ${F(p[0],2)} → ${F(f1(p[0]),3)}`).join('; ')}. Yeşil: mutlak en büyük, kırmızı: mutlak en küçük.`;return s});
+bindRange(['s1a','s1b'],d1,[v=>F(v,2),v=>F(v,2)]);
+
+const dZ1=mount('f1h',(W,H)=>{const Rs=val('hz1s'),RL=val('hz1r');const P=r=>144*r/((Rs+r)*(Rs+r));
+const g=axes(W,H,{x:[0,10],y:[0,10],xl:'R_L (Ω)',yl:'P (W)',m:{l:40,t:30},dx:2,dy:2});let s=vband(g,H,1,3,C.a,.12)+g.s;
+s+=pa(fp(P,g.X,g.Y,0,10,300),C.k,2.5)+dot(g.X(RL),g.Y(P(RL)),C.c,6);
+s+=tx(g.X(2),16,'ayar aralığı',{a:'middle',cl:'s',c:C.a});
+$('hz1t').innerHTML=`R<sub>s</sub> = ${F(Rs,2)} Ω, R<sub>L</sub> = ${F(RL,2)} Ω: akım ${F(12/(Rs+RL),3)} A, yük gerilimi ${F(12*RL/(Rs+RL),3)} V, güç <b>${F(P(RL),3)} W</b>`;return s});
+bindRange(['hz1s','hz1r'],dZ1,[v=>F(v,2),v=>F(v,2)]);
+
+/* ---------- 2 ---------- */
+const sP=t=>90*t+18*Math.sin(Math.PI*t)*Math.sin(Math.PI*t/2)*2;const vP=t=>(sP(t+1e-5)-sP(t-1e-5))/2e-5;
+const d2=mount('f2',(W,H)=>{const t=val('s2t');const g=axes(W,H,{x:[0,2],y:[0,200],xl:'t (saat)',yl:'s (km)',m:{l:44},dx:0.5,dy:50});let s=g.s;
+s+=pa(fp(sP,g.X,g.Y,0,2,200),C.k,2.5)+ln(g.X(0),g.Y(0),g.X(2),g.Y(sP(2)),C.b,2,'6 5');
+s+=tanline(sP,g,t,Math.max(0,t-0.35),Math.min(2,t+0.35),C.a,2.5)+dot(g.X(t),g.Y(sP(t)),C.c,6);
+$('c2').textContent=`2 saatte 180 km: ortalama 90 km/h (kesikli kesen). t = ${F(t,2)} saatte anlık hız ${F(vP(t),1)} km/h. Kaydırıcıyı gezdir: teğetin kesene paralel olduğu (anlık hız = 90) anları bul.`;return s});
+bindRange(['s2t'],d2,[v=>F(v,2)]);
+
+const dZ2=mount('f2h',(W,H)=>{const T=val('hz2t');const g=axes(W,H,{x:[0,900],y:[0,16],xl:'t (s)',yl:'s (km)',m:{l:40},dx:300,dy:5});let s=g.s;
+const sp=t=>{const u=t/T;return 15*(u+0.08*Math.sin(2*Math.PI*u))};
+s+=pa(fp(sp,g.X,g.Y,0,T,200),C.k,2.5)+ln(g.X(0),g.Y(0),g.X(T),g.Y(15),C.b,2,'6 5')+dot(g.X(T),g.Y(15),C.b,5);
+const avg=15/(T/3600);s+=pa(fp(t=>110*t/3600,g.X,g.Y,0,900,2),C.no,1.5,'3 4')+tx(g.X(380),g.Y(110*380/3600)-8,'110 km/h eğimi',{a:'end',cl:'s',c:C.no});
+$('hz2r').innerHTML=`T = ${T} s: ortalama hız <b>${F(avg,1)} km/h</b> ${avg>110?'→ ODT: bir an mutlaka sınır aşıldı':'→ sınırı aşmadan geçmek mümkün'}`;return s});
+bindRange(['hz2t'],dZ2,[v=>F(v,0)]);
+
+/* ---------- 3 ---------- */
+const f3=x=>x*x*x-12*x,df3=x=>3*x*x-12;
+const d3=mount('f3',(W,H)=>{const x=val('s3x');const h=H/2;let s='';
+const g1=axes(W,h,{x:[-4,4],y:[-20,20],yl:'f',ny:2,noxt:true,xl:''});s+=g1.s+pa(fp(f3,g1.X,g1.Y,-4,4,300),C.k,2.5)+tanline(f3,g1,x,x-0.8,x+0.8,C.a,2)+dot(g1.X(x),g1.Y(f3(x)),C.c,5);
+const g2=axes(W,h,{x:[-4,4],y:[-15,40],yl:'f′',ny:2,xl:'x'});s+=`<g transform="translate(0,${h})">`+g2.s+vband(g2,h,-2,2,C.no,.1)+pa(fp(df3,g2.X,g2.Y,-4,4,200),C.b,2.5)+dot(g2.X(x),g2.Y(df3(x)),C.c,5)+'</g>';
+const d=df3(x);$('c3').textContent=`f = x³ − 12x. x = ${F(x,2)}: f′ = ${F(d,2)} ${Math.abs(d)<0.05?'(≈ 0, kritik nokta)':d>0?'> 0, f artıyor':'< 0, f azalıyor'}. Kırmızı bant: f′ < 0 olan (−2; 2) aralığı.`;return s});
+bindRange(['s3x'],d3,[v=>F(v,2)]);
+
+const hP=6.62607015e-34,cL=299792458,kB=1.380649e-23;const Bpl=(l,T)=>2*hP*cL*cL/Math.pow(l,5)/(Math.exp(hP*cL/(l*kB*T))-1);
+const dZ3=mount('f3h',(W,H)=>{const T=val('hz3t');let lp=1e-6,bp=0;for(let i=1;i<=4000;i++){const l=i*0.01e-6;const v=Bpl(l,T);if(v>bp){bp=v;lp=l}}
+const g=axes(W,H,{x:[0,30],y:[0,1.1],xl:'λ (µm)',yl:'B / B_tepe',m:{l:44,t:30},dx:5,dy:0.5});let s=vband(g,H,8,14,C.b,.1)+g.s;
+s+=pa(fp(u=>Bpl(u*1e-6,T)/bp,g.X,g.Y,0.3,30,400),C.c,2.5)+ln(g.X(lp*1e6),g.Y(0),g.X(lp*1e6),g.Y(1),C.m,1.2,'4 4');
+s+=tx(g.X(11),16,'8–14 µm',{a:'middle',cl:'s',c:C.b});
+$('hz3r').innerHTML=`T = ${T} K (${F(T-273.15,1)} °C): sıcaklık arttıkça tepe ${lp*1e6<0.7?'görünür ışığa':'kısa dalga boylarına'} doğru kayar; kesikli çizgi tepenin yeri`;return s});
+bindRange(['hz3t'],dZ3,[v=>F(v,0)]);
+
+/* ---------- 4 ---------- */
+const d4=mount('f4',(W,H)=>{const x=val('s4x');const g=axes(W,H,{x:[0,50],y:[0,1400],xl:'x (m)',yl:'A (m²)',m:{l:48},dx:10,dy:400});let s=g.s;
+s+=pa(fp(t=>t*(100-2*t),g.X,g.Y,0,50,200),C.a,2.5)+dot(g.X(x),g.Y(x*(100-2*x)),C.c,6);
+$('c4').textContent=`x = ${F(x,1)} m: paralel kenar ${F(100-2*x,1)} m, alan ${F(x*(100-2*x),1)} m². Tepe noktası A′(x) = 100 − 4x = 0'da.`;return s});
+bindRange(['s4x'],d4,[v=>F(v,1)]);
+
+const dZ4=mount('f4h',(W,H)=>{const x=val('hz4x');const V=t=>t*(297-2*t)*(210-2*t)/1e6;let s='';
+const w1=W*0.46,sc=Math.min((w1-20)/297,(H-40)/210),ox=10,oy=(H-210*sc)/2;
+s+=`<rect x="${ox}" y="${oy}" width="${297*sc}" height="${210*sc}" style="fill:${C.a};fill-opacity:.12;stroke:${C.a}"/>`;
+[[0,0],[297-x,0],[0,210-x],[297-x,210-x]].forEach(p=>{s+=`<rect x="${ox+p[0]*sc}" y="${oy+p[1]*sc}" width="${x*sc}" height="${x*sc}" style="fill:${C.c};fill-opacity:.45;stroke:${C.c}"/>`});
+s+=`<rect x="${ox+x*sc}" y="${oy+x*sc}" width="${Math.max(0,(297-2*x)*sc)}" height="${Math.max(0,(210-2*x)*sc)}" style="fill:none;stroke:${C.k};stroke-dasharray:4 4"/>`;
+s+=tx(ox+297*sc/2,oy-6,'297 mm',{a:'middle',cl:'s'});
+const g=axes(W,H,{x:[0,105],y:[0,1.3],xl:'x',yl:'V (L)',m:{l:w1+36,r:30},dx:50,dy:0.5});s+=g.s+pa(fp(V,g.X,g.Y,0,105,200),C.k,2.5)+dot(g.X(x),g.Y(V(x)),C.c,6);
+$('hz4r').innerHTML=`x = ${F(x,1)} mm: taban ${F(297-2*x,1)} × ${F(210-2*x,1)} mm, hacim <b>${F(V(x),4)} L</b>`;return s});
+bindRange(['hz4x'],dZ4,[v=>F(v,1)]);
+
+/* ---------- zor problem kilidi (değiştirme; site.js ilerlemeyi .fb.ok'tan okur) ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- m1:pn -->
+<nav class="m1-pn" aria-label="Üniteler arası gezinti"><div class="m1-in"><div class="m1-done"><button type="button" class="m1-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="m1-pn-row"><a class="m1-pn-l" href="08-lhopital.html"><small>Önceki ünite</small><b>Belirsiz şekiller ve L&#x27;Hôpital kuralı</b></a><span class="m1-pn-bos"></span></div></div></nav>
+<!-- /m1:pn -->
+</body>
+</html>
