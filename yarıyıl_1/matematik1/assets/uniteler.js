@@ -111,58 +111,58 @@ window.M1={
    "kisa": "Limit ve süreklilik",
    "bolum": "Thomas §2.1–2.6",
    "ozet": "Bir fonksiyon bir noktaya varmadan nereye gidiyor? Limit kuralları, ε–δ tanımı, tek taraflı ve sonsuz limitler, 0/0 ve diğer belirsizlikler, süreklilik, ara değer teoremi.",
-   "baslik": "Limit: Varmadan Nereye Gidiyor?",
+   "baslik": "Limit ve süreklilik",
    "bolumler": [
     {
-     "id": "s1",
+     "id": "k1",
      "t": "1 Limit, bir fonksiyonun bir noktaya varmadan nereye gittiğidir"
     },
     {
-     "id": "s2",
+     "id": "k2",
      "t": "2 Limit kuralları: hata payları toplanır, çarpılır ve ilk adım hep \"yerine koy\"dur"
     },
     {
-     "id": "s3",
+     "id": "k3",
      "t": "3 Kesin tanım (ε–δ): limit bir tolerans sözleşmesidir"
     },
     {
-     "id": "s4",
+     "id": "k4",
      "t": "4 Tek taraflı limit: önce hangi taraftan geldiğine karar ver"
     },
     {
-     "id": "s5",
+     "id": "k5",
      "t": "5 0/0 bir cevap değil, bir sorudur: gizli ortak çarpanı bul"
     },
     {
-     "id": "s6",
+     "id": "k6",
      "t": "6 Sandviç Teoremi: kontrol edemediğin şeyi iki sınır arasına hapset"
     },
     {
-     "id": "s7",
+     "id": "k7",
      "t": "7 Trigonometrik limitler: her şey sinθ/θ→1 kalıbına bağlanır"
     },
     {
-     "id": "s8",
+     "id": "k8",
      "t": "8 Sonsuzda limit: büyük ölçekte yalnızca baskın terim konuşur"
     },
     {
-     "id": "s9",
+     "id": "k9",
      "t": "9 Sonsuz limit: k/0'ın büyüklüğü belli, işaretini sen bulursun"
     },
     {
-     "id": "s10",
+     "id": "k10",
      "t": "10 Diğer belirsizlikler: ∞/∞, ∞-∞, 0·∞, 1^∞ ve e sayısı"
     },
     {
-     "id": "s11",
+     "id": "k11",
      "t": "11 Süreklilik: limit ile değerin buluşması, kalemi kaldırmadan çizmek"
     },
     {
-     "id": "s12",
+     "id": "k12",
      "t": "12 Sürekli fonksiyonun iki garantisi: ara değerleri atlamaz, kapalı aralıkta en büyüğe ve en küçüğe ulaşır"
     },
     {
-     "id": "s13",
+     "id": "k13",
      "t": "13 Sınav rehberi: her limit sorusunu üç soruyla sınıflandır"
     }
    ],
