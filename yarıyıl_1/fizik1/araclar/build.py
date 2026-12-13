@@ -36,14 +36,19 @@ UNITELER = [
     dict(dosya="06-momentum-carpismalar.html", id="momentum", harita="Momentum", kisa="Doğrusal momentum ve çarpışmalar",
          serway="Serway Bölüm 9",
          ozet="Çarpışmada korunan nicelik: momentum, itme, bir ve iki boyutlu çarpışmalar, kütle merkezi ve roket itkisi."),
+    dict(dosya="07-donme.html", id="donme", harita="Dönme", kisa="Katı cismin sabit eksen etrafında dönmesi",
+         serway="Serway Bölüm 10",
+         ozet="Dönmeyi açıyla yazmak: açısal kinematik, v = rω, eylemsizlik momenti ve paralel eksen, tork, τ = Iα, dönmede iş–güç ve yuvarlanma."),
+    dict(dosya="08-acisal-momentum.html", id="acisal-momentum", harita="Açısal mom.", kisa="Açısal momentum",
+         serway="Serway Bölüm 11",
+         ozet="Torkun değiştirdiği nicelik: L = r × p, τ = dL/dt, açısal momentumun korunumu, dönen cisimlerle çarpışma, topaç ve jiroskop."),
+    dict(dosya="09-statik-denge.html", id="statik-denge", harita="Statik denge", kisa="Statik denge ve esneklik",
+         serway="Serway Bölüm 12",
+         ozet="Hiç kıpırdamamanın koşulları: ΣF = 0 ve Στ = 0, ağırlık merkezi, kiriş–menteşe–merdiven, esneklik modülleri ve güvenlik katsayısı."),
 ]
 
 # Henüz hazırlanmamış, sırada olan konular (ana sayfada soluk kart olarak görünür).
-YAKINDA = [
-    dict(harita="Dönme", kisa="Katı cismin sabit eksen etrafında dönmesi", serway="Serway Bölüm 10"),
-    dict(harita="Açısal mom.", kisa="Açısal momentum", serway="Serway Bölüm 11"),
-    dict(harita="Statik denge", kisa="Statik denge ve esneklik", serway="Serway Bölüm 12"),
-]
+YAKINDA = []
 
 def metin(x):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()

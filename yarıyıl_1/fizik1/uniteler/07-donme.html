@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katı Cismin Sabit Eksen Etrafında Dönmesi · Fizik 111</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a careful engineering lab notebook, calm and exact
+   IDEA the lecturer's graph-paper notebook: pink pen for the big ideas, blue for components
+   PICTURE a spinning disc whose point carries tangent and radial arrows; graphs and a rolling race
+   COLOUR white paper, ink #16202a, pen pink #c8135a leads, blue #1f5fbf supports, orange #d96400 marks results
+   TYPE Archivo 800 display + IBM Plex Sans text + STIX Two Text for symbols
+   LAYOUT coloured title band with the live figure full width beneath; sections: text left, sticky figure right; phone stacks title, picture, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:430px;touch-action:none;cursor:crosshair}
+.read{background:var(--bg);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.hero.b button.pri{background:var(--b);border-color:var(--b)}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+/* --- bu konu için eklemeler --- */
+.hero .ctl{color:var(--ink)}
+.hero .herofig{border-radius:12px 12px 0 0}
+.hfig{margin:14px 0 4px}
+.hfig .fig{min-height:280px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.calc{font-variant-numeric:tabular-nums}
+.k{color:var(--c);font-weight:600}
+sub,sup{line-height:0}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:340px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.two{grid-template-columns:minmax(0,1fr)}.hfig .fig{min-height:250px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="donme">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 7/9</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<h1>Katı Cismin Sabit Bir Eksen Etrafında Dönmesi</h1>
+<p class="lede">Bir rüzgâr türbininin kanadı, bir CD, bir tork anahtarı, kayan bir bowling topu: hepsinde cisim bir eksen etrafında döner ve her noktası aynı açıyı süpürür. Bu sayfa doğrusal hareketi bildiğin dille dönmeyi yeniden kurar: açı, açısal hız ve açısal ivme; eylemsizlik momenti; tork; dönmede iş ve güç; son olarak kaymadan yuvarlanma.</p>
+<p class="meta">Fizik 111 · Serway, Bölüm 10 (Rotation of a Rigid Object About a Fixed Axis) · Hocanın notları, 10. bölüm (tork, dönmede iş ve güç) · Aşağıdaki diskte açısal ivmeyi ve noktanın yarıçapını değiştir, <b>Oynat</b>'a bas: hız oku teğet kalır, radyal ivme oku hep merkeze döner, ve diskteki her nokta aynı <i>ω</i>'yı paylaşır.</p>
+<div class="panel herofig">
+<div class="fig"><svg id="fH" role="img" aria-label="Dönen disk, üzerindeki noktanın hız ve ivme vektörleri"></svg></div>
+<div class="read"><h4>Ölçümler</h4>
+<table>
+<tr><td><i class="v">t</i></td><td id="rt">–</td></tr>
+<tr><td><i class="v">θ</i> (açısal konum)</td><td id="rth">–</td></tr>
+<tr><td><i class="v">ω</i></td><td id="rw">–</td></tr>
+<tr><td><i class="v">v</i> = <i class="v">rω</i></td><td id="rv">–</td></tr>
+<tr><td><i class="v">a</i><sub>t</sub> = <i class="v">rα</i></td><td id="rat">–</td></tr>
+<tr><td><i class="v">a</i><sub>r</sub> = <i class="v">rω</i>²</td><td id="rar">–</td></tr>
+<tr><td>|<b class="v">a</b>|</td><td id="ra">–</td></tr>
+<tr><td>Dönüş sayısı</td><td id="rn">–</td></tr>
+</table>
+<p class="cap" id="rmsg">Saat yönünün tersi pozitif kabul edildi.</p>
+</div></div>
+<div class="ctl">
+<label for="hw0">İlk açısal hız <i class="v">ω</i><sub>0</sub></label><input type="range" id="hw0" min="-2" max="4" step="0.1" value="0.5"><output id="ohw0"></output>
+<label for="hal">Açısal ivme <i class="v">α</i></label><input type="range" id="hal" min="-1" max="1" step="0.05" value="0.4"><output id="ohal"></output>
+<label for="hr">Noktanın yarıçapı <i class="v">r</i></label><input type="range" id="hr" min="0.1" max="1" step="0.05" value="0.8"><output id="ohr"></output>
+<div class="full btns"><button class="pri" type="button" id="hplay">Oynat</button><button type="button" id="hreset">Başa sar</button></div>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="İçindekiler"><div class="scroll">
+<a class="pa" href="#s1">1 Açısal kinematik</a><a class="pa" href="#s2">2 Açısal–doğrusal</a><a class="pa" href="#s3">3 Eylemsizlik momenti</a><a class="pa" href="#s4">4 Tork</a><a class="pa" href="#s5">5 τ = Iα</a><a class="pa" href="#s6">6 İş, güç, enerji</a><a class="pa" href="#s7">7 Yuvarlanma</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- =================== 1 =================== -->
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Açısal konum, hız ve ivme</h2>
+<p>Dönen bir tekerleğin üzerindeki iki noktayı düşün: biri göbeğe yakın, öteki jantta. Bir saniyede jant noktası çok daha uzun yol alır; doğrusal hızları farklıdır. Ama ikisi de aynı açıyı süpürür. Dönmeyi tek bir sayıyla anlatmak istiyorsak doğru nicelik yol değil, <b>açıdır</b>. Bu yüzden katı cismin (parçaları arasındaki uzaklıklar değişmeyen cisim) dönmesi açısal niceliklerle yazılır.</p>
+<p>Açıyı <b>radyan</b> ile ölçeriz: yarıçapı <i>r</i> olan çemberde <i>s</i> uzunluğundaki yayın gördüğü açı</p>
+<div class="eq"><i>θ</i> = <span class="fr"><span><i>s</i></span><span><i>r</i></span></span></div>
+<p>İki uzunluğun oranı olduğu için radyan boyutsuzdur; 360° = 2π rad. Bu tanım keyfî değildir: <i>s</i> = <i>rθ</i> yazabilmemizi sağlar ve aşağıdaki bütün dönme–ötelenme köprüleri buna dayanır. Derece kullansaydık her formülde bir π/180 sürüklenirdi.</p>
+<p>Sonrası tek boyutlu hareketin tekrarıdır; <i>x</i> yerine <i>θ</i> koy:</p>
+<div class="eq"><i>ω</i> = <span class="fr"><span>d<i>θ</i></span><span>d<i>t</i></span></span> &nbsp;(rad/s), &nbsp;&nbsp; <i>α</i> = <span class="fr"><span>d<i>ω</i></span><span>d<i>t</i></span></span> &nbsp;(rad/s²)</div>
+<p>Sabit eksen etrafında dönmede <i>ω</i> ve <i>α</i>'nın yönü eksen boyuncadır (sağ el kuralı: parmaklar dönme yönünde kıvrılınca başparmak <b class="v">ω</b>'yı gösterir). Tek eksen olduğundan işaretli sayılarla çalışmak yeter: saat yönünün tersi +.</p>
+<h3>Sabit açısal ivme</h3>
+<p><i>α</i> sabitse 1. ünitedeki türetim aynen tekrarlanır (B6'da yaptığımız integral):</p>
+<div class="eq l"><i>ω</i> = <i>ω</i><sub>0</sub> + <i>αt</i><br><i>θ</i> = <i>θ</i><sub>0</sub> + <i>ω</i><sub>0</sub><i>t</i> + ½<i>αt</i>²<br><i>ω</i>² = <i>ω</i><sub>0</sub>² + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>)</div>
+<p>Sağdaki grafikte <i>ω</i>–<i>t</i> doğrusunun altında kalan alan süpürülen açıdır; <i>θ</i>–<i>t</i> eğrisi bu yüzden paraboldür. <i>α</i> ile <i>ω</i><sub>0</sub> zıt işaretliyse cisim önce yavaşlar, durur ve geri döner; tepe noktası <i>ω</i> = 0 anıdır.</p>
+
+<div class="box hist"><h4>Fikrin kökü: kil tabletlerdeki tutulmalar</h4>
+<p>Dünya'nın dönüşü de bir “sabit eksen etrafında dönme”dir ve açısal ivmesi sıfır değildir. Bunu en uzun zaman aralığında ölçmenin yolu eski gözlemlerdir: Babil astronomlarının kil tabletlere çivi yazısıyla kaydettiği tutulmalar, Batlamyus'un <i>Almagest</i>'teki kayıtları ve Çin hanedan tarihlerindeki gözlemler (Nature Physics yorumu, 2017). Bir tutulmanın gerçekte görüldüğü yer, Dünya düzgün dönseydi görülecek yerden kaymıştır. Stephenson, Morrison ve Hohenkerk 2016'da MÖ 720 – MS 2015 kayıtlarını birlikte çözümleyip günün uzunluğunun yüzyılda ortalama +1,8 ms arttığını buldu; yalnız gelgit sürtünmesinin öngördüğü değer +2,3 ms/yüzyıldır (Stephenson vd. 2016). Aradaki fark buzul çağı sonrası yerkabuğunun yükselmesi ve çekirdek–manto etkileşimine bağlanır.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: artık saniye</h4>
+<p>Atom saatleri sabit uzunlukta saniye sayar; Güneş'e göre gün ise biraz uzar ve düzensiz dalgalanır. Bu iki ölçek arasındaki birikmiş farka Δ<i>T</i> denir: sabit gün ile değişken ortalama Güneş günü arasındaki toplam zaman farkı (Stephenson vd. 2016). Fark bir sınırı aşmasın diye eşgüdümlü evrensel zamana (UTC) zaman zaman artık saniye eklenir. Uydu navigasyonu, finans zaman damgaları ve haberleşme ağları bu ayarı izlemek zorundadır.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Bir çamaşır makinesi kazanı 1200 dev/dk'da dönüyor. Açısal hızı rad/s cinsinden nedir?
+<details class="ans"><summary>Cevap</summary><div><i>ω</i> = 1200 dev/dk × 2π rad/dev ÷ 60 s/dk = 125,7 rad/s.</div></details></li>
+<li>Duruştan sabit <i>α</i> = 3,0 rad/s² ile hızlanan bir taşlama diski 4,0 s sonra kaç rad/s'ye ulaşır ve bu sürede kaç tur atar?
+<details class="ans"><summary>Cevap</summary><div><i>ω</i> = 3,0 × 4,0 = 12 rad/s. <i>θ</i> = ½ × 3,0 × 4,0² = 24 rad = 24 ÷ 2π = 3,82 tur.</div></details></li>
+<li>Bir vantilatör kanadı 30 rad/s'den sabit yavaşlamayla 50 tur sonra duruyor. Açısal ivme nedir?
+<details class="ans"><summary>Cevap</summary><div><i>θ</i> = 50 × 2π = 314,2 rad. 0 = 30² + 2<i>α</i>(314,2) ⇒ <i>α</i> = −900 ÷ 628,3 = −1,43 rad/s². İşaret, ivmenin dönme yönüne zıt olduğunu söyler.</div></details></li>
+<li>Dünya'nın kendi ekseni etrafındaki açısal hızını yıldız gününden (23,9345 h) hesapla.
+<details class="ans"><summary>Cevap</summary><div><i>ω</i> = 2π ÷ (23,9345 × 3600 s) = 7,292×10⁻⁵ rad/s. 24 h kullanılsaydı 7,272×10⁻⁵ çıkardı; fark, Dünya'nın Güneş etrafında da dönmesinden gelir (NASA Earth Fact Sheet).</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Sabit açısal ivmede ω-t ve θ-t grafikleri"></svg></div>
+<div class="ctl">
+<label for="s1w">İlk açısal hız <i class="v">ω</i><sub>0</sub></label><input type="range" id="s1w" min="-4" max="6" step="0.1" value="4"><output id="o1w"></output>
+<label for="s1a">Açısal ivme <i class="v">α</i></label><input type="range" id="s1a" min="-2" max="2" step="0.05" value="-1"><output id="o1a"></output>
+</div></div><p class="cap">Üstte <i>ω</i>(<i>t</i>), altında <i>θ</i>(<i>t</i>). Gölgeli alan = süpürülen açı. <i>ω</i> sıfırı kestiği anda <i>θ</i> eğrisi tepe yapar: cisim durup geri dönmeye başlar.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="20400" data-tol="0.02"><span class="tag">Zor problem 1 · Sabit açısal ivme kinematiği</span>
+<h3>Babil tutulması kaç saat “kaymış”?</h3>
+<p>Stephenson, Morrison ve Hohenkerk (2016), MÖ 720'den bu yana günün uzunluğunun ortalama <b>+1,78 ms/yüzyıl</b> hızla arttığını buldu ve birikmiş saat farkını Δ<i>T</i> = −320,0 + <i>c</i>·<i>t</i>² biçiminde bir parabolle verdi (<i>t</i>: 1825'ten itibaren yüzyıl). Yalnızca 1,78 ms/yüzyıl değerinden yola çıkarak <i>c</i>'yi türet ve <b>MÖ 700 yılı (yıl = −700) için Δ<i>T</i>'yi saniye cinsinden</b> hesapla. (1 yüzyıl = 36 525 gün; gün uzunluğundaki artışı doğrusal kabul et.)</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf1" role="img" aria-label="Gün uzunluğu artışı ve birikmiş saat farkı"></svg></div></div>
+<div class="try"><label for="i1">Δ<i>T</i> (s):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Eski bir tutulmanın nerede görüleceğini hesaplamak için Dünya'nın o tarihteki açısal konumunu bilmek gerekir. Dünya'nın açısal hızı yavaşça azaldığı için “bugünkü hızla geriye say” hesabı saatlerce yanılır; tutulma şeridi binlerce kilometre kayar. Aynı Δ<i>T</i>, uzay aracı yörüngeleri ve zaman standartları için de gereklidir.</li>
+<li><b>Formül nereden geliyor?</b>Atom saatiyle ölçülen günde <i>T</i><sub>0</sub> = 86 400 s var; Güneş günü bundan <i>δ</i> kadar uzun. <i>δ</i> zamanla doğrusal artıyor: <i>δ</i>(<i>t</i>) = <i>kt</i>, <i>k</i> = 1,78×10⁻³ s/yüzyıl. Her gün bu fark saate eklenir. Bir yüzyılda <i>N</i> = 36 525 gün olduğundan, <i>t</i> yüzyıl boyunca biriken fark
+<div class="eq">Δ<i>T</i> = ∫<sub>0</sub><sup><i>t</i></sup> <i>N</i>·<i>kt</i>′ d<i>t</i>′ = ½ <i>Nk</i> <i>t</i>²</div>
+Bu, sabit ivmeli hareketteki <i>x</i> = ½<i>at</i>²'nin aynısıdır: “gün uzunluğu” hız gibi, Δ<i>T</i> ise konum gibi davranır. Dünya'nın açısal ivmesi sabit olduğundan açısal konumdaki gecikme de zamanın karesiyle büyür.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><i>c</i> = ½ × 36 525 gün/yüzyıl × 1,78×10⁻³ s/(gün·yüzyıl) = 32,51 s/yüzyıl²<br>
+<i>t</i> = (−700 − 1825) ÷ 100 = −25,25 yüzyıl<br>
+<i>t</i>² = 637,6 yüzyıl²<br>
+Δ<i>T</i> = −320,0 s + 32,51 s/yüzyıl² × 637,6 yüzyıl² = −320 + 20 725 = <b>≈ 20 400 s</b> (≈ 5,7 saat)</div>
+Birim kontrolü: (gün/yüzyıl) × (s/(gün·yüzyıl)) × yüzyıl² = s. Makalenin verdiği katsayı 32,5 ± 0,6 s/yüzyıl²'dir; bizim türettiğimizle aynı. Makale, gözlemlere uyan eğrinin MÖ 700 civarında Δ<i>T</i>'yi +20 000 s dolayına sabitlediğini belirtir (Stephenson vd. 2016). Açı olarak: Dünya 5,7 saatte 5,7 × 15° ≈ 85° döner. Tutulma şeridi boylamda bu kadar kayar.<br>
+Dünya'nın açısal ivmesi: <i>α</i> = −(2π/<i>T</i><sub>0</sub>²)·(d<i>T</i>/d<i>t</i>) = −(2π ÷ 86 400²) × (1,78×10⁻³ ÷ 3,156×10⁹) ≈ −4,7×10⁻²² rad/s². Bu kadar küçük bir ivme, 27 yüzyılda saatler biriktirir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b><i>θ</i> = <i>ω</i><sub>0</sub><i>t</i> + ½<i>αt</i>² ilişkisi: gecikme <i>t</i>² ile büyür. Bu yüzden 100 yıl geriye gitmek yalnızca ~30 s fark yaratırken 2500 yıl geriye gitmek saatler yaratır. Gelgit sürtünmesinin öngördüğü 2,3 ms/yüzyıl kullanılsaydı <i>c</i> ≈ 42 s/yüzyıl² ve MÖ 700 için ≈ 26 500 s çıkardı; gözlemlerin bundan küçük olması, Dünya'yı yavaşlatan torkun yanında onu biraz hızlandıran başka süreçlerin de olduğunu gösterir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Δ<i>T</i> = ½<i>Nk</i><i>t</i>² = 32,5 <i>t</i>² s. MÖ 700'de ≈ 20 400 s ≈ 5,7 h. Sabit açısal ivmenin imzası: açısal gecikme zamanın karesiyle büyür.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 2 =================== -->
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> Açısal ve doğrusal nicelikler arasındaki köprü</h2>
+<p>Dönen cismin bir noktası, yarıçapı <i>r</i> olan bir çember üzerinde gider. <i>s</i> = <i>rθ</i>'nın zamana göre türevini al; <i>r</i> sabittir:</p>
+<div class="eq"><i>v</i> = <span class="fr"><span>d<i>s</i></span><span>d<i>t</i></span></span> = <i>r</i> <span class="fr"><span>d<i>θ</i></span><span>d<i>t</i></span></span> = <i>rω</i></div>
+<p>Bir türev daha alınca hızın büyüklüğündeki değişim, yani <b>teğetsel ivme</b> çıkar: <i>a</i><sub>t</sub> = <i>rα</i>. Ama nokta çember üzerinde kaldığı için hızın yönü de sürekli döner; bunun karşılığı 2. ünitede gördüğümüz <b>merkezcil (radyal) ivme</b>dir:</p>
+<div class="eq"><i>a</i><sub>t</sub> = <i>rα</i>, &nbsp;&nbsp; <i>a</i><sub>r</sub> = <span class="fr"><span><i>v</i>²</span><span><i>r</i></span></span> = <i>rω</i>², &nbsp;&nbsp; <i>a</i> = √(<i>a</i><sub>t</sub>² + <i>a</i><sub>r</sub>²)</div>
+<p>Buradaki ana fikir: <b>açısal nicelikler cismin tamamına aittir</b>, doğrusal nicelikler noktaya aittir ve <i>r</i> ile ölçeklenir. Üstteki ana şekildeki <i>r</i> kaydırıcısıyla oyna: <i>ω</i> aynı kalırken <i>v</i> ve iki ivme bileşeni <i>r</i> ile orantılı büyür. Bu formüllerin geçerli olması için açıların radyan cinsinden olması şarttır.</p>
+<h3>Ters yönde kullanım: sabit çizgisel hız</h3>
+<p>Bazı makinelerde doğrusal hız sabit tutulur ve açısal hız ayarlanır. CD bunun klasik örneğidir: lazer, spiral izi sabit bir <b>tarama hızında</b> okumalıdır. <i>ω</i> = <i>v</i>/<i>r</i> olduğundan okuma kafası dışa doğru ilerledikçe disk yavaşlamak zorundadır. Sağdaki şekilde okuma yarıçapını kaydır.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Kırmızı Kitap</h4>
+<p>Ses CD'sinin mantıksal biçimi, ortak geliştiricileri Sony ve Philips'in 1980'de yayımladığı “Red Book” belgesinde tanımlandı (Yale, mühendislik ders notu). Bilgisayar verisi için aynı disk, ECMA-130 standardıyla (ISO/IEC 10149 olarak da) tanımlanmıştır. Standart, izin dışa doğru spiral çizdiğini, iz aralığının 1,6 µm ± 0,1 µm olduğunu ve tarama hızının 1,20–1,40 m/s arasında olması gerektiğini yazar (ECMA-130).</p></div>
+
+<div class="box eng"><h4>Mühendislikte: sabit açısal hız mı, sabit çizgisel hız mı?</h4>
+<p>Sabit çizgisel hız (CLV) diskin her yerine aynı yoğunlukta veri yazmayı sağlar; bedeli, motor hızının sürekli değişmesidir. Sabit açısal hız (CAV) motoru basitleştirir; o zaman dış izler aynı sürede daha uzun yol katettiği için veri hızı dışa doğru artar. CLV'de bit yoğunluğu her yarıçapta aynı kaldığı için aynı disk alanına daha uzun bir kayıt sığar; bedeli olarak ses CD'si iç kısımda yaklaşık 500 dev/dk, dışta yaklaşık 200 dev/dk döner (HandWiki, Compact disc).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>NREL 5 MW referans türbininin rotor yarıçapı 63 m, anma hızı 12,1 dev/dk'dır (Jonkman vd. 2009). Kanat ucu hızı nedir?
+<details class="ans"><summary>Cevap</summary><div><i>ω</i> = 12,1 × 2π ÷ 60 = 1,267 rad/s. <i>v</i> = 63 m × 1,267 rad/s = 79,8 m/s. Rapor “anma uç hızı 80 m/s” verir.</div></details></li>
+<li>Aynı uçtaki radyal ivme kaç <i>g</i>'dir?
+<details class="ans"><summary>Cevap</summary><div><i>a</i><sub>r</sub> = <i>rω</i>² = 63 × 1,267² = 101 m/s² ≈ 10,3 <i>g</i>. Kanat kökü, uçtaki her kilogram için yaklaşık 100 N'luk merkezcil kuvveti taşımak zorundadır.</div></details></li>
+<li>Bir CD 1,2 m/s ile okunurken okuma yarıçapı 25 mm'den 58 mm'ye çıkıyor. Diskin açısal hızı (dev/dk) hangi aralıkta değişir?
+<details class="ans"><summary>Cevap</summary><div><i>ω</i> = <i>v</i>/<i>r</i>: 1,2 ÷ 0,025 = 48,0 rad/s = 458 dev/dk; 1,2 ÷ 0,058 = 20,7 rad/s = 198 dev/dk.</div></details></li>
+<li>Duruştan <i>α</i> = 2,0 rad/s² ile hızlanan bir diskin kenarında (<i>r</i> = 0,10 m) hangi anda radyal ivme teğetsel ivmeye eşit olur?
+<details class="ans"><summary>Cevap</summary><div><i>rω</i>² = <i>rα</i> ⇒ <i>ω</i>² = <i>α</i> ⇒ <i>ω</i> = 1,414 rad/s. <i>t</i> = <i>ω</i>/<i>α</i> = 0,707 s. Sonuç <i>r</i>'ye bağlı değil: bu oran diskin her noktasında aynı anda eşitlenir.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="CD okuma yarıçapı ve dönme hızı"></svg></div>
+<div class="ctl">
+<label for="s2r">Okuma yarıçapı <i class="v">r</i></label><input type="range" id="s2r" min="25" max="58" step="0.5" value="25"><output id="o2r"></output>
+<label for="s2v">Tarama hızı <i class="v">v</i></label><input type="range" id="s2v" min="1.2" max="1.4" step="0.01" value="1.2"><output id="o2v"></output>
+</div></div><p class="cap">Solda disk ve okuma noktası; sağda devir sayısının yarıçapla değişimi. Tarama hızı sabitken <i>ω</i> ∝ 1/<i>r</i>: bir hiperbol.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="20625" data-tol="0.02"><span class="tag">Zor problem 2 · v = rω, spiral geometri</span>
+<h3>Bir CD baştan sona çalınırken kaç tur döner?</h3>
+<p>ECMA-130'a göre kullanıcı verisi bölgesi 50,0 mm çaptan başlar ve en fazla 116 mm çapta biter; iz aralığı 1,6 µm'dir; tarama hızı sabittir (ECMA-130). Diskin dolu olduğunu ve 1,2 m/s ile okunduğunu kabul et. <b>Okuma başından sonuna kadar disk kaç tur döner?</b> Ayrıca toplam çalma süresini ve ortalama açısal ivmeyi bul.</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf2" role="img" aria-label="CD spiral izi, abartılı ölçek"></svg></div></div>
+<div class="try"><label for="i2">Tur sayısı:</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Mil motorunun sürücü devresi, diskin açısal hızını okuma kafasının konumuna göre sürekli düzeltir. Motorun ve yatakların kaç tur çalışacağını, hızın hangi aralıkta değişeceğini ve hangi ivmeyle ayarlanacağını bilmek, motor seçimi ve kontrol tasarımı için gereklidir.</li>
+<li><b>Formül nereden geliyor?</b>İki bağımsız yol var ve aynı sonucu vermeleri gerekir. <i>(a) Geometri:</i> spiral her turda bir iz aralığı <i>p</i> kadar dışa kayar; o hâlde tur sayısı <i>N</i> = (<i>r</i><sub>d</sub> − <i>r</i><sub>i</sub>)/<i>p</i>. <i>(b) Kinematik:</i> <i>ω</i> = <i>v</i>/<i>r</i> ve izin toplam uzunluğu boyunca alan korunumu: bir turda taranan halka alanı 2π<i>r</i>·<i>p</i>; bu yüzden <i>r</i> d<i>r</i>/d<i>t</i> = <i>pv</i>/(2π). Toplam açı
+<div class="eq"><i>θ</i> = ∫<i>ω</i> d<i>t</i> = ∫ <span class="fr"><span><i>v</i></span><span><i>r</i></span></span>·<span class="fr"><span>2π<i>r</i> d<i>r</i></span><span><i>pv</i></span></span> = <span class="fr"><span>2π(<i>r</i><sub>d</sub> − <i>r</i><sub>i</sub>)</span><span><i>p</i></span></span></div>
+Hız <i>v</i> sadeleşti: tur sayısı tarama hızına bağlı değil, yalnız geometriye bağlı.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><i>r</i><sub>i</sub> = 25,0 mm, <i>r</i><sub>d</sub> = 58,0 mm, <i>p</i> = 1,6×10⁻³ mm<br>
+<i>N</i> = (58,0 − 25,0) mm ÷ 1,6×10⁻³ mm = <b>20 625 tur</b><br>
+İz uzunluğu: <i>L</i> = π(<i>r</i><sub>d</sub>² − <i>r</i><sub>i</sub>²)/<i>p</i> = π(0,058² − 0,025²) m² ÷ 1,6×10⁻⁶ m = 5378 m<br>
+Çalma süresi: <i>t</i> = <i>L</i>/<i>v</i> = 5378 m ÷ 1,2 m/s = 4482 s = 74,7 dk<br>
+Başta <i>ω</i><sub>i</sub> = 1,2 ÷ 0,025 = 48,0 rad/s; sonda <i>ω</i><sub>d</sub> = 1,2 ÷ 0,058 = 20,7 rad/s<br>
+Ortalama <i>α</i> = (20,7 − 48,0) rad/s ÷ 4482 s = −6,1×10⁻³ rad/s²</div>
+Kontrol: ortalama dönme hızı = 20 625 tur ÷ 74,7 dk = 276 dev/dk, iki uç değerin (458 ve 198) arasında. Ses CD'leri için yaygın olarak verilen değerler de aynıdır: 74 dakika çalma süresi ve 20 625 iz (Sound Engineer's Pocket Book, CD bölümü).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b><i>v</i> = <i>rω</i>: sabit <i>v</i> için <i>ω</i> ∝ 1/<i>r</i>. Açısal ivme sabit değildir; <i>ω</i> başta hızlı, sonra yavaş düşer. Bu yüzden “ortalama <i>α</i>” yalnızca bir özet sayıdır; sabit-<i>α</i> formüllerini buraya uygulamak yanlış sonuç verir (dene: <i>θ</i> = ½(<i>ω</i><sub>i</sub> + <i>ω</i><sub>d</sub>)<i>t</i> ≈ 24 500 tur çıkar, gerçeğin %19 fazlası).</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>N</i> = (<i>r</i><sub>d</sub> − <i>r</i><sub>i</sub>)/<i>p</i> = 20 625 tur; 5,38 km iz, 74,7 dk. <i>ω</i> 458'den 198 dev/dk'ya iner. Sabit <i>v</i>'de <i>α</i> sabit değildir.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 3 =================== -->
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> Dönme kinetik enerjisi ve eylemsizlik momenti</h2>
+<p>Dönen bir cismin kinetik enerjisi nedir? Cismi küçük kütle parçalarına böl; <i>i</i>'nci parça eksenden <i>r</i><sub>i</sub> uzakta, <i>v</i><sub>i</sub> = <i>r</i><sub>i</sub><i>ω</i> hızla gidiyor. Hepsinin kinetik enerjisini topla; <i>ω</i> her parça için aynı olduğundan dışarı çıkar:</p>
+<div class="eq"><i>K</i> = Σ ½<i>m</i><sub>i</sub><i>v</i><sub>i</sub>² = ½ (Σ <i>m</i><sub>i</sub><i>r</i><sub>i</sub>²) <i>ω</i>² = ½ <i>I</i> <i>ω</i>²</div>
+<p>Parantezdeki toplam <b>eylemsizlik momenti</b>dir, <i>I</i> = Σ<i>m</i><sub>i</sub><i>r</i><sub>i</sub>² (kg·m²). ½<i>mv</i>²'deki <i>m</i>'nin yerini alır: cismin dönmeye karşı direnci. İki önemli fark var: <i>I</i> yalnızca kütleye değil <b>kütlenin eksene uzaklığının karesine</b> bağlıdır, ve <b>hangi eksen seçildiğine</b> bağlıdır. Aynı çubuğun ortasından geçen eksene göre <i>I</i>'sı ucundan geçen eksene göre dört kat küçüktür.</p>
+<h3>Sürekli cisimler: integral</h3>
+<p>Parçaları sonsuz küçültünce toplam integral olur: <i>I</i> = ∫ <i>r</i>² d<i>m</i>. Örneğin <i>L</i> boyunda, <i>M</i> kütleli düzgün ince çubuk için d<i>m</i> = (<i>M</i>/<i>L</i>) d<i>x</i>:</p>
+<div class="eq l"><i>I</i><sub>uç</sub> = ∫<sub>0</sub><sup><i>L</i></sup> <i>x</i>² <span class="fr"><span><i>M</i></span><span><i>L</i></span></span> d<i>x</i> = ⅓ <i>ML</i>²<br><br><i>I</i><sub>KM</sub> = ∫<sub>−<i>L</i>/2</sub><sup><i>L</i>/2</sup> <i>x</i>² <span class="fr"><span><i>M</i></span><span><i>L</i></span></span> d<i>x</i> = <span class="fr"><span>1</span><span>12</span></span> <i>ML</i>²</div>
+<p>Aynı yolla: ince halka <i>MR</i>², dolu disk/silindir ½<i>MR</i>², dolu küre ⅖<i>MR</i>², ince kabuk küre ⅔<i>MR</i>² (Serway Tablo 10.2).</p>
+<h3>Paralel eksen teoremi</h3>
+<p>Kütle merkezinden geçen eksene göre <i>I</i><sub>KM</sub>'yi biliyorsan, ona paralel ve <i>d</i> uzaktaki bir eksene göre</p>
+<div class="eq"><i>I</i> = <i>I</i><sub>KM</sub> + <i>Md</i>²</div>
+<p>Nedeni: her parçanın yeni eksene uzaklığının karesi, KM'ye göre konumuyla <i>d</i>'nin vektör toplamının karesidir; çapraz terim Σ<i>m</i><sub>i</sub><b class="v">r</b><sub>i</sub>′ = 0 olduğu için (KM'nin tanımı) kaybolur. Çubuk için: <sup>1</sup>/<sub>12</sub><i>ML</i>² + <i>M</i>(<i>L</i>/2)² = ⅓<i>ML</i>². Sağdaki şekilde ekseni kaydır: <i>I</i> en küçük değerini KM'de alır ve iki yana parabol gibi büyür.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Huygens'in sarkacı, Euler'in adı</h4>
+<p>Bu niceliği ilk kullanan Christiaan Huygens'tir: 1673'te bir mil etrafında salınan katı cismin (bileşik sarkacın) periyodunu incelerken ortaya çıktı. Adını ise Leonhard Euler koydu: 1765'te yayımladığı <i>Theoria motus corporum solidorum seu rigidorum</i> kitabında Latince “momentum inertiae” terimini kullandı (arXiv:1511.07748; Euler, Ian Bruce çevirisi). Euler gemi mühendisliği problemleriyle de uğraşıyordu ve bu niceliği bir teknenin hareketini belirlerken de kullandı (arXiv:1511.07748). Adın mantığı Euler'in kendi notunda açıktır: ötelenmede kütlenin oynadığı rolü dönmede bu toplam oynar.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: rüzgâr türbininin dönme ataleti</h4>
+<p>NREL'in 5 MW referans türbini, araştırmacıların ortak kullandığı belgelenmiş bir tasarımdır. Her kanat 61,5 m uzunluğunda ve 17 740 kg kütlelidir; kök noktasına göre ikinci kütle momenti (yani <i>I</i>) 11 776 047 kg·m², birinci kütle momenti 363 231 kg·m, kütle merkezi kökten 20,475 m uzaktadır. Göbek çapı 3 m, göbek kütlesi 56 780 kg ve mile göre ataleti 115 926 kg·m²'dir; kanatlar 2,5° öne eğiktir (precone) (Jonkman vd. 2009). Bu atalet, türbinin rüzgâr darbelerini sönümlemesini de, acil durdurmanın ne kadar süreceğini de belirler (5. bölümdeki zor problem).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Kütlesi 2,0 kg, yarıçapı 0,20 m olan dolu bir disk 30 rad/s ile dönüyor. Dönme kinetik enerjisi nedir?
+<details class="ans"><summary>Cevap</summary><div><i>I</i> = ½ × 2,0 × 0,20² = 0,040 kg·m². <i>K</i> = ½ × 0,040 × 30² = 18 J.</div></details></li>
+<li>Aynı kütle ve yarıçaptaki bir halka ile dolu disk aynı <i>ω</i>'yla dönüyor. Enerjilerinin oranı <i>K</i><sub>halka</sub>/<i>K</i><sub>disk</sub> nedir?
+<details class="ans"><summary>Cevap</summary><div><i>MR</i>² ÷ ½<i>MR</i>² = 2. Halkada bütün kütle en uzak yarıçaptadır.</div></details></li>
+<li>1,0 m uzunluğunda, 0,60 kg'lık bir çubuğun ucundan 0,25 m içerideki bir eksene göre eylemsizlik momenti nedir?
+<details class="ans"><summary>Cevap</summary><div>Eksen KM'den <i>d</i> = 0,25 m uzakta. <i>I</i> = <sup>1</sup>/<sub>12</sub> × 0,60 × 1,0² + 0,60 × 0,25² = 0,050 + 0,0375 = 0,0875 kg·m².</div></details></li>
+<li>Kütleleri 1,0 kg olan iki küçük top, kütlesi ihmal edilen 0,80 m'lik bir çubuğun uçlarında. Çubuğun ortasından ve bir ucundan geçen eksenlere göre <i>I</i>'yı bul.
+<details class="ans"><summary>Cevap</summary><div>Ortadan: 2 × 1,0 × 0,40² = 0,32 kg·m². Uçtan: bir top eksende (<i>r</i> = 0), öteki 0,80 m'de: 1,0 × 0,80² = 0,64 kg·m². Paralel eksen kontrolü: 0,32 + 2,0 × 0,40² = 0,64 ✓.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Çubuk için eksen konumuna göre eylemsizlik momenti"></svg></div>
+<div class="ctl">
+<label for="s3d">Eksenin KM'ye uzaklığı <i class="v">d</i>/<i class="v">L</i></label><input type="range" id="s3d" min="0" max="0.5" step="0.01" value="0.5"><output id="o3d"></output>
+</div></div><p class="cap">Üstte çubuk ve pembe dönme ekseni; altta <i>I</i>/(<i>ML</i>²) eksen konumunun fonksiyonu. KM'de <sup>1</sup>/<sub>12</sub>, uçta ⅓. Eğrinin parabol olması <i>Md</i>² teriminden.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="38.76" data-tol="0.01"><span class="tag">Zor problem 3 · Paralel eksen teoremi, dönme kinetik enerjisi</span>
+<h3>Bir rüzgâr türbini rotorunun ataletini kanat verisinden kur</h3>
+<p>NREL 5 MW türbininin verileri yukarıdaki kutuda. Kanadın kökü, göbek merkezinden 1,5 m uzaktadır (göbek yarıçapı; bu modelde dönme düzleminde ölçülüyor). Kanat ekseni, dönme düzlemine göre 2,5° öne eğiktir. <b>Rotorun (3 kanat + göbek) şaft eksenine göre eylemsizlik momentini 10⁶ kg·m² cinsinden</b> bul. Sonra rotorun ve jeneratörün (yüksek hızlı mile göre 534,116 kg·m², dişli oranı 97:1) anma hızındaki toplam dönme kinetik enerjisini hesapla.</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf3" role="img" aria-label="Göbek, kanat kökü ve kütle merkezi geometrisi"></svg></div></div>
+<div class="try"><label for="i3">I (10⁶ kg·m²):</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Türbin kontrolcüsü (kanat açısı ve jeneratör torku) rotorun ne kadar hızlı ivmeleneceğini <i>τ</i> = <i>Iα</i> üzerinden hesaplar. Kanat üreticisi ise yalnızca kanadın kendi verisini, köke göre verir. Mühendis bu veriyi göbek geometrisiyle birleştirip şaft eksenine taşımak zorundadır.</li>
+<li><b>Formül nereden geliyor?</b>Kanat boyunca kökten <i>x</i> uzaktaki d<i>m</i> parçası, şaft ekseninden <i>r</i> = <i>r</i><sub>h</sub> + <i>x</i> cos<i>β</i> uzaktadır (<i>β</i> = 2,5°, eğik kanat dönme düzlemine izdüşer). Kareyi aç:
+<div class="eq l">∫(<i>r</i><sub>h</sub> + <i>x</i> cos<i>β</i>)² d<i>m</i><br>= <i>m</i><i>r</i><sub>h</sub>² + 2<i>r</i><sub>h</sub>cos<i>β</i> ∫<i>x</i> d<i>m</i> + cos²<i>β</i> ∫<i>x</i>² d<i>m</i></div>
+Üç integral tam olarak raporun verdiği üç sayıdır: kütle <i>m</i>, birinci kütle momenti <i>S</i> = ∫<i>x</i> d<i>m</i> = <i>m</i>·<i>x</i><sub>KM</sub>, ikinci kütle momenti <i>I</i><sub>kök</sub> = ∫<i>x</i>² d<i>m</i>. <i>β</i> = 0 alınırsa bu ifade paralel eksen teoreminin iki kez uygulanmasıyla aynıdır: <i>I</i><sub>kök</sub> = <i>I</i><sub>KM</sub> + <i>mx</i><sub>KM</sub>² ve <i>I</i><sub>şaft</sub> = <i>I</i><sub>KM</sub> + <i>m</i>(<i>r</i><sub>h</sub> + <i>x</i><sub>KM</sub>)².</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Kontrol: <i>S</i>/<i>m</i> = 363 231 ÷ 17 740 = 20,475 m = <i>x</i><sub>KM</sub> ✓<br>
+<i>m r</i><sub>h</sub>² = 17 740 × 1,5² = 39 915 kg·m²<br>
+2<i>r</i><sub>h</sub> cos<i>β</i> · <i>S</i> = 2 × 1,5 × 0,99905 × 363 231 = 1 088 657 kg·m²<br>
+cos²<i>β</i> · <i>I</i><sub>kök</sub> = 0,99810 × 11 776 047 = 11 753 643 kg·m²<br>
+Bir kanat: 12 882 215 kg·m²; üç kanat: 38 646 645 kg·m²<br>
++ göbek: 115 926 kg·m² ⇒ <i>I</i><sub>rotor</sub> = 38 762 571 kg·m² ≈ <b>38,76×10⁶ kg·m²</b></div>
+NREL'in simülasyon kodunun bildirdiği değer 38 759 236 kg·m²'dir (Jonkman, NREL forum); farkımız %0,01. Eğimi ihmal etseydik 38,83×10⁶ çıkardı (%0,2 fazla).<br>
+<div class="calc">Jeneratör, şafta indirgenmiş: 534,116 × 97² = 5 025 497 kg·m² (dişli kutusu <i>ω</i>'yu 97 kat büyüttüğü için enerji <i>ω</i>²'yle, yani 97² ile ölçeklenir)<br>
+Toplam: <i>I</i> = 38 759 236 + 5 025 497 = 43 784 733 kg·m²<br>
+<i>ω</i> = 12,1 × 2π ÷ 60 = 1,2671 rad/s<br>
+<i>K</i> = ½ × 43 784 733 × 1,2671² = 3,515×10⁷ J = 35,1 MJ ≈ 9,8 kWh</div>
+Büyüklük kontrolü: 35 MJ, türbinin 5 MW anma gücüyle yalnızca 7 saniyelik üretime eşittir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b><i>I</i> = ∫<i>r</i>² d<i>m</i> ve paralel eksen teoremi. Göbek kütlesi rotorun yarısından fazlası olduğu hâlde (56,8 t'ye karşı 53,2 t) ataletin yalnızca %0,3'ünü oluşturur: kütlesi eksene yakın. Kanatların uzaktaki kütlesi her şeyi belirler. Bir ilginç nokta: kendi ataleti küçük ama rotordan 97 kat hızlı dönen jeneratör, dişli oranının karesi yüzünden toplam ataletin %11'ini taşır.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>I</i><sub>kanat</sub> = <i>mr</i><sub>h</sub>² + 2<i>r</i><sub>h</sub><i>S</i> cos<i>β</i> + <i>I</i><sub>kök</sub> cos²<i>β</i>; rotor ≈ 38,76×10⁶ kg·m². Jeneratörle birlikte 43,8×10⁶ kg·m² ve anma hızında 35 MJ.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 4 =================== -->
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> Tork: kuvvetin döndürme etkisi</h2>
+<p>Bir kapıyı menteşeye yakın yerden itmek zordur, kolu ittiğinde kolaydır; kapının yüzeyine dik itmek, kenarına paralel itmekten iyidir. Döndürme etkisi kuvvetin büyüklüğü kadar <b>nereye</b> ve <b>hangi doğrultuda</b> uygulandığına bağlıdır. Hocanın notlarındaki tanım:</p>
+<div class="eq"><b class="v">τ</b> = <b class="v">r</b> × <b class="v">F</b>, &nbsp;&nbsp; <i>τ</i> = <i>rF</i> sin<i>φ</i></div>
+<p>Burada <b class="v">r</b>, dönme ekseninden kuvvetin uygulandığı noktaya çizilen vektör; <i>φ</i>, <b class="v">r</b> ile <b class="v">F</b> arasındaki açı. Birimi N·m (iş birimiyle aynı ama joule demeyiz; tork bir vektördür, iş skalerdir). <i>rF</i> sin<i>φ</i>'yi iki şekilde gruplayabiliriz; ikisi de aynı fikri anlatır:</p>
+<div class="eq"><i>τ</i> = <i>r</i>(<i>F</i> sin<i>φ</i>) = <i>F</i>(<i>r</i> sin<i>φ</i>) = <i>F</i>·<i>d</i></div>
+<p>İlki: yalnızca kuvvetin <b class="v">r</b>'ye dik bileşeni döndürür; paralel bileşen mili çeker ya da iter. İkincisi: <i>d</i> = <i>r</i> sin<i>φ</i>, eksenin kuvvetin <b>etki çizgisine</b> dik uzaklığıdır; buna <b>moment kolu</b> denir. Kuvvet etki çizgisi boyunca kaydırılırsa tork değişmez.</p>
+<p>İşaret: sabit eksen etrafında saat yönünün tersine döndürmeye çalışan tork +. Hocanın notlarındaki örnekte (konumu (0, −4, 5) m olan parçacığa <b class="v">F</b><sub>1</sub> = 3<b class="v">k</b> N ve <b class="v">F</b><sub>2</sub> = −2<b class="v">j</b> N) determinant yazılır: <b class="v">τ</b><sub>1</sub> = −12<b class="v">i</b> N·m, <b class="v">τ</b><sub>2</sub> = 10<b class="v">i</b> N·m, toplam −2<b class="v">i</b> N·m.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Arşimet'in kaldıracı</h4>
+<p>Arşimet <i>Düzlemlerin Dengesi Üzerine</i> adlı eserinin I. kitabında önce birkaç önerme koyar; ilki “eşit ağırlıklar eşit uzaklıklarda dengededir; eşit ağırlıklar eşit olmayan uzaklıklarda dengede değildir, uzaktaki ağırlık tarafına eğilir”dir (MacTutor, Archimedes on statics). 6. ve 7. önermelerde kaldıraç yasasını verir: büyüklükler, ağırlıklarıyla ters orantılı uzaklıklarda dengededir (NYU, Archimedes'in kaldıraç yasası). Bugünkü dille <i>F</i><sub>1</sub><i>d</i><sub>1</sub> = <i>F</i><sub>2</sub><i>d</i><sub>2</sub>, yani torkların eşitliği. Arşimet'in kanıtının gerçekte neyi kanıtladığı ve hangi gizli varsayımlara dayandığı tarihçiler arasında hâlâ tartışılır (NYU; Assis, Am. J. Phys. 2009).</p></div>
+
+<div class="box eng"><h4>Mühendislikte: tork anahtarı uzatmaları</h4>
+<p>Cıvatalar belirli bir torkla sıkılır, çünkü tork cıvatadaki ön gerilmeyi belirler. Bazen anahtar doğrudan somuna erişemez ve ucuna bir “kazayağı” ya da uzatma takılır. Norbar, bu durumda anahtara ayarlanacak değeri <i>M</i><sub>1</sub> = <i>M</i><sub>2</sub> × <i>L</i><sub>1</sub>/<i>L</i><sub>2</sub> ile verir: <i>M</i><sub>2</sub> somuna istenen tork, <i>L</i><sub>1</sub> anahtarın normal boyu, <i>L</i><sub>2</sub> uzatılmış boy. Kendi örneklerinde 130 N·m isteniyor, <i>L</i><sub>1</sub> = 500, <i>L</i><sub>2</sub> = 650 ve anahtar 100 N·m'ye ayarlanıyor (Norbar, Introduction to Torque Part 5). Zor problem 4 bu formülün nereden geldiğini ve uzatma açılı takıldığında nasıl değiştiğini soruyor.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>0,40 m'lik bir anahtarın ucuna, anahtara 60° açıyla 150 N kuvvet uygulanıyor. Tork nedir?
+<details class="ans"><summary>Cevap</summary><div><i>τ</i> = 0,40 × 150 × sin60° = 52,0 N·m.</div></details></li>
+<li>Aynı torku en küçük kuvvetle elde etmek için kuvvet hangi açıyla uygulanmalı ve bu kuvvet kaç N'dur?
+<details class="ans"><summary>Cevap</summary><div>sin<i>φ</i> = 1, yani <i>φ</i> = 90°. <i>F</i> = 52,0 ÷ 0,40 = 130 N.</div></details></li>
+<li><b class="v">r</b> = (2<b class="v">i</b> + 1<b class="v">j</b>) m noktasına <b class="v">F</b> = (3<b class="v">i</b> − 4<b class="v">j</b>) N uygulanıyor. Orijine göre tork nedir?
+<details class="ans"><summary>Cevap</summary><div><b class="v">τ</b> = (<i>xF</i><sub>y</sub> − <i>yF</i><sub>x</sub>)<b class="v">k</b> = (2·(−4) − 1·3)<b class="v">k</b> = −11<b class="v">k</b> N·m (saat yönünde).</div></details></li>
+<li>Bir kuvvetin etki çizgisi dönme ekseninden geçiyor. Tork nedir? Neden?
+<details class="ans"><summary>Cevap</summary><div>Sıfır. Moment kolu <i>d</i> = 0; ya da <b class="v">r</b> ile <b class="v">F</b> paralel olduğundan sin<i>φ</i> = 0. Menteşeye doğru itilen kapı dönmez.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Anahtar üzerinde kuvvet, moment kolu ve tork"></svg></div>
+<div class="ctl">
+<label for="s4r">Uygulama noktası <i class="v">r</i></label><input type="range" id="s4r" min="0.05" max="0.4" step="0.01" value="0.3"><output id="o4r"></output>
+<label for="s4p">Açı <i class="v">φ</i></label><input type="range" id="s4p" min="0" max="180" step="1" value="70"><output id="o4p"></output>
+<label for="s4f">Kuvvet <i class="v">F</i></label><input type="range" id="s4f" min="0" max="200" step="5" value="120"><output id="o4f"></output>
+</div></div><p class="cap">Kesikli çizgi kuvvetin etki çizgisi; mavi çizgi moment kolu <i>d</i> = <i>r</i> sin<i>φ</i>. Turuncu ok, <b class="v">F</b>'nin <b class="v">r</b>'ye dik bileşeni. İkisi aynı torku verir.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="113.0" data-tol="0.01"><span class="tag">Zor problem 4 · Tork = r × F, moment kolu</span>
+<h3>Kazayağı açılı takılırsa anahtarı kaça ayarlarsın?</h3>
+<p>Norbar'ın örneğindeki anahtarı kullan: tutamak merkezinden anahtar başına uzaklık <i>L</i> = 500 mm, kazayağının uzunluğu (anahtar başından somun merkezine) <i>E</i> = 150 mm, somuna istenen tork 130 N·m. Erişim engeli yüzünden kazayağı, anahtar kolunun ileri uzantısıyla <b>60°</b> açı yapacak şekilde takılmak zorunda. Anahtarın ölçüm mekanizması kendi başına göre torku ölçer; el kuvveti, kullanım talimatının istediği gibi anahtar koluna dik uygulanıyor. <b>Anahtar kaç N·m'ye ayarlanmalı?</b></p>
+<div class="panel hfig"><div class="fig short"><svg id="hf4" role="img" aria-label="Tork anahtarı ve açılı takılmış kazayağı"></svg></div></div>
+<div class="try"><label for="i4">Ayar (N·m):</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Bir uçak motorunda ya da bir hidrolik hatta rakor somunlarına çoğu zaman yalnızca kazayağıyla ulaşılır. Yanlış ayar, cıvatada yanlış ön gerilme demektir: az sıkılırsa gevşer ve sızdırır, fazla sıkılırsa diş sıyırır ya da cıvata akar. Düz (0°) takılınca Norbar formülü yeter; açılı takılınca “uzatılmış boy” ne demek, onu doğru tanımlamak gerekir.</li>
+<li><b>Formül nereden geliyor?</b>Anahtar başı <i>D</i>'yi orijine koy, tutamak <i>H</i> = (−<i>L</i>, 0), somun <i>N</i> = (<i>E</i> cos<i>θ</i>, <i>E</i> sin<i>θ</i>). El kuvveti kola dik: <b class="v">F</b> = (0, <i>F</i>). Aynı kuvvetin iki farklı noktaya göre torkunu <b class="v">τ</b> = <b class="v">r</b> × <b class="v">F</b> ile yaz:
+<div class="eq"><i>τ</i><sub>anahtar</sub> = (<i>H</i> − <i>D</i>) × <b class="v">F</b> = <i>F</i>·<i>L</i></div>
+<div class="eq"><i>τ</i><sub>somun</sub> = (<i>H</i> − <i>N</i>) × <b class="v">F</b> = <i>F</i>·(<i>L</i> + <i>E</i> cos<i>θ</i>)</div>
+<i>y</i> bileşenleri <b class="v">F</b> ile paralel olduğu için çapraz çarpıma katkı vermez; geriye somunun, kuvvetin etki çizgisine dik uzaklığı kalır: <b>moment kolu <i>d</i> = <i>L</i> + <i>E</i> cos<i>θ</i></b>. <i>F</i>'yi eşitle:
+<div class="eq"><i>τ</i><sub>ayar</sub> = <i>τ</i><sub>somun</sub> · <span class="fr"><span><i>L</i></span><span><i>L</i> + <i>E</i> cos<i>θ</i></span></span></div>
+<i>θ</i> = 0'da Norbar'ın <i>L</i><sub>2</sub> = <i>L</i> + <i>E</i> formülü çıkar. Sık yapılan hata, “uzatılmış boy” olarak tutamaktan somuna olan düz uzaklığı √(<i>L</i>² + <i>E</i>² + 2<i>LE</i> cos<i>θ</i>) almaktır; tork için önemli olan uzaklık değil, moment koludur.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">cos60° = 0,500 ⇒ <i>d</i> = 500 + 150 × 0,500 = 575 mm<br>
+<i>τ</i><sub>ayar</sub> = 130 N·m × 500 mm ÷ 575 mm = <b>113,0 N·m</b><br>
+(Hatalı yol: √(500² + 150² + 2·500·150·0,5) = 589,5 mm ⇒ 110,3 N·m; o zaman somuna 110,3 × 575/500 = 126,8 N·m uygulanır, istenenden %2,5 eksik.)</div>
+Kontroller: <i>θ</i> = 0 ⇒ <i>d</i> = 650 mm ⇒ 100 N·m (Norbar'ın örneği) ✓. <i>θ</i> = 90° ⇒ <i>d</i> = <i>L</i> ⇒ ayar = 130 N·m: kazayağı kola dikken düzeltme gerekmez. <i>θ</i> = 180° (kazayağı geriye bakıyor) ⇒ <i>d</i> = 350 mm ⇒ 185,7 N·m: anahtar <i>daha yüksek</i> bir değere ayarlanmalı. Birimler: mm/mm oranı boyutsuz, sonuç N·m.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Tork, seçilen noktaya bağlıdır: aynı el kuvveti anahtar başına göre bir tork, somuna göre başka bir tork üretir; anahtar birini ölçer, cıvata ötekini hisseder. İki tork arasındaki fark yalnızca moment kollarının farkıdır. Kazayağını 90°'de takmak, ayar hesabını gereksiz kılar; atölyelerde önerilmesinin sebebi budur. Bu sonucun kuvvetin kola dik uygulanmasına bağlı olduğunu unutma: kuvvet başka bir açıyla uygulanırsa iki moment kolu da değişir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>τ</i><sub>ayar</sub> = <i>τ</i><sub>somun</sub>·<i>L</i>/(<i>L</i> + <i>E</i> cos<i>θ</i>). 60°'de 113,0 N·m; 0°'de 100 N·m; 90°'de düzeltme yok. Önemli olan somunun etki çizgisine dik uzaklığı, düz uzaklığı değil.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 5 =================== -->
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> Net torkun etkisindeki katı cisim: <i>τ</i> = <i>Iα</i></h2>
+<p>Newton'un ikinci yasasının dönme karşılığını bulalım. Cismin <i>i</i>'nci parçasına etki eden teğetsel kuvvet <i>F</i><sub>t,i</sub> = <i>m</i><sub>i</sub><i>a</i><sub>t,i</sub> = <i>m</i><sub>i</sub><i>r</i><sub>i</sub><i>α</i>. Her iki tarafı <i>r</i><sub>i</sub> ile çarpıp bütün parçalar üzerinden topla:</p>
+<div class="eq">Σ <i>r</i><sub>i</sub><i>F</i><sub>t,i</sub> = (Σ <i>m</i><sub>i</sub><i>r</i><sub>i</sub>²) <i>α</i> &nbsp;⇒&nbsp; Σ<i>τ</i><sub>dış</sub> = <i>I α</i></div>
+<p>Soldaki toplama parçaların birbirine uyguladığı iç kuvvetler de girer, ama Newton'un üçüncü yasası gereği her iç kuvvet çifti eşit, zıt ve aynı doğru üzerindedir; torkları çift çift sıfırlanır. Geriye yalnız <b>dış torklar</b> kalır. Tablo bire bir aynıdır: <i>F</i> = <i>ma</i> ↔ <i>τ</i> = <i>Iα</i>.</p>
+<h3>Ötelenme ve dönme birlikte: makara problemleri</h3>
+<p>Kütleli bir makaradan sarkan iki kütle (Atwood düzeneği) düşün. Kütleleri ayrı ayrı <i>F</i> = <i>ma</i> ile, makarayı <i>τ</i> = <i>Iα</i> ile yaz; ip kaymıyorsa <i>a</i> = <i>Rα</i>. Makaranın iki yanındaki ip gerilmeleri artık eşit değildir; farkları makarayı döndüren torku verir. Sonuç:</p>
+<div class="eq"><i>a</i> = <span class="fr"><span>(<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub> + <i>I</i>/<i>R</i>²</span></span></div>
+<p><i>I</i>/<i>R</i>² terimi makaranın “etkin kütlesi”dir: ipin ivmesi açısından dönen makara, ip üzerine eklenmiş <i>I</i>/<i>R</i>² kütlesi gibi davranır. Sağdaki şekilde makara kütlesini artır. Hocanın notlarındaki benzer örnekte (masa üstünde blok, makaradan sarkan kütle) aynı terim çıkar: <i>a</i> = <i>m</i><sub>2</sub><i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub> + <i>I</i>/<i>R</i>²).</p>
+
+<div class="box hist"><h4>Fikrin kökü: Euler'in ikinci yasası</h4>
+<p>Newton'un <i>Principia</i>'sı dönen katı cisimler için genel bir hareket denklemi vermedi. Ani dönme ekseni fikrini, bugün Euler denklemleri ve Euler açıları dediğimiz kavramları, eylemsizlik tensörünün bileşenlerini ve asal eksenleri Euler geliştirdi; ana eserleri 1765 ve 1776 tarihlidir (Marquina vd., Eur. J. Phys. 2017). 1776'daki çalışmasında, kuvvetin momentumun değişme hızına eşit olmasının yanına ikinci bir yasa koydu: toplam tork, açısal momentumun değişme hızına eşittir; ikisi de aynı noktaya göre alınır (UFC tarih notu). Sabit eksen için bu, <i>τ</i> = <i>Iα</i>'ya indirgenir.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: dişli kutusunun ardındaki atalet</h4>
+<p>Bir motor yükü dişli kutusu üzerinden döndürüyorsa, motor tarafından bakıldığında yükün ataleti dişli oranının karesine bölünmüş görünür. Neden kare: yük tarafındaki tork oranla çarpılır, açısal ivme oranla bölünür. NREL türbininde rotor ataleti 38,76×10⁶ kg·m², dişli oranı 97 olduğundan jeneratör mili tarafından 38,76×10⁶ ÷ 97² ≈ 4120 kg·m² olarak görünür; jeneratörün kendi ataleti 534 kg·m² (Jonkman vd. 2009). Yüksek hızlı mildeki fren, bu ikisinin toplamını durdurmak zorundadır.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Eylemsizlik momenti 0,50 kg·m² olan bir tekerleğe 2,0 N·m net tork uygulanıyor. Açısal ivme nedir?
+<details class="ans"><summary>Cevap</summary><div><i>α</i> = <i>τ</i>/<i>I</i> = 2,0 ÷ 0,50 = 4,0 rad/s².</div></details></li>
+<li>Atwood düzeneğinde <i>m</i><sub>1</sub> = 2,0 kg, <i>m</i><sub>2</sub> = 3,0 kg; makara dolu disk, <i>M</i> = 2,0 kg. İvmeyi bul ve makarasız durumla karşılaştır.
+<details class="ans"><summary>Cevap</summary><div><i>I</i>/<i>R</i>² = ½<i>M</i> = 1,0 kg. <i>a</i> = (1,0 × 9,81)/(2,0 + 3,0 + 1,0) = 1,64 m/s². Kütlesiz makarada 9,81/5,0 = 1,96 m/s².</div></details></li>
+<li>Aynı düzenekte iki ip gerilmesini bul.
+<details class="ans"><summary>Cevap</summary><div><i>T</i><sub>1</sub> = <i>m</i><sub>1</sub>(<i>g</i> + <i>a</i>) = 2,0 × 11,45 = 22,9 N; <i>T</i><sub>2</sub> = <i>m</i><sub>2</sub>(<i>g</i> − <i>a</i>) = 3,0 × 8,17 = 24,5 N. Kontrol: (<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>)<i>R</i> = <i>Iα</i> ⇒ 1,64 N = (½<i>M</i>)<i>a</i> = 1,64 N ✓.</div></details></li>
+<li>Bir motor, oranı 10:1 olan bir dişli kutusuyla 2,0 kg·m²'lik bir yükü döndürüyor. Motor milinden bakıldığında yükün ataleti nedir?
+<details class="ans"><summary>Cevap</summary><div>2,0 ÷ 10² = 0,020 kg·m².</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f5" role="img" aria-label="Kütleli makaralı Atwood düzeneği"></svg></div>
+<div class="ctl">
+<label for="s5a">Kütle <i class="v">m</i><sub>1</sub></label><input type="range" id="s5a" min="0.5" max="5" step="0.1" value="2"><output id="o5a"></output>
+<label for="s5b">Kütle <i class="v">m</i><sub>2</sub></label><input type="range" id="s5b" min="0.5" max="5" step="0.1" value="3"><output id="o5b"></output>
+<label for="s5m">Makara kütlesi <i class="v">M</i> (dolu disk)</label><input type="range" id="s5m" min="0" max="10" step="0.1" value="2"><output id="o5m"></output>
+</div></div><p class="cap">İp gerilmeleri farklıdır; farkları makarayı döndürür. Sağdaki çubuklar: makaralı ve kütlesiz makara durumunda ivme.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="20.3" data-tol="0.03"><span class="tag">Zor problem 5 · τ = Iα, dişli üzerinden indirgenmiş atalet</span>
+<h3>Mil freni türbini kaç saniyede durdurur?</h3>
+<p>NREL 5 MW türbininin yüksek hızlı milindeki fren tam devredeyken 28 116,2 N·m tork uygular ve tam devreye girmesi 0,6 s sürer. Jeneratörün anma hızı 1173,7 dev/dk, dişli oranı 97:1; rotor ataleti 38 759 236 kg·m², jeneratörün yüksek hızlı mile göre ataleti 534,116 kg·m² (Jonkman vd. 2009; Jonkman, NREL forum). Rüzgârın aerodinamik torkunun sıfır olduğu (kanatlar tam yelken konumunda) ve frenin anında tam torka çıktığı modelde, <b>anma hızından durana kadar geçen süreyi</b> bul. Rotor bu sürede kaç tur atar?</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf5" role="img" aria-label="Rotor, dişli kutusu, fren ve jeneratör"></svg></div></div>
+<div class="try"><label for="i5">Süre (s):</label><input id="i5" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Şebeke arızası, aşırı hız ya da bakım için türbin durdurulmalıdır. Fren ne kadar güçlü olursa durma o kadar kısa sürer, ama dişli kutusu da o kadar büyük tork darbesi görür. Tasarımcı durma süresini ve dişlilerdeki yükü birlikte hesaplamalıdır.</li>
+<li><b>Formül nereden geliyor?</b>Fren yüksek hızlı mildedir; problemi o milin dili ile yazalım. Rotor dişli kutusu üzerinden bağlı: yüksek hızlı mil 97 kat hızlı dönüyor. Rotorun kinetik enerjisini yüksek hızlı milin açısal hızıyla yazarsak ½<i>I</i><sub>r</sub><i>ω</i><sub>r</sub>² = ½(<i>I</i><sub>r</sub>/<i>N</i>²)<i>ω</i><sub>g</sub>². Yani yüksek hızlı mile indirgenmiş toplam atalet
+<div class="eq"><i>I</i><sub>eş</sub> = <i>I</i><sub>gen</sub> + <span class="fr"><span><i>I</i><sub>rotor</sub></span><span><i>N</i>²</span></span></div>
+Sabit tork sabit <i>α</i> verir: <i>α</i> = <i>τ</i><sub>fren</sub>/<i>I</i><sub>eş</sub>, durma süresi <i>t</i> = <i>ω</i><sub>g</sub>/<i>α</i> = <i>I</i><sub>eş</sub><i>ω</i><sub>g</sub>/<i>τ</i>. Sürtünme ve dişli kayıpları ihmal ediliyor.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><i>ω</i><sub>g</sub> = 1173,7 × 2π ÷ 60 = 122,91 rad/s (rotorda 122,91 ÷ 97 = 1,267 rad/s = 12,1 dev/dk ✓)<br>
+<i>I</i><sub>rotor</sub>/<i>N</i>² = 38 759 236 ÷ 9409 = 4119,4 kg·m²<br>
+<i>I</i><sub>eş</sub> = 534,1 + 4119,4 = 4653,5 kg·m²<br>
+<i>α</i> = 28 116,2 N·m ÷ 4653,5 kg·m² = 6,042 rad/s²<br>
+<i>t</i> = 122,91 ÷ 6,042 = <b>20,3 s</b><br>
+Jeneratör milinin dönme açısı: ½<i>ω</i><sub>g</sub><i>t</i> = ½ × 122,91 × 20,34 = 1250 rad = 199 tur; rotor 199 ÷ 97 = 2,05 tur</div>
+Frenin 0,6 s'de doğrusal artarak tam torka çıkması, bu sürede ortalama yarı tork uyguladığı anlamına gelir; süreye yaklaşık 0,3 s ekler: ≈ 20,6 s. Enerji kontrolü: frenin ısıya çevirdiği enerji ½ × 4653,5 × 122,91² = 35,1 MJ, 3. problemdeki toplam kinetik enerjiyle aynı ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b><i>τ</i> = <i>Iα</i>, ama hangi milde yazıldığına dikkat: aynı fiziksel sistemin “ataleti” baktığın mile göre değişir. Fren yüksek hızlı mile konur, çünkü orada tork 97 kat küçüktür (aynı güç, hızlı mil): küçük bir fren diski yeter. Bedeli, freni durdurmak zorunda kalınan indirgenmiş ataletin %89'unun rotordan gelmesidir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>I</i><sub>eş</sub> = <i>I</i><sub>gen</sub> + <i>I</i><sub>rotor</sub>/<i>N</i>² = 4654 kg·m²; <i>t</i> = <i>I</i><sub>eş</sub><i>ω</i>/<i>τ</i> ≈ 20,3 s; rotor ≈ 2 tur atar. Dişli oranı ataleti <i>N</i>² ile ölçekler.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 6 =================== -->
+<section class="band" id="s6"><div class="wrap sec"><div>
+<h2><span class="n">6</span> Dönme hareketinde iş, güç ve enerji</h2>
+<p>Bir kuvvet dönen cismin <i>r</i> uzaklıktaki noktasına teğetsel olarak etki ediyor. Cisim d<i>θ</i> kadar dönünce nokta d<i>s</i> = <i>r</i> d<i>θ</i> yol alır; kuvvetin yaptığı iş (hocanın notlarındaki türetim):</p>
+<div class="eq">d<i>W</i> = <i>F</i><sub>t</sub> d<i>s</i> = <i>F</i><sub>t</sub><i>r</i> d<i>θ</i> = <i>τ</i> d<i>θ</i> &nbsp;⇒&nbsp; <i>W</i> = ∫<sub><i>θ</i><sub>1</sub></sub><sup><i>θ</i><sub>2</sub></sup> <i>τ</i> d<i>θ</i></div>
+<p>Kuvvetin radyal bileşeni iş yapmaz, çünkü nokta radyal doğrultuda yer değiştirmez. <i>τ</i> = <i>Iα</i>'yı yerine koyup zincir kuralını kullan: <i>α</i> d<i>θ</i> = (d<i>ω</i>/d<i>t</i>) d<i>θ</i> = <i>ω</i> d<i>ω</i>. O hâlde</p>
+<div class="eq"><i>W</i> = ∫ <i>Iω</i> d<i>ω</i> = ½<i>Iω</i><sub>2</sub>² − ½<i>Iω</i><sub>1</sub>² = Δ<i>K</i><sub>dönme</sub></div>
+<p>Bu, dönme için <b>iş–kinetik enerji teoremi</b>dir. Türevini alınca güç: <i>P</i> = d<i>W</i>/d<i>t</i> = <i>τ</i> d<i>θ</i>/d<i>t</i>, yani</p>
+<div class="eq"><i>P</i> = <i>τ ω</i></div>
+<p>Ötelenmedeki <i>P</i> = <i>Fv</i>'nin karşılığı. Motor ve türbin verileri hep bu üçlüyle verilir: tork, devir, güç. Aynı güç ya büyük tork–düşük hız ya küçük tork–yüksek hızla taşınabilir; dişli kutusu bu ikisini birbirine çevirir (güç sabit kalır, kayıplar hariç). Sağdaki grafikte <i>τ</i>(<i>θ</i>) eğrisinin altındaki alan yapılan iştir.</p>
+<p>Dönen bir cisim yükseklik de değiştiriyorsa (sarkaç gibi salınan çubuk, makaradan sarkan kütle) mekanik enerjinin korunumu dönme terimini de içerir: <i>K</i><sub>öt</sub> + <i>K</i><sub>dön</sub> + <i>U</i> = sabit.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Watt'ın beygiri</h4>
+<p>James Watt, buhar makinesini satabilmek için onu bilinen bir “makineyle”, beygirle kıyaslamak istedi. Bir değirmen tekerleğini çeviren atın saatte 144 tur attığını, tekerleğin 12 ft yarıçaplı olduğunu ve atın 180 pound-kuvvetle çektiğini varsaydı; çıkan değeri yuvarlayıp dakikada 33 000 ft·lbf'yi 1 beygirgücü kabul etti (Live Science; Encyclopedia Britannica'ya atıfla). Bu bir dönme hareketi hesabıdır: kuvvet × çevre × devir sayısı = tork × açısal hız. Bugün SI güç birimi onun adını taşır: 1 hp ≈ 746 W.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: türbin verisinde güç–tork–devir</h4>
+<p>NREL 5 MW türbininde jeneratörün anma torku 43 093,55 N·m, anma hızı 1173,7 dev/dk, verimi %94,4; anma elektrik gücü 5 MW, anma mekanik gücü 5,296610 MW'tır (Jonkman vd. 2009). Bu sayılar birbirine <i>P</i> = <i>τω</i> ile bağlıdır: 43 093,55 × 122,91 = 5,297 MW, ×0,944 = 5,000 MW.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Bir elektrik motoru 3000 dev/dk'da 25 N·m tork veriyor. Mekanik gücü kaç kW'tır?
+<details class="ans"><summary>Cevap</summary><div><i>ω</i> = 314,2 rad/s. <i>P</i> = 25 × 314,2 = 7854 W = 7,85 kW.</div></details></li>
+<li>Duran bir volana (<i>I</i> = 4,0 kg·m²) sabit 10 N·m tork 20 rad boyunca uygulanıyor. Son açısal hız nedir?
+<details class="ans"><summary>Cevap</summary><div><i>W</i> = 10 × 20 = 200 J = ½ × 4,0 × <i>ω</i>² ⇒ <i>ω</i> = 10 rad/s.</div></details></li>
+<li><i>L</i> uzunluğunda düzgün bir çubuk, bir ucundaki sürtünmesiz menteşe etrafında yatay konumdan serbest bırakılıyor. En alt noktada serbest ucun hızı nedir?
+<details class="ans"><summary>Cevap</summary><div>KM <i>L</i>/2 iner: <i>MgL</i>/2 = ½(⅓<i>ML</i>²)<i>ω</i>² ⇒ <i>ω</i> = √(3<i>g</i>/<i>L</i>). Uç hızı <i>v</i> = <i>Lω</i> = √(3<i>gL</i>). Serbest düşen bir cismin aynı yükseklikteki hızından (√(2<i>gL</i>)) büyük: uç, çubuğun geri kalanı tarafından “itilir”.</div></details></li>
+<li>Bir dişli kutusu 1500 dev/dk'da 100 N·m'yi 150 dev/dk'ya düşürüyor; verim %96. Çıkış torku nedir?
+<details class="ans"><summary>Cevap</summary><div><i>P</i><sub>giriş</sub> = 100 × 157,1 = 15,71 kW; <i>P</i><sub>çıkış</sub> = 15,08 kW. <i>τ</i><sub>çıkış</sub> = 15 080 ÷ 15,71 rad/s = 960 N·m.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f6" role="img" aria-label="Tork-açı grafiğinde iş alanı"></svg></div>
+<div class="ctl">
+<label for="s6t">Başlangıç torku <i class="v">τ</i><sub>0</sub></label><input type="range" id="s6t" min="0" max="20" step="0.5" value="12"><output id="o6t"></output>
+<label for="s6k">Torkun açıyla değişimi d<i class="v">τ</i>/d<i class="v">θ</i></label><input type="range" id="s6k" min="-1" max="1" step="0.05" value="-0.5"><output id="o6k"></output>
+<label for="s6i">Eylemsizlik momenti <i class="v">I</i></label><input type="range" id="s6i" min="0.5" max="10" step="0.5" value="2"><output id="o6i"></output>
+</div></div><p class="cap">Duran bir cisme 0'dan 10 rad'a kadar tork uygulanıyor. Gölgeli alan iş; son <i>ω</i> = √(2<i>W</i>/<i>I</i>). Tork negatife düşen bölge negatif iş yapar.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="2.65" data-tol="0.03"><span class="tag">Zor problem 6 · P = τω, τ = Iα</span>
+<h3>Şebeke koparsa rotor kaç saniyede %20 aşırı hıza çıkar?</h3>
+<p>NREL 5 MW türbini anma noktasında çalışıyor: jeneratör torku 43 093,55 N·m, jeneratör hızı 1173,7 dev/dk, dişli oranı 97, rotor + jeneratör ataletinin düşük hızlı mile indirgenmiş değeri 43 784 733 kg·m² (Jonkman vd. 2009; Jonkman, NREL forum). Bir an şebeke bağlantısı kopuyor: jeneratör torku birden sıfıra iniyor. Rüzgâr ve kanat açısı değişmediği için aerodinamik torkun ilk saniyelerde anma değerinde kaldığını varsay. <b>Rotor hızı kaç saniyede %20 artar?</b></p>
+<div class="panel hfig"><div class="fig short"><svg id="hf6" role="img" aria-label="Şebeke kopunca rotor hızının artışı"></svg></div></div>
+<div class="try"><label for="i6">Süre (s):</label><input id="i6" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Normal çalışmada rüzgârın torku ile jeneratörün karşı torku dengededir; rotor sabit hızda döner. Şebeke kopunca jeneratör yük çekmez, karşı tork kaybolur. Kanat açısı kontrolcüsünün ve frenin ne kadar hızlı tepki vermesi gerektiği bu sürenin hesabına bağlıdır.</li>
+<li><b>Formül nereden geliyor?</b>Önce dengedeki aerodinamik torku bul. Sabit hızda (<i>α</i> = 0) düşük hızlı milde net tork sıfır: aerodinamik tork, jeneratör torkunun düşük hızlı mile taşınmış değerine eşit. Güç her iki milde aynı olduğundan (kayıpsız dişli) <i>τ</i><sub>aero</sub><i>ω</i><sub>r</sub> = <i>τ</i><sub>gen</sub><i>ω</i><sub>g</sub>, yani <i>τ</i><sub>aero</sub> = <i>N τ</i><sub>gen</sub>. Şebeke kopunca net tork <i>τ</i><sub>aero</sub> olur:
+<div class="eq"><i>α</i> = <span class="fr"><span><i>τ</i><sub>aero</sub></span><span><i>I</i><sub>top</sub></span></span>, &nbsp;&nbsp; <i>t</i> = <span class="fr"><span>0,20 <i>ω</i><sub>r</sub></span><span><i>α</i></span></span></div></li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Mekanik güç: <i>P</i> = <i>τ</i><sub>gen</sub><i>ω</i><sub>g</sub> = 43 093,55 N·m × 122,91 rad/s = 5,297×10⁶ W (raporun 5,296610 MW değeri ✓)<br>
+<i>ω</i><sub>r</sub> = 122,91 ÷ 97 = 1,2671 rad/s<br>
+<i>τ</i><sub>aero</sub> = <i>P</i>/<i>ω</i><sub>r</sub> = 5,297×10⁶ ÷ 1,2671 = 4,180×10⁶ N·m (= 97 × 43 093,55 ✓)<br>
+<i>α</i> = 4,180×10⁶ ÷ 43 784 733 = 0,0955 rad/s²<br>
+Δ<i>ω</i> = 0,20 × 1,2671 = 0,2534 rad/s<br>
+<i>t</i> = 0,2534 ÷ 0,0955 = <b>2,65 s</b></div>
+Bu sürede rotorun kazandığı enerji: ½<i>I</i>(1,2² − 1)<i>ω</i><sub>r</sub>² = 0,44 × 35,15 MJ = 15,5 MJ; aerodinamik tork × süpürülen açı ile kontrol: 4,180×10⁶ × ½(1,2671 + 1,5205) × 2,654 = 15,5 MJ ✓.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Güç–tork–devir ilişkisi (<i>P</i> = <i>τω</i>) dengedeki torku verir; <i>τ</i> = <i>Iα</i> ivmeyi verir. Gerçekte aerodinamik tork hız arttıkça değişir ve kontrolcü kanat açısını hemen değiştirmeye başlar; bu yüzden 2,65 s, aerodinamik tork anma değerinde kalsaydı ve kontrolcü hiç müdahale etmeseydi geçecek süredir. Mesaj açık: büyük atalete rağmen, birkaç saniyelik bir tepki gecikmesi tehlikelidir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>τ</i><sub>aero</sub> = <i>P</i>/<i>ω</i><sub>r</sub> = 4,18 MN·m; <i>α</i> = <i>τ</i>/<i>I</i> = 0,0955 rad/s²; +%20 hıza 2,65 s.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 7 =================== -->
+<section class="band" id="s7"><div class="wrap sec"><div>
+<h2><span class="n">7</span> Katı cismin yuvarlanma hareketi</h2>
+<p>Bir tekerlek yol üzerinde kaymadan yuvarlanıyorsa, yere değen nokta o an yerde durur. Tekerlek bir turda tam çevresi kadar ilerler: <i>s</i> = <i>Rθ</i>. Türevini al:</p>
+<div class="eq"><i>v</i><sub>KM</sub> = <i>Rω</i>, &nbsp;&nbsp; <i>a</i><sub>KM</sub> = <i>Rα</i></div>
+<p>Bu iki eşitlik <b>kaymadan yuvarlanma koşulu</b>dur.</p>
+<p>Yuvarlanma, KM'nin ötelenmesiyle KM etrafındaki dönmenin toplamıdır. Tepedeki nokta 2<i>v</i><sub>KM</sub> ile, yere değen nokta 0 hızla gider. Kinetik enerji iki terimden oluşur:</p>
+<div class="eq"><i>K</i> = ½<i>Mv</i><sub>KM</sub>² + ½<i>I</i><sub>KM</sub><i>ω</i>² = ½(<i>M</i> + <i>I</i><sub>KM</sub>/<i>R</i>²)<i>v</i><sub>KM</sub>²</div>
+<p>Eğik düzlemden <i>h</i> yükseklikten kaymadan yuvarlanan bir cisim için enerji korunumu (statik sürtünme iş yapmaz, çünkü temas noktası kaymıyor):</p>
+<div class="eq l"><i>v</i><sub>KM</sub> = <span class="mth">√</span>(<span class="fr"><span>2<i>gh</i></span><span>1 + <i>I</i><sub>KM</sub>/(<i>MR</i>²)</span></span>)<br><br><i>a</i> = <span class="fr"><span><i>g</i> sin<i>θ</i></span><span>1 + <i>I</i><sub>KM</sub>/(<i>MR</i>²)</span></span></div>
+<p>Sonuç kütleye ve yarıçapa bağlı değil; yalnızca <i>I</i>/(<i>MR</i>²) şekil oranına bağlı. Dolu küre (⅖) dolu silindiri (½), o da halkayı (1) geçer. Sağdaki yarışta açıyı değiştir: sıralama hiç değişmez.</p>
+<h3>Kayarken yuvarlanmaya geçiş</h3>
+<p>Cisim kayarak başlarsa (bowling topu, fren yapıp kilitlenen tekerlek bırakıldığında) temas noktası kayar ve <b>kinetik sürtünme</b> iki iş birden yapar: KM'yi yavaşlatır, dönmeyi hızlandırır (ya da tersini). Kayma hızı <i>v</i> − <i>Rω</i> sıfırlanınca saf yuvarlanma başlar. Bu geçişte mekanik enerji korunmaz; kayma süresince sürtünme ısı üretir.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Galileo'nun eğik düzlemi</h4>
+<p>Galileo, <i>İki Yeni Bilim</i>'de (1638) yaklaşık 12 arşın uzunluğunda, ortasında oluk açılmış bir tahta üzerinde sert, pürüzsüz ve çok yuvarlak bir bronz bilyeyi yuvarladığını anlatır; düşüşü bu yolla yavaşlatıp ölçebilmişti. Gidilen yolun zamanın karesiyle orantılı olduğunu buldu (Galileo, <i>Two New Sciences</i>; NOVA, PBS). Galileo'nun bilmediği bir şey vardı: yuvarlanan bilyenin enerjisinin bir kısmı dönmeye gider. Dolu bir bilye <i>g</i> sin<i>θ</i> ile değil, onun 5/7'si ile hızlanır. Oran <i>t</i>² yine korunur, bu yüzden Galileo'nun yasası doğrudur; ama eğik düzlemden <i>g</i>'yi doğrudan çıkarmaya çalışan biri küçük bir değer bulur. Oluk bilyeyi iki kenarından taşıdığında etkin yarıçap küçülür ve fark daha da büyür (Tufts, Galileo dersi).</p></div>
+
+<div class="box eng"><h4>Mühendislikte: bowling pistinde yağ deseni</h4>
+<p>Bowling pistinin yaklaşık ilk üçte ikisine yağ sürülür; top orada kayar ve son bölümde sürtünmeyi yakalayıp kancalanır (ten-pin bowling kuralları). Kinetik sürtünme katsayısı kuru pistte yaklaşık 0,2, yağlı pistte 0,04 dolayındadır (arXiv:2210.06753, Frohlich'e atıfla). USBC, topun en fazla 16 lb (7,26 kg), çapının 8,500–8,595 inç olmasını ve dönme yarıçapının (RG) 2,46–2,80 inç arasında kalmasını şart koşar (USBC şartnamesi, bowlingball.com aktarımı). RG, <i>I</i> = <i>Mk</i>² tanımındaki <i>k</i>'dir: top düzgün bir küre değildir, içindeki ağırlık bloğu <i>I</i>'yı ayarlamak için tasarlanır.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Dolu bir silindir 1,2 m yükseklikten kaymadan yuvarlanıyor. Tabandaki KM hızı nedir?
+<details class="ans"><summary>Cevap</summary><div><i>v</i> = √(2 × 9,81 × 1,2 ÷ 1,5) = 3,96 m/s. Kayarak (sürtünmesiz) inseydi √(2<i>gh</i>) = 4,85 m/s olurdu.</div></details></li>
+<li>Kaymadan yuvarlanan dolu bir kürenin toplam kinetik enerjisinin yüzde kaçı dönmededir?
+<details class="ans"><summary>Cevap</summary><div><i>K</i><sub>dön</sub>/<i>K</i> = (⅖)/(1 + ⅖) = 2/7 = %28,6.</div></details></li>
+<li>30°'lik bir eğik düzlemde ince halkanın ivmesi nedir?
+<details class="ans"><summary>Cevap</summary><div><i>a</i> = <i>g</i> sin30° / (1 + 1) = 9,81 × 0,5 ÷ 2 = 2,45 m/s².</div></details></li>
+<li>Hocanın notlarındaki örnek: 10 kg, 0,10 m yarıçaplı dolu silindirin tepesine yatay 12 N kuvvet uygulanıyor, silindir kaymadan yuvarlanıyor. KM ivmesi ve sürtünme kuvveti nedir?
+<details class="ans"><summary>Cevap</summary><div>Temas noktası <i>P</i>'ye göre tork: <i>F</i>(2<i>R</i>) = <i>I</i><sub>P</sub><i>α</i> = (3/2)<i>MR</i>²(<i>a</i>/<i>R</i>) ⇒ <i>a</i> = 4<i>F</i>/(3<i>M</i>) = 1,6 m/s². <i>F</i> − <i>f</i> = <i>Ma</i> ⇒ <i>f</i> = 12 − 16 = −4 N: sürtünme ileri doğrudur.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f7" role="img" aria-label="Eğik düzlemde yuvarlanma yarışı"></svg></div>
+<div class="ctl">
+<label for="s7t">Eğim açısı <i class="v">θ</i></label><input type="range" id="s7t" min="3" max="40" step="1" value="15"><output id="o7t"></output>
+<div class="full btns"><button class="pri" type="button" id="s7go">Yarışı başlat</button><button type="button" id="s7rs">Başa al</button></div>
+</div></div><p class="cap">Aynı anda bırakılan dolu küre, bowling topu (<i>k</i> = 2,50 inç, <i>R</i> = 4,25 inç), dolu silindir ve ince halka. Açıyı değiştirmek sıralamayı değiştirmez; yalnızca <i>I</i>/(<i>MR</i>²) önemlidir.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="13.2" data-tol="0.03"><span class="tag">Zor problem 7 · Kaymadan yuvarlanma, sürtünmenin dönmeye etkisi</span>
+<h3>Bowling topu pistin neresinde kaymayı bırakır?</h3>
+<p>USBC'nin top hareketi araştırmasında topu 17 mph hız ve 350 dev/dk ile atan bir test kullanılmıştır (USBC, BTS Continued Research). Basit bir tek boyutlu model kur: 16 lb'lik top, çapı 8,50 inç, dönme yarıçapı <i>k</i> = 2,50 inç; 17 mph hızla ve ileri yuvarlanma yönünde 350 dev/dk ile bırakılıyor (bu hız, saf yuvarlanma için gerekenden küçük; top kayıyor). Pistin ilk 40 ft'i yağlı (<i>μ</i><sub>k</sub> = 0,04), sonrası kuru (<i>μ</i><sub>k</sub> = 0,20). <b>Faul çizgisinden kaç metre sonra saf yuvarlanma başlar?</b> (1 ft = 0,3048 m, 1 inç = 0,0254 m, 1 mph = 0,44704 m/s.)</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf7" role="img" aria-label="Pist boyunca v ve Rω"></svg></div></div>
+<div class="try"><label for="i7">Mesafe (m):</label><input id="i7" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Pist bakımı yapan mühendis yağ desenini, top üreticisi çekirdek ve kaplamayı tasarlar. İkisinin de cevaplamak istediği soru aynıdır: top ne zaman kaymayı bırakıp yuvarlanmaya (ve kancalanmaya) geçer? Çok erken geçerse top enerjisini pinlere varmadan sürtünmeye harcar, çok geç geçerse hiç kancalanmaz.</li>
+<li><b>Formül nereden geliyor?</b>Kayma sırasında tek yatay kuvvet kinetik sürtünme <i>f</i> = <i>μMg</i>, geriye doğru. Temas noktasına etki eder; KM'ye göre torku ileri yuvarlanmayı hızlandırır:
+<div class="eq"><i>Ma</i> = −<i>μMg</i>, &nbsp;&nbsp; <i>Mk</i>²<i>α</i> = <i>μMgR</i></div>
+Kayma hızı <i>u</i> = <i>v</i> − <i>Rω</i>'nın değişimi: d<i>u</i>/d<i>t</i> = −<i>μg</i> − <i>μgR</i>²/<i>k</i>² = −<i>μg</i>(1 + <i>R</i>²/<i>k</i>²). Sabittir; <i>u</i> doğrusal azalır. <i>u</i> = 0 olduğu an saf yuvarlanma başlar. Kütle sadeleşti; yalnız <i>k</i>/<i>R</i> önemli.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><i>R</i> = 4,25 inç = 0,10795 m; <i>k</i> = 0,0635 m; <i>R</i>²/<i>k</i>² = 2,890<br>
+<i>v</i><sub>0</sub> = 17 × 0,44704 = 7,600 m/s; <i>ω</i><sub>0</sub> = 350 × 2π/60 = 36,65 rad/s; <i>Rω</i><sub>0</sub> = 3,957 m/s<br>
+<i>u</i><sub>0</sub> = 7,600 − 3,957 = 3,643 m/s<br>
+<b>Yağlı bölge:</b> d<i>u</i>/d<i>t</i> = −0,04 × 9,81 × 3,890 = −1,526 m/s². Bütün kayma yağda bitseydi süre 3,643/1,526 = 2,39 s, yol 7,600 × 2,39 − ½ × 0,392 × 2,39² = 17,0 m olurdu. Ama yağ 40 ft = 12,19 m'de bitiyor.<br>
+Yağın sonuna varış: 12,19 = 7,600<i>t</i> − ½(0,3924)<i>t</i>² ⇒ <i>t</i><sub>1</sub> = 1,677 s; <i>v</i><sub>1</sub> = 7,600 − 0,3924 × 1,677 = 6,942 m/s; <i>u</i><sub>1</sub> = 3,643 − 1,526 × 1,677 = 1,083 m/s<br>
+<b>Kuru bölge:</b> d<i>u</i>/d<i>t</i> = −0,20 × 9,81 × 3,890 = −7,632 m/s² ⇒ <i>t</i><sub>2</sub> = 1,083/7,632 = 0,1420 s<br>
+Yol: 6,942 × 0,1420 − ½ × 1,962 × 0,1420² = 0,966 m<br>
+Toplam: 12,19 + 0,97 = <b>13,2 m</b> (≈ 43 ft); saf yuvarlanma hızı 6,66 m/s</div>
+Pist 60 ft = 18,29 m uzunluğunda; top yuvarlanmaya pinlerden yaklaşık 5 m önce geçer. Pist tamamen yağlı olsaydı 17,0 m, tamamen kuru olsaydı 3,4 m'de geçerdi. Son hız: <i>v</i><sub>son</sub> = (<i>v</i><sub>0</sub> + (<i>k</i>²/<i>R</i>²)<i>Rω</i><sub>0</sub>)/(1 + <i>k</i>²/<i>R</i>²) = 6,66 m/s; <i>μ</i>'ye bağlı değildir. Neden: temas noktasına göre açısal momentum korunur (sürtünme o noktadan geçer).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Kaymadan yuvarlanma koşulu <i>v</i> = <i>Rω</i> ve sürtünmenin iki yönlü etkisi: KM'yi yavaşlatırken dönmeyi hızlandırır. <i>k</i> küçüldükçe (kütle merkeze yığıldıkça) dönme daha kolay hızlanır ve yuvarlanma erken başlar; düzgün bir küre (<i>k</i>² = 0,4<i>R</i>²) için aynı hesap 13,5 m verir. Gerçek atışta dönme ekseni eğik olduğu için top bu noktada yana da kıvrılır; tek boyutlu model bu kancayı göstermez, geçiş noktasının yerini gösterir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>Kayma hızı d<i>u</i>/d<i>t</i> = −<i>μg</i>(1 + <i>R</i>²/<i>k</i>²) ile doğrusal azalır. Yağda 12,19 m'de 1,08 m/s kayma kalır; kuruda 0,97 m daha gider: ≈ 13,2 m. Son hız <i>μ</i>'den bağımsız.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Serway, R. A., Jewett, J. W. <i>Physics for Scientists and Engineers</i>, Bölüm 10 “Rotation of a Rigid Object About a Fixed Axis”. Dersin ana kitabı.</li>
+<li>Hocanın ders notları, 10. bölüm (tork, dönmede iş ve güç, açısal momentuma giriş) ve 10.3 (yuvarlanan silindir örneği). Proje dosyaları.</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, Bölüm 10 (§10.1–10.8) ve Bölüm 11.1 (yuvarlanma). <a href="https://openstax.org/books/university-physics-volume-1/pages/10-introduction">openstax.org</a></li>
+<li>Stephenson, F. R., Morrison, L. V., Hohenkerk, C. Y. “Measurement of the Earth's rotation: 720 BC to AD 2015”, <i>Proc. R. Soc. A</i> 472, 20160404 (2016), denklem 4.1. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5247521/">PMC5247521</a></li>
+<li>“Ancient eclipses and the Earth's rotation” (yorum), <i>Nature Physics</i> (2017). <a href="https://www.nature.com/articles/nphys4060.pdf">nature.com</a></li>
+<li>NASA NSSDCA, Earth Fact Sheet. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">nssdc.gsfc.nasa.gov</a></li>
+<li>ECMA-130, <i>Data interchange on read-only 120 mm optical data disks (CD-ROM)</i>, 2. baskı (1996): iz aralığı, tarama hızı, bilgi alanı çapları. <a href="https://www.ecma-international.org/wp-content/uploads/ECMA-130_2nd_edition_june_1996.pdf">ecma-international.org</a></li>
+<li>HandWiki, “Engineering: Compact disc” (CLV, yaklaşık 500 ve 200 dev/dk). <a href="https://handwiki.org/wiki/Engineering:CD">handwiki.org</a></li>
+<li>Yale Üniversitesi mühendislik ders notu, “Compact Disc” (Red Book, iz aralığı). <a href="https://volga.eng.yale.edu/node/86">yale.edu</a></li>
+<li>Talbot-Smith, M. (ed.) <i>Sound Engineer's Pocket Book</i>, Bölüm 18 “Compact Disc” (dönme hızları, 20 625 iz, 74 dk). <a href="https://www.safaribooksonline.com/library/view/sound-engineers-pocket/9780240516127/Chapter18.html">O'Reilly</a></li>
+<li>Jonkman, J., Butterfield, S., Musial, W., Scott, G. <i>Definition of a 5-MW Reference Wind Turbine for Offshore System Development</i>, NREL/TP-500-38060 (2009), Tablo 1-1, 2-2, 5-1 ve Bölüm 4–7. <a href="https://www.nrel.gov/docs/fy09osti/38060.pdf">nrel.gov</a></li>
+<li>Jonkman, J. NREL forum yanıtları: rotor ataleti 38 759 236 kg·m², sürücü hattı ataleti 43 784 700 kg·m². <a href="https://forums.nrel.gov/t/drivetrain-properties-of-5mw-wind-turbine-test18/2607">forum 1</a> · <a href="https://forums.nrel.gov/t/whats-the-exact-meaning-of-hubiner/595">forum 2</a></li>
+<li>Huygens'in bileşik sarkacı ve Euler'in “momentum inertiae” terimi: “A Historical Discussion of Angular Momentum and its Euler Equation”, arXiv:1511.07748; Euler, <i>Theoria Motus Corporum Solidorum</i>, Bölüm 5 (I. Bruce çevirisi). <a href="https://arxiv.org/pdf/1511.07748">arxiv.org</a> · <a href="https://www.17centurymaths.com/contents/euler/mechvol3/tmvol1ch5tr.pdf">17centurymaths.com</a></li>
+<li>Marquina, J. E. vd. “Leonhard Euler and the mechanics of rigid bodies”, <i>Eur. J. Phys.</i> 38, 015001 (2017). <a href="https://ui.adsabs.harvard.edu/abs/2017EJPh...38a5001M">ADS</a></li>
+<li>Euler'in mekanik yasaları (1776), Universidade Federal do Ceará tarih notu. <a href="https://seara.ufc.br/wp-content/uploads/2019/03/folclore387.pdf">ufc.br</a></li>
+<li>MacTutor, “Archimedes on statics”. <a href="https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_on_statics/">st-andrews.ac.uk</a> · NYU, “The Law of the Lever”. <a href="https://math.nyu.edu/Archimedes/Lever/LeverLaw.html">nyu.edu</a> · Assis, A. K. T. vd., <i>Am. J. Phys.</i> 77, 54 (2009). <a href="https://www.ifi.unicamp.br/~assis/Am-J-Phys-77-p54-58(2009).pdf">unicamp.br</a></li>
+<li>Norbar Torque Tools, “Introduction to Torque Part 5” ve tork anahtarı uzatma hesabı. <a href="https://www.norbar.com/News-Events/Blog/ArticleID/38/Introduction-to-Torque-Part-5">norbar.com</a> · <a href="https://engineersedge.com/manufacturing_spec/torque_wrench_1.htm">engineersedge.com</a></li>
+<li>Live Science, “Why do we still measure things in horsepower?” (Watt'ın hesabı). <a href="https://www.livescience.com/what-is-horsepower">livescience.com</a></li>
+<li>Galileo'nun eğik düzlem deneyi: PBS NOVA, “His Experiments: Inclined Planes”; Tufts Üniversitesi ders kaydı. <a href="https://www.pbs.org/wgbh/nova/galileo/expe_inpl_2.html">pbs.org</a> · <a href="https://dl.tufts.edu/concern/videos/37720r39b">tufts.edu</a></li>
+<li>“Using Physics Simulations to Find Targeting Strategies in Competitive Bowling”, arXiv:2210.06753 (sürtünme katsayıları, Frohlich'e atıfla). <a href="https://arxiv.org/pdf/2210.06753">arxiv.org</a></li>
+<li>USBC, “Bowling Technology Study: Continued Research” (17 mph, 350 dev/dk test atışı). <a href="https://images.bowl.com/bowl/media/legacy/internap/bowl/equipandspecs/pdfs/TechnologyStudy/BTS-ContinuedResearch.pdf">bowl.com</a> · USBC top şartnamesi (ağırlık, çap, RG). <a href="https://www.bowlingball.com/wordpress/bowling-ball-specifications">bowlingball.com</a></li>
+</ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Fizik 111 · Katı cismin sabit eksen etrafında dönmesi · Tüm sayısal sonuçlar kodla yeniden hesaplanmıştır. Zor problemlerin çözümü, bir cevap denendikten sonra açılır.</div></footer>
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const rc=(x,y,w,h,c,op=.22,st)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="4" style="fill:${c};fill-opacity:${op};stroke:${st||c}" stroke-width="1.5"/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?1:0,dpy=dy<1?1:0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,o.fx?o.fx(v):F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,o.fy?o.fy(v):F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: dönen disk ---------- */
+const H={t:0,run:false,last:0};
+const dH=mount('fH',(W,Hh)=>{
+const w0=val('hw0'),al=val('hal'),r=val('hr'),t=H.t;
+const th=w0*t+0.5*al*t*t,w=w0+al*t;
+const cx=W*0.5,cy=Hh*0.5,Rd=Math.min(W,Hh)*0.38;let s='';
+s+=`<circle cx="${cx}" cy="${cy}" r="${Rd}" style="fill:${C.b};fill-opacity:.08;stroke:${C.b}" stroke-width="2"/>`;
+for(let k=0;k<6;k++){const a=th+k*Math.PI/3;s+=ln(cx,cy,cx+Rd*Math.cos(a),cy-Rd*Math.sin(a),C.g,1.2)}
+s+=ln(cx,cy,cx+Rd*Math.cos(th),cy-Rd*Math.sin(th),C.b,2.5);
+s+=dot(cx,cy,C.k,4);
+const px=cx+r*Rd*Math.cos(th),py=cy-r*Rd*Math.sin(th);
+s+=`<circle cx="${cx}" cy="${cy}" r="${(r*Rd).toFixed(1)}" style="fill:none;stroke:${C.m}" stroke-width="1" stroke-dasharray="4 4"/>`;
+/* açı yayı */
+const ra=Math.min(30,Rd*0.25);const thm=((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+if(thm>0.02){const ex=cx+ra*Math.cos(thm),ey=cy-ra*Math.sin(thm);s+=pa(`M${cx+ra},${cy}A${ra},${ra} 0 ${thm>Math.PI?1:0} 0 ${ex.toFixed(1)},${ey.toFixed(1)}`,C.b,1.5)}
+s+=ln(cx,cy,cx+Rd*1.08,cy,C.m,1,'3 3');
+const v=r*w,at=r*al,arr=r*w*w,sc=Rd*0.22,mx=Rd*0.85;
+const L=x=>Math.sign(x)*Math.min(Math.abs(x)*sc,mx);
+const tx_=-Math.sin(th),ty_=-Math.cos(th);/* teğet (ekranda), +θ yönü */
+s+=ar(px,py,px+tx_*L(v),py+ty_*L(v),C.a,3.2);
+s+=ar(px,py,px+tx_*L(at)*0.9,py+ty_*L(at)*0.9,C.c,2.4);
+const rx=(cx-px),ry=(cy-py),rn=Math.hypot(rx,ry)||1;
+s+=ar(px,py,px+rx/rn*Math.min(arr*sc*0.5,mx),py+ry/rn*Math.min(arr*sc*0.5,mx),C.b,2.4);
+s+=dot(px,py,C.k,6);
+s+=tx(12,20,'v (pembe)',{c:C.a,cl:'bold'})+tx(12,38,'aₜ (turuncu)',{c:C.c,cl:'bold'})+tx(12,56,'aᵣ (mavi)',{c:C.b,cl:'bold'});
+s+=tx(W-10,Hh-12,'oklar ölçekli, uzun olanlar kırpılır',{a:'end',cl:'s'});
+const set=(id,x)=>{$(id).textContent=x};
+set('rt',F(t,1)+' s');set('rth',F(th,2)+' rad');set('rw',F(w,2)+' rad/s');set('rv',F(v,2)+' m/s');set('rat',F(at,2)+' m/s²');set('rar',F(arr,2)+' m/s²');set('ra',F(Math.hypot(at,arr),2)+' m/s²');set('rn',F(th/(2*Math.PI),2));
+$('rmsg').textContent=(w0!==0&&Math.sign(w)!==Math.sign(w0)&&w!==0)?'ω işaret değiştirdi: disk durdu ve geri dönüyor.':'Saat yönünün tersi pozitif kabul edildi.';
+return s});
+bindRange(['hw0','hal','hr'],dH,[v=>F(v,1)+' rad/s',v=>F(v,2)+' rad/s²',v=>F(v,2)+' m']);
+function hstep(ts){if(!H.run)return;const dt=H.last?Math.min(0.05,(ts-H.last)/1000):0;H.last=ts;H.t+=dt;if(H.t>=20){H.t=20;H.run=false;$('hplay').textContent='Oynat'}dH();if(H.run)requestAnimationFrame(hstep)}
+$('hplay').addEventListener('click',()=>{H.run=!H.run;H.last=0;$('hplay').textContent=H.run?'Durdur':'Oynat';if(H.run)requestAnimationFrame(hstep)});
+$('hreset').addEventListener('click',()=>{H.t=0;H.run=false;$('hplay').textContent='Oynat';dH()});
+
+/* ---------- 1: ω-t ve θ-t ---------- */
+const d1=mount('f1',(W,Hh)=>{const w0=val('s1w'),al=val('s1a'),T=8;
+const h1=Hh*0.5;let s='';
+const wmax=Math.max(1,Math.abs(w0),Math.abs(w0+al*T));
+const g1=axes(W,h1,{x:[0,T],y:[-wmax*1.1,wmax*1.1],xl:'t (s)',yl:'ω (rad/s)',m:{b:26}});s+=g1.s;
+const P=[[0,0]];for(let i=0;i<=80;i++){const t=T*i/80;P.push([t,w0+al*t])}P.push([T,0]);
+s+=pg(P.map(p=>[g1.X(p[0]),g1.Y(p[1])]),C.b,.15);
+s+=pa(fp(t=>w0+al*t,g1.X,g1.Y,0,T),C.b,2.5);
+const th=t=>w0*t+0.5*al*t*t;let mn=0,mx=0;for(let i=0;i<=80;i++){const v=th(T*i/80);mn=Math.min(mn,v);mx=Math.max(mx,v)}if(mx-mn<1){mx+=0.5;mn-=0.5}
+const pad=(mx-mn)*0.1;
+let s2=axes(W,Hh-h1,{x:[0,T],y:[mn-pad,mx+pad],xl:'t (s)',yl:'θ (rad)',m:{t:12,b:30}});
+const g2=s2;const off=h1;
+s+=`<g transform="translate(0,${off.toFixed(1)})">`+g2.s+pa(fp(th,g2.X,g2.Y,0,T),C.a,2.5);
+if(al!==0){const ts=-w0/al;if(ts>0&&ts<T){s+=dot(g2.X(ts),g2.Y(th(ts)),C.c,5)+tx(g2.X(ts),g2.Y(th(ts))+(al<0?-10:18),'ω = 0',{a:'middle',cl:'s'})}}
+s+='</g>';
+if(al!==0){const ts=-w0/al;if(ts>0&&ts<T)s+=dot(g1.X(ts),g1.Y(0),C.c,5)}
+return s});
+bindRange(['s1w','s1a'],d1,[v=>F(v,1)+' rad/s',v=>F(v,2)+' rad/s²']);
+
+mount('hf1',(W,Hh)=>{const g=axes(W,Hh,{x:[-800,2000],y:[0,7],dx:W<520?1000:400,dy:1,xl:'yıl',yl:'ΔT (saat)',fx:v=>v<0?'MÖ '+(-v):String(v)});let s=g.s;
+s+=pa(fp(y=>(-320+32.5*((y-1825)/100)**2)/3600,g.X,g.Y,-800,2000),C.a,2.6);
+s+=pa(fp(y=>(-320+42*((y-1825)/100)**2)/3600,g.X,g.Y,-800,2000),C.m,1.6,'stroke-dasharray="6 5"');
+const y0=-700,v0=(-320+32.5*25.25**2)/3600;s+=dot(g.X(y0),g.Y(v0),C.c,6)+tx(g.X(y0)+10,g.Y(v0)+4,'MÖ 700: ?',{cl:'bold'});
+s+=tx(g.X(400),g.Y(4.3),'gelgit tahmini (2,3 ms/yy)',{cl:'s'})+tx(g.X(900),g.Y(1.0),'gözlem (1,78 ms/yy)',{cl:'s',c:C.a});
+return s});
+
+/* ---------- 2: CD ---------- */
+const d2=mount('f2',(W,Hh)=>{const r=val('s2r'),v=val('s2v');let s='';
+const narrow=W<440;const dw=narrow?W:W*0.46,dh=narrow?Hh*0.5:Hh;
+const cx=dw*0.5,cy=narrow?dh*0.45:dh*0.5,Rp=Math.min(dw,dh)*(narrow?0.38:0.42),k=Rp/60;
+s+=`<circle cx="${cx}" cy="${cy}" r="${Rp}" style="fill:${C.m};fill-opacity:.07;stroke:${C.m}" stroke-width="1.2"/>`;
+s+=`<circle cx="${cx}" cy="${cy}" r="${(58*k).toFixed(1)}" style="fill:${C.b};fill-opacity:.12;stroke:none"/>`+`<circle cx="${cx}" cy="${cy}" r="${(25*k).toFixed(1)}" style="fill:var(--paper);stroke:${C.b}" stroke-width="1"/>`;
+s+=`<circle cx="${cx}" cy="${cy}" r="${(7.5*k).toFixed(1)}" style="fill:var(--paper);stroke:${C.m}" stroke-width="1"/>`;
+s+=ln(cx,cy,cx+r*k,cy,C.a,1.5,'3 3')+dot(cx+r*k,cy,C.a,6)+tx(cx+r*k,cy-10,'lazer',{a:'middle',cl:'s'});
+const w=v/(r/1000),rpm=w*60/(2*Math.PI);
+s+=tx(cx,narrow?dh-2:(cy+Rp+18>dh?dh-6:cy+Rp+16),'ω = '+F(w,1)+' rad/s = '+F(rpm,0)+' dev/dk',{a:'middle',cl:'bold'});
+const ox=narrow?0:dw,oy=narrow?dh:0,gw=narrow?W:W-dw,gh=narrow?Hh-dh:Hh;
+const g=axes(gw,gh,{x:[25,58],y:[150,600],dx:10,dy:150,xl:'r (mm)',yl:'dev/dk',m:{l:44,t:18}});
+s+=`<g transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})">`+g.s+pa(fp(x=>v/(x/1000)*60/(2*Math.PI),g.X,g.Y,25,58),C.b,2.4)+pa(fp(x=>1.2/(x/1000)*60/(2*Math.PI),g.X,g.Y,25,58),C.m,1.2,'stroke-dasharray="4 4"')+dot(g.X(r),g.Y(rpm),C.a,6)+'</g>';
+return s});
+bindRange(['s2r','s2v'],d2,[v=>F(v,1)+' mm',v=>F(v,2)+' m/s']);
+
+mount('hf2',(W,Hh)=>{let s='';const cx=W*0.3,cy=Hh*0.5,Ro=Math.min(Hh*0.44,W*0.26),Ri=Ro*25/58;
+let d='';const turns=7;for(let i=0;i<=turns*90;i++){const a=i/90*2*Math.PI,rr=Ri+(Ro-Ri)*i/(turns*90);d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy-rr*Math.sin(a)).toFixed(1)}
+s+=pa(d,C.b,1.6);s+=dot(cx,cy,C.k,3);
+const pp=(Ro-Ri)/turns;s+=ar(cx+Ri+pp*3,cy+0,cx+Ri+pp*4,cy,C.a,1.8)+tx(cx+Ri+pp*3.5,cy+16,'p',{a:'middle',cl:'m'});
+const tx0=Math.min(W*0.58,cx+Ro+20);const nar=W<520;
+s+=tx(tx0,Hh*0.28,nar?'rᵢ = 25 mm':'iç yarıçap rᵢ = 25 mm',{cl:'s'})+tx(tx0,Hh*0.28+20,nar?'r_d = 58 mm':'dış yarıçap r_d = 58 mm',{cl:'s'})+tx(tx0,Hh*0.28+40,nar?'p = 1,6 µm':'iz aralığı p = 1,6 µm',{cl:'s'})+tx(tx0,Hh*0.28+60,nar?'(abartılı)':'(spiral çok abartılı çizildi)',{cl:'s'});
+s+=tx(tx0,Hh*0.28+88,'her tur: Δr = p',{cl:'bold'});
+return s});
+
+/* ---------- 3: paralel eksen ---------- */
+const d3=mount('f3',(W,Hh)=>{const dd=val('s3d');let s='';const h1=Hh*0.34;
+const x0=W*0.1,x1=W*0.9,yc=h1*0.55,Lp=x1-x0;
+s+=`<rect x="${x0}" y="${yc-7}" width="${Lp}" height="14" rx="6" style="fill:${C.b};fill-opacity:.25;stroke:${C.b}" stroke-width="1.5"/>`;
+const xm=(x0+x1)/2;s+=ln(xm,yc-18,xm,yc+18,C.m,1,'3 3')+tx(xm,yc+32,'KM',{a:'middle',cl:'s'});
+const xa=xm+dd*Lp;s+=ln(xa,yc-26,xa,yc+26,C.a,3)+tx(xa,yc-32,'eksen',{a:'middle',cl:'bold',c:C.a});
+if(dd>0.01)s+=ar(xm,yc+22,xa,yc+22,C.c,1.6)+tx((xm+xa)/2,yc+38,'d',{a:'middle',cl:'m'});
+const g=axes(W,Hh-h1,{x:[-0.5,0.5],y:[0,0.36],dx:0.25,dy:0.1,xl:'d/L',yl:'I/(ML²)',m:{t:10}});
+const I=x=>1/12+x*x;
+s+=`<g transform="translate(0,${h1.toFixed(1)})">`+g.s+pa(fp(I,g.X,g.Y,-0.5,0.5),C.b,2.5)+ln(g.X(-0.5),g.Y(1/12),g.X(0.5),g.Y(1/12),C.m,1,'4 4')+dot(g.X(dd),g.Y(I(dd)),C.a,6)+tx(g.X(dd)+(dd>0.3?-8:8),g.Y(I(dd))-10,'I = '+F(I(dd),4)+' ML²',{a:dd>0.3?'end':'start',cl:'bold'})+'</g>';
+return s});
+bindRange(['s3d'],d3,[v=>F(v,2)]);
+
+mount('hf3',(W,Hh)=>{let s='';const cx=W*0.12,cy=Hh*0.55,sc=(W*0.8)/23;
+const rh=1.5*sc;s+=`<circle cx="${cx}" cy="${cy}" r="${rh.toFixed(1)}" style="fill:${C.m};fill-opacity:.2;stroke:${C.k}" stroke-width="1.5"/>`+dot(cx,cy,C.k,3);
+s+=ln(cx,cy+rh+14,cx,cy-rh-30,C.k,1,'6 4')+tx(cx+4,cy-rh-34,'şaft ekseni',{cl:'s'});
+const be=8*Math.PI/180;/* precone abartılı */const rx=cx+rh,ry=cy;
+const ex=rx+21*sc*Math.cos(be),ey=ry-21*sc*Math.sin(be);
+s+=pa(`M${rx},${ry-6}L${ex},${ey-2}L${ex},${ey+2}L${rx},${ry+6}Z`,C.b,1.6)+`<path d="M${rx},${ry-6}L${ex},${ey-2}L${ex},${ey+2}L${rx},${ry+6}Z" style="fill:${C.b};fill-opacity:.15"/>`;
+s+=ln(rx,ry,rx+21*sc,ry,C.m,1,'3 3');
+const cmx=rx+20.475*sc*0.62*Math.cos(be),cmy=ry-20.475*sc*0.62*Math.sin(be);
+s+=dot(cmx,cmy,C.a,6)+tx(cmx,cmy-12,'KM (kökten 20,475 m)',{a:'middle',cl:'bold',c:C.a});
+s+=tx(rx+4,ry+22,'kök: r_h = 1,5 m',{cl:'s'})+tx(ex-4,ry+22,'β = 2,5° (abartılı)',{a:'end',cl:'s'});
+s+=tx(W-8,16,'üstten görünüş, tek kanat',{a:'end',cl:'s'});
+return s});
+
+/* ---------- 4: tork ---------- */
+const d4=mount('f4',(W,Hh)=>{const r=val('s4r'),ph=val('s4p')*R,Fm=val('s4f');let s='';
+const px=W*0.18,py=Hh*0.62,sc=(W*0.7)/0.42;
+s+=`<rect x="${px-6}" y="${py-9}" width="${0.42*sc+12}" height="18" rx="8" style="fill:${C.m};fill-opacity:.18;stroke:${C.m}" stroke-width="1.2"/>`;
+s+=`<circle cx="${px}" cy="${py}" r="12" style="fill:var(--paper);stroke:${C.k}" stroke-width="2"/>`+dot(px,py,C.k,3)+tx(px,py+30,'eksen',{a:'middle',cl:'s'});
+const qx=px+r*sc,qy=py;const fl=Math.min(Hh*0.42,Fm*0.9);
+const fx=Math.cos(ph),fy=-Math.sin(ph);
+s+=ln(qx-fx*W,qy-fy*W,qx+fx*W,qy+fy*W,C.m,1,'5 5');
+/* moment kolu: eksenden etki çizgisine dik */
+const t=(px-qx)*fx+(py-qy)*fy,fxp=qx+fx*t,fyp=qy+fy*t;
+s+=ln(px,py,fxp,fyp,C.b,2.5)+tx((px+fxp)/2-8,(py+fyp)/2,'d',{a:'end',cl:'m',c:C.b});
+s+=ar(qx,qy,qx+fx*fl,qy+fy*fl,C.a,3.5)+tx(qx+fx*fl+6,qy+fy*fl,'F',{cl:'bold',c:C.a});
+const fper=Math.sin(ph)*fl;s+=ar(qx,qy,qx,qy-fper,C.c,2.4);
+s+=dot(qx,qy,C.k,4)+tx(qx,qy+24,'r',{a:'middle',cl:'m'});
+const tau=r*Fm*Math.sin(ph);
+s+=tx(12,22,'τ = rF sinφ = '+F(tau,1)+' N·m',{cl:'bold'})+tx(12,42,'d = r sinφ = '+F(r*Math.sin(ph),3)+' m',{cl:'s'});
+return s});
+bindRange(['s4r','s4p','s4f'],d4,[v=>F(v,2)+' m',v=>F(v,0)+'°',v=>F(v,0)+' N']);
+
+mount('hf4',(W,Hh)=>{let s='';const sc=Math.min((W*0.82)/700,(Hh*0.8)/260);
+const Dx=W*0.62,Dy=Hh*0.62;const Hx=Dx-500*sc,Hy=Dy;const th=60*R;const Nx=Dx+150*sc*Math.cos(th),Ny=Dy-150*sc*Math.sin(th);
+s+=`<line x1="${Hx}" y1="${Hy}" x2="${Dx}" y2="${Dy}" style="stroke:${C.m}" stroke-width="12" stroke-linecap="round" opacity=".35"/>`;
+s+=ln(Dx,Dy,Nx,Ny,C.b,6)+dot(Dx,Dy,C.k,6)+tx(Dx+8,Dy+18,'D (anahtar başı)',{cl:'s'});
+s+=`<circle cx="${Nx}" cy="${Ny}" r="9" style="fill:var(--paper);stroke:${C.b}" stroke-width="2.5"/>`+tx(Nx+12,Ny-6,'N (somun)',{cl:'s'});
+s+=dot(Hx,Hy,C.k,5)+tx(Hx+8,Hy+18,'H (el)',{cl:'s'});
+s+=ar(Hx,Hy,Hx,Hy-Math.min(90,Hh*0.4),C.a,3.5)+tx(Hx+8,Hy-Math.min(90,Hh*0.4)+8,'F ⟂ kol',{cl:'bold',c:C.a});
+s+=ln(Hx,Hy+30,Hx,Math.max(8,Ny-30),C.a,1,'5 5');
+s+=ln(Hx,Ny,Nx,Ny,C.c,2)+tx((Hx+Nx)/2,Ny-8,'d = L + E cosθ',{a:'middle',cl:'bold',c:C.c});
+s+=pa(`M${Dx+30},${Dy}A30,30 0 0 0 ${Dx+30*Math.cos(th)},${Dy-30*Math.sin(th)}`,C.b,1.4)+tx(Dx+36,Dy-10,'θ',{cl:'m'});
+s+=ln(Dx,Dy,Dx+170*sc,Dy,C.m,1,'3 3');
+return s});
+
+/* ---------- 5: Atwood ---------- */
+const d5=mount('f5',(W,Hh)=>{const m1=val('s5a'),m2=val('s5b'),M=val('s5m'),g=9.81;
+const a=(m2-m1)*g/(m1+m2+M/2),a0=(m2-m1)*g/(m1+m2);const T1=m1*(g+a),T2=m2*(g-a);let s='';
+const cx=W*0.34,cy=Hh*0.18,Rp=Math.min(W*0.1,34);
+s+=ln(cx,4,cx,cy,C.k,2)+`<circle cx="${cx}" cy="${cy}" r="${Rp}" style="fill:${C.b};fill-opacity:${(0.1+M/20).toFixed(2)};stroke:${C.b}" stroke-width="2"/>`+dot(cx,cy,C.k,3);
+const y1=Hh*0.55,y2=Hh*0.68;const b=(m)=>12+m*5;
+s+=ln(cx-Rp,cy,cx-Rp,y1,C.k,1.5)+ln(cx+Rp,cy,cx+Rp,y2,C.k,1.5);
+s+=rc(cx-Rp-b(m1)/2,y1,b(m1),b(m1),C.a,.25)+tx(cx-Rp,y1+b(m1)/2+5,'m₁',{a:'middle',cl:'bold'});
+s+=rc(cx+Rp-b(m2)/2,y2,b(m2),b(m2),C.c,.25)+tx(cx+Rp,y2+b(m2)/2+5,'m₂',{a:'middle',cl:'bold'});
+s+=ar(cx-Rp-14,y1-6,cx-Rp-14,y1-6-T1*1.2,C.a,2)+tx(cx-Rp-18,y1-14-T1*0.6,'T₁',{a:'end',cl:'s'});
+s+=ar(cx+Rp+14,y2-6,cx+Rp+14,y2-6-T2*1.2,C.c,2)+tx(cx+Rp+18,y2-14-T2*0.6,'T₂',{cl:'s'});
+const bx=W*0.66,bw=W*0.12,base=Hh*0.85,sc=Hh*0.06;
+s+=rc(bx,base-Math.abs(a)*sc,bw,Math.abs(a)*sc,C.a,.35)+rc(bx+bw*1.3,base-Math.abs(a0)*sc,bw,Math.abs(a0)*sc,C.m,.25);
+s+=ln(bx-6,base,bx+bw*2.5,base,C.k,1.2)+tx(bx+bw/2,base+16,'makaralı',{a:'middle',cl:'s'})+tx(bx+bw*1.8,base+16,'kütlesiz',{a:'middle',cl:'s'});
+s+=tx(bx+bw/2,base-Math.abs(a)*sc-6,F(Math.abs(a),2),{a:'middle',cl:'bold'})+tx(bx+bw*1.8,base-Math.abs(a0)*sc-6,F(Math.abs(a0),2),{a:'middle',cl:'s'});
+s+=tx(W-8,18,'|a| (m/s²)',{a:'end',cl:'s'});
+s+=tx(8,Hh-10,'T₁ = '+F(T1,1)+' N, T₂ = '+F(T2,1)+' N',{cl:'bold'});
+return s});
+bindRange(['s5a','s5b','s5m'],d5,[v=>F(v,1)+' kg',v=>F(v,1)+' kg',v=>F(v,1)+' kg']);
+
+mount('hf5',(W,Hh)=>{let s='';const cy=Hh*0.5,u=W/12;
+const rx=u*1.1;for(let k=0;k<3;k++){const a=-Math.PI/2+k*2*Math.PI/3;s+=ln(rx,cy,rx+Math.min(u,Hh*0.36)*Math.cos(a),cy+Math.min(u,Hh*0.36)*Math.sin(a),C.b,5)}
+s+=dot(rx,cy,C.k,6)+tx(4,Hh-8,W<520?'rotor 38,8×10⁶':'rotor 38,76×10⁶ kg·m²',{cl:'s'});
+s+=ln(rx,cy,u*4,cy,C.k,6)+(W<520?'':tx(u*2.7,cy-12,'düşük hızlı mil',{a:'middle',cl:'s'}));
+s+=rc(u*4,cy-Hh*0.2,u*2,Hh*0.4,C.m,.2)+tx(u*5,cy+5,'97 : 1',{a:'middle',cl:'bold'});
+s+=ln(u*6,cy,u*8.6,cy,C.k,3);
+s+=`<rect x="${u*7-3}" y="${cy-Hh*0.18}" width="6" height="${Hh*0.36}" style="fill:${C.a}"/>`+tx(u*7,cy-Hh*0.2-6,'fren 28 116 N·m',{a:'middle',cl:'s',c:C.a});
+s+=rc(u*8.6,cy-Hh*0.16,u*2.4,Hh*0.32,C.c,.2)+tx(u*9.8,cy+5,W<520?'jen.':'jeneratör',{a:'middle',cl:'s'})+tx(u*9.8,cy+Hh*0.16+16,'534 kg·m²',{a:'middle',cl:'s'});
+s+=tx(W-4,Hh-8,W<520?'1173,7 dev/dk':'yüksek hızlı mil 1173,7 dev/dk',{a:'end',cl:'s'});
+return s});
+
+/* ---------- 6: τ(θ) ---------- */
+const d6=mount('f6',(W,Hh)=>{const t0=val('s6t'),k=val('s6k'),I=val('s6i');const T=th=>t0+k*th;
+const g=axes(W,Hh,{x:[0,10],y:[-12,22],dy:5,xl:'θ (rad)',yl:'τ (N·m)',m:{b:30}});let s=g.s;
+const Pp=[[0,0]],Pn=[];for(let i=0;i<=100;i++){const th=10*i/100;Pp.push([th,Math.max(0,T(th))])}Pp.push([10,0]);
+const Pm=[[0,0]];for(let i=0;i<=100;i++){const th=10*i/100;Pm.push([th,Math.min(0,T(th))])}Pm.push([10,0]);
+s+=pg(Pp.map(p=>[g.X(p[0]),g.Y(p[1])]),C.b,.2)+pg(Pm.map(p=>[g.X(p[0]),g.Y(p[1])]),C.a,.2);
+s+=pa(fp(T,g.X,g.Y,0,10),C.k,2.4);
+/* ω²(θ) = 2/I ∫τ */
+let stop=null;for(let i=1;i<=400;i++){const th=10*i/400;const Wk=t0*th+0.5*k*th*th;if(Wk<0){stop=th;break}}
+const W10=t0*10+50*k;
+let msg;if(stop!==null){msg='Cisim θ ≈ '+F(stop,2)+' rad\'da durur ve geri döner.'}else{msg='W = '+F(W10,1)+' J,  ω_son = '+F(Math.sqrt(2*W10/I),2)+' rad/s'}
+s+=tx(g.m.l+8,g.m.t+30,msg,{cl:'bold'});
+return s});
+bindRange(['s6t','s6k','s6i'],d6,[v=>F(v,1)+' N·m',v=>F(v,2)+' N·m/rad',v=>F(v,1)+' kg·m²']);
+
+mount('hf6',(W,Hh)=>{const w=1.2671,al=0.09547;const g=axes(W,Hh,{x:[-1,4],y:[1.1,1.7],dx:1,dy:0.1,xl:'t (s)',yl:'ω_rotor (rad/s)'});let s=g.s;
+s+=pa(fp(t=>t<0?w:w+al*t,g.X,g.Y,-1,4),C.a,2.6);
+s+=ln(g.X(-1),g.Y(1.2*w),g.X(4),g.Y(1.2*w),C.c,1.4,'6 4')+tx(g.X(4)-4,g.Y(1.2*w)-6,'+%20',{a:'end',cl:'bold',c:C.c});
+s+=ln(g.X(0),g.Y(1.1),g.X(0),g.Y(1.7),C.m,1,'3 3')+tx(g.X(0)+4,g.Y(1.66),'şebeke kopar',{cl:'s'});
+s+=dot(g.X(2.654),g.Y(1.2*w),C.k,5)+tx(g.X(2.654),g.Y(1.2*w)+18,'?',{a:'middle',cl:'bold'});
+return s});
+
+/* ---------- 7: yuvarlanma yarışı ---------- */
+const S7={t:0,run:false,last:0};
+const bodies=[{n:'dolu küre',q:0.4,c:C.a},{n:'bowling',q:(2.5/4.25)**2,c:C.c},{n:'silindir',q:0.5,c:C.b},{n:'halka',q:1,c:C.k}];
+const d7=mount('f7',(W,Hh)=>{const th=val('s7t')*R,g=9.81,Lr=2.0;let s='';
+const x0=W*0.06,x1=W*0.94,yb=Hh*0.88;const len=Math.hypot(x1-x0,(x1-x0)*Math.tan(th));const Lpx=Math.min(len,(x1-x0)/Math.cos(th));
+const top=[x0,yb-(x1-x0)*Math.tan(th)];const htop=Math.max(Hh*0.12,top[1]);const tanT=Math.tan(th);
+const run=Math.min(x1-x0,(yb-90)/tanT);const Xtop=x0;const ex=x0+run,ey=yb;const Ytop=yb-run*tanT;
+s+=pg([[Xtop,Ytop],[ex,ey],[Xtop,ey]],C.m,.12)+ln(Xtop,Ytop,ex,ey,C.k,2);
+const L=Math.hypot(ex-Xtop,ey-Ytop);const ux=(ex-Xtop)/L,uy=(ey-Ytop)/L;const nx=uy,ny=-ux;
+bodies.forEach((b,i)=>{const a=g*Math.sin(th)/(1+b.q);const d=Math.min(Lr,0.5*a*S7.t*S7.t);
+const lo=i*20;s+=ln(Xtop+nx*lo,Ytop+ny*lo,ex+nx*lo,ey+ny*lo,b.c,1,i?'2 3':'');
+const p=d/Lr*(L-30);const rr=7;const cx=Xtop+ux*(p+12)+nx*(rr+1+lo),cy=Ytop+uy*(p+12)+ny*(rr+1+lo);
+s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr}" style="fill:${b.c};fill-opacity:${b.q===1?0:.6};stroke:${b.c}" stroke-width="2.5"/>`;
+const tf=Math.sqrt(2*Lr/a);s+=tx(W-8,16+i*17,b.n+': '+F(tf,2)+' s',{a:'end',cl:'s',c:b.c})});
+s+=tx(8,Hh-6,'yol 2,0 m · t = '+F(S7.t,2)+' s',{cl:'s'});
+return s});
+bindRange(['s7t'],()=>{S7.t=0;d7()},[v=>F(v,0)+'°']);
+function s7step(ts){if(!S7.run)return;const dt=S7.last?Math.min(0.05,(ts-S7.last)/1000):0;S7.last=ts;S7.t+=dt;const th=val('s7t')*R;const tmax=Math.sqrt(2*2/(9.81*Math.sin(th)/2));if(S7.t>=tmax){S7.t=tmax;S7.run=false}d7();if(S7.run)requestAnimationFrame(s7step)}
+$('s7go').addEventListener('click',()=>{S7.t=0;S7.run=true;S7.last=0;requestAnimationFrame(s7step)});
+$('s7rs').addEventListener('click',()=>{S7.run=false;S7.t=0;d7()});
+
+mount('hf7',(W,Hh)=>{const gg=9.81,Rr=0.10795,k=0.0635,q=Rr*Rr/(k*k),v0=7.59968,w0R=3.95657,Loil=12.192;
+const pts=[],ptw=[];let x=0,v=v0,u=v0-w0R,t=0,dt=0.001,rolled=null;
+while(x<18.288&&t<5){const mu=x<Loil?0.04:0.2;if(u>0){const a=mu*gg;v-=a*dt;u-=mu*gg*(1+q)*dt;if(u<=0){u=0;if(rolled===null)rolled=x}}x+=v*dt;t+=dt;pts.push([x,v]);ptw.push([x,v-u])}
+const g=axes(W,Hh,{x:[0,18.3],y:[3,8],dx:W<520?5:2,dy:1,xl:'x (m)',yl:'hız (m/s)'});let s=g.s;
+s+=`<rect x="${g.X(0)}" y="${g.m.t}" width="${g.X(Loil)-g.X(0)}" height="${Hh-g.m.t-g.m.b}" style="fill:${C.b};fill-opacity:.08"/>`+tx(g.X(Loil/2),Hh-g.m.b-8,'yağlı (μ = 0,04)',{a:'middle',cl:'s'})+tx((g.X(Loil)+g.X(18.3))/2,Hh-g.m.b-8,'kuru',{a:'middle',cl:'s'});
+s+=pa(ptsPath(pts,g.X,g.Y),C.a,2.4)+pa(ptsPath(ptw,g.X,g.Y),C.b,2.4);
+s+=tx(g.X(2),g.Y(7.4),'v (KM hızı)',{cl:'bold',c:C.a})+tx(g.X(2),g.Y(4.4),'Rω',{cl:'bold',c:C.b});
+if(rolled)s+=ln(g.X(rolled),g.m.t+20,g.X(rolled),Hh-g.m.b,C.c,1.4,'4 4')+tx(g.X(rolled)+4,g.Y(3.4),'?',{cl:'bold',c:C.c});
+return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="06-momentum-carpismalar.html"><small>Önceki ünite</small><b>Doğrusal momentum ve çarpışmalar</b></a><a class="f111-pn-r" href="08-acisal-momentum.html"><small>Sonraki ünite</small><b>Açısal momentum</b></a></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>

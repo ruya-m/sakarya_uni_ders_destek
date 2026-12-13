@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statik Denge ve Esneklik · Fizik 111</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a careful engineering lab notebook, calm and exact
+   IDEA the lecturer's graph-paper notebook: pink pen for the big ideas, blue for components
+   PICTURE a ladder leaning on a wall whose required friction turns red when it slips; beams, vehicles and ropes
+   COLOUR white paper, ink #16202a, pen pink #c8135a leads, blue #1f5fbf supports, orange #d96400 marks results
+   TYPE Archivo 800 display + IBM Plex Sans text + STIX Two Text for symbols
+   LAYOUT coloured title band with the live figure full width beneath; sections: text left, sticky figure right; phone stacks title, picture, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#16202a,#e7edf1);--mute:light-dark(#4f5d68,#a9b6bf);
+--paper:light-dark(#fbfdfe,#121a1f);--grid:light-dark(#e3eef2,#1d2a31);--grid2:light-dark(#c9dde5,#2a3a43);
+--a:light-dark(#c8135a,#ff5c93);--b:light-dark(#1f5fbf,#6ea8ff);--c:light-dark(#d96400,#ffa24a);
+--tint:light-dark(#f5f8fa,#161f25);--line:light-dark(#d5dee4,#2b3740);
+--ok:light-dark(#0f7a3a,#5fd38d);--no:light-dark(#b3261e,#ff8a80);
+--band1:light-dark(#c8135a,#5a0a2a);--band2:light-dark(#1f5fbf,#0f2d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.55em 0}
+a{color:var(--b)}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band1);color:#fff}
+.hero.b{background:var(--band2)}
+.hero p{max-width:68ch;color:#fff}
+.hero .lede{font-size:18px}
+.hero .meta{font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint)}
+nav.toc a.pa{color:var(--a);font-weight:600}nav.toc a.pb{color:var(--b);font-weight:600}
+.panel{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig.tall{min-height:420px}.fig.short{min-height:260px}.fig.mini{min-height:220px}
+svg text{font:13.5px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.s{font-size:12.5px;fill:var(--mute)}
+svg text.m{font-family:"STIX Two Text",serif;font-style:italic;font-size:16px}
+svg text.bold{font-weight:600}
+.herofig{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;overflow:hidden;border:0}
+.herofig .fig{min-height:430px;touch-action:none;cursor:crosshair}
+.read{background:var(--bg);border-left:1px solid var(--line);padding:16px 18px;font-size:15px}
+.read h4{margin:0 0 .3em;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:3px 0;border-bottom:1px solid var(--line)}
+.read td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.hero.b button.pri{background:var(--b);border-color:var(--b)}
+.sec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sec .side{position:sticky;top:64px}
+.sec h2 .n{color:var(--a)}
+.partb .sec h2 .n{color:var(--b)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-size:15px}
+.ctl label{white-space:nowrap}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.ctl .full{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);background:transparent}
+.partb input[type=range]{accent-color:var(--b)}
+input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:9px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);width:9em}
+.cap{font-size:14px;color:var(--mute);margin:.5em 2px 0}
+.eq{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:10px;padding:12px 16px;margin:.8em 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.eq.l{text-align:left}
+.eq .no{float:right;font:13px "IBM Plex Sans";color:var(--mute);margin-left:1em}
+.mth,i.v{font-family:"STIX Two Text",serif}
+b.v{font-family:"STIX Two Text",serif;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:1em 0;background:var(--bg)}
+.box h4{margin:0 0 .3em}
+.hist{background:var(--tint);border:0}
+.hist h4{color:var(--a)}
+.partb .hist h4{color:var(--b)}
+.eng h4{color:var(--c)}
+.ex{margin:1em 0;padding:0;list-style:none;counter-reset:q}
+.ex>li{counter-increment:q;border-top:1px solid var(--line);padding:12px 0 6px 2.2em;position:relative}
+.ex>li::before{content:counter(q);position:absolute;left:0;top:11px;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);text-align:center;font-weight:600;font-size:14px;line-height:1.6em}
+details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:32px;padding:4px 0}
+details.ans>div{padding:8px 12px;background:var(--tint);border-radius:8px;margin:4px 0 6px}
+.hard{border:2px solid var(--a);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin:2em 0 1em;background:var(--bg)}
+.partb .hard{border-color:var(--b)}
+.hard>h3{margin-top:0}
+.hard .tag{font:600 13px "IBM Plex Sans";color:var(--a)}
+.partb .hard .tag{color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+.try label{font-weight:600}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+details.sol>summary{font-size:17px;padding:8px 0}
+details.sol.locked>summary{color:var(--mute)}
+details.sol ol.steps{padding-left:1.3em}
+details.sol ol.steps>li{margin:.9em 0}
+details.sol ol.steps>li>b:first-child{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:.2em}
+.ozet{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ozet h4{margin:0 0 .3em;color:var(--c)}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;font-size:15px;margin:.6em 0;width:100%}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{font-size:13.5px;color:var(--mute);font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.refs li{margin:.35em 0;font-size:15px;overflow-wrap:anywhere}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);font-size:13.5px}
+footer{font-size:14px;color:var(--mute)}
+/* --- bu konu için eklemeler --- */
+.hero .ctl{color:var(--ink)}
+.hero .herofig{border-radius:12px 12px 0 0}
+.hfig{margin:14px 0 4px}
+.hfig .fig{min-height:280px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.calc{font-variant-numeric:tabular-nums}
+.k{color:var(--c);font-weight:600}
+sub,sup{line-height:0}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static;order:-1}.herofig{grid-template-columns:minmax(0,1fr)}.read{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){body{font-size:16px}.eq{font-size:17px;padding:10px 12px}.herofig .fig{min-height:340px}.fig{min-height:300px}.fig.tall{min-height:360px}table.dt{font-size:13px}table.dt th,table.dt td{padding:5px 4px}.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;white-space:normal}.ctl input[type=range]{grid-column:1}.two{grid-template-columns:minmax(0,1fr)}.hfig .fig{min-height:250px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<!-- f111:head -->
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/uniteler.js"></script>
+<script src="../assets/site.js" defer></script>
+<!-- /f111:head -->
+</head>
+<body data-unite="statik-denge">
+<!-- f111:bar -->
+<div class="f111-bar"><div class="f111-in"><a class="f111-home" href="../index.html"><span aria-hidden="true">←</span> Fizik 111</a><span class="f111-pos">Ünite 9/9</span><span class="f111-prog" aria-live="polite"></span></div></div>
+<!-- /f111:bar -->
+<header class="hero band"><div class="wrap">
+<h1>Statik Denge ve Esneklik</h1>
+<p class="lede">Bir binanın, bir köprünün, duvara dayalı bir merdivenin, sırtındaki yükü kaldıran bir insanın ortak sorusu: hangi koşulda hiç kıpırdamadan durur? Cevap iki denklemdir, ΣF = 0 ve Στ = 0. Ama gerçek cisimler katı değildir; yük altında uzar, kısalır, ezilir. Bu sayfa dengeyi kurar, sonra cisimlerin yük altında ne kadar şekil değiştirdiğini ve ne zaman güvenli olduğunu sorar.</p>
+<p class="meta">Fizik 111 · Serway, Bölüm 12 (Static Equilibrium and Elasticity) · Hocanın notları, 11. bölüm (Denge ve Esneklik; Örnek 11-1 – 11-15) · Aşağıdaki merdiveni duvara daya: açıyı ve çıkan kişinin yerini değiştir. Zeminin sağlaması gereken sürtünme katsayısı, mevcut katsayıyı aşarsa merdiven kayar.</p>
+<div class="panel herofig">
+<div class="fig"><svg id="fH" role="img" aria-label="Duvara dayalı merdiven ve serbest cisim diyagramı"></svg></div>
+<div class="read"><h4>Kuvvetler</h4>
+<table>
+<tr><td>Açı (yerle)</td><td id="rth">–</td></tr>
+<tr><td>Duvar tepkisi <i class="v">N</i><sub>d</sub></td><td id="rNw">–</td></tr>
+<tr><td>Zemin normal kuvveti <i class="v">N</i><sub>z</sub></td><td id="rNf">–</td></tr>
+<tr><td>Gereken sürtünme <i class="v">f</i></td><td id="rf">–</td></tr>
+<tr><td>Gereken <i class="v">μ</i><sub>s</sub></td><td id="rmu">–</td></tr>
+<tr><td>Durum</td><td id="rst">–</td></tr>
+</table>
+<p class="cap" id="rmsg">Merdiven 7,62 m, 27 kg; kişi 136 kg (Tip IA, 300 lb). Duvar sürtünmesiz.</p>
+</div></div>
+<div class="ctl">
+<label for="hth">Merdiven açısı <i class="v">θ</i></label><input type="range" id="hth" min="50" max="85" step="0.5" value="75.5"><output id="oth"></output>
+<label for="hs">Kişinin konumu <i class="v">s</i>/<i class="v">L</i></label><input type="range" id="hs" min="0" max="1" step="0.01" value="0.85"><output id="ohs"></output>
+<label for="hmu">Zeminin statik sürtünme katsayısı</label><input type="range" id="hmu" min="0.05" max="0.8" step="0.01" value="0.3"><output id="ohmu"></output>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="İçindekiler"><div class="scroll">
+<a class="pa" href="#s1">1 Denge koşulları</a><a class="pa" href="#s2">2 Ağırlık merkezi</a><a class="pa" href="#s3">3 Statik denge örnekleri</a><a class="pa" href="#s4">4 Esneklik</a><a class="pa" href="#s5">5 Güvenlik katsayısı</a><a href="#kaynak">Kaynakça</a>
+</div></nav>
+
+<main>
+<!-- =================== 1 =================== -->
+<section class="band" id="s1"><div class="wrap sec"><div>
+<h2><span class="n">1</span> Denge koşulları ve kararlılık</h2>
+<p>Hocanın notları dört cisimle başlar: masadaki kitap, buzda sabit hızla kayan disk, dönen vantilatör kanatları ve düz yolda sabit hızla giden bisikletin tekerleği. Dördünde de <b class="v">p</b> (KM'nin doğrusal momentumu) ve <b class="v">L</b> (açısal momentum) sabittir; dördü de <b>dengededir</b>. Ama yalnızca kitap <b>statik dengededir</b>: ötelenmiyor ve dönmüyor. Statik denge için momentumların sabit olması yetmez, sıfır olması gerekir.</p>
+<p>Son iki ünitenin iki yasası, <b class="v">F</b><sub>net</sub> = d<b class="v">p</b>/d<i>t</i> ve <b class="v">τ</b><sub>net</sub> = d<b class="v">L</b>/d<i>t</i>, dengeyi doğrudan verir:</p>
+<div class="eq">Σ<b class="v">F</b><sub>dış</sub> = 0 &nbsp;&nbsp; ve &nbsp;&nbsp; Σ<b class="v">τ</b><sub>dış</sub> = 0</div>
+<p>Tork denklemi <b>herhangi</b> bir noktaya göre yazılabilir.</p>
+<p>Kuvvetler <i>xy</i> düzlemindeyse bu altı denklem üçe iner: Σ<i>F</i><sub>x</sub> = 0, Σ<i>F</i><sub>y</sub> = 0, Σ<i>τ</i><sub>z</sub> = 0. En fazla üç bilinmeyen bulunabilir.</p>
+<h3>Neden “herhangi bir nokta”?</h3>
+<p>Net kuvvet sıfırsa, torku O noktası yerine <b class="v">a</b> kadar ötedeki O′'ne göre alınca Σ(<b class="v">r</b><sub>i</sub> − <b class="v">a</b>) × <b class="v">F</b><sub>i</sub> = Σ<b class="v">r</b><sub>i</sub> × <b class="v">F</b><sub>i</sub> − <b class="v">a</b> × Σ<b class="v">F</b><sub>i</sub> = Σ<b class="v">τ</b><sub>O</sub> olur. Tork her noktaya göre aynıdır. Bu bir kolaylık sağlar: <b>bilinmeyen kuvvetlerin geçtiği noktayı tork merkezi seç</b>; o kuvvetler denklemden düşer (hocanın Örnek 11-1(b) sorusu tam budur).</p>
+<h3>Kararlı, kararsız, nötr denge</h3>
+<p>Dengede duran bir cismi biraz dürt. Geri dönüyorsa <b>kararlı</b> (kasenin dibindeki bilye), uzaklaşıyorsa <b>kararsız</b> (kenarı üzerinde dengelenmiş domino taşı), yeni konumda da dengedeyse <b>nötr</b> dengededir. Hocanın notlarındaki domino taşı örneği: ağırlık merkezi destek kenarının tam üzerindeyken ağırlığın kenara göre torku sıfırdır. Taş küçük bir açıyla eğilince ağırlığın etki çizgisi kenarın bir yanına geçer ve tork eğilmeyi büyütür. Sağdaki şekilde bloğu eğ: ağırlığın etki çizgisi taban kenarını geçtiği an geri getirici tork devirici torka dönüşür.</p>
+
+<div class="box hist"><h4>Fikrin kökü: kaldırma denklemi</h4>
+<p>İş yerinde elle kaldırma, bel ağrısının en sık nedenlerindendir. ABD Ulusal İş Güvenliği ve Sağlığı Enstitüsü (NIOSH) 1981'de ilk kaldırma denklemini yayımladı; 1991'de revize etti ve gerekçesini 1993'te bilimsel bir makalede açıkladı (Waters vd., <i>Ergonomics</i> 1993). Biyomekanik ölçüt olarak beldeki L5/S1 omur arasını en çok zorlanan yer, sıkıştırma kuvvetini kritik büyüklük ve 3,4 kN'u sınır değer olarak seçtiler (Waters vd. 1993). Denklem 23 kg'lık bir “yük sabiti”yle başlar ve koşullar kötüleştikçe bu değeri çarpanlarla azaltır; yük vücuttan uzaklaştıkça yatay çarpan HM = 25/<i>H</i> (cm) olur (CDC, NIOSH denklem formülleri). Bu çarpan bir tork oranıdır: yük kolu iki katına çıkınca izin verilen yük yarıya iner.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: Pisa Kulesi'nin kurşun ağırlıkları</h4>
+<p>Kule 14 500 ton ağırlığında ve yerden 53,3 m yüksekliktedir; 19,6 m çaplı yığma temeli 1990'da güneye 5,5° eğikti ve yedinci kat zeminin yaklaşık 4,5 m dışına taşıyordu (Burland, Ingenia). Kurtarma çalışmasının ilk adımı bir denge problemidir: 1993'te kuzey taraftaki bir beton halkaya 600 ton kurşun yerleştirildi, 1995'te bu 900 tona çıkarıldı. Bu karşı ağırlık, kuzeye doğru bir tork uygulayarak eğikliği yaklaşık bir yay dakikası azalttı. Kalıcı çözüm, kuzey tarafın altından toprak çekilerek (alt kazı) eğikliğin yaklaşık yarım derece düzeltilmesiydi; karşı ağırlık ve alt kazı birlikte Eylül 2001'e kadar toplam 1830 yay saniyesi düzeltme sağladı (Burland, Ingenia). Burland'a göre kule devrilme sınırındaydı; güney tarafta toprağın biraz bozulması çöküşü tetikleyebilirdi.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Hocanın Örnek 11-9'u: 358 N'luk bir heykel aralarında 1,25 m olan iki düşey telle asılı; ağırlık merkezi B telinden 0,23 m, A telinden 1,02 m uzakta. Tellerdeki gerilmeler nedir?
+<details class="ans"><summary>Cevap</summary><div>A'ya göre tork: <i>T</i><sub>B</sub>(1,25) = 358(1,02) ⇒ <i>T</i><sub>B</sub> = 292,1 N. Σ<i>F</i><sub>y</sub>: <i>T</i><sub>A</sub> = 358 − 292,1 = 65,9 N. Ağırlık merkezine yakın tel daha çok taşır.</div></details></li>
+<li>OpenStax'teki ön kol örneği: biseps dirsekten 4,00 cm'de tutunuyor; 2,50 kg'lık ön kolun ağırlık merkezi 16,0 cm, eldeki 4,00 kg'lık kitap 38,0 cm uzakta, ön kol yatay. Biseps kuvveti nedir (<i>g</i> = 9,80 m/s²)?
+<details class="ans"><summary>Cevap</summary><div>Dirseğe göre tork: <i>F</i><sub>B</sub>(0,0400) = 2,50(9,80)(0,160) + 4,00(9,80)(0,380) = 3,92 + 14,90 = 18,82 N·m ⇒ <i>F</i><sub>B</sub> = 470 N. Taşınan toplam ağırlığın (63,7 N) 7,4 katı (OpenStax College Physics, Örnek 9.4).</div></details></li>
+<li>Bir cisim üzerindeki net kuvvet sıfır ama net tork sıfır değil. Cisim dengede midir? Ne yapar?
+<details class="ans"><summary>Cevap</summary><div>Hayır. KM ivmelenmez (ya duruyor ya sabit hızla gidiyor) ama cisim açısal olarak ivmelenir: yerinde dönmeye başlar. Eşit ve zıt iki kuvvetin farklı doğrular üzerinde etkidiği “kuvvet çifti” buna örnektir.</div></details></li>
+<li>Hocanın Örnek 11-1'inde ince bir çubuğa 20 N, 10 N, <i>F</i><sub>1</sub>, 30 N ve <i>F</i><sub>2</sub> düşey kuvvetleri etki ediyor. <i>F</i><sub>2</sub>'yi tork denkleminden <i>F</i><sub>1</sub>'i bilmeden bulmak için tork merkezini nereye koymalısın?
+<details class="ans"><summary>Cevap</summary><div><i>F</i><sub>1</sub>'in uygulandığı noktaya. Moment kolu sıfır olan kuvvet tork denkleminde görünmez.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f1" role="img" aria-label="Eğilen blok ve ağırlığın etki çizgisi"></svg></div>
+<div class="ctl">
+<label for="s1a">Eğme açısı</label><input type="range" id="s1a" min="0" max="60" step="0.5" value="15"><output id="o1a"></output>
+<label for="s1h">Yükseklik/taban oranı</label><input type="range" id="s1h" min="0.5" max="4" step="0.1" value="2"><output id="o1h"></output>
+</div></div><p class="cap">Blok sağ alt kenarı etrafında eğiliyor. Ağırlığın etki çizgisi (kesikli) kenarın solundaysa tork bloğu geri getirir; sağına geçince devirir. Kritik açı tan<sup>−1</sup>(taban/yükseklik). Altta potansiyel enerji: tepe noktası kararsız dengedir.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="11.1" data-tol="0.03"><span class="tag">Zor problem 1 · Στ = 0, ΣF = 0, büyük kaldıraç oranı</span>
+<h3>Sırt yatayken en fazla kaç kilo kaldırılabilir?</h3>
+<p>OpenStax'in bel modelini kullan: sırt yatay; üst gövde 55,0 kg, ağırlık merkezi kalça eklemindeki omur pivotundan 0,350 m; kutu ellerde, pivottan 0,500 m uzakta; sırt kasları pivottan 0,0800 m dik uzaklıkta etki ediyor ve kas kuvveti yatayla 29,0° açı yapıyor (OpenStax College Physics, Örnek 9.5). Bu geometride 30,0 kg'lık kutu için omurdaki kuvvet 4,66 kN çıkar. NIOSH'un biyomekanik sınırı L5/S1'de 3,4 kN sıkıştırmadır (Waters vd. 1993). Omur kuvvetini 3,4 kN'a eşitleyen <b>en büyük kutu kütlesini</b> bul (<i>g</i> = 9,80 m/s²; omur kuvvetinin tamamını sıkıştırma kabul et).</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf1" role="img" aria-label="Yatay sırt, kas kuvveti ve omur tepki kuvveti"></svg></div></div>
+<div class="try"><label for="i1">Kütle (kg):</label><input id="i1" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Depo, montaj hattı, hasta bakımı gibi işlerde iş güvenliği mühendisi, bir görevin bel için güvenli olup olmadığına karar vermek zorundadır. Belin taşıdığı kuvvet ölçülemez; bir denge modeliyle hesaplanır. Sonuç, işin yeniden tasarlanıp tasarlanmayacağını belirler.</li>
+<li><b>Formül nereden geliyor?</b>Bilinmeyenler kas kuvveti <i>F</i><sub>K</sub> (yönü biliniyor) ve omur kuvveti <b class="v">F</b><sub>V</sub> (büyüklüğü ve yönü bilinmiyor). Tork merkezini omurdaki pivota koy: <b class="v">F</b><sub>V</sub> düşer.
+<div class="eq"><i>F</i><sub>K</sub>·(0,0800) = <i>m</i><sub>g</sub><i>g</i>(0,350) + <i>m</i><i>g</i>(0,500)</div>
+Kuvvet dengesi bileşenlerle: <i>F</i><sub>V,x</sub> = <i>F</i><sub>K</sub> cos29°, <i>F</i><sub>V,y</sub> = (<i>m</i><sub>g</sub> + <i>m</i>)<i>g</i> + <i>F</i><sub>K</sub> sin29°; <i>F</i><sub>V</sub> = √(<i>F</i><sub>V,x</sub>² + <i>F</i><sub>V,y</sub>²). Kas, yükün moment kolunun altıda biri kadar bir kola sahip olduğu için çok büyük bir kuvvet üretmek zorunda; omur bu kuvveti karşılar.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Kontrol (<i>m</i> = 30,0 kg): <i>F</i><sub>K</sub> = (55,0 × 9,80 × 0,350 + 30,0 × 9,80 × 0,500) ÷ 0,0800 = 4196 N; <i>F</i><sub>V</sub> = √(3670² + 2867²) = 4657 N ✓ (OpenStax: 4,66 kN)<br>
+Kutusuz (<i>m</i> = 0): <i>F</i><sub>K</sub> = 2358 N, <i>F</i><sub>V</sub> = 2662 N; yalnız eğilmek bile sınırın %78'i<br>
+<i>F</i><sub>V</sub>(<i>m</i>) = 3400 N koşulunu ara değer yöntemiyle çöz:<br>
+<i>m</i> = 11,0 kg: <i>F</i><sub>K</sub> = 3032 N, <i>F</i><sub>V</sub> = 3393 N; <i>m</i> = 11,2 kg: <i>F</i><sub>V</sub> = 3406 N<br>
+⇒ <b><i>m</i> ≈ 11,1 kg</b> (<i>F</i><sub>K</sub> = 3038 N)</div>
+Kaba karşılaştırma: NIOSH denkleminde yük sabiti 23 kg, eller vücuttan 50 cm uzaktayken yatay çarpan 25/50 = 0,5 ⇒ 11,5 kg (diğer çarpanlar 1 alınırsa). Basit tork modeli, istatistiksel ve biyomekanik verilere dayanan denklemle aynı büyüklüğü veriyor.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Στ = 0'da tork merkezi olarak bilinmeyen omur kuvvetinin noktası seçildi; Σ<b class="v">F</b> = 0 ise omur kuvvetini verdi. Kaldıraç oranı (0,500/0,0800 = 6,25) eklemdeki kuvveti yüklerin kat kat üzerine çıkarır. Mühendislik dersi: yükü vücuda yaklaştırmak (moment kolunu kısaltmak) en etkili önlemdir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>F</i><sub>K</sub> = (<i>m</i><sub>g</sub><i>g</i>·0,35 + <i>mg</i>·0,50)/0,08; <i>F</i><sub>V</sub> = √(<i>F</i><sub>K</sub>² cos²29° + (<i>W</i> + <i>F</i><sub>K</sub> sin29°)²) = 3,4 kN ⇒ <i>m</i> ≈ 11 kg. NIOSH'un çarpanlı denklemi de ≈ 11,5 kg verir.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 2 =================== -->
+<section class="band" id="s2"><div class="wrap sec"><div>
+<h2><span class="n">2</span> Ağırlık merkezi</h2>
+<p>Katı cismin her parçasına ayrı ayrı yerçekimi kuvveti etki eder. Denge denklemleri için bu milyonlarca kuvvetin yerine tek bir kuvvet koymak isteriz: toplam ağırlık, öyle bir noktaya etki etsin ki herhangi bir noktaya göre torku, parçalarınkinin toplamına eşit olsun. Bu nokta <b>ağırlık merkezi</b>dir (hocanın notları, 11-4):</p>
+<div class="eq"><i>x</i><sub>AM</sub> = <span class="fr"><span>Σ <i>m</i><sub>i</sub><i>g</i><sub>i</sub><i>x</i><sub>i</sub></span><span>Σ <i>m</i><sub>i</sub><i>g</i><sub>i</sub></span></span></div>
+<p><b class="v">g</b> cismin her yerinde aynıysa <i>g</i> sadeleşir ve formül kütle merkezinin formülüne döner: <b>düzgün çekim alanında ağırlık merkezi kütle merkezi ile çakışır</b>. Birkaç yüz metrelik binalarda bile <i>g</i>'nin değişimi ihmal edilebilir.</p>
+<h3>Bir cismi nereden asarsan as</h3>
+<p>Bir cisim bir noktadan asılınca dengede durduğu konumda ağırlık merkezi asma noktasının tam altındadır; aksi takdirde ağırlığın asma noktasına göre torku sıfır olmazdı. İki farklı noktadan asıp çekülle çizilen iki doğrunun kesişimi ağırlık merkezini verir; düzlemsel bir levhanın ağırlık merkezini bulmanın klasik yolu budur.</p>
+<h3>Devrilme ve taban</h3>
+<p>Cisim tabanı üzerinde duruyorsa ağırlığın etki çizgisi tabanın içinden geçtiği sürece devrilmez. Yanal bir kuvvet de varsa (viraj alan bir araç), ağırlık ile yanal kuvvetin bileşkesi düşünülür: bileşke tabanın dışından geçerse araç devrilir. Sağdaki araç şeklinde yanal ivmeyi artır.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Arşimet'in ağırlık merkezleri</h4>
+<p><i>Düzlemlerin Dengesi Üzerine</i>'nin birinci kitabı kaldıraç yasasıyla başlar, sonra paralelkenarın, üçgenin ve yamuğun ağırlık merkezini bulur; ikinci kitap parabolik dilimlerin ağırlık merkezlerini inceler (Wikipedia, eser özeti; MacTutor). Arşimet'in “mekanik yöntem”i daha da ilginçtir: alanları hesaplamak için hayalî bir kaldıracın iki koluna şekilleri asar ve bilinen bir ağırlık merkezinden bilinmeyen bir alanı çıkarır. Parabolik dilimin alanını bu yolla bulmuştur (Wikipedia, <i>The Method of Mechanical Theorems</i>).</p></div>
+
+<div class="box eng"><h4>Mühendislikte: statik kararlılık faktörü</h4>
+<p>ABD Ulusal Karayolu Trafik Güvenliği İdaresi (NHTSA), araçların devrilme direncini puanlarken statik kararlılık faktörünü kullanır: SSF = <i>T</i>/(2<i>H</i>), <i>T</i> iz genişliği, <i>H</i> ağırlık merkezi yüksekliği (Ulusal Akademiler, TRB raporu). Satış ağırlıklı ortalamalar 2003 model yılında binek otomobiller için 1,41, SUV'ler için 1,17, kamyonetler için 1,18, minivanlar için 1,24, büyük panelvanlar için 1,12'dir (NHTSA, DOT HS 809 868). NHTSA, 1 yıldızlı araçların tek araçlı kazalarda devrilme olasılığının 5 yıldızlılarınkinin en az dört katı olduğunu belirtir.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>2,0 m'lik hafif bir çubuğun uçlarına 3,0 kg ve 5,0 kg asılmış. Ağırlık merkezi 3,0 kg'lık uçtan ne kadar uzakta?
+<details class="ans"><summary>Cevap</summary><div><i>x</i> = (3,0 × 0 + 5,0 × 2,0)/8,0 = 1,25 m.</div></details></li>
+<li>İz genişliği 1,60 m, ağırlık merkezi 0,55 m yükseklikte olan bir aracın SSF'si nedir? Kaç <i>g</i> yanal ivmede tekerlekleri kalkar (katı cisim modeli)?
+<details class="ans"><summary>Cevap</summary><div>SSF = 1,60/(2 × 0,55) = 1,45. Dış tekerleğe göre tork dengesi: <i>ma</i>·<i>H</i> = <i>mg</i>·<i>T</i>/2 ⇒ <i>a</i>/<i>g</i> = SSF = 1,45.</div></details></li>
+<li>Aynı araca tavanına (1,50 m yüksekliğe) toplam kütlesinin %10'u kadar yük konuyor. Yeni SSF nedir?
+<details class="ans"><summary>Cevap</summary><div><i>H</i>′ = (1,0 × 0,55 + 0,10 × 1,50)/1,10 = 0,636 m. SSF′ = 1,60/(2 × 0,636) = 1,26: kararlılık yaklaşık %14 düştü.</div></details></li>
+<li>Bir L harfi, 4 × 1 ve 1 × 3 boyutlu iki düzgün dikdörtgenden oluşuyor (yatay kol 0 ≤ <i>x</i> ≤ 4, 0 ≤ <i>y</i> ≤ 1; düşey kol 0 ≤ <i>x</i> ≤ 1, 1 ≤ <i>y</i> ≤ 4). Ağırlık merkezi nerede?
+<details class="ans"><summary>Cevap</summary><div>Alanlar 4 ve 3. <i>x</i> = (4 × 2 + 3 × 0,5)/7 = 1,36; <i>y</i> = (4 × 0,5 + 3 × 2,5)/7 = 1,36. Nokta, L'nin dışında (köşedeki boşlukta) olabilir; ağırlık merkezinin cismin içinde olması gerekmez.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f2" role="img" aria-label="Arkadan görünen araç, ağırlık ve yanal kuvvet bileşkesi"></svg></div>
+<div class="ctl">
+<label for="s2s">SSF = <i class="v">T</i>/(2<i class="v">H</i>)</label><input type="range" id="s2s" min="1" max="1.6" step="0.01" value="1.12"><output id="o2s"></output>
+<label for="s2a">Yanal ivme <i class="v">a</i>/<i class="v">g</i></label><input type="range" id="s2a" min="0" max="1.6" step="0.01" value="0.7"><output id="o2a"></output>
+</div></div><p class="cap">Arkadan görünüş. Kesikli çizgi, ağırlık ile yanal atalet kuvvetinin bileşkesinin etki çizgisi. Dış tekerleğin dışına çıkarsa (<i>a</i>/<i>g</i> &gt; SSF) iç tekerlek kalkar.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="84.4" data-tol="0.02"><span class="tag">Zor problem 2 · Ağırlık merkezi ve devrilme koşulu</span>
+<h3>Bir panelvan düz virajda kaç km/h'te devrilir?</h3>
+<p>2003 model büyük panelvanların ortalama SSF'si 1,12'dir (NHTSA, DOT HS 809 868). Yarıçapı 50 m olan düz (eğimsiz) bir virajda, aracı katı bir cisim kabul eden modelle (süspansiyon esnemesi yok) <b>iç tekerleklerin yerden kesildiği hızı km/h cinsinden</b> bul. Sonra aynı virajda lastiklerin kaymaya başlayacağı hızla karşılaştır: OpenStax'e göre kuru betonda kauçuğun statik sürtünme katsayısı 1,0, kinetik 0,7'dir (OpenStax University Physics, Tablo 6.1). Hangisi önce olur? Gerçek devrilmelerin çoğunun neden “takılmalı” (kaldırıma, yumuşak zemine çarparak) olduğunu yorumla.</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf2" role="img" aria-label="Viraj alan araçta kuvvetler"></svg></div></div>
+<div class="try"><label for="i2">Hız (km/h):</label><input id="i2" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Araç tasarımcısı için soru, aracın ne kadar zorlandığında devrileceğidir. SSF, laboratuvarda ölçülen iki uzunlukla (iz genişliği ve ağırlık merkezi yüksekliği) bunu tek sayıya indirir. NHTSA puanlaması bu sayının istatistiksel olarak devrilme oranıyla ilişkili olmasına dayanır.</li>
+<li><b>Formül nereden geliyor?</b>Virajda aracın ivmesi merkeze doğru <i>a</i> = <i>v</i>²/<i>r</i>. Bu ivmeyi lastiklerdeki yanal sürtünme sağlar. Dış tekerleklerin temas noktasına göre tork alalım (iç tekerlek kalkmak üzereyken onun normal kuvveti sıfırdır): araçla birlikte ivmelenen çerçevede ağırlık KM'ye aşağı, atalet kuvveti <i>ma</i> KM'ye dışa doğru etki eder.
+<div class="eq"><i>ma</i>·<i>H</i> = <i>mg</i>·<span class="fr"><span><i>T</i></span><span>2</span></span> &nbsp;⇒&nbsp; <span class="fr"><span><i>a</i></span><span><i>g</i></span></span> = <span class="fr"><span><i>T</i></span><span>2<i>H</i></span></span> = SSF</div>
+Kayma koşulu ise <i>a</i> = <i>μ</i><sub>s</sub><i>g</i>. Hangisinin eşiği küçükse o önce olur.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc"><i>v</i><sub>devrilme</sub> = √(SSF·<i>g</i>·<i>r</i>) = √(1,12 × 9,81 m/s² × 50 m) = √549,4 m²/s² = 23,44 m/s = <b>84,4 km/h</b><br>
+<i>v</i><sub>kayma</sub> = √(<i>μ</i><sub>s</sub><i>g r</i>) = √(1,0 × 9,81 × 50) = 22,15 m/s = 79,7 km/h<br>
+Binek otomobil (SSF 1,41): 26,30 m/s = 94,7 km/h</div>
+Kuru betonda bile lastikler devrilme eşiğinden önce kayar (79,7 &lt; 84,4 km/h). Düz zeminde katı cisim modeli, panelvanın önce kayacağını söyler. Ama kayan araç bir kaldırıma, toprak banta ya da çukura yan çarparsa, takılan tekerleğe etki eden yanal kuvvet sürtünmeyle sınırlı değildir; <i>a</i>/<i>g</i> kolayca SSF'yi aşar. Ulusal Akademiler raporu SSF'nin aracı yana kayan katı cisim olarak modellediğini vurgular (Ulusal Akademiler, TRB).</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Devrilme bir tork dengesidir: ağırlığın geri getirici torku <i>mg</i>·<i>T</i>/2, ağırlık merkezinin yüksekliği <i>H</i>'ye bağlı atalet torkuna karşı. Ağırlık merkezini yükselten her şey (tavan yükü, yolcu sayısı) <i>H</i>'yi büyütür ve SSF'yi küçültür. Birim kontrolü: √((m/s²)·m) = m/s ✓.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>a</i>/<i>g</i> = SSF; <i>v</i> = √(SSF·<i>g</i>·<i>r</i>) = 84,4 km/h. <i>μ</i><sub>s</sub> = 1,0 ile kayma 79,7 km/h'te başlar: düz zeminde kayma önce gelir, devrilmeler çoğunlukla takılmayla olur.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 3 =================== -->
+<section class="band" id="s3"><div class="wrap sec"><div>
+<h2><span class="n">3</span> Statik denge problemleri: kiriş, menteşe, merdiven</h2>
+<p>Hocanın notlarındaki örneklerin hepsi aynı reçeteyle çözülür:</p>
+<ol>
+<li><b>Sistemi seç</b> ve yalnızca ona dışarıdan etki eden kuvvetlerle serbest cisim diyagramını çiz.</li>
+<li><b>Bilinmeyenleri say.</b> Düzlemde en fazla üçü bulunabilir. Menteşe iki bilinmeyen getirir (yatay ve düşey bileşen), ip ya da pürüzsüz duvar bir bilinmeyen (yönü belli).</li>
+<li><b>Tork merkezini</b> en çok bilinmeyenin geçtiği noktaya koy.</li>
+<li>Σ<i>τ</i> = 0'dan bir bilinmeyeni bul, sonra Σ<i>F</i><sub>x</sub> = 0 ve Σ<i>F</i><sub>y</sub> = 0'dan diğerlerini.</li>
+<li>Bir kuvvet negatif çıkarsa yönünü yanlış varsaymışsındır; büyüklüğü doğrudur.</li>
+</ol>
+<h3>Menteşeli kiriş ve kablo</h3>
+<p>Örnek 11-13: duvardaki bir menteşeye bağlı, 222 N'luk düzgün bir kiriş, ucundan duvara bağlı bir telle tutuluyor; tel hem duvarla hem kirişle 30° açı yapıyor. Menteşeye göre tork: <i>T</i>(sin²60° − cos²60°) = (<i>W</i>/2) sin60° ⇒ <i>T</i> = 192,3 N; menteşe kuvvetinin bileşenleri <i>H</i><sub>yatay</sub> = 96,1 N, <i>H</i><sub>düşey</sub> = 55,5 N. Kablonun duvara bağlandığı nokta yükseldikçe kablo gerilmesi azalır (Örnek 11-12).</p>
+<h3>Merdiven</h3>
+<p>Duvara dayalı merdivende dört kuvvet var: ağırlıklar, duvarın normal kuvveti (pürüzsüz duvarda yatay), zeminin normal kuvveti ve zemindeki statik sürtünme. Zemin–merdiven temas noktasına göre tork alınca yalnızca duvar kuvveti bilinmeyen kalır. Kişi yukarı çıktıkça duvar kuvveti, dolayısıyla gereken sürtünme artar; merdiven çoğu zaman kişi tepeye yaklaşınca kayar. Üstteki ana şekilde bunu dene.</p>
+
+<div class="box hist"><h4>Fikrin kökü: Stevin'in boncuk çelengi</h4>
+<p>Simon Stevin 1586'da Felemenkçe yazdığı <i>De Beghinselen der Weeghconst</i>'ta (Tartma Sanatının İlkeleri) eğik düzlem üzerindeki dengeyi ünlü bir düşünce deneyiyle kanıtladı: iki eğik düzleme asılmış kapalı bir boncuk çelengi. Çelenk kendiliğinden dönebilseydi bir devridaim makinesi olurdu; Stevin bunu saçma buldu. O hâlde çelenk dengededir; alt kısmı simetrik olduğu için çıkarılabilir; geriye kalan boncukların iki eğik yüzdeki çekişleri eşit olmalıdır (Linda Hall Library). Stevin bu şekilden o kadar memnundu ki kitabının kapağına amblem olarak koydu (Google Arts &amp; Culture, Museum Plantin-Moretus). Britannica'ya göre aynı kitapta kuvvet üçgeni teoremini de yayımladı (De Beghinselen der Weeghconst özeti); bugün kuvvetleri bileşenlerine ayırırken yaptığımız şey budur.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: 4:1 kuralı ve merdiven yük sınıfları</h4>
+<p>ABD iş güvenliği mevzuatı, kendi kendine durmayan (duvara dayanan) taşınabilir merdivenlerin, alt ucun duvara yatay uzaklığı çalışma uzunluğunun dörtte biri olacak açıda kullanılmasını ister: 29 CFR 1926.1053(b)(5)(i) ve 1910.23(b)(10) (OSHA). Bu yaklaşık 75,5°'lik bir açıdır. Merdivenler yük sınıflarıyla satılır: Tip IAA 375 lb, Tip IA 300 lb, Tip I 250 lb, Tip II 225 lb, Tip III 200 lb (OSHA, uzatma merdiveni bilgi föyü; ANSI A14). ANSI A14.1'deki “alt kayma testi”nde merdivenin üstten üçüncü basamağına sınıf yükü konur ve tabana yatay çekme kuvveti uygulanır (ANSI A14.1-1990, Tablo 18).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Hocanın Örnek 11-3'ü: <i>L</i> uzunluğunda 1,8 kg'lık bir kiriş iki baskülün üzerinde; 2,7 kg'lık bir blok, merkezi sol uçtan <i>L</i>/4 uzakta olacak şekilde kirişin üzerinde. Basküllerin okuduğu kuvvetler nedir (<i>g</i> = 9,8 m/s²)?
+<details class="ans"><summary>Cevap</summary><div>Sol uca göre tork: <i>F</i><sub>2</sub><i>L</i> = 1,8<i>g</i>(<i>L</i>/2) + 2,7<i>g</i>(<i>L</i>/4) ⇒ <i>F</i><sub>2</sub> = (0,90 + 0,675)(9,8) = 15,4 N. <i>F</i><sub>1</sub> = 4,5 × 9,8 − 15,4 = 28,7 N. <i>L</i> sadeleşti.</div></details></li>
+<li>Hocanın Örnek 11-12'si: 500 N'luk, 3,0 m'lik düzgün bir kiriş sol ucundan menteşeli, sağ ucu menteşenin <i>D</i> kadar üstünden gelen bir kabloyla yatay tutuluyor. Kablo en fazla 1200 N taşıyabiliyorsa <i>D</i> en az ne olmalı?
+<details class="ans"><summary>Cevap</summary><div>Menteşeye göre tork: <i>T</i> sin<i>θ</i>·<i>L</i> = <i>W</i>·<i>L</i>/2, sin<i>θ</i> = <i>D</i>/√(<i>D</i>² + <i>L</i>²). <i>D</i>/√(<i>D</i>² + 9) = 500/2400 = 0,208 ⇒ <i>D</i> = 0,64 m. <i>D</i> artarsa <i>T</i> azalır.</div></details></li>
+<li>Bir merdivende zemin pürüzsüz, duvar pürüzlü olsaydı merdiven dengede durabilir miydi?
+<details class="ans"><summary>Cevap</summary><div>Hayır. Zemin sürtünmesiz ise yatay tek kuvvet duvarın normal kuvveti kalır; Σ<i>F</i><sub>x</sub> = 0 sağlanamaz (duvar sürtünmesi düşeydir). Merdiven alttan kayar.</div></details></li>
+<li>Hocanın Örnek 11-15'i (trafik lambası): 7,20 m'lik, 12,0 kg'lık alüminyum direk A menteşesinde, yatayla 37° yapıyor; ucunda 21,5 kg'lık lamba; yatay CD kablosu A'nın 3,80 m üstünde. Kablo gerilmesi nedir?
+<details class="ans"><summary>Cevap</summary><div>A'ya göre tork: <i>T</i>(3,80) = 12,0<i>g</i>(3,60 cos37°) + 21,5<i>g</i>(7,20 cos37°) = 9,8 × (34,50 + 123,6) = 1549 N·m ⇒ <i>T</i> = 408 N. Hocanın notunda 407,8 N.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f3" role="img" aria-label="Menteşeli kiriş, kablo ve asılı yük"></svg></div>
+<div class="ctl">
+<label for="s3x">Yükün konumu <i class="v">x</i>/<i class="v">L</i></label><input type="range" id="s3x" min="0" max="1" step="0.01" value="1"><output id="o3x"></output>
+<label for="s3d">Kablonun duvara bağlandığı yükseklik <i class="v">D</i></label><input type="range" id="s3d" min="0.3" max="3" step="0.05" value="1.5"><output id="o3d"></output>
+</div></div><p class="cap">3,0 m, 500 N'luk kiriş; asılı yük 300 N. Kablo kirişin ucuna bağlı. Kirişin ağırlığı (gri) ortadan, yük (pembe) <i>x</i>'ten etki eder. Menteşe kuvvetinin iki bileşeni (mavi) ve kablo gerilmesi (turuncu) ölçekli çizildi.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="0.237" data-tol="0.02"><span class="tag">Zor problem 3 · Merdiven dengesi</span>
+<h3>4:1 kuralıyla kurulan merdiven hangi zeminde kayar?</h3>
+<p>Werner D6228-2, 28 ft'lik fiberglas bir uzatma merdivenidir: Tip IA (300 lb), ağırlığı 59,5 lb (Werner ürün bilgisi, Home Depot). Merdiven OSHA'nın 4:1 kuralına göre kurulmuş (taban–duvar uzaklığı çalışma uzunluğunun ¼'ü). Duvar sürtünmesiz, merdivenin ağırlık merkezi ortasında. Sınıf yükü olan 300 lb'lik bir kişi en tepeye çıkıyor (en kötü durum). <b>Merdivenin kaymaması için zeminle arasındaki statik sürtünme katsayısı en az ne olmalı?</b> Sonucun merdiven uzunluğuna bağlı olup olmadığını göster.</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf3" role="img" aria-label="Merdiven serbest cisim diyagramı"></svg></div></div>
+<div class="try"><label for="i3">μ<sub>s</sub> en az:</label><input id="i3" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Merdivenden düşmeler iş kazalarının önemli bir kısmıdır ve bunların bir kısmı tabanın kaymasıyla olur. Kural koyucu tek bir açı önerdiğinde, bu açının hangi zeminlerde yeterli olduğunu bilmek gerekir: cilalı beton, ıslak fayans, toprak. Ayakların kauçuk ya da sivri olması bu yüzden önemlidir.</li>
+<li><b>Formül nereden geliyor?</b>Bilinmeyenler: duvar kuvveti <i>N</i><sub>d</sub> (yatay), zemin normal kuvveti <i>N</i><sub>z</sub>, sürtünme <i>f</i>. Taban noktasına göre tork alınca <i>N</i><sub>z</sub> ve <i>f</i> düşer. Merdiven yerle <i>θ</i> açısı yapıyor; ağırlıkların moment kolu yatay uzaklıktır, duvar kuvvetininki düşey yüksekliktir:
+<div class="eq"><i>N</i><sub>d</sub>·<i>L</i> sin<i>θ</i> = <i>W</i><sub>m</sub>·(<i>L</i>/2) cos<i>θ</i> + <i>W</i><sub>k</sub>·<i>s</i> cos<i>θ</i></div>
+Σ<i>F</i><sub>x</sub> = 0 ⇒ <i>f</i> = <i>N</i><sub>d</sub>; Σ<i>F</i><sub>y</sub> = 0 ⇒ <i>N</i><sub>z</sub> = <i>W</i><sub>m</sub> + <i>W</i><sub>k</sub>. Kaymama koşulu <i>f</i> ≤ <i>μ</i><sub>s</sub><i>N</i><sub>z</sub>:
+<div class="eq"><i>μ</i><sub>s,min</sub> = <span class="fr"><span>½<i>W</i><sub>m</sub> + <i>W</i><sub>k</sub>(<i>s</i>/<i>L</i>)</span><span><i>W</i><sub>m</sub> + <i>W</i><sub>k</sub></span></span> · cot<i>θ</i></div>
+<i>L</i> her terimde var ve sadeleşir: sonuç uzunluktan bağımsızdır, yalnızca açıya ve yüklerin oranına bağlıdır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">4:1 kuralı: cos<i>θ</i> = 1/4 ⇒ <i>θ</i> = 75,52°; cot<i>θ</i> = 1/√15 = 0,2582<br>
+<i>s</i>/<i>L</i> = 1 (en tepe); pay: ½ × 59,5 + 300 × 1 = 329,75 lb; payda: 359,5 lb<br>
+<i>μ</i><sub>s,min</sub> = (329,75 ÷ 359,5) × 0,2582 = 0,9172 × 0,2582 = <b>0,237</b><br>
+Karşılaştırma: taban 1:3 kurulsaydı (<i>θ</i> = 70,5°) <i>μ</i><sub>s,min</sub> = 0,324; kişi ortada dursaydı (4:1) 0,129</div>
+Birim kontrolü: lb/lb boyutsuz ✓. Yorum: 0,24, kuru zemin ile kauçuk ayak için rahat bir değer, ama ıslak ya da cilalı bir yüzeyde aşılabilir. Açıyı 5° bile azaltmak gereken sürtünmeyi %37 artırır. Ağırlıkları N'a çevirmeye gerek yoktu; oranlar sadeleşti.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Tork merkezini iki bilinmeyenin geçtiği tabana koymak; kuvvet dengesinin yatay bileşeninden sürtünmeyi, düşey bileşeninden normal kuvveti bulmak. Kural koyucunun açıyı sabitlemesi, cot<i>θ</i>'yı sabitler; böylece kural her boydaki merdiven için aynı güvenliği verir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>μ</i><sub>s,min</sub> = [(½<i>W</i><sub>m</sub> + <i>W</i><sub>k</sub><i>s</i>/<i>L</i>)/(<i>W</i><sub>m</sub> + <i>W</i><sub>k</sub>)] cot<i>θ</i> = 0,237, uzunluktan bağımsız. Açı küçüldükçe hızla artar.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 4 =================== -->
+<section class="band" id="s4"><div class="wrap sec"><div>
+<h2><span class="n">4</span> Esneklik: gerilme, şekil değiştirme ve modüller</h2>
+<p>Buraya kadar cisimleri katı kabul ettik. Gerçekte bir çelik halat yük altında uzar, bir kolon kısalır, okyanus dibindeki su sıkışır. Küçük şekil değiştirmelerde her malzeme yaya benzer: şekil değiştirme, onu yaratan etkiyle orantılıdır. Ama “etki” kuvvet değil kuvvet/alandır, çünkü kalın bir tel ince bir telden az uzar; “şekil değiştirme” de uzama değil uzama/boydur, çünkü uzun bir tel kısa bir telden çok uzar. İkisinin oranı malzemeye özgü bir sabittir:</p>
+<div class="eq">esneklik modülü = <span class="fr"><span>gerilme</span><span>şekil değiştirme</span></span></div>
+<p>Üç tür deformasyon için üç modül var:</p>
+<div class="eq l"><b>Çekme/basma</b> (Young): &nbsp;<i>Y</i> = <span class="fr"><span><i>F</i>/<i>A</i></span><span>Δ<i>L</i>/<i>L</i><sub>0</sub></span></span><br><br><b>Kayma</b>: &nbsp;<i>S</i> = <span class="fr"><span><i>F</i>/<i>A</i></span><span>Δ<i>x</i>/<i>h</i></span></span><br><br><b>Hacim</b>: &nbsp;<i>B</i> = −<span class="fr"><span>Δ<i>P</i></span><span>Δ<i>V</i>/<i>V</i><sub>0</sub></span></span></div>
+<p>Gerilmenin birimi pascal (N/m²), şekil değiştirme boyutsuzdur, modüller de pascal'dır. Kayma gerilmesinde kuvvet yüzeye paraleldir; <i>h</i> yüzeyler arası uzaklıktır. Hacim modülündeki eksi işaret <i>B</i>'yi pozitif yapar (basınç artınca hacim azalır). Sıvılar kaymaya direnmez; yalnızca hacim modülleri vardır. 1/<i>B</i>'ye sıkıştırılabilirlik denir.</p>
+<div class="scroll"><table class="dt">
+<tr><th>Malzeme</th><th><i>Y</i> (GPa)</th><th><i>S</i> (GPa)</th><th><i>B</i> (GPa)</th></tr>
+<tr><td>Çelik</td><td>210</td><td>80</td><td>130</td></tr>
+<tr><td>Alüminyum</td><td>70</td><td>25</td><td>75</td></tr>
+<tr><td>Beton</td><td>20</td><td>–</td><td>–</td></tr>
+<tr><td>Su</td><td>–</td><td>–</td><td>2,2</td></tr>
+</table></div>
+<p class="src">OpenStax College Physics, Tablo 5.3 (yaklaşık değerler).</p>
+<h3>Doğrusallığın sınırı</h3>
+<p>Gerilme–şekil değiştirme ilişkisi küçük şekil değiştirmelerde doğrusaldır. Belli bir gerilmeden sonra (orantı sınırı, sonra elastik sınır) malzeme yük kalkınca eski boyuna dönmez; kalıcı şekil değiştirir ve sonunda kopar. Mühendislik tasarımında gerilmeler bu sınırların çok altında tutulur (sonraki bölüm).</p>
+
+<div class="box hist"><h4>Fikrin kökü: Hooke'un anagramı, Young'ın modülü</h4>
+<p>Robert Hooke esneklik yasasını 1676'da “ceiiinosssttuv” anagramıyla duyurdu; çözümünü 1678'de <i>De Potentia Restitutiva</i>'da açıkladı: <i>ut tensio, sic vis</i>, “uzama ne kadarsa kuvvet o kadar” (MacTutor, Hooke). Anagram, buluşun önceliğini kaydedip ayrıntıyı bir süre gizli tutmanın yoluydu. Hooke'un yasası belirli bir tele, belirli bir yaya aitti. Thomas Young 1807'deki <i>A Course of Lectures on Natural Philosophy and the Mechanical Arts</i>'ta, Hooke'tan 130 yıl sonra, ilişkiyi numunenin geometrisinden bağımsız hâle getirdi; malzemenin kendi sabiti doğdu (IStructE arşivi; Taylor &amp; Francis). Gerilme kavramını ise Cauchy 1822'de tanımladı; Hooke yasası ancak bundan sonra “gerilme ∝ şekil değiştirme” olarak yazılabildi (Michigan Üniversitesi, Yapılar I ders notu).</p></div>
+
+<div class="box eng"><h4>Mühendislikte: Challenger Çukuru</h4>
+<p>Okyanusun bilinen en derin noktası Challenger Çukuru'dur. 2020'de denizaltı dalışlarıyla basınç ölçümüne dayalı en derin değer 10 935 m (± 6 m) bulundu (NOAA, Greenaway vd. 2021). Basınç 1000 atmosferi aşar (Royal Museums Greenwich). Bu derinliğe inen araçların gövdeleri hem bu basınca dayanmalı hem de sıkışınca değişen hacmi hesaba katmalıdır: araçların yüzerliği, hem kendi hacimlerinin hem de çevrelerindeki suyun yoğunluğunun basınçla değişmesine bağlıdır.</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>2,0 m uzunluğunda, 1,0 mm² kesitli bir çelik tel 100 N ile çekiliyor. Ne kadar uzar?
+<details class="ans"><summary>Cevap</summary><div>Δ<i>L</i> = <i>FL</i><sub>0</sub>/(<i>AY</i>) = 100 × 2,0 ÷ (1,0×10⁻⁶ × 210×10⁹) = 9,5×10⁻⁴ m ≈ 0,95 mm. Gerilme 100 MPa.</div></details></li>
+<li>OpenStax örneği: 3,0×10⁶ N yük taşıyan, kesiti 2,46×10⁻³ m² olan 3020 m'lik çelik bir halatın uzaması nedir?
+<details class="ans"><summary>Cevap</summary><div>Δ<i>L</i> = (3,0×10⁶ / 2,46×10⁻³) × 3020 ÷ 210×10⁹ = 17,5 m. Gerilme 1,22 GPa: çok yüksek bir gerilme; örnek, bir halatın büyük boylarda ne kadar uzayabileceğini gösterir.</div></details></li>
+<li>Kenarı 10 cm olan bir alüminyum küpün üst yüzüne 50 kN yatay kuvvet uygulanıyor, alt yüz sabit. Üst yüz ne kadar kayar?
+<details class="ans"><summary>Cevap</summary><div>Δ<i>x</i> = <i>Fh</i>/(<i>AS</i>) = 5,0×10⁴ × 0,10 ÷ (0,010 × 25×10⁹) = 2,0×10⁻⁵ m = 20 µm.</div></details></li>
+<li>1,0 litre su, basıncı 10 MPa artırılınca ne kadar küçülür?
+<details class="ans"><summary>Cevap</summary><div>Δ<i>V</i> = −<i>V</i><sub>0</sub>Δ<i>P</i>/<i>B</i> = −1,0×10⁻³ × 1,0×10⁷ ÷ 2,2×10⁹ = −4,5×10⁻⁶ m³ = −4,5 mL (%0,45).</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f4" role="img" aria-label="Çekme, kayma ve hacim deformasyonu, abartılı"></svg></div>
+<div class="ctl">
+<label for="s4m">Malzeme</label><select id="s4m" style="font:16px 'IBM Plex Sans';min-height:40px;border-radius:8px"><option value="0">Çelik</option><option value="1">Alüminyum</option><option value="2">Beton (yalnız çekme)</option><option value="3">Su (yalnız hacim)</option></select><span></span>
+<label for="s4g">Gerilme / basınç</label><input type="range" id="s4g" min="0" max="200" step="1" value="100"><output id="o4g"></output>
+</div></div><p class="cap">Aynı gerilmede üç deformasyon türü. Şekil değiştirme 500 kat abartıldı; değerler altta gerçek ölçekte. Modülü olmayan türler soluk gösterilir.</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="113" data-tol="0.012"><span class="tag">Zor problem 4 · Hacim modülü, sıkışan akışkanda basınç</span>
+<h3>Challenger Çukuru'nun dibindeki basınç: suyun sıkışması ne kadar fark ettirir?</h3>
+<p>Derinlik 10 935 m (NOAA, Greenaway vd. 2021). Yüzeyde deniz suyunun yoğunluğu 1,03×10³ kg/m³; hacim modülünü sabit ve tatlı sudaki gibi 2,2×10⁹ Pa kabul et (Sears–Zemansky'nin aynı konudaki problemindeki varsayımlar; Young &amp; Freedman, Problem 11.32). <i>g</i> = 9,81 m/s², yüzeydeki atmosfer basıncını ihmal et. Yoğunluğun derinlikle arttığını hesaba katarak <b>dipteki gösterge basıncını MPa cinsinden</b> bul. Sabit yoğunluk varsayımıyla bulunan değerle karşılaştır ve dipteki yoğunluk artışını yüzde olarak ver.</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf4" role="img" aria-label="Derinlikle basınç: sabit yoğunluk ve sıkışan su"></svg></div></div>
+<div class="try"><label for="i4">Basınç (MPa):</label><input id="i4" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Derin deniz aracının gövde kalınlığı, pencere camı ve basınç sensörünün ölçeği, dipteki basınca göre seçilir. Ters problem de önemlidir: NOAA'nın derinlik tahmini, basınç ölçümünden derinliği geri hesaplayarak yapıldı; bunun için suyun derinlikle yoğunlaşması hesaba katılmalıdır.</li>
+<li><b>Formül nereden geliyor?</b>İnce bir su katmanında basınç artışı d<i>P</i> = <i>ρ</i>(<i>P</i>) <i>g</i> d<i>z</i>. Yoğunluk basınçla artar: kütle sabitken hacim modülü tanımından d<i>V</i>/<i>V</i> = −d<i>P</i>/<i>B</i>, yani d<i>ρ</i>/<i>ρ</i> = d<i>P</i>/<i>B</i> ⇒ <i>ρ</i> = <i>ρ</i><sub>0</sub>e<sup><i>P</i>/<i>B</i></sup>. Yerine koy, değişkenleri ayır:
+<div class="eq l">e<sup>−<i>P</i>/<i>B</i></sup> d<i>P</i> = <i>ρ</i><sub>0</sub><i>g</i> d<i>z</i><br>⇒ <i>B</i>(1 − e<sup>−<i>P</i>/<i>B</i></sup>) = <i>ρ</i><sub>0</sub><i>gh</i></div>
+<div class="eq"><i>P</i> = −<i>B</i> ln(1 − <i>ρ</i><sub>0</sub><i>gh</i>/<i>B</i>)</div>
+<i>ρ</i><sub>0</sub><i>gh</i> ≪ <i>B</i> iken ln(1 − <i>x</i>) ≈ −<i>x</i> ve tanıdık <i>P</i> = <i>ρ</i><sub>0</sub><i>gh</i> çıkar.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">Sabit yoğunluk: <i>ρ</i><sub>0</sub><i>gh</i> = 1030 × 9,81 × 10 935 = 1,1049×10⁸ Pa = 110,5 MPa<br>
+<i>x</i> = <i>ρ</i><sub>0</sub><i>gh</i>/<i>B</i> = 1,1049×10⁸ ÷ 2,2×10⁹ = 0,05022<br>
+<i>P</i> = −2,2×10⁹ × ln(1 − 0,05022) = −2,2×10⁹ × (−0,05153) = 1,134×10⁸ Pa = <b>113 MPa</b><br>
+Dipteki yoğunluk: <i>ρ</i>/<i>ρ</i><sub>0</sub> = e<sup><i>P</i>/<i>B</i></sup> = 1/(1 − 0,05022) = 1,0529 ⇒ %5,3 artış (1085 kg/m³)</div>
+Sıkışmayı hesaba katmak basıncı %2,6 artırdı. Büyüklük kontrolü: 113 MPa ≈ 1120 atm, “1000 atmosferin üstü” ile uyumlu. Sears–Zemansky'nin problemi 10,9 km için 1,16×10⁸ Pa verir. Gerçek deniz suyunun hacim modülü basınçla artar (su sıkıştıkça daha zor sıkışır); bu yüzden gerçek yoğunluk artışı bizim sabit-<i>B</i> modelimizden biraz küçüktür.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Hacim modülü sıvının ne kadar sıkıştığını söyler; %5'lik sıkışma, “su sıkıştırılamaz” varsayımının bu derinlikte %2–3'lük hata verdiği anlamına gelir. Geri besleme dikkat çekici: basınç yoğunluğu artırır, yoğunluk basıncın artış hızını artırır. Bu tür öz-tutarlı problemler diferansiyel denklemle çözülür.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4><i>P</i> = −<i>B</i> ln(1 − <i>ρ</i><sub>0</sub><i>gh</i>/<i>B</i>) = 113 MPa (sabit yoğunlukla 110,5). Dipte su %5,3 daha yoğun.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<!-- =================== 5 =================== -->
+<section class="band" id="s5"><div class="wrap sec"><div>
+<h2><span class="n">5</span> Güvenlik katsayısı ve halatlar</h2>
+<p>Bir halatın ya da kirişin taşıyabileceği en büyük yük, malzemenin kopma (ya da akma) gerilmesiyle sınırlıdır. Tasarımcı bu sınıra asla yaklaşmaz: yükün belirsizliği (fazla yolcu, ani fren), malzemenin dağılımı, yorulma, aşınma ve korozyon nedeniyle bir pay bırakır. Bu pay <b>güvenlik katsayısı</b>dır:</p>
+<div class="eq"><i>n</i> = <span class="fr"><span>kopma yükü</span><span>en büyük çalışma yükü</span></span></div>
+<p>Halatların bir özelliği daha var: tel demetlerinden örüldükleri için çelik çubuk gibi davranmazlar. Yük altında hem teller uzar hem de demetler birbirine yerleşir; bu yüzden halatın “efektif” rijitliği, aynı kesitteki dolu çelikten azdır ve üreticiler doğrudan halatın uzama değerini verir. Bir halatın yay sabiti <i>k</i> = <i>EA</i>/<i>L</i>: uzunluk arttıkça yumuşar. Derin bir maden kuyusunda ya da yüksek bir binada bu, kabinin yük değişince gözle görülür biçimde inip çıkmasına yol açar.</p>
+<h3>Bileşke rijitlik</h3>
+<p><i>n</i> paralel halat yükü paylaşır: rijitlikleri toplanır (<i>k</i><sub>top</sub> = <i>nk</i>). Ardışık bağlı parçalarda ise esneklikler (1/<i>k</i>) toplanır. Sağdaki şekilde halat sayısını ve yükü değiştir.</p>
+
+<div class="box hist"><h4>Fikrin kökü: “elastik sınırın altında kal”</h4>
+<p>Young, 1807'deki derslerinde esnekliği yalnızca bir sabit olarak değil, malzemenin kopmaya karşı direnciyle birlikte, yapıların darbelere ne kadar enerji depolayarak dayanabileceği (esneklik enerjisi, “resilience”) sorusuyla ele aldı (IStructE arşivi). Bir halatın ya da kirişin depolayabileceği esneklik enerjisi ½<i>F</i>Δ<i>L</i>'dir; ani yükler bu enerjiyi aşarsa malzeme kalıcı biçim değiştirir. Güvenlik katsayısı fikri, bu sınırın hiçbir işletme koşulunda aşılmaması için bırakılan paydır.</p></div>
+
+<div class="box eng"><h4>Mühendislikte: asansör halatları</h4>
+<p>Avrupa asansör standardı EN 81-20, askı halatlarının anma çapının en az 8 mm olmasını ve güvenlik katsayısının iki halatlı tahrikte en az 16, üç ya da daha fazla halatlı tahrikte en az 12 olmasını ister (Elevator World, EN 81-20 özeti). Standart güvenlik katsayısını, kabin anma yüküyle en alt durakta dururken bir halatta oluşan en büyük kuvvetin, o halatın en küçük kopma kuvvetine oranı olarak tanımlar (Elevator World, Shen vd.). Pfeifer'ın 8×19S asansör halatı (EN 12385-5, ISO 4344): 10 mm çapta en küçük kopma kuvveti 47,4 kN, ağırlığı 33,7 kg/100 m; en küçük kopma kuvvetinin %10'unda elastik uzama ≤ %0,2 (Pfeifer ürün sayfası).</p></div>
+
+<h3>Alıştırmalar</h3>
+<ol class="ex">
+<li>Kopma yükü 47,4 kN olan bir halat güvenlik katsayısı 12 ile en fazla ne kadar yük taşıyabilir?
+<details class="ans"><summary>Cevap</summary><div>47,4 ÷ 12 = 3,95 kN (≈ 403 kg).</div></details></li>
+<li>Pfeifer verisinden 10 mm'lik halatın en küçük efektif <i>EA</i>'sını bul.
+<details class="ans"><summary>Cevap</summary><div>%10 MBF = 4,74 kN'da şekil değiştirme ≤ 0,002 ⇒ <i>EA</i> ≥ 4740 ÷ 0,002 = 2,37×10⁶ N.</div></details></li>
+<li>Aynı halatın 30 m'lik parçasının yay sabiti en az nedir?
+<details class="ans"><summary>Cevap</summary><div><i>k</i> = <i>EA</i>/<i>L</i> ≥ 2,37×10⁶ ÷ 30 = 7,9×10⁴ N/m.</div></details></li>
+<li>Bir halatın kopma yükü sabitken uzunluğu iki katına çıkarsa, aynı yükte uzaması ve depoladığı esneklik enerjisi ne olur?
+<details class="ans"><summary>Cevap</summary><div>Uzama iki katına, enerji (½<i>F</i>Δ<i>L</i>) iki katına çıkar. Uzun halat ani yükte daha çok enerji soğurur, ama kabin daha çok “yaylanır”.</div></details></li>
+</ol>
+</div>
+<aside class="side"><div class="panel"><div class="fig"><svg id="f5" role="img" aria-label="Asansör kabini, halatlar ve güvenlik katsayısı"></svg></div>
+<div class="ctl">
+<label for="s5n">Halat sayısı <i class="v">n</i></label><input type="range" id="s5n" min="2" max="8" step="1" value="4"><output id="o5n"></output>
+<label for="s5m">Kabin + yük kütlesi</label><input type="range" id="s5m" min="300" max="2500" step="10" value="1200"><output id="o5m"></output>
+<label for="s5h">Kabin altındaki halat boyu</label><input type="range" id="s5h" min="5" max="100" step="1" value="30"><output id="o5h"></output>
+</div></div><p class="cap">10 mm Pfeifer halatı (47,4 kN, 0,337 kg/m). Güvenlik katsayısı, en alt durakta halat ağırlığı dahil hesaplanır; EN 81-20 sınırı kırmızı çizgi. Uzama, 630 kg yük binince (en kötü durum, <i>EA</i> = 2,37 MN).</p></aside>
+</div>
+
+<div class="wrap"><div class="hard" data-ans="19.6" data-tol="0.03"><span class="tag">Zor problem 5 · Young modülü, güvenlik katsayısı</span>
+<h3>Yolcular binince kabin kaç milimetre çöker?</h3>
+<p>1:1 askılı bir asansörde dört adet 10 mm'lik Pfeifer 8×19S halatı kullanılıyor (en küçük kopma kuvveti 47,4 kN, 0,337 kg/m, %10 MBF'de elastik uzama ≤ %0,2). Kabin en alt durakta; tahrik kasnağından kabine kadar halat boyu 30 m. <b>(a)</b> EN 81-20'nin güvenlik katsayısı şartını sağlayan en büyük “kabin + anma yükü” kütlesi nedir? <b>(b)</b> Kabin durakta dururken 630 kg'lık anma yükü (8 kişi) içeri girerse kabin <b>en fazla kaç milimetre aşağı iner</b>? (Kasnak hareketsiz; halat ağırlığı (b)'de değişmez.)</p>
+<div class="panel hfig"><div class="fig short"><svg id="hf5" role="img" aria-label="Asansör kuyusu, kasnak, halatlar ve kabin"></svg></div></div>
+<div class="try"><label for="i5">Çökme (mm):</label><input id="i5" type="text" inputmode="decimal"><button class="chk" type="button">Kontrol et</button><span class="fb" aria-live="polite"></span></div>
+<details class="sol locked"><summary>Çözüm ve gidiş yolu</summary><ol class="steps">
+<li><b>Problem neden var?</b>Kabin durakta dururken yolcular binince halatlar uzar ve kabin döşemesi kat döşemesinin altına iner; bir basamak oluşur ve takılıp düşmeye yol açabilir. Asansör kontrolcüsü bu yüzden kabini yeniden seviyeler. Tasarımcı hem halat sayısını (güvenlik) hem de bu çökmeyi (konfor ve erişilebilirlik) aynı hesapla belirler.</li>
+<li><b>Formül nereden geliyor?</b>(a) En alt durakta bir halattaki en büyük kuvvet = (kabin + yük) ağırlığının 1/<i>n</i>'i + o halatın kendi ağırlığı (en alt durakta kabin tarafındaki halat en uzundur). Şart: <i>F</i><sub>max</sub> ≤ MBF/12.
+<br>(b) Young modülü tanımından bir halatın uzaması Δ<i>L</i> = <i>FL</i>/(<i>EA</i>). Ek yük Δ<i>F</i> = <i>mg</i> dört halata eşit dağılır:
+<div class="eq">Δ<i>L</i> = <span class="fr"><span><i>mg</i>·<i>L</i></span><span><i>n</i>·<i>EA</i></span></span></div>
+<i>EA</i> için üretici verisi: %10 MBF'de şekil değiştirme ≤ 0,002 ⇒ <i>EA</i> ≥ 0,1·MBF/0,002. “≤” yüzünden bulacağımız çökme bir üst sınırdır.</li>
+<li><b>Adım adım çözüm.</b>
+<div class="calc">(a) Bir halat için izin: 47 400 ÷ 12 = 3950 N; dört halat: 15 800 N<br>
+Halat ağırlığı: 4 × 30 m × 0,337 kg/m × 9,81 = 397 N<br>
+<i>M</i><sub>max</sub> = (15 800 − 397) ÷ 9,81 = 1570 kg (kabin + anma yükü)<br>
+(b) <i>EA</i> ≥ 4740 N ÷ 0,002 = 2,37×10⁶ N<br>
+Δ<i>L</i> = 630 × 9,81 × 30 ÷ (4 × 2,37×10⁶) = 185 409 ÷ 9 480 000 = 0,01956 m = <b>19,6 mm</b></div>
+Birim kontrolü: N·m/N = m ✓. Halattaki şekil değiştirme, en büyük çalışma yükünde 3950/2,37×10⁶ = %0,17: çeliğin bu düzeyde elastik bölgede kaldığı ve uzamanın yük kalkınca geri döndüğü bir değer. Halat boyu iki katına çıkarsa (yüksek bina) çökme iki katına çıkar; bu yüzden yüksek binalarda kabinin yeniden seviyelenmesi daha önemlidir.</li>
+<li><b>Konunun kavramı nerede devreye giriyor?</b>Güvenlik katsayısı kopmaya karşı payı, Young modülü (burada efektif <i>EA</i>) şekil değiştirmeyi verir; ikisi farklı soruları cevaplar. Paralel halatlar rijitliği toplar. Uzunluk rijitliği düşürür: aynı halat 30 m'de 7,9×10⁴ N/m, 100 m'de 2,4×10⁴ N/m'dir.</li>
+</ol>
+<div class="ozet"><h4>Özet</h4>(a) <i>M</i><sub>max</sub> = (<i>n</i>·MBF/12 − <i>W</i><sub>halat</sub>)/<i>g</i> = 1570 kg. (b) Δ<i>L</i> = <i>mgL</i>/(<i>n EA</i>) ≤ 19,6 mm. Güvenlik katsayısı kopmayı, modül çökmeyi yönetir.</div>
+</details></div></div>
+</section>
+<hr class="sep">
+
+<section class="band" id="kaynak"><div class="wrap">
+<h2>Kaynakça</h2>
+<ol class="refs">
+<li>Serway, R. A., Jewett, J. W. <i>Physics for Scientists and Engineers</i>, Bölüm 12 “Static Equilibrium and Elasticity”. Dersin ana kitabı.</li>
+<li>Hocanın ders notları, 11. bölüm “Denge ve Esneklik” (11-1 – 11-5; Örnek 11-1, 11-3, 11-9, 11-12, 11-13, 11-15). Proje dosyaları.</li>
+<li>OpenStax, <i>University Physics Volume 1</i>, Bölüm 12 ve Tablo 6.1 (sürtünme katsayıları). <a href="https://openstax.org/books/university-physics-volume-1/pages/12-introduction">openstax.org</a></li>
+<li>OpenStax, <i>College Physics 2e</i>, §9.6 (Örnek 9.4 ve 9.5) ve §5.3, Tablo 5.3 (esneklik modülleri). <a href="https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints">§9.6</a> · <a href="https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain">§5.3</a></li>
+<li>Waters, T. R., Putz-Anderson, V., Garg, A., Fine, L. J. “Revised NIOSH equation for the design and evaluation of manual lifting tasks”, <i>Ergonomics</i> 36(7), 749–776 (1993). <a href="https://stacks.cdc.gov/view/cdc/205542">stacks.cdc.gov</a></li>
+<li>NIOSH kaldırma denklemi çarpan formülleri (yük sabiti 23 kg, HM = 25/<i>H</i>). <a href="https://stacks.cdc.gov/view/cdc/214262/cdc_214262_DS1.pdf">stacks.cdc.gov</a> · NIOSH Yayın 94-110, Applications Manual. <a href="https://www.cdc.gov/niosh/docs/94-110">cdc.gov</a></li>
+<li>Burland, J. “The stabilisation of the Leaning Tower of Pisa”, <i>Ingenia</i>. <a href="https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/">ingenia.org.uk</a></li>
+<li>Arşimet, <i>Düzlemlerin Dengesi Üzerine</i>: MacTutor “Archimedes on statics”; eser özeti ve <i>The Method of Mechanical Theorems</i> (Wikipedia). <a href="https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_on_statics/">st-andrews.ac.uk</a> · <a href="https://en.wikipedia.org/wiki/On_the_Equilibrium_of_Planes">wikipedia.org</a></li>
+<li>Transportation Research Board, <i>An Assessment of the National Highway Traffic Safety Administration's Rating System for Rollover Resistance</i>, National Academies Press (2002). <a href="https://nap.nationalacademies.org/read/10308/chapter/4">nap.edu</a></li>
+<li>Walz, M. C. <i>Trends in the Static Stability Factor of Passenger Cars, Light Trucks, and Vans</i>, NHTSA DOT HS 809 868 (2005). <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/809868">nhtsa.dot.gov</a></li>
+<li>Linda Hall Library, “Scientist of the Day: Simon Stevin”; Google Arts &amp; Culture, “Simon Stevin, homo universalis” (Museum Plantin-Moretus); <i>De Beghinselen der Weeghconst</i> özeti. <a href="https://www.lindahall.org/about/news/scientist-of-the-day/simon-stevin/">lindahall.org</a> · <a href="https://artsandculture.google.com/story/AwWRvW_huyeOKQ">artsandculture.google.com</a></li>
+<li>OSHA, 29 CFR 1926.1053 (Ladders) ve “Extension Ladder Fact Sheet”. <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1053">osha.gov</a> · <a href="https://web-ded.uta.edu/cedwebfiles/osh/10hrConst/Extension%20Ladder-Fact%20Sheet.pdf">bilgi föyü</a></li>
+<li>ANSI A14.1-1990, <i>Ladders — Portable Wood — Safety Requirements</i>, Tablo 18 (alt kayma testi). <a href="https://law.resource.org/pub/us/cfr/ibr/002/ansi.a14.1.1990.html">law.resource.org</a></li>
+<li>Werner D6228-2 ürün bilgisi (Tip IA, 59,5 lb). <a href="https://www.homedepot.com/p/100659879">homedepot.com</a></li>
+<li>MacTutor, Robert Hooke: alıntılar; IStructE arşivi (Hooke 1678, Young 1807); Michigan Üniversitesi TCAUP, Structures I ders notu (Cauchy 1822). <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hooke/quotations/">st-andrews.ac.uk</a> · <a href="https://www.istructe.org/IStructE/media/Public/TSE-Archive/1938/2e1692fc-0c29-452a-b40c-e68a93806f2c.pdf">istructe.org</a> · <a href="https://structures1.tcaup.umich.edu/lectures/Lec17/314F24_17_Elasticity.pdf">umich.edu</a></li>
+<li>Greenaway, S. F. vd. “Revised depth of the Challenger Deep from submersible transects”, <i>Deep Sea Research Part I</i> 178, 103644 (2021). <a href="https://repository.library.noaa.gov/view/noaa/33477">noaa.gov</a></li>
+<li>Royal Museums Greenwich, “Challenger Deep: the deepest point in the ocean”. <a href="https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean">rmg.co.uk</a></li>
+<li>Young &amp; Freedman (Sears–Zemansky), <i>University Physics</i>, Problem 11.32 çözümü (Challenger Çukuru, <i>k</i> = 2,2×10⁹ Pa). <a href="https://sceweb.uhcl.edu/blanford/Y&amp;F11_032.pdf">uhcl.edu</a></li>
+<li>Elevator World, “Suspension Means for Lifts” ve Shen vd., “On the Safety Factor of Suspension Ropes” (EN 81-20). <a href="https://elevatorworld.com/?p=66857">elevatorworld.com</a> · <a href="https://elevatorworld.com/article/on-the-safety-factor-of-suspension-ropes">elevatorworld.com</a></li>
+<li>Pfeifer, 8×19S NFC asansör halatı ürün sayfası. <a href="https://www.pfeifer.info/en/wire-ropes-in-application/mechanical-engineering/elevator-construction/elevator-operation/govenor-ropes/8x19s-nfc.html">pfeifer.info</a></li>
+</ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Fizik 111 · Statik denge ve esneklik · Tüm sayısal sonuçlar kodla yeniden hesaplanmıştır. Zor problemlerin çözümü, bir cevap denendikten sonra açılır.</div></footer>
+<script>
+{
+/* ---------- çizim yardımcıları (sablon) ---------- */
+const $=i=>document.getElementById(i);
+const R=Math.PI/180;
+const F=(x,d=2)=>{if(!isFinite(x))return '–';let s=(+x).toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−')};
+const C={a:'var(--a)',b:'var(--b)',c:'var(--c)',k:'var(--ink)',m:'var(--mute)',g:'var(--grid2)',ok:'var(--ok)'};
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(14,L*.45),a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),s=h*.48;return ln(x1,y1,bx,by,c,w)+`<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)}" style="fill:${c}"/>`};
+const tx=(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${o.a?` text-anchor="${o.a}"`:''}${o.cl?` class="${o.cl}"`:''}${o.c?` style="fill:${o.c}"`:''}>${s}</text>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" style="stroke:${c};fill:none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+const pg=(pts,c,op=.18)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="fill:${c};fill-opacity:${op}"/>`;
+const dot=(x,y,c,r=5)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}"/>`;
+const rc=(x,y,w,h,c,op=.22,st)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="4" style="fill:${c};fill-opacity:${op};stroke:${st||c}" stroke-width="1.5"/>`;
+const figs={};
+function mount(id,draw){const s=$(id);if(!s)return ()=>{};const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=draw(W,H,s)};const ro=new ResizeObserver(f);ro.observe(s);figs[id]=f;return f}
+function nice(r,n){const raw=r/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(W,H,o){const m=Object.assign({l:48,r:14,t:16,b:32},o.m||{});const [x0,x1]=o.x,[y0,y1]=o.y;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+const nx=o.nx||(W<520?4:7),ny=o.ny||Math.max(2,Math.round((H-m.t-m.b)/50));const dx=o.dx||nice(x1-x0,nx),dy=o.dy||nice(y1-y0,ny);
+const dpx=dx<1?1:0,dpy=dy<1?1:0;
+for(let k=Math.ceil(x0/dx-1e-9);k*dx<=x1+1e-9;k++){const v=k*dx,X0=X(v);s+=ln(X0,m.t,X0,H-m.b,C.g,1);if(!o.noxt)s+=tx(X0,H-m.b+15,o.fx?o.fx(v):F(v,dpx),{a:'middle',cl:'s'})}
+for(let k=Math.ceil(y0/dy-1e-9);k*dy<=y1+1e-9;k++){const v=k*dy,Y0=Y(v);s+=ln(m.l,Y0,W-m.r,Y0,C.g,1);s+=tx(m.l-6,Y0+4,o.fy?o.fy(v):F(v,dpy),{a:'end',cl:'s'})}
+if(y0<0&&y1>0)s+=ln(m.l,Y(0),W-m.r,Y(0),C.m,1.4);
+s+=ln(m.l,H-m.b,W-m.r,H-m.b,C.m,1.2)+ln(m.l,m.t,m.l,H-m.b,C.m,1.2);
+if(o.xl)s+=tx(W-m.r,H-m.b-6,o.xl,{a:'end',cl:'s'});
+if(o.yl)s+=tx(m.l+6,m.t+12,o.yl,{cl:'s'});
+return {X,Y,s,m}}
+const fp=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};
+const ptsPath=(P,X,Y)=>P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+function bindRange(ids,fn,fmt){ids.forEach((id,i)=>{const el=$(id);if(!el)return;const o=$('o'+id.slice(1))||$('o'+id);const up=()=>{if(o&&fmt[i])o.textContent=fmt[i](+el.value)};el.addEventListener('input',()=>{up();fn()});up()})}
+const val=id=>+$(id).value;
+
+/* ---------- hero: merdiven ---------- */
+const gN=9.81,Wl=27.0*gN,Wp=136.1*gN;
+const dH=mount('fH',(W,Hh)=>{const th=val('hth')*R,sL=val('hs'),mu=val('hmu');let s='';
+const Nw=(Wl*0.5*Math.cos(th)+Wp*sL*Math.cos(th))/Math.sin(th),Nf=Wl+Wp,f=Nw,mreq=f/Nf,ok=mreq<=mu;
+const fy=Hh*0.86,wx=W*0.74;const Lp=Math.min((fy-30)/Math.sin(th),(wx-30)/Math.cos(th));
+const bx=wx-Lp*Math.cos(th),by=fy,tx_=wx,ty=fy-Lp*Math.sin(th);
+s+=ln(10,fy,W-10,fy,C.k,2)+`<rect x="${wx}" y="${12}" width="14" height="${fy-12}" style="fill:${C.m};fill-opacity:.25"/>`+ln(wx,12,wx,fy,C.k,2);
+for(let i=0;i<8;i++){const x=20+i*(W-40)/8;s+=ln(x,fy,x-8,fy+10,C.m,1)}
+const ox=-Math.sin(th)*6,oy=-Math.cos(th)*6;
+s+=ln(bx+ox,by+oy,tx_+ox,ty+oy,C.c,3)+ln(bx-ox,by-oy,tx_-ox,ty-oy,C.c,3);
+for(let k=1;k<12;k++){const t=k/12;const x=bx+(tx_-bx)*t,y=by+(ty-by)*t;s+=ln(x+ox,y+oy,x-ox,y-oy,C.c,1.6)}
+const px=bx+(tx_-bx)*sL,py=by+(ty-by)*sL;s+=`<circle cx="${px.toFixed(1)}" cy="${(py-14).toFixed(1)}" r="9" style="fill:${C.a};fill-opacity:.8"/>`+ln(px,py-6,px,py+8,C.a,4);
+const sc=(Hh*0.3)/(Wl+Wp);
+s+=ar(px,py,px,py+Wp*sc,C.a,2.4)+tx(px+6,py+Wp*sc,'W_k',{cl:'s',c:C.a});
+const mx=(bx+tx_)/2,my=(by+ty)/2;s+=ar(mx,my,mx,my+Wl*sc,C.k,2)+tx(mx+6,my+Wl*sc,'W_m',{cl:'s'});
+s+=ar(tx_,ty,tx_-Nw*sc,ty,C.b,2.6)+tx(tx_-Nw*sc-4,ty-8,'N_d',{a:'end',cl:'s',c:C.b});
+s+=ar(bx,by,bx,by-Nf*sc,C.b,2.6)+tx(bx-6,by-Nf*sc,'N_z',{a:'end',cl:'s',c:C.b});
+s+=ar(bx,by+2,bx+f*sc,by+2,ok?C.ok:'var(--no)',2.6)+tx(bx+f*sc+4,by+16,'f',{cl:'bold',c:ok?C.ok:'var(--no)'});
+s+=pa(`M${bx+34},${by}A34,34 0 0 0 ${bx+34*Math.cos(th)},${by-34*Math.sin(th)}`,C.k,1.2)+tx(bx+40,by-8,'θ',{cl:'m'});
+s+=tx(12,20,ok?'Dengede':'KAYAR',{cl:'bold',c:ok?C.ok:'var(--no)'});
+$('rth').textContent=F(th/R,1)+'°';$('rNw').textContent=F(Nw,0)+' N';$('rNf').textContent=F(Nf,0)+' N';$('rf').textContent=F(f,0)+' N';$('rmu').textContent=F(mreq,3);
+$('rst').textContent=ok?'kaymaz':'kayar';$('rst').style.color=ok?'var(--ok)':'var(--no)';
+return s});
+bindRange(['hth','hs','hmu'],dH,[v=>F(v,1)+'° ('+(v===75.5?'4:1':'taban/L = '+F(Math.cos(v*R),2))+')',v=>F(v,2),v=>F(v,2)]);
+
+/* ---------- 1: eğilen blok ---------- */
+const d1=mount('f1',(W,Hh)=>{const a=val('s1a')*R,hr=val('s1h');let s='';const h1=Hh*0.6;
+const b=Math.min(W*0.18,h1*0.8/hr),h=b*hr;const pxv=W*0.6,pyv=h1-14;
+const rt=(x,y)=>[pxv+x*Math.cos(a)-y*Math.sin(a),pyv+x*Math.sin(a)+y*Math.cos(a)];
+const P=[[-b,0],[0,0],[0,-h],[-b,-h]].map(([x,y])=>rt(x,y));
+s+=ln(8,pyv,W-8,pyv,C.k,2);
+s+=pg(P,C.b,.2)+pa(ptsPath(P.concat([P[0]]),v=>v,v=>v),C.b,1.8);
+const cg=rt(-b/2,-h/2);
+const tip=cg[0]>pxv;s+=dot(cg[0],cg[1],C.a,6)+ln(cg[0],cg[1],cg[0],pyv,tip?'var(--no)':C.ok,1.6,'5 4')+ar(cg[0],cg[1],cg[0],cg[1]+30,C.a,2.4);
+s+=dot(pxv,pyv,C.k,5)+tx(pxv+6,pyv+16,'dönme kenarı',{cl:'s'});
+const ac=Math.atan(1/hr);s+=tx(10,18,tip?'Ağırlık kenarın dışında: devrilir':'Geri getirici tork',{cl:'bold',c:tip?'var(--no)':C.ok})+tx(10,36,'kritik açı = '+F(ac/R,1)+'°',{cl:'s'});
+const g=axes(W,Hh-h1,{x:[0,60],y:[0.5,1.25],dx:W<520?20:10,dy:0.25,xl:'açı (°)',yl:'U/U₀',m:{t:8,b:26}});
+const U=x=>(0.5*Math.sin(x*R)+0.5*hr*Math.cos(x*R))/(0.5*hr);
+s+=`<g transform="translate(0,${h1.toFixed(1)})">`+g.s+pa(fp(U,g.X,g.Y,0,60),C.a,2.2)+dot(g.X(a/R),g.Y(U(a/R)),C.k,5)+ln(g.X(ac/R),g.Y(0),g.X(ac/R),g.Y(1.2),C.m,1,'3 3')+'</g>';
+return s});
+bindRange(['s1a','s1h'],d1,[v=>F(v,1)+'°',v=>F(v,1)]);
+
+mount('hf1',(W,Hh)=>{let s='';const px=W*0.12,py=Hh*0.5,sc=(W*0.72)/0.5;
+s+=`<rect x="${px}" y="${py-8}" width="${0.5*sc}" height="16" rx="6" style="fill:${C.m};fill-opacity:.25;stroke:${C.m}"/>`;
+s+=`<circle cx="${px}" cy="${py}" r="8" style="fill:var(--paper);stroke:${C.k}" stroke-width="2"/>`+tx(px+4,py+30,'pivot (omur)',{cl:'s'});
+s+=ar(px+0.35*sc,py,px+0.35*sc,py+Hh*0.3,C.k,2.4)+tx(px+0.35*sc+6,py+Hh*0.3,'üst gövde 539 N',{cl:'s'})+tx(px+0.35*sc,py-12,'0,350 m',{a:'middle',cl:'s'});
+s+=rc(px+0.5*sc-16,py+8,32,26,C.c,.35)+ar(px+0.5*sc,py+34,px+0.5*sc,py+Math.min(Hh*0.45,Hh-30),C.c,2.4)+tx(px+0.5*sc,py-12,'0,500 m',{a:'middle',cl:'s'})+tx(px+0.5*sc-20,Hh-10,'kutu m g',{a:'end',cl:'s'});
+const a=29*R,fx=px+0.08*sc,fl=Math.min(W*0.16,Hh*0.6);s+=ar(fx,py-8,fx-fl*Math.cos(a),py-8+fl*Math.sin(a)*0.5,C.a,3)+tx(fx+6,py-14,'kas F_K (29° aşağı)',{cl:'bold',c:C.a});
+s+=ar(px,py,px+Math.min(W*0.1,60),py-Math.min(Hh*0.35,60),C.b,3)+tx(px+Math.min(W*0.1,60)+4,py-Math.min(Hh*0.35,60),'F_V ?',{cl:'bold',c:C.b});
+return s});
+
+/* ---------- 2: araç ---------- */
+const d2=mount('f2',(W,Hh)=>{const ssf=val('s2s'),ag=val('s2a');let s='';const gy=Hh*0.84,T=Math.min(W*0.5,260),H=T/(2*ssf),cx=W*0.42;
+s+=ln(8,gy,W-8,gy,C.k,2);const wr=Math.min(22,T*0.09);
+s+=`<rect x="${cx-T/2-wr}" y="${gy-H*2.1}" width="${T+2*wr}" height="${H*1.9}" rx="12" style="fill:${C.b};fill-opacity:.14;stroke:${C.b}" stroke-width="1.6"/>`;
+[cx-T/2,cx+T/2].forEach(x=>{s+=`<rect x="${x-wr*0.6}" y="${gy-2*wr}" width="${wr*1.2}" height="${2*wr}" rx="5" style="fill:${C.k}"/>`});
+const cgy=gy-H;s+=dot(cx,cgy,C.a,6)+tx(cx-8,cgy-8,'AM',{a:'end',cl:'s'});
+const L=Math.min(Hh*0.45,110);s+=ar(cx,cgy,cx,cgy+L,C.k,2.4)+tx(cx+4,cgy+L-4,'mg',{cl:'s'});
+s+=ar(cx,cgy,cx+L*ag,cgy,C.c,2.4)+tx(cx+L*ag+4,cgy-6,'m a (dışa)',{cl:'s',c:C.c});
+/* bileşkenin zemini kestiği nokta */
+const xg=cx+H*ag;const tip=ag>ssf;s+=ln(cx,cgy,xg,gy,tip?'var(--no)':C.ok,1.8,'6 4')+dot(xg,gy,tip?'var(--no)':C.ok,5);
+s+=ln(cx-T/2,gy+10,cx+T/2,gy+10,C.m,1)+tx(cx,gy+24,'T',{a:'middle',cl:'m'});
+s+=ln(cx+T/2+wr+10,gy,cx+T/2+wr+10,cgy,C.m,1)+tx(cx+T/2+wr+14,(gy+cgy)/2,'H',{cl:'m'});
+s+=tx(10,20,tip?'Bileşke dış tekerleğin dışında: iç tekerlek kalkar':'Bileşke iz içinde: kararlı',{cl:'bold',c:tip?'var(--no)':C.ok});
+return s});
+bindRange(['s2s','s2a'],d2,[v=>F(v,2),v=>F(v,2)]);
+
+mount('hf2',(W,Hh)=>{let s='';const cx=W*0.12,cy=Hh*1.25,R0=Hh*1.05;
+s+=pa(`M${cx+R0*Math.cos(-1.15)},${cy+R0*Math.sin(-1.15)}A${R0},${R0} 0 0 1 ${cx+R0*Math.cos(-0.25)},${cy+R0*Math.sin(-0.25)}`,C.m,22,'stroke-opacity=".25"');
+const a=-0.7,vx=cx+R0*Math.cos(a),vy=cy+R0*Math.sin(a);s+=`<rect x="${vx-18}" y="${vy-9}" width="36" height="18" rx="4" transform="rotate(${(a/R+90).toFixed(1)} ${vx} ${vy})" style="fill:${C.b}"/>`;
+s+=ar(vx,vy,vx+(cx-vx)*0.25,vy+(cy-vy)*0.25,C.a,2.6)+tx(vx+(cx-vx)*0.25+6,vy+(cy-vy)*0.25,'a = v²/r (merkeze)',{cl:'bold',c:C.a});
+s+=tx(W-8,18,'r = 50 m, düz yol',{a:'end',cl:'s'})+tx(W-8,36,'panelvan SSF = 1,12',{a:'end',cl:'s'});
+return s});
+
+/* ---------- 3: menteşeli kiriş ---------- */
+const d3=mount('f3',(W,Hh)=>{const xr=val('s3x'),D=val('s3d'),L=3,Wb=500,Wy=300;let s='';
+const sin=D/Math.hypot(D,L),cos=L/Math.hypot(D,L);const T=(Wb*L/2+Wy*xr*L)/(sin*L),Hx=T*cos,Hy=Wb+Wy-T*sin;
+const wx=W*0.1,by=Hh*0.72,sc=(W*0.76)/L,ys=Math.min(by-20,D*sc);
+s+=`<rect x="${wx-12}" y="10" width="12" height="${Hh-20}" style="fill:${C.m};fill-opacity:.3"/>`;
+s+=`<rect x="${wx}" y="${by-6}" width="${L*sc}" height="12" rx="4" style="fill:${C.m};fill-opacity:.35;stroke:${C.k}"/>`+`<circle cx="${wx}" cy="${by}" r="6" style="fill:var(--paper);stroke:${C.k}" stroke-width="2"/>`;
+s+=ln(wx,by-D*sc*(ys/(D*sc)),wx+L*sc,by,C.c,2);
+const fs=Math.min(0.09,90/Math.max(T,Wb+Wy));
+s+=ar(wx+L*sc/2,by,wx+L*sc/2,by+Wb*fs,C.k,2)+ar(wx+xr*L*sc,by,wx+xr*L*sc,by+Wy*fs,C.a,2.4)+rc(wx+xr*L*sc-9,by+6,18,14,C.a,.35);
+s+=ar(wx,by,wx+Hx*fs,by,C.b,2.6)+ar(wx,by,wx,by-Hy*fs,C.b,2.6);
+s+=tx(10,20,'T = '+F(T,0)+' N',{cl:'bold',c:C.c})+tx(10,38,'H_x = '+F(Hx,0)+' N, H_y = '+F(Hy,0)+' N',{cl:'s',c:C.b});
+s+=tx(wx+L*sc,by-12,'kablo',{a:'end',cl:'s',c:C.c});
+return s});
+bindRange(['s3x','s3d'],d3,[v=>F(v,2),v=>F(v,2)+' m']);
+
+mount('hf3',(W,Hh)=>{let s='';const th=Math.acos(0.25);const fy=Hh*0.88,wx=W*0.62;const Lp=Math.min((fy-34)/Math.sin(th),W*0.5);const bx=wx-Lp*Math.cos(th),tyy=fy-Lp*Math.sin(th);
+s+=ln(8,fy,W-8,fy,C.k,2)+ln(wx,8,wx,fy,C.k,2)+ln(bx,fy,wx,tyy,C.c,4);
+s+=ar(wx,tyy,wx-50,tyy,C.b,2.4)+tx(wx-54,tyy-6,'N_d',{a:'end',cl:'s',c:C.b});
+s+=ar(bx,fy,bx,fy-60,C.b,2.4)+tx(bx-6,fy-56,'N_z',{a:'end',cl:'s',c:C.b})+ar(bx,fy,bx+40,fy,C.ok,2.4)+tx(bx+44,fy-4,'f',{cl:'bold',c:C.ok});
+const mx=(bx+wx)/2,my=(fy+tyy)/2;s+=ar(mx,my,mx,my+28,C.k,2)+tx(mx+4,my+30,'W_m',{cl:'s'});
+s+=ar(wx-4,tyy+4,wx-4,tyy+50,C.a,2.4)+tx(wx-8,tyy+54,'W_k',{a:'end',cl:'s',c:C.a});
+s+=ln(bx,fy+6,wx,fy+6,C.m,1)+tx((bx+wx)/2,fy-4,'L/4',{a:'middle',cl:'s'});
+s+=tx(wx+8,tyy+12,'sürtünmesiz duvar',{cl:'s'});
+return s});
+
+/* ---------- 4: deformasyonlar ---------- */
+const MAT=[{n:'Çelik',Y:210,S:80,B:130},{n:'Alüminyum',Y:70,S:25,B:75},{n:'Beton',Y:20,S:null,B:null},{n:'Su',Y:null,S:null,B:2.2}];
+const d4=mount('f4',(W,Hh)=>{const m=MAT[+$('s4m').value],sg=val('s4g');let s='';const k=500,cw=W/3,top=Hh*0.18,sz=Math.min(cw*0.5,Hh*0.36);
+const panel=(i,title,mod,draw)=>{const x0=i*cw;s+=tx(x0+cw/2,16,title,{a:'middle',cl:'bold'});
+if(mod===null){s+=`<g opacity=".25">`+draw(x0,0)+`</g>`+tx(x0+cw/2,Hh-14,'modül yok',{a:'middle',cl:'s'});return}
+const e=sg/(mod*1000);s+=draw(x0,Math.min(e*k,0.9))+tx(x0+cw/2,Hh-30,(title==='Hacim'?'ΔV/V = ':(title==='Kayma'?'γ = ':'ε = '))+(e<1e-3?(e*1e6).toFixed(0)+'×10⁻⁶':F(e*100,2)+' %'),{a:'middle',cl:'s'})+tx(x0+cw/2,Hh-12,'modül '+F(mod,mod<10?1:0)+' GPa',{a:'middle',cl:'s'})};
+panel(0,'Çekme',m.Y,(x0,e)=>{const w=sz*0.35,h=sz*(1+e);const x=x0+cw/2-w/2;return `<rect x="${x}" y="${top}" width="${w}" height="${sz}" style="fill:none;stroke:${C.m}" stroke-dasharray="4 3"/>`+rc(x,top,w,h,C.b,.25)+ar(x0+cw/2,top+h,x0+cw/2,top+h+22,C.a,2.2)});
+panel(1,'Kayma',m.S,(x0,e)=>{const x=x0+cw/2-sz/2,dx=sz*e;return `<rect x="${x}" y="${top}" width="${sz}" height="${sz}" style="fill:none;stroke:${C.m}" stroke-dasharray="4 3"/>`+pg([[x+dx,top],[x+sz+dx,top],[x+sz,top+sz],[x,top+sz]],C.b,.25)+ar(x+sz*0.2+dx,top-8,x+sz*0.8+dx,top-8,C.a,2.2)});
+panel(2,'Hacim',m.B,(x0,e)=>{const f=Math.cbrt(Math.max(0.1,1-e)),z=sz*f,x=x0+cw/2-z/2,y=top+(sz-z)/2;let r=`<rect x="${x0+cw/2-sz/2}" y="${top}" width="${sz}" height="${sz}" style="fill:none;stroke:${C.m}" stroke-dasharray="4 3"/>`+rc(x,y,z,z,C.b,.25);
+[[0,-1],[0,1],[-1,0],[1,0]].forEach(([u,v])=>{const cx=x0+cw/2,cy=top+sz/2;r+=ar(cx+u*(sz/2+20),cy+v*(sz/2+20),cx+u*(z/2+2),cy+v*(z/2+2),C.a,1.8)});return r});
+return s});
+bindRange(['s4g'],d4,[v=>F(v,0)+' MPa']);
+$('s4m').addEventListener('change',d4);$('s4m').addEventListener('input',d4);
+
+mount('hf4',(W,Hh)=>{const B=2.2e9,rho=1030,g=9.81;const g1=axes(W,Hh,{x:[0,11],y:[0,120],dx:W<520?5:2,dy:40,xl:'derinlik (km)',yl:'P (MPa)'});let s=g1.s;
+s+=pa(fp(z=>rho*g*z*1000/1e6,g1.X,g1.Y,0,11),C.m,1.8,'stroke-dasharray="6 4"');
+s+=pa(fp(z=>-B*Math.log(1-rho*g*z*1000/B)/1e6,g1.X,g1.Y,0,11),C.a,2.6);
+s+=dot(g1.X(10.935),g1.Y(113.4),C.c,5)+tx(g1.X(10.935)-6,g1.Y(113.4)-8,'?',{a:'end',cl:'bold'});
+s+=tx(g1.X(2),g1.Y(70),'sıkışan su',{cl:'bold',c:C.a})+tx(g1.X(5),g1.Y(25),'sabit yoğunluk',{cl:'s'});
+return s});
+
+/* ---------- 5: asansör halatları ---------- */
+const d5=mount('f5',(W,Hh)=>{const n=val('s5n'),M=val('s5m'),Lh=val('s5h');const MBF=47400,mu=0.337,EA=2.37e6,g=9.81;
+const Fr=M*g/n+mu*Lh*g,SF=MBF/Fr,lim=n===2?16:12,dL=630*g*Lh/(n*EA);let s='';
+const cx=W*0.3,sy=24,Rs=Math.min(30,W*0.07),cy=Math.min(Hh*0.72,sy+Rs+40+Lh*1.6);
+s+=`<circle cx="${cx}" cy="${sy+Rs}" r="${Rs}" style="fill:none;stroke:${C.k}" stroke-width="3"/>`+dot(cx,sy+Rs,C.k,3);
+for(let i=0;i<n;i++){const x=cx-Rs+4+i*(Math.max(1,(Rs*0.6))/(n))*0.9;s+=ln(x,sy+Rs,x,cy,C.m,1.4)}
+s+=rc(cx-Rs-24,cy,2*Rs+20,Math.min(70,Hh-cy-14),C.b,.25)+tx(cx-Rs/2-2,cy+22,F(M,0)+' kg',{a:'middle',cl:'s'});
+const bx=W*0.66,bw=Math.min(40,W*0.09),base=Hh*0.86,top=Hh*0.12,mx=Math.max(lim*1.6,SF*1.1,20),sc=(base-top)/mx;
+s+=rc(bx,base-SF*sc,bw,SF*sc,SF>=lim?C.ok:'var(--no)',.35)+ln(bx-8,base-lim*sc,bx+bw+30,base-lim*sc,'var(--no)',2,'5 3')+tx(bx+bw+4,base-lim*sc-5,'EN 81-20: '+lim,{cl:'s',c:'var(--no)'});
+s+=tx(bx+bw/2,base-SF*sc-6,F(SF,1),{a:'middle',cl:'bold'})+tx(bx+bw/2,base+16,'güvenlik k.',{a:'middle',cl:'s'})+ln(bx-8,base,bx+bw+8,base,C.k,1.2);
+s+=tx(W-8,Hh-6,'630 kg binince çökme ≤ '+F(dL*1000,1)+' mm',{a:'end',cl:'bold'});
+return s});
+bindRange(['s5n','s5m','s5h'],d5,[v=>F(v,0),v=>F(v,0)+' kg',v=>F(v,0)+' m']);
+
+mount('hf5',(W,Hh)=>{let s='';const cx=W*0.42,sy=14,Rs=Math.min(26,Hh*0.1);
+s+=`<circle cx="${cx}" cy="${sy+Rs}" r="${Rs}" style="fill:none;stroke:${C.k}" stroke-width="3"/>`+tx(cx+Rs+6,sy+Rs,'tahrik kasnağı',{cl:'s'});
+const cy=Hh*0.62;for(let i=0;i<4;i++){const x=cx-Rs+4+i*5;s+=ln(x,sy+Rs,x,cy,C.m,1.3)}
+s+=ln(cx+Rs,sy+Rs,cx+Rs,Hh*0.3,C.m,1.3)+rc(cx+Rs-10,Hh*0.3,20,30,C.k,.3)+tx(cx+Rs+14,Hh*0.3+18,'karşı ağırlık',{cl:'s'});
+s+=rc(cx-Rs-30,cy,2*Rs+30,Hh*0.3,C.b,.25)+tx(cx-Rs/2-14,cy+Hh*0.17,'kabin',{a:'middle',cl:'s'});
+s+=ln(cx-Rs-44,sy+Rs,cx-Rs-44,cy,C.c,1.2)+tx(cx-Rs-48,(sy+Rs+cy)/2,'30 m',{a:'end',cl:'bold',c:C.c});
+s+=ln(8,cy+Hh*0.3,W-8,cy+Hh*0.3,C.k,1.5)+tx(W-8,cy+Hh*0.3-6,'en alt durak',{a:'end',cl:'s'});
+return s});
+
+/* ---------- zor problem kilidi ---------- */
+document.querySelectorAll('.hard').forEach(h=>{const inp=h.querySelector('.try input'),btn=h.querySelector('.chk'),fb=h.querySelector('.fb'),sol=h.querySelector('details.sol');let tried=false;
+btn.addEventListener('click',()=>{const v=parseFloat(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'));if(isNaN(v)){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+tried=true;sol.classList.remove('locked');const a=+h.dataset.ans,tol=+h.dataset.tol;const ok=Math.abs(v-a)<=tol*Math.abs(a);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Doğru. Çözümü açıp yolunu karşılaştır.':'Henüz değil. Bir daha dene ya da çözümü aç.'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+sol.querySelector('summary').addEventListener('click',e=>{if(!tried){e.preventDefault();fb.className='fb no';fb.textContent='Çözüm, bir cevap denedikten sonra açılır.';inp.focus()}})});
+}
+</script>
+<!-- f111:pn -->
+<nav class="f111-pn" aria-label="Üniteler arası gezinti"><div class="f111-in"><div class="f111-done"><button type="button" class="f111-donebtn" aria-pressed="false">Bu üniteyi bitirdim</button><a href="../index.html">Tüm üniteler</a></div><div class="f111-pn-row"><a class="f111-pn-l" href="08-acisal-momentum.html"><small>Önceki ünite</small><b>Açısal momentum</b></a><span class="f111-pn-bos"></span></div></div></nav>
+<!-- /f111:pn -->
+</body>
+</html>
