@@ -1,6 +1,6 @@
 # Fizik 111 konu anlatımları
 
-Statik site: `index.html` (ana sayfa) + `uniteler/*.html` (her ünite) + `assets/` (ortak bar, ilerleme takibi, ünite listesi).
+Statik site: `index.html` (ana sayfa) + `uniteler/*.html` (her ünite) + `assets/` (ortak bar, ilerleme takibi, ünite listesi) + `calisma/` (basılabilir PDF: formül el kitapçığı).
 Derleme adımı yok; Vercel dosyaları olduğu gibi yayınlar.
 
 ## Vercel'e alma
