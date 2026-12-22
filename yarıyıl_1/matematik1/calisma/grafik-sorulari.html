@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafik Soruları · Matematik 1</title>
+<meta name="description" content="Fonksiyon grafiği çizme alıştırması: tanım kümesi, kökler, asimptotlar ve türevleri sen bul, grafiğin cevaplarına göre oluşsun, gerçeğiyle karşılaştır.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5f58'/%3E%3Cpath d='M10 46 C24 46 26 18 54 16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='30' r='5' fill='%230f5f58' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root { --bg:#f6f7fb; --card:#fff; --ink:#0f172a; --mute:#64748b; --line:#e2e8f0; --blue:#2563eb; --orange:#ea580c; --ok:#16a34a; --bad:#dc2626; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.45; }
+.grid > *, .gcard { min-width:0; }
+#results { overflow-wrap:anywhere; }
+.sol { grid-template-columns:minmax(0,1fr); }
+.back { color:#fff; font-size:14px; text-decoration:none; border:1px solid rgba(255,255,255,.45); border-radius:8px; padding:7px 12px; }
+.back:hover { background:rgba(255,255,255,.12); }
+.ai { max-width:1320px; margin:0 auto; padding:0 18px 24px; color:var(--mute); font-size:13px; }
+header { background:#0f5f58; color:#fff; padding:14px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+header h1 { font-size:19px; margin:0; font-weight:650; }
+.scorebox { margin-left:auto; background:#0b3a36; border-radius:10px; padding:6px 14px; font-weight:600; }
+.scorebox b { color:#fbbf24; font-size:18px; }
+.wrap { max-width:1320px; margin:0 auto; padding:18px; }
+.fxbar { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:16px; }
+.fxrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.fxrow label { font-weight:600; font-size:17px; }
+#fx { flex:1; min-width:220px; font-size:17px; padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+button { font: inherit; cursor:pointer; border-radius:8px; border:1px solid #cbd5e1; background:#fff; padding:7px 12px; }
+button.primary { background:var(--blue); color:#fff; border-color:var(--blue); font-weight:600; padding:9px 18px; }
+button.primary:hover { background:#1d4ed8; }
+.ex { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; padding:4px 9px; background:#f1f5f9; }
+.exs { margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; color:var(--mute); font-size:13px; }
+.help { color:var(--mute); font-size:12.5px; margin-top:8px; }
+.help code { background:#f1f5f9; padding:1px 5px; border-radius:4px; }
+#fxErr { color:var(--bad); font-size:13px; }
+#warn { display:none; margin-top:8px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:8px 10px; border-radius:8px; font-size:13px; }
+.grid { display:grid; grid-template-columns: minmax(380px, 1fr) minmax(420px, 1.15fr); gap:16px; align-items:start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .graphcol { position:static !important; } }
+#steps.locked { opacity:.45; pointer-events:none; }
+.step { background:var(--card); border:1px solid var(--line); border-left:4px solid #cbd5e1; border-radius:10px; padding:12px 14px; margin-bottom:12px; }
+.step.ok { border-left-color:var(--ok); }
+.step.bad { border-left-color:var(--bad); background:#fffafa; }
+.step h3 { margin:0 0 2px; font-size:15.5px; display:flex; align-items:center; gap:8px; }
+.step .num { background:#0f172a; color:#fff; width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; }
+.step p.q { margin:0 0 8px; color:var(--mute); font-size:13px; }
+.badge { margin-left:auto; font-size:12px; font-weight:600; padding:2px 8px; border-radius:20px; }
+.bok { background:#dcfce7; color:#166534; } .bbad { background:#fee2e2; color:#991b1b; }
+.fl { display:block; margin:8px 0 3px; font-size:13.5px; font-weight:550; }
+.step input[type=text] { width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:7px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:14px; }
+.step input.short { width:110px; display:inline-block; }
+.step select { padding:6px 7px; border:1px solid #cbd5e1; border-radius:7px; font: inherit; font-size:14px; background:#fff; }
+.ferr { color:var(--bad); font-size:12px; min-height:0; }
+.limrow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:4px 0; font-size:14px; }
+.varow { display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-size:13.5px; background:#f8fafc; border:1px dashed #cbd5e1; padding:6px 8px; border-radius:7px; margin-top:6px; }
+.vax { font-weight:600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.obl { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.checkbar { position:sticky; bottom:0; background:linear-gradient(transparent, var(--bg) 30%); padding:14px 0 6px; }
+.checkbar button { width:100%; font-size:16px; padding:12px; }
+.graphcol { position:sticky; top:12px; }
+.gcard { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+#fxShow { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight:600; margin-bottom:8px; min-height:20px; }
+#cv { width:100%; height:520px; border:1px solid var(--line); border-radius:8px; display:block; touch-action:none; cursor:grab; }
+.gtools { display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap; font-size:13.5px; }
+.gtools .sp { margin-left:auto; display:flex; gap:4px; }
+.lg { display:flex; align-items:center; gap:6px; }
+.sw { width:22px; height:4px; border-radius:2px; display:inline-block; }
+.gnote { color:var(--mute); font-size:12.5px; margin-top:6px; }
+#results { margin-top:22px; }
+#results h2 { font-size:18px; margin:22px 0 10px; }
+.banner { padding:14px 16px; border-radius:10px; font-size:15.5px; }
+.banner.good { background:#dcfce7; border:1px solid #86efac; color:#14532d; }
+.banner.badb { background:#fee2e2; border:1px solid #fca5a5; color:#7f1d1d; }
+table.chk { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+table.chk th, table.chk td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+table.chk th { background:#f1f5f9; font-size:13px; }
+tr.rok td:nth-child(3) { color:var(--ok); font-weight:700; }
+tr.rbad td:nth-child(3) { color:var(--bad); font-weight:700; }
+tr.rbad { background:#fff5f5; }
+.sol { display:grid; gap:10px; }
+.sstep { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+.sstep h3 { margin:0 0 6px; font-size:15.5px; }
+.sstep p { margin:4px 0; }
+.res { font-weight:650; color:#1e3a8a; }
+.hint { color:var(--mute); font-size:12.5px; }
+.tblwrap { overflow-x:auto; }
+table.vt { border-collapse:collapse; font-size:14px; margin:6px 0; }
+table.vt th, table.vt td { border:1px solid var(--line); padding:6px 10px; text-align:center; white-space:nowrap; }
+table.vt th { background:#f1f5f9; }
+table.vt td.pt { background:#f8fafc; font-weight:600; }
+table.vt td.va { background:#fee2e2; color:#991b1b; }
+table.vt td.inf { color:var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Matematik 1</a>
+  <h1>Grafik Soruları</h1>
+  <span style="color:#d5e8e4;font-size:13px">Adımları sen çöz, grafiğin cevaplarına göre oluşsun</span>
+  <div class="scorebox">Puan: <b id="score">0</b></div>
+</header>
+<div class="wrap">
+  <div class="fxbar">
+    <div class="fxrow">
+      <label for="fx">f(x) =</label>
+      <input id="fx" type="text" placeholder="örnek: x^3 - 3x   veya   (x+1)/(x-2)" autocomplete="off" spellcheck="false">
+      <button class="primary" id="startBtn">Başla</button>
+    </div>
+    <div id="fxErr"></div>
+    <div class="exs">Sorular:
+      <button class="ex" data-f="x^3 - 6x^2 + 9x">1) x³ − 6x² + 9x</button>
+      <button class="ex" data-f="(2x-4)/(x+1)">2) (2x−4)/(x+1)</button>
+      <button class="ex" data-f="(x^2+3)/(x-1)">3) (x²+3)/(x−1)</button>
+      <button class="ex" data-f="x/(x^2-1)">4) x/(x²−1)</button>
+      <button class="ex" data-f="x^4 - 4x^3">5) x⁴ − 4x³</button>
+    </div>
+    <div class="exs">Örnekler:
+      <button class="ex" data-f="x^3 - 3x">x³ − 3x</button>
+      <button class="ex" data-f="x^4 - 2x^2">x⁴ − 2x²</button>
+      <button class="ex" data-f="(x+1)/(x-2)">(x+1)/(x−2)</button>
+      <button class="ex" data-f="x^2/(x-1)">x²/(x−1)</button>
+      <button class="ex" data-f="x/(x^2+1)">x/(x²+1)</button>
+      <button class="ex" data-f="(x^2-1)/(x^2-4)">(x²−1)/(x²−4)</button>
+      <button class="ex" data-f="(x^2-1)/(x-1)">(x²−1)/(x−1)</button>
+    </div>
+    <div class="help">Yazım: üs için <code>^</code>, kök için <code>sqrt(3)</code> ya da <code>√3</code>, kesir için <code>2/3</code>, ondalık için nokta (<code>1.5</code>). Listeleri virgülle ayır: <code>0, sqrt(3), -sqrt(3)</code>. Noktaları <code>(-1, 2), (1, -2)</code> biçiminde yaz. Yoksa boş bırak.</div>
+    <div id="warn"></div>
+  </div>
+
+  <div class="grid">
+    <div id="steps" class="locked">
+      <div class="step" id="st1">
+        <h3><span class="num">1</span>Tanım kümesi <span class="badge" id="b1"></span></h3>
+        <p class="q">Fonksiyonu tanımsız yapan x değerleri var mı? (payda = 0)</p>
+        <label class="fl" for="s1_undef">Tanımsız yapan x değerleri</label>
+        <input type="text" id="s1_undef" placeholder="örnek: 2, -2   (yoksa boş bırak)">
+        <div class="ferr" id="s1_undef_e"></div>
+      </div>
+
+      <div class="step" id="st2">
+        <h3><span class="num">2</span>Eksenleri kestiği noktalar <span class="badge" id="b2"></span></h3>
+        <p class="q">f(x) = 0 yapan x'ler ve x = 0 iken y değeri</p>
+        <label class="fl" for="s2_roots">Kökler (x-eksenini kestiği x değerleri)</label>
+        <input type="text" id="s2_roots" placeholder="örnek: 0, sqrt(3), -sqrt(3)">
+        <div class="ferr" id="s2_roots_e"></div>
+        <label class="fl" for="s2_yint">y-eksenini kestiği değer f(0)</label>
+        <input type="text" id="s2_yint" class="short" placeholder="örn: -1/2">
+        <div class="ferr" id="s2_yint_e"></div>
+      </div>
+
+      <div class="step" id="st3">
+        <h3><span class="num">3</span>Asimptotlar ve limitler <span class="badge" id="b3"></span></h3>
+        <p class="q">Dikey asimptot bir x değeridir (x = a), yatay asimptot bir y değeridir (y = L).</p>
+        <label class="fl" for="s3_va">Dikey asimptotlar (x = ?)</label>
+        <input type="text" id="s3_va" placeholder="örnek: 2   (yoksa boş bırak)">
+        <div class="ferr" id="s3_va_e"></div>
+        <div id="vaSides"></div>
+        <label class="fl">Sonsuzdaki limitler</label>
+        <div class="limrow">lim<sub>x→−∞</sub> f(x) =
+          <select id="limL"><option value="">seç</option><option value="+inf">+∞</option><option value="-inf">−∞</option><option value="L">bir sayı (L)</option><option value="none">yok</option></select>
+          <input type="text" id="limLv" class="short" placeholder="L = ?">
+        </div>
+        <div class="ferr" id="limLv_e"></div>
+        <div class="limrow">lim<sub>x→+∞</sub> f(x) =
+          <select id="limR"><option value="">seç</option><option value="+inf">+∞</option><option value="-inf">−∞</option><option value="L">bir sayı (L)</option><option value="none">yok</option></select>
+          <input type="text" id="limRv" class="short" placeholder="L = ?">
+        </div>
+        <div class="ferr" id="limRv_e"></div>
+        <label class="fl">Eğik asimptot (varsa)</label>
+        <div class="obl">y = <input type="text" id="obl_a" class="short" placeholder="a"> x + <input type="text" id="obl_b" class="short" placeholder="b"></div>
+        <div class="ferr" id="obl_e"></div>
+      </div>
+
+      <div class="step" id="st4">
+        <h3><span class="num">4</span>Birinci türev: artan / azalan <span class="badge" id="b4"></span></h3>
+        <p class="q">f′'yü bul, sıfır yap, işaret tablosuyla maksimum ve minimumları belirle.</p>
+        <label class="fl" for="s4_d1">f′(x) =</label>
+        <input type="text" id="s4_d1" placeholder="örnek: 3x^2 - 3">
+        <label class="fl" for="s4_max">Yerel maksimum noktaları (x, y)</label>
+        <input type="text" id="s4_max" placeholder="örnek: (-1, 2)">
+        <div class="ferr" id="s4_max_e"></div>
+        <label class="fl" for="s4_min">Yerel minimum noktaları (x, y)</label>
+        <input type="text" id="s4_min" placeholder="örnek: (1, -2)">
+        <div class="ferr" id="s4_min_e"></div>
+      </div>
+
+      <div class="step" id="st5">
+        <h3><span class="num">5</span>İkinci türev: bükeylik <span class="badge" id="b5"></span></h3>
+        <p class="q">f″'yü bul, işaret değiştirdiği noktalar büküm noktasıdır.</p>
+        <label class="fl" for="s5_d2">f″(x) =</label>
+        <input type="text" id="s5_d2" placeholder="örnek: 6x">
+        <label class="fl" for="s5_infl">Büküm noktaları (x, y)</label>
+        <input type="text" id="s5_infl" placeholder="örnek: (0, 0)">
+        <div class="ferr" id="s5_infl_e"></div>
+      </div>
+
+      <div class="checkbar"><button class="primary" id="checkBtn">6. Grafiğimi kontrol et</button></div>
+    </div>
+
+    <div class="graphcol">
+      <div class="gcard">
+        <div id="fxShow"></div>
+        <canvas id="cv"></canvas>
+        <div class="gtools">
+          <label class="lg"><input type="checkbox" id="tgUser" checked><span class="sw" style="background:#2563eb"></span>Senin grafiğin</label>
+          <label class="lg" id="legendTrue" style="display:none"><input type="checkbox" id="tgTrue" checked><span class="sw" style="background:#ea580c"></span>Gerçek grafik</label>
+          <span class="sp"><button id="zin" title="Yakınlaştır">＋</button><button id="zout" title="Uzaklaştır">－</button><button id="zreset" title="Görünümü sıfırla">⟲</button></span>
+        </div>
+        <div class="gnote">Grafik sen yazdıkça çizilir: kökler, ekstremumlar, büküm noktaları ve asimptotlar eğrinin şeklini belirler. Kesikli çizgiler asimptotlardır. Sürükleyerek kaydırabilirsin.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="results"></div>
+</div>
+<p class="ai">Puanın yalnızca bu tarayıcıda saklanır. Bu sayfa Claude (yapay zekâ) ile hazırlandı ve hata içerebilir; sınava hazırlanırken ders kitabını ve hocanın notlarını esas al.</p>
+<script src="../assets/mathjs-12.4.1.js"></script>
+<script>
+// ===== Çekirdek: ifade işleme, sayısal analiz, güzel sayı yazımı =====
+const L_RANGE = 30, GRID_N = 30000;
+
+function normExpr(s) {
+  return String(s || '')
+    .replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/')
+    .replace(/√\s*\(/g, 'sqrt(').replace(/√\s*([0-9a-zA-Z.]+)/g, 'sqrt($1)')
+    .replace(/\bln\s*\(/g, 'log(').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/π/g, 'pi').trim();
+}
+
+const ALLOWED_SYMBOLS = new Set(['x', 'e', 'pi', 'E', 'PI']);
+function checkSymbols(node) {
+  node.traverse((n, path, parent) => {
+    if (n.isSymbolNode) {
+      const isFnName = parent && parent.isFunctionNode && path === 'fn';
+      if (!isFnName && !ALLOWED_SYMBOLS.has(n.name)) throw new Error('Bilinmeyen sembol: ' + n.name);
+    }
+  });
+}
+
+function toReal(v) {
+  if (typeof v === 'number') return v;
+  if (v && typeof v.re === 'number') return Math.abs(v.im) < 1e-12 ? v.re : NaN;
+  return NaN;
+}
+
+function compileNode(node) {
+  const code = node.compile();
+  const scope = { x: 0 };
+  return x => { scope.x = x; try { return toReal(code.evaluate(scope)); } catch (e) { return NaN; } };
+}
+
+function parseFn(str) {
+  const s = normExpr(str);
+  if (!s) throw new Error('Boş ifade');
+  const node = math.parse(s);
+  checkSymbols(node);
+  return { node, fn: compileNode(node) };
+}
+
+function evalNum(str) {
+  const s = normExpr(str);
+  if (!s) return null;
+  const v = toReal(math.evaluate(s));
+  if (!isFinite(v)) throw new Error('Sayı değil: ' + str);
+  return v;
+}
+
+// Üst seviye virgül/noktalı virgülle bölme (parantez içini korur)
+function splitTop(s) {
+  const out = []; let depth = 0, cur = '';
+  for (const ch of s) {
+    if (ch === '(' || ch === '[') depth++;
+    if (ch === ')' || ch === ']') depth--;
+    if ((ch === ',' || ch === ';') && depth === 0) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map(t => t.trim()).filter(t => t.length);
+}
+
+function isNone(s) { const t = String(s || '').trim().toLowerCase(); return t === '' || t === 'yok' || t === '-' || t === '∅'; }
+
+function parseList(s) {
+  if (isNone(s)) return [];
+  return splitTop(normExpr(s)).map(evalNum);
+}
+
+// "(−1, 2), (1, −2)" -> [[-1,2],[1,-2]]
+function parsePairs(s) {
+  if (isNone(s)) return [];
+  s = normExpr(s);
+  const groups = []; let depth = 0, cur = '', inG = false;
+  for (const ch of s) {
+    if (ch === '(') { depth++; if (depth === 1) { inG = true; cur = ''; continue; } }
+    if (ch === ')') { depth--; if (depth === 0 && inG) { groups.push(cur); inG = false; continue; } }
+    if (inG) cur += ch;
+  }
+  if (depth !== 0) throw new Error('Parantezler eşleşmiyor');
+  if (!groups.length) throw new Error('Noktaları (x, y) biçiminde yaz');
+  return groups.map(g => {
+    const parts = splitTop(g).filter(p => !/^[;,]$/.test(p));
+    if (parts.length !== 2) throw new Error('Her nokta (x, y) olmalı: (' + g + ')');
+    return [evalNum(parts[0]), evalNum(parts[1])];
+  });
+}
+
+// ---- Sayısal yardımcılar ----
+function goldenMin(g, a, b) {
+  const r = (Math.sqrt(5) - 1) / 2;
+  const G = x => { const v = g(x); return isFinite(v) ? v : Infinity; };
+  let c = b - r * (b - a), d = a + r * (b - a), fc = G(c), fd = G(d);
+  for (let k = 0; k < 200 && b - a > 1e-14; k++) {
+    if (fc < fd) { b = d; d = c; fd = fc; c = b - r * (b - a); fc = G(c); }
+    else { a = c; c = d; fc = fd; d = a + r * (b - a); fd = G(d); }
+  }
+  return (a + b) / 2;
+}
+
+function dedupe(arr, tol = 1e-5) {
+  const s = arr.slice().sort((a, b) => a - b), out = [];
+  for (const v of s) if (!out.length || Math.abs(v - out[out.length - 1]) > tol) out.push(v);
+  return out;
+}
+
+function findZeros(fn, a = -L_RANGE, b = L_RANGE, n = GRID_N) {
+  const xs = new Float64Array(n + 1), ys = new Float64Array(n + 1);
+  for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; xs[i] = x; ys[i] = fn(x); }
+  const res = [];
+  // özdeş sıfır fonksiyon (yuvarlama gürültüsü dahil): sahte kök üretme
+  let nz = 0, tot = 0;
+  for (let i = 0; i <= n; i += 97) if (isFinite(ys[i])) { tot++; if (Math.abs(ys[i]) > 1e-9) nz++; }
+  if (tot && nz <= tot * 0.02) return [];
+  for (let i = 0; i < n; i++) {
+    const y0 = ys[i], y1 = ys[i + 1];
+    if (!isFinite(y0) || !isFinite(y1)) continue;
+    if (y0 === 0) { res.push(xs[i]); continue; }
+    if (y0 * y1 < 0) {
+      let lo = xs[i], hi = xs[i + 1], flo = y0, bad = false;
+      for (let k = 0; k < 200 && hi - lo > 1e-15; k++) {
+        const m = (lo + hi) / 2, fm = fn(m);
+        if (!isFinite(fm)) { bad = true; break; }
+        if (fm === 0) { lo = hi = m; break; }
+        if (fm * flo < 0) hi = m; else { lo = m; flo = fm; }
+      }
+      const r = (lo + hi) / 2, fr = fn(r);
+      if (!bad && isFinite(fr) && Math.abs(fr) < 1e-6) res.push(r);
+    }
+  }
+  // Teğet (çift katlı) kökler
+  for (let i = 1; i < n; i++) {
+    const p = ys[i - 1], c = ys[i], q = ys[i + 1];
+    if (!isFinite(p) || !isFinite(c) || !isFinite(q)) continue;
+    if (p * q > 0 && Math.abs(c) <= Math.abs(p) && Math.abs(c) <= Math.abs(q) && c * p >= 0) {
+      const xm = goldenMin(x => Math.abs(fn(x)), xs[i - 1], xs[i + 1]);
+      if (Math.abs(fn(xm)) < 1e-9) res.push(xm);
+    }
+  }
+  return dedupe(res).map(v => nice(v).v);
+}
+
+// ---- Güzel sayı (kesir, kök) ----
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+function fmtDec(v) { if (Object.is(v, -0) || Math.abs(v) < 1e-12) return '0'; return (+v.toFixed(3)).toString().replace('-', '−'); }
+function fracStr(p, q) {
+  const g = gcd(p, q); p /= g; q /= g; if (q < 0) { p = -p; q = -q; }
+  const sg = p < 0 ? '−' : ''; p = Math.abs(p);
+  return q === 1 ? sg + p : sg + p + '/' + q;
+}
+const SQ = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21, 22, 23];
+function nice(v, tol = 1e-7) {
+  if (!isFinite(v)) return { v, s: v > 0 ? '+∞' : '−∞' };
+  const r = Math.round(v);
+  if (Math.abs(v - r) < tol) return { v: r, s: fracStr(r, 1) };
+  for (let q = 2; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < tol) return { v: p / q, s: fracStr(p, q) }; }
+  for (const n of SQ) {
+    const s = Math.sqrt(n);
+    for (let q = 1; q <= 12; q++) {
+      const p = Math.round(v * q / s);
+      if (p !== 0 && Math.abs(v - p * s / q) < tol) {
+        const g = gcd(p, q), pp = p / g, qq = q / g;
+        const sg = pp < 0 ? '−' : '', ap = Math.abs(pp);
+        return { v: p * s / q, s: sg + (ap === 1 ? '' : ap) + '√' + n + (qq === 1 ? '' : '/' + qq) };
+      }
+    }
+  }
+  for (const n of SQ) {
+    const s = Math.sqrt(n);
+    for (let q = 1; q <= 4; q++) for (let k = -8; k <= 8; k++) {
+      if (!k) continue;
+      const rest = v - k * s / q, m = Math.round(rest * q);
+      if (m !== 0 && Math.abs(rest - m / q) < tol) {
+        let g = gcd(gcd(m, k), q); const mm = m / g, kk = k / g, qq = q / g;
+        const body = fracStr(mm, 1) + (kk > 0 ? ' + ' : ' − ') + (Math.abs(kk) === 1 ? '' : Math.abs(kk)) + '√' + n;
+        return { v: (m + k * s) / q, s: qq === 1 ? body : '(' + body + ')/' + qq };
+      }
+    }
+  }
+  return { v, s: fmtDec(v) };
+}
+function ns(v) { return nice(v).s; }
+
+function prettyExpr(node) {
+  let s;
+  try { s = node.toString({ parenthesis: 'auto', implicit: 'hide' }); } catch (e) { s = String(node); }
+  return s.replace(/\s*\^\s*2(?![0-9.])/g, '²').replace(/\s*\^\s*3(?![0-9.])/g, '³')
+    .replace(/\s*\^\s*/g, '^').replace(/sqrt/g, '√').replace(/\blog\(/g, 'ln(').replace(/ \* /g, '·').replace(/\*/g, '·').replace(/-/g, '−');
+}
+
+function trySimplify(node) {
+  const cands = [node];
+  try { cands.push(math.simplify(node)); } catch (e) { }
+  try { cands.push(math.rationalize(node)); } catch (e) { }
+  const score = n => { const t = n.toString(); return t.length + 15 * Math.max(0, t.split('/').length - 2); };
+  cands.sort((a, b) => score(a) - score(b));
+  return cands[0];
+}
+
+// ---- Uçlarda davranış: y ≈ a x + b + c/x modeli ----
+function endBehavior(fn, s) {
+  const T = [1, 2, 4, 8, 16], S = 1e4;
+  const X = T.map(t => t * S * s);
+  const Y = X.map(fn);
+  if (Y.some(v => Number.isNaN(v))) return { type: 'undef' };
+  if (Y.some(v => v === Infinity)) return { type: '+inf' };
+  if (Y.some(v => v === -Infinity)) return { type: '-inf' };
+  // y = A·t + B + C/t + D/t² (t = x/1e4) modeli, 4 nokta ile çöz, 5. ile doğrula
+  const ts = T.map(t => t * s);
+  const A = ts.slice(0, 4).map(t => [t, 1, 1 / t, 1 / (t * t)]), Bv = Y.slice(0, 4);
+  const sol = solveN(A, Bv);
+  if (sol) {
+    const a = sol[0] / S, b = sol[1], t4 = ts[4];
+    const pred = sol[0] * t4 + sol[1] + sol[2] / t4 + sol[3] / (t4 * t4);
+    if (Math.abs(pred - Y[4]) < 1e-7 * (1 + Math.abs(Y[4]))) {
+      const an = nice(a, 1e-6), bn = nice(b, 1e-6);
+      if (Math.abs(an.v) < 1e-9) return { type: 'L', v: bn.v, s: bn.s };
+      // Fonksiyonun kendisi doğru mu?
+      const isLine = [0.37, 1.91, -2.73].every(x => { const y = fn(x); return isFinite(y) && Math.abs(y - (an.v * x + bn.v)) < 1e-9; });
+      const type = an.v * s > 0 ? '+inf' : '-inf';
+      return isLine ? { type } : { type, oblique: { a: an.v, b: bn.v, as: an.s, bs: bn.s } };
+    }
+  }
+  const y = Y[3], y0 = Y[2];
+  if (Math.abs(y) > Math.abs(y0) && Math.abs(y) > 50) return { type: y > 0 ? '+inf' : '-inf' };
+  return { type: 'none' };
+}
+function solveN(A, B) {
+  const n = A.length, M = A.map((r, i) => [...r, B[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-300) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  return M.map((r, i) => r[n] / r[i]);
+}
+
+function signAt(fn, x) { const v = fn(x); if (!isFinite(v)) return NaN; return Math.abs(v) < 1e-9 ? 0 : Math.sign(v); }
+
+// ---- Tam analiz ----
+function analyze(str) {
+  const { node, fn } = parseFn(str);
+  let d1 = math.derivative(node, 'x'), d2 = math.derivative(d1, 'x');
+  const d1s = trySimplify(d1);
+  const d2c = [trySimplify(d2)];
+  for (const c of [d1s, (() => { try { return math.simplify(d1); } catch (e) { return d1; } })()]) {
+    try { d2c.push(trySimplify(math.derivative(c, 'x'))); } catch (e) { }
+  }
+  d2c.sort((a, b) => a.toString().length - b.toString().length);
+  const d2s = d2c[0];
+  const f1 = compileNode(d1), f2 = compileNode(d2);
+
+  // Paydalar
+  const dens = [];
+  node.traverse(n => {
+    if (n.isOperatorNode && n.op === '/') dens.push(n.args[1]);
+    if (n.isOperatorNode && n.op === '^') {
+      try { const ev = n.args[1].evaluate(); if (typeof ev === 'number' && ev < 0) dens.push(n.args[0]); } catch (e) { }
+    }
+  });
+  let undef = [];
+  for (const d of dens) {
+    const dfn = compileNode(d);
+    undef.push(...findZeros(dfn));
+  }
+  undef = dedupe(undef).map(v => nice(v).v);
+  const nearUndef = (x, t = 1e-6) => undef.some(u => Math.abs(u - x) < t);
+  let holeXs = [];
+
+  // Aralık şeklinde tanımsızlık uyarısı (√, ln)
+  let domainWarning = false;
+  for (let i = 0; i <= 2000; i++) {
+    const x = -L_RANGE + 2 * L_RANGE * i / 2000;
+    if (!nearUndef(x, 0.02) && Number.isNaN(fn(x))) { domainWarning = true; break; }
+  }
+
+  // Dikey asimptot / delik
+  const vas = [], holes = [];
+  for (const a of undef) {
+    const l1 = fn(a - 1e-4), l2 = fn(a - 1e-7), r1 = fn(a + 1e-4), r2 = fn(a + 1e-7);
+    const blowL = isFinite(l1) && Math.abs(l2) > 10 * Math.abs(l1) && Math.abs(l2) > 1e3;
+    const blowR = isFinite(r1) && Math.abs(r2) > 10 * Math.abs(r1) && Math.abs(r2) > 1e3;
+    if (blowL || blowR || !isFinite(l2) || !isFinite(r2)) {
+      vas.push({ x: a, left: l2 > 0 ? '+inf' : '-inf', right: r2 > 0 ? '+inf' : '-inf' });
+    } else {
+      const y = nice((fn(a - 1e-7) + fn(a + 1e-7)) / 2, 1e-5);
+      holes.push({ x: a, y: y.v, ys: y.s }); holeXs.push(a);
+    }
+  }
+
+  const roots = findZeros(fn).filter(x => !nearUndef(x));
+  let yInt = null;
+  if (!nearUndef(0)) { const v = fn(0); if (isFinite(v)) yInt = nice(v).v; }
+
+  const endL = endBehavior(fn, -1), endR = endBehavior(fn, 1);
+
+  // Kritik noktalar
+  const nearHole = x => holeXs.some(h => Math.abs(h - x) < 0.05);
+  const crit = findZeros(f1).filter(x => !nearUndef(x, 1e-5) && !nearHole(x) && isFinite(fn(x)));
+  const maxs = [], mins = [], flatNoExt = [];
+  for (const c of crit) {
+    const h = 1e-4, sl = signAt(f1, c - h), sr = signAt(f1, c + h);
+    const y = nice(fn(c)).v;
+    if (sl > 0 && sr < 0) maxs.push([c, y]);
+    else if (sl < 0 && sr > 0) mins.push([c, y]);
+    else flatNoExt.push([c, y]);
+  }
+  const z2 = findZeros(f2).filter(x => !nearUndef(x, 1e-5) && !nearHole(x) && isFinite(fn(x)));
+  const infl = [];
+  for (const c of z2) {
+    const h = 1e-4, sl = signAt(f2, c - h), sr = signAt(f2, c + h);
+    if (sl * sr < 0) infl.push([c, nice(fn(c)).v]);
+  }
+
+  return {
+    str, node, fn, f1, f2, d1: d1s, d2: d2s, undef, vas, holes, roots, yInt,
+    endL, endR, crit, maxs, mins, flatNoExt, z2, infl, domainWarning,
+    tooMany: roots.length > 25 || crit.length > 25
+  };
+}
+
+// İfade denkliği (sayısal)
+function sameExpr(userStr, trueFn, undef) {
+  let u;
+  try { u = parseFn(userStr).fn; } catch (e) { return { ok: false, err: e.message }; }
+  let cnt = 0, tries = 0;
+  while (cnt < 12 && tries < 400) {
+    tries++;
+    const x = -6 + 12 * ((tries * 0.6180339887) % 1);
+    if (undef.some(a => Math.abs(a - x) < 0.05)) continue;
+    const t = trueFn(x); if (!isFinite(t)) continue;
+    const v = u(x);
+    if (!isFinite(v) || Math.abs(v - t) > 1e-6 * (1 + Math.abs(t))) return { ok: false, x, v, t };
+    cnt++;
+  }
+  return { ok: cnt >= 5 };
+}
+
+if (typeof module !== 'undefined') module.exports = { analyze, nice, ns, parseList, parsePairs, sameExpr, prettyExpr, findZeros, endBehavior };
+
+</script>
+<script>
+// ===== Arayüz =====
+const $ = id => document.getElementById(id);
+let T = null;            // gerçek analiz
+let view = null;         // {x0,x1,y0,y1}
+let checked = false, lastChecks = null;
+let showUser = true, showTrue = true;
+const TOL = 0.011;
+
+// ---- Puan ----
+function loadScore() { try { return { p: +(localStorage.getItem('m1:fg_puan') || 0), s: JSON.parse(localStorage.getItem('m1:fg_cozulen') || '[]') }; } catch (e) { return mem; } }
+let mem = { p: 0, s: [] };
+function saveScore(o) { mem = o; try { localStorage.setItem('m1:fg_puan', o.p); localStorage.setItem('m1:fg_cozulen', JSON.stringify(o.s)); } catch (e) { } }
+function renderScore() { $('score').textContent = loadScore().p; }
+
+// ---- Başlat ----
+function start() {
+  const str = $('fx').value;
+  $('fxErr').textContent = '';
+  let a;
+  try { a = analyze(str); } catch (e) { $('fxErr').textContent = 'İfade okunamadı: ' + e.message; return; }
+  T = a; checked = false; lastChecks = null;
+  $('fxShow').textContent = 'f(x) = ' + prettyExpr(a.node);
+  $('warn').style.display = (a.domainWarning || a.tooMany) ? 'block' : 'none';
+  $('warn').textContent = a.domainWarning
+    ? 'Uyarı: Bu fonksiyonun tanım kümesi bir aralıkla sınırlı (√, ln gibi). Araç en iyi polinom ve rasyonel fonksiyonlarda çalışır; bu fonksiyonda bazı adımların kontrolü eksik olabilir.'
+    : 'Uyarı: Çok fazla kök/kritik nokta var (periyodik fonksiyon olabilir). Araç polinom ve rasyonel fonksiyonlar için tasarlandı.';
+  document.querySelectorAll('.step input, .step select').forEach(el => { if (el.type === 'number' || el.type === 'text') el.value = ''; else if (el.tagName === 'SELECT') el.value = ''; });
+  $('vaSides').innerHTML = '';
+  document.querySelectorAll('.step').forEach(s => { s.classList.remove('ok', 'bad'); });
+  document.querySelectorAll('.badge').forEach(b => { b.textContent = ''; b.className = 'badge'; });
+  document.querySelectorAll('.ferr').forEach(e => e.textContent = '');
+  $('steps').classList.remove('locked');
+  $('results').innerHTML = '';
+  $('legendTrue').style.display = 'none';
+  view = computeView(a);
+  updateLimitInputs();
+  draw();
+  $('s1_undef').focus();
+}
+
+function computeView(a) {
+  const xs = [0, ...a.undef, ...a.roots, ...a.crit, ...a.infl.map(p => p[0])];
+  let x0 = Math.min(...xs) - 2, x1 = Math.max(...xs) + 2;
+  if (x1 - x0 < 10) { const c = (x0 + x1) / 2; x0 = c - 5; x1 = c + 5; }
+  const ys = [0];
+  if (a.yInt != null) ys.push(a.yInt);
+  [...a.maxs, ...a.mins, ...a.infl].forEach(p => ys.push(p[1]));
+  a.holes.forEach(h => ys.push(h.y));
+  [a.endL, a.endR].forEach(e => { if (e.type === 'L') ys.push(e.v); });
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = Math.max(2, 0.3 * (y1 - y0));
+  y0 -= pad; y1 += pad;
+  if (y1 - y0 < 8) { const c = (y0 + y1) / 2; y0 = c - 4; y1 = c + 4; }
+  return { x0, x1, y0, y1 };
+}
+
+// ---- Kullanıcı girdilerini oku ----
+function field(id, parser) {
+  const el = $(id), err = $(id + '_e');
+  if (err) err.textContent = '';
+  try { return parser(el.value); } catch (e) { if (err) err.textContent = e.message; return undefined; }
+}
+const limOpt = v => ({ '+inf': '+∞', '-inf': '−∞', 'L': 'sayı', 'none': 'yok' }[v] || v);
+
+function readUser() {
+  const u = {};
+  u.undef = field('s1_undef', parseList);
+  u.roots = field('s2_roots', parseList);
+  u.yint = field('s2_yint', s => isNone(s) ? null : evalNum(s));
+  u.va = field('s3_va', parseList);
+  u.vaSides = {};
+  document.querySelectorAll('#vaSides .varow').forEach(r => {
+    u.vaSides[r.dataset.key] = { x: +r.dataset.x, left: r.querySelector('.vl').value, right: r.querySelector('.vr').value };
+  });
+  for (const side of ['L', 'R']) {
+    const t = $('lim' + side).value;
+    let v = null;
+    if (t === 'L') v = field('lim' + side + 'v', s => { const n = evalNum(s); if (n == null) throw new Error('Limit değerini yaz'); return n; });
+    u['lim' + side] = { type: t, v };
+  }
+  const oa = $('obl_a').value, ob = $('obl_b').value;
+  $('obl_e').textContent = '';
+  if (isNone(oa) && isNone(ob)) u.obl = null;
+  else { try { u.obl = { a: isNone(oa) ? 0 : evalNum(oa), b: isNone(ob) ? 0 : evalNum(ob) }; } catch (e) { $('obl_e').textContent = e.message; u.obl = undefined; } }
+  u.d1 = $('s4_d1').value; u.d2 = $('s5_d2').value;
+  u.max = field('s4_max', parsePairs);
+  u.min = field('s4_min', parsePairs);
+  u.infl = field('s5_infl', parsePairs);
+  return u;
+}
+
+function updateLimitInputs() {
+  for (const s of ['L', 'R']) $('lim' + s + 'v').style.display = $('lim' + s).value === 'L' ? 'inline-block' : 'none';
+}
+
+function rebuildVaRows() {
+  let list; try { list = parseList($('s3_va').value); } catch (e) { return; }
+  const box = $('vaSides'), old = {};
+  box.querySelectorAll('.varow').forEach(r => old[r.dataset.key] = [r.querySelector('.vl').value, r.querySelector('.vr').value]);
+  box.innerHTML = '';
+  dedupeKeepOrder(list).forEach(x => {
+    const key = (+x.toFixed(6)).toString();
+    const row = document.createElement('div');
+    row.className = 'varow'; row.dataset.key = key; row.dataset.x = x;
+    const sel = cls => `<select class="${cls}"><option value="">seç</option><option value="+inf">+∞</option><option value="-inf">−∞</option></select>`;
+    row.innerHTML = `<span class="vax">x = ${ns(x)}</span> <span>soldan (x→${ns(x)}⁻): ${sel('vl')}</span> <span>sağdan (x→${ns(x)}⁺): ${sel('vr')}</span>`;
+    if (old[key]) { row.querySelector('.vl').value = old[key][0]; row.querySelector('.vr').value = old[key][1]; }
+    box.appendChild(row);
+  });
+}
+function dedupeKeepOrder(l) { const o = []; l.forEach(v => { if (!o.some(w => Math.abs(w - v) < 1e-9)) o.push(v); }); return o.sort((a, b) => a - b); }
+
+// ---- Monoton kübik interpolasyon (Fritsch–Carlson) ----
+function monotone(xs, ys) {
+  const n = xs.length;
+  if (n === 1) return () => ys[0];
+  const d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) d[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+    if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+  }
+  return x => {
+    let lo = 0, hi = n - 1;
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+    const h = xs[hi] - xs[lo], t = (x - xs[lo]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[lo] + (t3 - 2 * t2 + t) * h * m[lo] + (-2 * t3 + 3 * t2) * ys[hi] + (t3 - t2) * h * m[hi];
+  };
+}
+
+// ---- Kullanıcı cevaplarından taslak grafik ----
+function buildSketch(u) {
+  const W = view.x1 - view.x0, H = view.y1 - view.y0, Mg = H;
+  const g = y => y / (1 + Math.abs(y) / Mg);
+  const gi = t => Math.abs(t) >= Mg ? Math.sign(t) * 1e9 : t / (1 - Math.abs(t) / Mg);
+  const vas = dedupeKeepOrder(u.va || []);
+  const pts = [];
+  (u.roots || []).forEach(x => pts.push([x, 0]));
+  if (u.yint != null) pts.push([0, u.yint]);
+  [...(u.max || []), ...(u.min || []), ...(u.infl || [])].forEach(p => pts.push(p));
+  const bounds = [-Infinity, ...vas, Infinity];
+  const pieces = [];
+  const sideOf = (x, which) => { const k = (+x.toFixed(6)).toString(); const s = u.vaSides[k]; return s ? s[which] : ''; };
+  const signOf = t => t === '+inf' ? 1 : t === '-inf' ? -1 : 0;
+  for (let i = 0; i < bounds.length - 1; i++) {
+    const lo = bounds[i], hi = bounds[i + 1];
+    const P = pts.filter(p => p[0] > lo + 1e-9 && p[0] < hi - 1e-9).sort((a, b) => a[0] - b[0]);
+    const A = [];
+    P.forEach(p => { if (!A.length || Math.abs(A[A.length - 1].x - p[0]) > 1e-6) A.push({ x: p[0], t: g(p[1]) }); });
+    // Uç bilgileri
+    const left = isFinite(lo) ? { kind: 'va', s: signOf(sideOf(lo, 'right')) } : endInfo(u.limL, u.obl, -1);
+    const right = isFinite(hi) ? { kind: 'va', s: signOf(sideOf(hi, 'left')) } : endInfo(u.limR, u.obl, 1);
+    const pre = [], post = [];
+    // Sol uç
+    if (left.kind === 'va' && left.s) pre.push({ x: lo, t: left.s * 0.999 * Mg });
+    if (right.kind === 'va' && right.s) post.push({ x: hi, t: right.s * 0.999 * Mg });
+    const approach = (end, dir) => { // dir=-1 sol uç, +1 sağ uç
+      const L = end.v, out = [];
+      let rx, ry;
+      const inner = dir < 0 ? A[0] : A[A.length - 1];
+      if (inner) { rx = inner.x; ry = gi(inner.t); }
+      else {
+        const other = dir < 0 ? right : left, ob = dir < 0 ? hi : lo;
+        if (other.kind === 'va' && other.s) { rx = ob; ry = L + other.s * 0.8 * H; }
+        else { rx = dir < 0 ? view.x0 + W / 2 : view.x0 + W / 2; ry = L; }
+      }
+      for (let k = 0; k < 7; k++) out.push({ x: rx + dir * W * 0.08 * Math.pow(2, k), t: g(L + (ry - L) * Math.pow(0.5, k + 1)) });
+      return dir < 0 ? out.reverse() : out;
+    };
+    const infEnd = (end, dir) => {
+      const edge = dir < 0 ? view.x0 : view.x1;
+      if (end.obl) return [0.6, 1.5, 3].map(k => { const x = edge + dir * k * W; return { x, t: g(end.obl.a * x + end.obl.b) }; }).sort((a, b) => a.x - b.x);
+      return [{ x: edge + dir * 0.3 * W, t: end.s * 0.999 * Mg }];
+    };
+    if (left.kind === 'L') pre.push(...approach(left, -1));
+    if (left.kind === 'inf') pre.push(...infEnd(left, -1));
+    if (right.kind === 'L') post.push(...approach(right, 1));
+    if (right.kind === 'inf') post.push(...infEnd(right, 1));
+    // aynı işaretli iki asimptot arasında boş parça
+    if (!A.length && left.kind === 'va' && right.kind === 'va' && left.s && right.s && left.s === right.s)
+      A.push({ x: (lo + hi) / 2, t: g(left.s * 0.25 * H) });
+    let all = [...pre, ...A, ...post].sort((a, b) => a.x - b.x);
+    const clean = [];
+    all.forEach(p => { if (isFinite(lo) && p.x < lo) return; if (isFinite(hi) && p.x > hi) return; if (!clean.length || p.x - clean[clean.length - 1].x > 1e-7) clean.push(p); });
+    if (clean.length < 2) { pieces.push({ lo, hi, pts: clean.map(p => [p.x, gi(p.t)]), fn: null }); continue; }
+    const it = monotone(clean.map(p => p.x), clean.map(p => p.t));
+    pieces.push({ lo, hi, a: clean[0].x, b: clean[clean.length - 1].x, fn: x => gi(it(x)) });
+  }
+  return { pieces, vas, pts };
+}
+function endInfo(lim, obl, dir) {
+  if (!lim || !lim.type) return { kind: 'none' };
+  if (lim.type === 'L' && lim.v != null) return { kind: 'L', v: lim.v };
+  if (lim.type === '+inf' || lim.type === '-inf') {
+    const s = lim.type === '+inf' ? 1 : -1;
+    return { kind: 'inf', s, obl: obl && obl.a * dir * s > 0 ? obl : null };
+  }
+  return { kind: 'none' };
+}
+
+// ---- Çizim ----
+const C_USER = '#2563eb', C_TRUE = '#ea580c';
+function draw() {
+  const cv = $('cv'), dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  if (!view) {
+    ctx.fillStyle = '#94a3b8'; ctx.font = '15px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('Bir fonksiyon girip "Başla"ya bas', w / 2, h / 2); return;
+  }
+  const X = x => (x - view.x0) / (view.x1 - view.x0) * w, Y = y => h - (y - view.y0) / (view.y1 - view.y0) * h;
+  // ızgara
+  const step = r => { const raw = r / 10, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+  const sx = step(view.x1 - view.x0), sy = step(view.y1 - view.y0);
+  ctx.lineWidth = 1; ctx.strokeStyle = '#eef2f7';
+  for (let x = Math.ceil(view.x0 / sx) * sx; x <= view.x1; x += sx) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), h); ctx.stroke(); }
+  for (let y = Math.ceil(view.y0 / sy) * sy; y <= view.y1; y += sy) { ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(w, Y(y)); ctx.stroke(); }
+  // eksenler
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.3;
+  const ax = Math.min(Math.max(X(0), 0), w), ay = Math.min(Math.max(Y(0), 0), h);
+  ctx.beginPath(); ctx.moveTo(0, ay); ctx.lineTo(w, ay); ctx.moveTo(ax, 0); ctx.lineTo(ax, h); ctx.stroke();
+  ctx.fillStyle = '#64748b'; ctx.font = '11px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let x = Math.ceil(view.x0 / sx) * sx; x <= view.x1; x += sx) { if (Math.abs(x) < sx / 2) continue; ctx.fillText(fmtTick(x), X(x), Math.min(ay + 4, h - 14)); }
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let y = Math.ceil(view.y0 / sy) * sy; y <= view.y1; y += sy) { if (Math.abs(y) < sy / 2) continue; ctx.fillText(fmtTick(y), Math.max(ax - 4, 28), Y(y)); }
+  ctx.fillText('0', ax - 4, ay + 9);
+
+  const u = T ? readUser() : null;
+  // Gerçek grafik
+  if (checked && showTrue && T) {
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = C_TRUE; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.7;
+    T.vas.forEach(v => line(ctx, X(v.x), 0, X(v.x), h));
+    [T.endL, T.endR].forEach(e => {
+      if (e.type === 'L') line(ctx, 0, Y(e.v), w, Y(e.v));
+      if (e.oblique) line(ctx, 0, Y(e.oblique.a * view.x0 + e.oblique.b), w, Y(e.oblique.a * view.x1 + e.oblique.b));
+    });
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    plotFn(ctx, T.fn, T.vas.map(v => v.x), X, Y, w, h, C_TRUE, 3);
+    ctx.fillStyle = C_TRUE;
+    const lab = (p, txt) => { dot(ctx, X(p[0]), Y(p[1]), 4.5, C_TRUE); ctx.fillStyle = '#9a3412'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(txt, X(p[0]) + 6, Y(p[1]) - 4); };
+    T.maxs.forEach(p => lab(p, `maks (${ns(p[0])}, ${ns(p[1])})`));
+    T.mins.forEach(p => lab(p, `min (${ns(p[0])}, ${ns(p[1])})`));
+    T.infl.forEach(p => lab(p, `büküm (${ns(p[0])}, ${ns(p[1])})`));
+    T.roots.forEach(x => dot(ctx, X(x), Y(0), 4, C_TRUE));
+    T.holes.forEach(hh => hollow(ctx, X(hh.x), Y(hh.y), 5, C_TRUE));
+  }
+  // Kullanıcı grafiği
+  if (showUser && u) {
+    const sk = buildSketch(u);
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = C_USER; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.6;
+    sk.vas.forEach(a => line(ctx, X(a), 0, X(a), h));
+    [u.limL, u.limR].forEach(l => { if (l && l.type === 'L' && l.v != null) line(ctx, 0, Y(l.v), w, Y(l.v)); });
+    if (u.obl) line(ctx, 0, Y(u.obl.a * view.x0 + u.obl.b), w, Y(u.obl.a * view.x1 + u.obl.b));
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.strokeStyle = C_USER; ctx.lineWidth = 2.4;
+    const lim = 50 * (view.y1 - view.y0);
+    sk.pieces.forEach(pc => {
+      if (!pc.fn) return;
+      const a = Math.max(pc.a, view.x0 - 1), b = Math.min(pc.b, view.x1 + 1);
+      if (b <= a) return;
+      ctx.beginPath(); let pen = false;
+      const N = 500;
+      for (let i = 0; i <= N; i++) {
+        let x = a + (b - a) * i / N;
+        if (isFinite(pc.lo) && x <= pc.lo) x = pc.lo + 1e-6 * (b - a);
+        if (isFinite(pc.hi) && x >= pc.hi) x = pc.hi - 1e-6 * (b - a);
+        let y = pc.fn(x); y = Math.max(-lim, Math.min(lim, y));
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke();
+    });
+    sk.pts.forEach(p => dot(ctx, X(p[0]), Y(p[1]), 3.5, C_USER));
+    // delikler: tanımsız ama asimptot değil
+    (u.undef || []).filter(x => !sk.vas.some(a => Math.abs(a - x) < 1e-9)).forEach(x => {
+      const pc = sk.pieces.find(p => p.fn && x > p.a && x < p.b);
+      if (pc) hollow(ctx, X(x), Y(pc.fn(x)), 4.5, C_USER);
+    });
+  }
+}
+function fmtTick(v) { const r = Math.round(v * 1000) / 1000; return String(r).replace('-', '−'); }
+function line(ctx, a, b, c, d) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+function dot(ctx, x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+function hollow(ctx, x, y, r, col) { ctx.fillStyle = '#fff'; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); }
+function plotFn(ctx, fn, vas, X, Y, w, h, col, lw) {
+  const N = 2000, lim = 50 * (view.y1 - view.y0);
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+  let pen = false, px = null;
+  for (let i = 0; i <= N; i++) {
+    const x = view.x0 + (view.x1 - view.x0) * i / N, y = fn(x);
+    const cross = px != null && vas.some(a => (px - a) * (x - a) <= 0);
+    if (!isFinite(y) || Math.abs(y) > lim || cross) { pen = false; px = x; if (!isFinite(y) || Math.abs(y) > lim) continue; }
+    if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+    px = x;
+  }
+  ctx.stroke();
+}
+
+// ---- Kontrol ----
+function cmpSet(user, truth, fmt) {
+  const used = new Array(user.length).fill(false), missing = [];
+  truth.forEach(t => {
+    const i = user.findIndex((u, k) => !used[k] && Math.abs(u - t) < TOL * Math.max(1, Math.abs(t)));
+    if (i >= 0) used[i] = true; else missing.push(t);
+  });
+  const extra = user.filter((u, k) => !used[k]);
+  return { ok: !missing.length && !extra.length, missing, extra };
+}
+function cmpPairs(user, truth) {
+  const close = (a, b) => Math.abs(a - b) < TOL * Math.max(1, Math.abs(b));
+  const used = new Array(user.length).fill(false), missing = [], wrongY = [];
+  truth.forEach(t => {
+    let i = user.findIndex((u, k) => !used[k] && close(u[0], t[0]) && close(u[1], t[1]));
+    if (i >= 0) { used[i] = true; return; }
+    i = user.findIndex((u, k) => !used[k] && close(u[0], t[0]));
+    if (i >= 0) { used[i] = true; wrongY.push([user[i], t]); return; }
+    missing.push(t);
+  });
+  const extra = user.filter((u, k) => !used[k]);
+  return { ok: !missing.length && !extra.length && !wrongY.length, missing, extra, wrongY };
+}
+const lst = a => a.map(v => ns(v)).join(', ');
+const pr = p => `(${ns(p[0])}, ${ns(p[1])})`;
+function setMsg(r, label) {
+  const m = [];
+  if (r.missing.length) m.push(`Eksik: ${r.missing.map(v => Array.isArray(v) ? pr(v) : ns(v)).join(', ')}`);
+  if (r.extra && r.extra.length) m.push(`Fazla (yanlış): ${r.extra.map(v => Array.isArray(v) ? pr(v) : ns(v)).join(', ')}`);
+  if (r.wrongY && r.wrongY.length) m.push(r.wrongY.map(([u, t]) => `x = ${ns(t[0])} doğru ama y yanlış: sen ${ns(u[1])} yazdın, doğrusu f(${ns(t[0])}) = ${ns(t[1])}`).join('; '));
+  return m.join(' · ');
+}
+function limStr(e) { if (e.type === 'L') return e.s; if (e.type === '+inf') return '+∞'; if (e.type === '-inf') return '−∞'; return 'yok / tanımsız'; }
+
+function runChecks() {
+  const u = readUser(), c = [];
+  const add = (step, label, ok, msg) => c.push({ step, label, ok, msg });
+  const need = (v, step, label) => { if (v === undefined) { add(step, label, false, 'Girdi okunamadı, biçimi kontrol et.'); return false; } return true; };
+
+  // 1
+  if (need(u.undef, 1, 'Tanımsız yapan değerler')) {
+    const r = cmpSet(u.undef, T.undef);
+    add(1, 'Tanımsız yapan değerler', r.ok, r.ok ? '' : setMsg(r) + (T.undef.length ? '' : ' · Bu fonksiyonu tanımsız yapan değer yok, tanım kümesi ℝ.'));
+  }
+  // 2
+  if (need(u.roots, 2, 'Kökler')) { const r = cmpSet(u.roots, T.roots); add(2, 'Kökler (x-ekseni)', r.ok, r.ok ? '' : setMsg(r) + ' · f(x) = 0 denklemini çöz.'); }
+  if (need(u.yint, 2, 'y-kesişimi')) {
+    const ok = (T.yInt == null && u.yint == null) || (T.yInt != null && u.yint != null && Math.abs(u.yint - T.yInt) < TOL * Math.max(1, Math.abs(T.yInt)));
+    add(2, 'y-ekseni kesişimi', ok, ok ? '' : `Sen: ${u.yint == null ? 'yok' : ns(u.yint)} · Doğrusu: ${T.yInt == null ? 'yok (x = 0 tanım kümesinde değil)' : 'f(0) = ' + ns(T.yInt)}`);
+  }
+  // 3
+  if (need(u.va, 3, 'Dikey asimptotlar')) {
+    const r = cmpSet(u.va, T.vas.map(v => v.x));
+    let msg = r.ok ? '' : setMsg(r);
+    if (!r.ok && T.holes.length && r.extra.some(e => T.holes.some(h => Math.abs(h.x - e) < TOL)))
+      msg += ' · Dikkat: x = ' + T.holes.map(h => ns(h.x)).join(', ') + ' noktasında sadeleşme var, orada asimptot değil boşluk (delik) olur.';
+    add(3, 'Dikey asimptotlar', r.ok, msg);
+    // yan limitler
+    T.vas.forEach(v => {
+      const k = Object.values(u.vaSides).find(s => Math.abs(s.x - v.x) < TOL);
+      if (!k) return;
+      const ok = k.left === v.left && k.right === v.right;
+      add(3, `x = ${ns(v.x)} yan limitleri`, ok, ok ? '' : `Sen: soldan ${limOpt(k.left) || '—'}, sağdan ${limOpt(k.right) || '—'} · Doğrusu: soldan ${limOpt(v.left)}, sağdan ${limOpt(v.right)}. (${ns(v.x)}'e çok yakın bir sayı koyup işarete bak.)`);
+    });
+  }
+  for (const [side, E, name] of [['L', T.endL, 'x → −∞'], ['R', T.endR, 'x → +∞']]) {
+    const ul = u['lim' + side];
+    if (ul.type === 'L' && ul.v === undefined) { add(3, `lim (${name})`, false, 'Limit değeri okunamadı.'); continue; }
+    let ok;
+    if (E.type === 'L') ok = ul.type === 'L' && ul.v != null && Math.abs(ul.v - E.v) < TOL * Math.max(1, Math.abs(E.v));
+    else if (E.type === '+inf' || E.type === '-inf') ok = ul.type === E.type;
+    else ok = ul.type === 'none';
+    const us = !ul.type ? 'boş' : ul.type === 'L' ? (ul.v != null ? ns(ul.v) : '?') : limOpt(ul.type);
+    add(3, `lim f(x), ${name}`, ok, ok ? '' : `Sen: ${us} · Doğrusu: ${limStr(E)}` + (E.type === 'L' ? ` → y = ${E.s} yatay asimptot.` : ''));
+  }
+  {
+    const tob = T.endR.oblique || T.endL.oblique;
+    if (u.obl === undefined) add(3, 'Eğik asimptot', false, 'Girdi okunamadı.');
+    else {
+      const ok = (!tob && !u.obl) || (tob && u.obl && Math.abs(u.obl.a - tob.a) < TOL * Math.max(1, Math.abs(tob.a)) && Math.abs(u.obl.b - tob.b) < TOL * Math.max(1, Math.abs(tob.b)));
+      add(3, 'Eğik asimptot', ok, ok ? '' : `Sen: ${u.obl ? `y = ${ns(u.obl.a)}x + ${ns(u.obl.b)}` : 'yok'} · Doğrusu: ${tob ? `y = ${tob.as}x + ${tob.bs}` + ' (polinom bölmesiyle bulunur)' : 'yok'}`);
+    }
+  }
+  // 4
+  {
+    const r = sameExpr(u.d1, T.f1, T.undef);
+    add(4, 'f′(x) ifadesi', r.ok, r.ok ? '' : (isNone(u.d1) ? 'Boş bıraktın. ' : r.err ? 'Okunamadı: ' + r.err + '. ' : `x = ${fmtTick(r.x)} için senin ifaden ${fmtTick(r.v)} veriyor, doğrusu ${fmtTick(r.t)}. `) + `Doğru türev: f′(x) = ${prettyExpr(T.d1)}`);
+  }
+  if (need(u.max, 4, 'Maksimum')) { const r = cmpPairs(u.max, T.maxs); add(4, 'Yerel maksimum noktaları', r.ok, r.ok ? '' : setMsg(r) + ' · f′ işareti + → − değişen yerler maksimumdur.'); }
+  if (need(u.min, 4, 'Minimum')) { const r = cmpPairs(u.min, T.mins); add(4, 'Yerel minimum noktaları', r.ok, r.ok ? '' : setMsg(r) + ' · f′ işareti − → + değişen yerler minimumdur.'); }
+  // 5
+  {
+    const r = sameExpr(u.d2, T.f2, T.undef);
+    add(5, 'f″(x) ifadesi', r.ok, r.ok ? '' : (isNone(u.d2) ? 'Boş bıraktın. ' : r.err ? 'Okunamadı: ' + r.err + '. ' : `x = ${fmtTick(r.x)} için senin ifaden ${fmtTick(r.v)} veriyor, doğrusu ${fmtTick(r.t)}. `) + `Doğru ikinci türev: f″(x) = ${prettyExpr(T.d2)}`);
+  }
+  if (need(u.infl, 5, 'Büküm')) {
+    const r = cmpPairs(u.infl, T.infl);
+    let msg = r.ok ? '' : setMsg(r);
+    if (!r.ok && T.z2.some(z => !T.infl.some(p => Math.abs(p[0] - z) < 1e-6)) && r.extra.length) msg += ' · f″ = 0 olması yetmez, f″ işaret değiştirmeli.';
+    if (!r.ok && T.vas.length) msg += ' · Asimptotta işaret değişse bile orası büküm noktası değildir (fonksiyon orada tanımsız).';
+    add(5, 'Büküm noktaları', r.ok, msg);
+  }
+  return c;
+}
+
+function check() {
+  if (!T) return;
+  const c = runChecks();
+  lastChecks = c; checked = true;
+  for (let s = 1; s <= 5; s++) {
+    const items = c.filter(x => x.step === s), ok = items.every(x => x.ok);
+    const card = $('st' + s); card.classList.toggle('ok', ok); card.classList.toggle('bad', !ok);
+    const b = $('b' + s); b.className = 'badge ' + (ok ? 'bok' : 'bbad'); b.textContent = ok ? '✓ doğru' : '✗ hata var';
+  }
+  const all = c.every(x => x.ok);
+  let award = '';
+  if (all) {
+    const sc = loadScore(), key = T.node.toString();
+    if (!sc.s.includes(key)) { sc.s.push(key); sc.p += 1; saveScore(sc); award = '+1 puan kazandın!'; }
+    else award = 'Bu fonksiyonu daha önce çözmüştün, puan bir kez verilir.';
+    renderScore();
+  }
+  $('legendTrue').style.display = 'flex';
+  draw();
+  renderResults(c, all, award);
+  $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---- Sonuç ve çözüm ----
+function esc(s) { return String(s).replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch])); }
+function renderResults(c, all, award) {
+  const wrong = c.filter(x => !x.ok);
+  let h = '';
+  h += all
+    ? `<div class="banner good"><b>Grafiğin gerçek grafikle birebir aynı.</b> ${award}</div>`
+    : `<div class="banner badb"><b>${wrong.length} noktada hata var.</b> Hatalı adımlar solda kırmızıyla işaretlendi. Grafikte <span style="color:${C_TRUE}">turuncu</span> gerçek grafik, <span style="color:${C_USER}">mavi</span> senin grafiğin.</div>`;
+  h += '<h2>Adım adım kontrol</h2><table class="chk"><tr><th>Adım</th><th>Kontrol</th><th></th><th>Açıklama</th></tr>';
+  c.forEach(x => h += `<tr class="${x.ok ? 'rok' : 'rbad'}"><td>${x.step}</td><td>${esc(x.label)}</td><td>${x.ok ? '✓' : '✗'}</td><td>${esc(x.msg)}</td></tr>`);
+  h += '</table>';
+  h += solutionHTML();
+  $('results').innerHTML = h;
+}
+
+function solutionHTML() {
+  const a = T, fs = prettyExpr(a.node);
+  let h = `<h2>Doğru çözüm: f(x) = ${esc(fs)}</h2><div class="sol">`;
+  // 1
+  h += `<div class="sstep"><h3>1. Tanım kümesi</h3>`;
+  h += a.undef.length
+    ? `<p>Paydayı sıfır yapan değerler: x = ${lst(a.undef)}. Bu değerlerde fonksiyon tanımsız.</p><p class="res">Tanım kümesi: ℝ − {${lst(a.undef)}}</p>`
+    : `<p>Fonksiyonu tanımsız yapan bir değer yok.</p><p class="res">Tanım kümesi: ℝ</p>`;
+  h += `</div>`;
+  // 2
+  h += `<div class="sstep"><h3>2. Eksenleri kestiği noktalar</h3>`;
+  h += `<p>f(x) = 0 ⇒ ${a.roots.length ? 'x = ' + lst(a.roots) : 'reel kök yok'}${a.roots.length ? ' (noktalar: ' + a.roots.map(x => `(${ns(x)}, 0)`).join(', ') + ')' : ''}</p>`;
+  h += `<p>x = 0 ⇒ ${a.yInt == null ? 'x = 0 tanım kümesinde değil, y-eksenini kesmez.' : `f(0) = ${ns(a.yInt)}, nokta (0, ${ns(a.yInt)})`}</p></div>`;
+  // 3
+  h += `<div class="sstep"><h3>3. Asimptotlar ve limitler</h3>`;
+  if (a.vas.length) a.vas.forEach(v => h += `<p><b>Dikey asimptot x = ${ns(v.x)}</b>: lim<sub>x→${ns(v.x)}⁻</sub> f(x) = ${limOpt(v.left)}, lim<sub>x→${ns(v.x)}⁺</sub> f(x) = ${limOpt(v.right)}</p>`);
+  else h += `<p>Dikey asimptot yok.</p>`;
+  a.holes.forEach(hh => h += `<p>x = ${ns(hh.x)} tanımsız ama limit sonlu (sadeleşme var): grafikte (${ns(hh.x)}, ${hh.ys}) noktasında <b>boşluk</b> olur, asimptot olmaz.</p>`);
+  h += `<p>lim<sub>x→−∞</sub> f(x) = ${limStr(a.endL)}, lim<sub>x→+∞</sub> f(x) = ${limStr(a.endR)}</p>`;
+  const hz = [...new Set([a.endL, a.endR].filter(e => e.type === 'L').map(e => e.s))];
+  h += hz.length ? `<p class="res">Yatay asimptot: ${hz.map(s => 'y = ' + s).join(', ')}</p>` : `<p>Yatay asimptot yok.</p>`;
+  const ob = a.endR.oblique || a.endL.oblique;
+  if (ob) h += `<p class="res">Eğik asimptot: y = ${ob.as}x + ${ob.bs} (payı paydaya bölünce bölüm kısmı)</p>`;
+  h += `</div>`;
+  // 4
+  h += `<div class="sstep"><h3>4. Birinci türev: artanlık ve azalanlık</h3><p>f′(x) = ${esc(prettyExpr(a.d1))}</p>`;
+  h += `<p>f′(x) = 0 ⇒ ${a.crit.length ? 'x = ' + lst(a.crit) : 'çözüm yok'}</p>`;
+  a.maxs.forEach(p => h += `<p>x = ${ns(p[0])}: f′ işareti + → − ⇒ <b>yerel maksimum</b>, f(${ns(p[0])}) = ${ns(p[1])} → ${pr(p)}</p>`);
+  a.mins.forEach(p => h += `<p>x = ${ns(p[0])}: f′ işareti − → + ⇒ <b>yerel minimum</b>, f(${ns(p[0])}) = ${ns(p[1])} → ${pr(p)}</p>`);
+  a.flatNoExt.forEach(p => h += `<p>x = ${ns(p[0])}: f′ = 0 ama işaret değişmiyor ⇒ ekstremum değil.</p>`);
+  if (!a.maxs.length && !a.mins.length) h += `<p>Yerel ekstremum yok.</p>`;
+  h += `</div>`;
+  // 5
+  h += `<div class="sstep"><h3>5. İkinci türev: bükeylik</h3><p>f″(x) = ${esc(prettyExpr(a.d2))}</p>`;
+  h += `<p>f″(x) = 0 ⇒ ${a.z2.length ? 'x = ' + lst(a.z2) : 'çözüm yok'}</p>`;
+  a.infl.forEach(p => h += `<p>x = ${ns(p[0])}: f″ işaret değiştiriyor ⇒ <b>büküm noktası</b> ${pr(p)}</p>`);
+  if (!a.infl.length) h += `<p>Büküm noktası yok.</p>`;
+  h += `</div>`;
+  // 6 tablo
+  h += `<div class="sstep"><h3>6. Değişim tablosu</h3>${tableHTML()}<p class="hint">↗ artan, ↘ azalan · ∪ yukarı bükey (f″ &gt; 0), ∩ aşağı bükey (f″ &lt; 0) · ‖ dikey asimptot</p></div>`;
+  h += `</div>`;
+  return h;
+}
+
+function tableHTML() {
+  const a = T;
+  const bps = dedupeKeepOrder([...a.undef, ...a.crit, ...a.z2]);
+  const sgn = (fn, x) => { const v = fn(x); if (!isFinite(v)) return '?'; if (Math.abs(v) < 1e-9) return '0'; return v > 0 ? '+' : '−'; };
+  const cols = [];
+  cols.push({ kind: 'inf', label: '−∞', f: limStr(a.endL) });
+  const mids = [];
+  const edges = [-Infinity, ...bps, Infinity];
+  for (let i = 0; i < edges.length - 1; i++) {
+    const lo = edges[i], hi = edges[i + 1];
+    const m = !isFinite(lo) && !isFinite(hi) ? 0 : !isFinite(lo) ? hi - 1 : !isFinite(hi) ? lo + 1 : (lo + hi) / 2;
+    const s1 = sgn(a.f1, m), s2 = sgn(a.f2, m);
+    cols.push({ kind: 'int', d1: s1, d2: s2, f: (s1 === '+' ? '↗' : s1 === '−' ? '↘' : '→') + ' ' + (s2 === '+' ? '∪' : s2 === '−' ? '∩' : '') });
+    if (i < bps.length) {
+      const x = bps[i], va = a.vas.find(v => Math.abs(v.x - x) < 1e-9), hole = a.holes.find(v => Math.abs(v.x - x) < 1e-9);
+      if (va) cols.push({ kind: 'pt', label: ns(x), d1: '‖', d2: '‖', f: '‖', va: true });
+      else if (hole) cols.push({ kind: 'pt', label: ns(x), d1: '·', d2: '·', f: `boşluk (${hole.ys})` });
+      else {
+        const isMax = a.maxs.some(p => Math.abs(p[0] - x) < 1e-9), isMin = a.mins.some(p => Math.abs(p[0] - x) < 1e-9), isInf = a.infl.some(p => Math.abs(p[0] - x) < 1e-9);
+        const tag = isMax ? ' maks' : isMin ? ' min' : isInf ? ' büküm' : '';
+        cols.push({ kind: 'pt', label: ns(x), d1: sgn(a.f1, x), d2: sgn(a.f2, x), f: ns(a.fn(x)) + tag });
+      }
+    }
+  }
+  cols.push({ kind: 'inf', label: '+∞', f: limStr(a.endR) });
+  const row = (name, key, def) => `<tr><th>${name}</th>${cols.map(c => `<td class="${c.kind}${c.va ? ' va' : ''}">${esc(c[key] ?? def)}</td>`).join('')}</tr>`;
+  return `<div class="tblwrap"><table class="vt">${row('x', 'label', '')}${row('f′(x)', 'd1', '')}${row('f″(x)', 'd2', '')}${row('f(x)', 'f', '')}</table></div>`;
+}
+
+// ---- Olaylar ----
+function init() {
+  renderScore();
+  $('startBtn').onclick = start;
+  $('fx').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+  document.querySelectorAll('.ex').forEach(b => b.onclick = () => { $('fx').value = b.dataset.f; start(); });
+  let tmr = null;
+  $('steps').addEventListener('input', e => {
+    if (e.target.id === 's3_va') rebuildVaRows();
+    if (e.target.id === 'limL' || e.target.id === 'limR') updateLimitInputs();
+    clearTimeout(tmr); tmr = setTimeout(draw, 120);
+  });
+  $('steps').addEventListener('change', e => { updateLimitInputs(); draw(); });
+  $('checkBtn').onclick = check;
+  $('tgUser').onchange = e => { showUser = e.target.checked; draw(); };
+  $('tgTrue').onchange = e => { showTrue = e.target.checked; draw(); };
+  const zoom = f => { if (!view) return; const cx = (view.x0 + view.x1) / 2, cy = (view.y0 + view.y1) / 2, w = (view.x1 - view.x0) * f / 2, hh = (view.y1 - view.y0) * f / 2; view = { x0: cx - w, x1: cx + w, y0: cy - hh, y1: cy + hh }; draw(); };
+  $('zin').onclick = () => zoom(1 / 1.4); $('zout').onclick = () => zoom(1.4);
+  $('zreset').onclick = () => { if (T) { view = computeView(T); draw(); } };
+  // Sürükleyerek kaydırma
+  const cv = $('cv'); let drag = null;
+  cv.addEventListener('pointerdown', e => { if (!view) return; drag = { x: e.clientX, y: e.clientY, v: { ...view } }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.x) / cv.clientWidth * (drag.v.x1 - drag.v.x0), dy = (e.clientY - drag.y) / cv.clientHeight * (drag.v.y1 - drag.v.y0);
+    view = { x0: drag.v.x0 - dx, x1: drag.v.x1 - dx, y0: drag.v.y0 + dy, y1: drag.v.y1 + dy }; draw();
+  });
+  cv.addEventListener('pointerup', () => drag = null);
+  window.addEventListener('resize', draw);
+  draw();
+}
+window.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>

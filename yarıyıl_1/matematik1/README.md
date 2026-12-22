@@ -20,6 +20,10 @@ Vercel projesi `sau-matematik1` (ekip RYA-CYBER), Root Directory `yarıyıl_1/ma
    üst barı ve önceki/sonraki bağlantıları güncellenir.
 4. Commit + push.
 
+## Çalışma soruları
+`calisma/` içinde PDF test seti ve `grafik-sorulari.html` (etkileşimli grafik çizme alıştırması) var.
+Grafik sayfası `assets/mathjs-12.4.1.js` kullanır (math.js, Apache 2.0); ünite listesine ve `build.py`'ye bağlı değildir.
+
 ## İlerleme
 Çözülen zor problemler, "bitirdim" işaretleri ve kaldığın yer yalnızca ziyaretçinin tarayıcısında
 (`localStorage`, `m1:` önekli anahtarlar) tutulur. Sunucuya veri gitmez.
