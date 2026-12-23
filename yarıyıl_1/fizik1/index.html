@@ -93,6 +93,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 @media(max-width:600px){body{font-size:16px}.map{height:200px}.stats b{font-size:24px}.resume .go{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ai-note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -118,6 +119,17 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify
    </div>
    <div class="grid" id="grid"></div>
    <p class="empty" id="empty">Bu aramayla eşleşen konu yok.</p>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0" aria-labelledby="h-cs">
+  <div class="wrap">
+   <h2 id="h-cs">Final çalışma soruları</h2>
+   <p>Çıkmış final ve bütünleme sorularından ve derste çözülenlerden hazırlanmış 45 çoktan seçmeli soru. Bir kısmı aynen, bir kısmı değiştirilerek alındı; her sorunun altında kaynağı yazar. Önce soruları çöz, sonra çözümlü kitapçığa bak.</p>
+   <div class="how">
+    <div><h3>Soru kitapçığı (baskı için)</h3><p>16 sayfa A4 · siyah beyaz, işlem alanlı · temel/orta/zor sırasıyla 30 soru ve 70 dakikalık 3 deneme (5’er soru).</p><p><a class="btn" href="calisma/FIZ111-final-soru-seti-baski.pdf">Soruları aç (PDF)</a></p></div>
+    <div><h3>Konu anlatımı ve çözümler</h3><p>64 sayfa · enerji, momentum, dönme, statik denge ve laboratuvar konuları sıfırdan; ardından 45 sorunun adım adım çözümü.</p><p><a class="btn" href="calisma/FIZ111-final-cozumler-konu-anlatimi.pdf">Konu anlatımını aç (PDF)</a></p></div>
+   </div>
   </div>
  </section>
 
@@ -149,6 +161,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify
   <button class="btn" id="reset" type="button">İlerlemeyi sıfırla</button>
  </div>
  <div class="wrap"><p>Kaynaklar: Serway &amp; Jewett, <i>Physics for Scientists and Engineers</i>; ders hocasının notları; OpenStax <i>University Physics</i> Cilt 1. Her ünitenin kendi kaynakçası sayfasının sonundadır.</p></div>
+ <div class="wrap"><p class="ai-note">Bu site <b>Claude</b> (Anthropic'in yapay zekâ asistanı) ile hazırlandı. Yapay zekâ hata yapabilir: anlatımlar, çözümler ve sayısal sonuçlar özenle kontrol edildi ama yanlış olabilir. Site resmî bir ders kaynağı değildir; sınava hazırlanırken ders kitabını ve hocanın notlarını esas al. İçerikten doğabilecek sonuçlardan sorumluluk kabul edilmez.</p></div>
 </footer>
 
 <script src="assets/uniteler.js"></script>
