@@ -1,6 +1,6 @@
 # Fizik 111 konu anlatımları
 
-Statik site: `index.html` (ana sayfa) + `uniteler/*.html` (her ünite) + `assets/` (ortak bar, ilerleme takibi, ünite listesi) + `calisma/` (basılabilir PDF: formül el kitapçığı).
+Statik site: `index.html` (ana sayfa) + `uniteler/*.html` (her ünite) + `assets/` (ortak bar, ilerleme takibi, ünite listesi) + `calisma/` (basılabilir PDF'ler: formül el kitapçığı, final soru seti, final konu anlatımı ve çözümleri).
 Derleme adımı yok; Vercel dosyaları olduğu gibi yayınlar.
 
 ## Vercel'e alma
